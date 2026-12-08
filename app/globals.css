@@ -1009,10 +1009,9 @@ main,
     min-height: 0 !important;
     max-height: none !important;
     display: block !important;
-    padding: 0 16px 0 !important;
+    padding: 0 16px 28px !important;
     margin-bottom: 0 !important;
-    overflow-x: hidden !important;
-    overflow-y: visible !important;
+    overflow: visible !important;
     width: 100% !important;
     box-sizing: border-box !important;
     position: relative !important;
@@ -1056,7 +1055,6 @@ main,
   .site-header {
     position: relative !important;
     width: 100% !important;
-    padding: max(16px, env(safe-area-inset-top, 16px)) 0 0 !important;
     margin-bottom: 0 !important;
     z-index: 100 !important;
     display: block !important;
@@ -1211,7 +1209,8 @@ main,
     top: auto !important;
     width: 100% !important;
     height: auto !important;
-    min-height: 0 !important;
+    min-height: fit-content !important;
+    max-height: none !important;
     flex: none !important;
     margin: 0 !important;
     border-radius: 28px !important;
@@ -1225,7 +1224,7 @@ main,
     box-shadow: 0 16px 48px -8px rgba(0, 40, 160, 0.35) !important;
     display: flex !important;
     flex-direction: column !important;
-    overflow: hidden !important;
+    overflow: visible !important;
     box-sizing: border-box !important;
   }
 
@@ -1262,10 +1261,11 @@ main,
     left: auto !important;
     top: auto !important;
     display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
     gap: 8px !important;
     width: 100% !important;
     margin: 0 0 20px 0 !important;
+    flex-shrink: 0 !important;
   }
 
   .glass-services-row {
@@ -1325,6 +1325,7 @@ main,
     gap: 10px !important;
     width: 100% !important;
     margin: 0 !important;
+    flex-shrink: 0 !important;
   }
 
   .btn-primary,
@@ -1333,8 +1334,11 @@ main,
     left: auto !important;
     top: auto !important;
     flex: 1 1 0 !important;
+    min-width: 0 !important;
+    flex-shrink: 0 !important;
     width: auto !important;
     height: 56px !important;
+    min-height: 56px !important;
     border-radius: 18px !important;
     display: flex !important;
     align-items: center !important;
@@ -1617,6 +1621,7 @@ main,
   .btn-secondary {
     font-size: 14px !important;
     height: 50px !important;
+    min-height: 50px !important;
     border-radius: 16px !important;
   }
 }
@@ -1647,19 +1652,19 @@ main,
   left: 0 !important;
   right: 0 !important;
   bottom: 0 !important;
-  width: 100vw !important;
+  width: 100% !important;
   height: 100vh !important;
   height: 100dvh !important;
-  min-height: 100dvh !important;
+  max-height: 100dvh !important;
   background: #000000 !important;
   z-index: 9999999 !important;
-  display: flex !important;
-  flex-direction: column !important;
+  display: block !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
   -webkit-overflow-scrolling: touch !important;
   color: #ffffff !important;
-  padding: max(20px, env(safe-area-inset-top, 20px)) 24px max(28px, env(safe-area-inset-bottom, 28px)) !important;
+  padding: 0 !important;
   box-sizing: border-box !important;
   animation: spxMenuFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
@@ -1682,6 +1687,8 @@ main,
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top, 20px)) 24px max(28px, env(safe-area-inset-bottom, 28px));
+  box-sizing: border-box;
 }
 
 /* Header Row: Spanyx logo on left (NO round border), Close button on right */
@@ -1690,6 +1697,7 @@ main,
   align-items: center;
   justify-content: space-between;
   margin-bottom: 28px;
+  flex-shrink: 0;
 }
 
 .spx-mfm-logo-link {
@@ -1720,6 +1728,7 @@ main,
 .spx-mfm-close-btn {
   width: 42px;
   height: 42px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: #141416;
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -1742,6 +1751,7 @@ main,
   flex-direction: column;
   gap: 16px;
   margin-bottom: 24px;
+  flex-shrink: 0;
 }
 
 .spx-mfm-nav-item {
@@ -1776,6 +1786,7 @@ main,
 .spx-mfm-divider {
   width: 100%;
   height: 1px;
+  flex-shrink: 0;
   background: rgba(255, 255, 255, 0.12);
   margin-bottom: 18px;
 }
@@ -1784,6 +1795,8 @@ main,
 .spx-mfm-cta-btn {
   width: 100%;
   height: 56px;
+  min-height: 56px;
+  flex-shrink: 0;
   border-radius: 14px;
   background: #0071e3; /* Apple Blue */
   color: #ffffff;
@@ -1802,6 +1815,10 @@ main,
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
+.spx-mfm-cta-btn svg {
+  flex-shrink: 0;
+}
+
 .spx-mfm-cta-btn:hover {
   background: #005bb5;
   transform: translateY(-1px);
@@ -1817,6 +1834,7 @@ main,
   display: flex;
   flex-direction: column;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .spx-mfm-direct-title {
@@ -2043,18 +2061,20 @@ body.contact-open {
 .contact-divider {
   height: 1px;
   background: rgba(255, 255, 255, .12);
-  margin: 30px 0;
+  margin: 22px 0;
 }
 
 .contact-quote {
-  font-size: 22px;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
-  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  margin-bottom: 22px;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .contact-brand {
-  margin-top: 18px;
+  margin-top: 0;
   font-size: 14px;
   color: rgba(255, 255, 255, .55);
 }
@@ -2206,12 +2226,95 @@ body.contact-open {
 @media (max-width: 800px) {
   .contact-inner {
     grid-template-columns: 1fr;
-    gap: 36px;
-    padding: 60px 22px 64px;
+    gap: 32px;
+    padding: 56px 24px 60px;
   }
 
   .contact-left h2 {
     font-size: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact-overlay {
+    width: 100%;
+    height: 100dvh;
+    overscroll-behavior: contain;
+  }
+
+  .contact-close {
+    top: max(16px, env(safe-area-inset-top, 16px));
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .contact-inner {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    min-height: auto;
+    gap: 22px;
+    padding: max(24px, calc(env(safe-area-inset-top, 0px) + 18px)) 20px max(32px, calc(env(safe-area-inset-bottom, 0px) + 24px));
+  }
+
+  .contact-left h2 {
+    font-size: clamp(25px, 6.8vw, 30px);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    margin-bottom: 10px;
+    padding-right: 48px;
+  }
+
+  .contact-quote {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 0;
+    max-width: 38ch;
+  }
+
+  .contact-points,
+  .contact-divider,
+  .contact-brand {
+    display: none !important;
+  }
+
+  .contact-form {
+    gap: 14px;
+  }
+
+  .contact-form .row {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact-form label {
+    gap: 6px;
+    font-size: 10.5px;
+  }
+
+  .contact-form input,
+  .contact-form select {
+    height: 46px;
+    font-size: 16px;
+    border-radius: 12px;
+    padding: 0 14px;
+  }
+
+  .contact-form textarea {
+    height: 92px;
+    font-size: 16px;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .contact-submit {
+    height: 48px;
+    font-size: 14.5px;
+    margin-top: 6px;
   }
 }
 
@@ -4933,6 +5036,7 @@ body.contact-open {
   align-items: center;
   justify-content: center;
   min-height: 160px;
+  overflow: hidden;
   box-sizing: border-box;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -4949,6 +5053,14 @@ body.contact-open {
   width: auto;
   object-fit: contain;
   transition: transform 0.28s ease;
+}
+
+.about-client-logo-img.is-revial {
+  width: clamp(136px, 13.5vw, 168px);
+  height: clamp(50px, 5vw, 62px);
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .about-client-logo-img.is-contained {
@@ -5354,20 +5466,29 @@ body.contact-open {
   }
 
   .about-clients-logo-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin: 32px auto 40px;
   }
 
   .about-client-logo-card {
     min-height: 96px;
+    min-width: 0;
     padding: 18px 14px;
     border-radius: 14px;
   }
 
   .about-client-logo-img {
     height: 42px;
-    max-width: 130px;
+    max-width: min(130px, 100%);
+  }
+
+  .about-client-logo-img.is-revial {
+    width: min(124px, 100%);
+    height: 44px;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
   }
 
   .about-clients-stats-strip {
@@ -6082,7 +6203,7 @@ body.is-page-navigating .legal-page {
 .industries-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(20px, 2.5vw, 32px);
+  gap: clamp(16px, 1.7vw, 22px);
   max-width: 1180px;
   margin: 0 auto;
 }
@@ -6090,9 +6211,9 @@ body.is-page-navigating .legal-page {
 .industry-card {
   background: #ffffff;
   border: 1px solid rgba(6, 14, 36, 0.08);
-  border-radius: 14px;
+  border-radius: 16px;
   box-shadow: 0 4px 20px rgba(6, 14, 36, 0.03);
-  padding: clamp(34px, 3.8vw, 46px) clamp(22px, 2.4vw, 30px);
+  padding: clamp(16px, 1.6vw, 20px) clamp(16px, 1.6vw, 20px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -6100,7 +6221,7 @@ body.is-page-navigating .legal-page {
   text-align: center;
   text-decoration: none;
   color: inherit;
-  min-height: 220px;
+  min-height: 146px;
   box-sizing: border-box;
   position: relative;
   overflow: hidden;
@@ -6120,15 +6241,15 @@ body.is-page-navigating .legal-page {
 
 /* Only 1 border on the card itself: NO inside border on icon wrap */
 .industry-card-icon-wrap {
-  width: 80px;
-  height: 80px;
+  width: 70px;
+  height: 62px;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: 6px;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -6140,18 +6261,18 @@ body.is-page-navigating .legal-page {
 }
 
 .industry-card-icon {
-  width: 72px;
-  height: 72px;
+  width: 70px;
+  height: 70px;
   object-fit: contain;
   display: block;
 }
 
 .industry-card-title {
-  font-size: clamp(17px, 1.25vw, 19px);
+  font-size: clamp(16px, 1.18vw, 17.5px);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.28;
   color: #060e24;
-  margin: 0 0 10px;
+  margin: 0 0 5px;
   letter-spacing: -0.02em;
   transition: color 0.25s ease;
 }
@@ -9967,12 +10088,13 @@ body.is-page-navigating .legal-page {
 }
 
 /* =========================================================================
-   FINAL POLISH — HOMEPAGE MOBILE HEADER FLUSH TO TOP
-   Logo + 3-line sidebar button sit at the top-most position.
+   FINAL POLISH — HOMEPAGE MOBILE HEADER TOP SPACING & SAFE AREA
+   Preserves iOS Safari notch/Dynamic Island safe-area spacing verbatim
+   while ensuring balanced 16px total top inset when safe-area-inset-top is 0px.
    ========================================================================= */
 @media (max-width: 767px) {
   .site-header {
-    padding-top: env(safe-area-inset-top, 0px) !important;
+    padding-top: max(10px, env(safe-area-inset-top, 0px)) !important;
     padding-bottom: 0 !important;
     padding-left: 0 !important;
     padding-right: 0 !important;

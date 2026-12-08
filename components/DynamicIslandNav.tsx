@@ -19,11 +19,11 @@ const DEFAULT_NAV_ITEMS = [
 
 const WHAT_WE_CREATE_NAV_ITEMS = [
   { label: 'Home', href: '/' },
-  { label: 'ERP', href: '/what-we-create/erp-solutions' },
-  { label: 'Fintech', href: '/what-we-create/trading-fintech-platforms' },
   { label: 'AI Agents', href: '/what-we-create/ai-agents' },
-  { label: 'Web Apps', href: '/what-we-create/web-applications' },
+  { label: 'ERP', href: '/what-we-create/erp-solutions' },
   { label: 'Websites', href: '/what-we-create/business-websites' },
+  { label: 'Fintech', href: '/what-we-create/trading-fintech-platforms' },
+  { label: 'Web Apps', href: '/what-we-create/web-applications' },
   { label: 'Animations', href: '/what-we-create/scroll-driven-animations' },
   { label: 'Portfolios', href: '/what-we-create/brand-portfolio-websites' },
 ];

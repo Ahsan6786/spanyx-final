@@ -33,6 +33,7 @@ const CLIENT_LOGOS = [
   {
     name: 'Revial',
     webp: '/partners/revial.webp',
+    isRevial: true,
   },
   {
     name: 'Academic Research Partner',
@@ -179,7 +180,7 @@ export default function AboutPreview({ onOpenContact }: AboutPreviewProps) {
                     <img
                       src={client.png}
                       alt={client.name}
-                      className={['about-client-logo-img', client.contained && 'is-contained'].filter(Boolean).join(' ')}
+                      className={['about-client-logo-img', client.contained && 'is-contained', client.isRevial && 'is-revial'].filter(Boolean).join(' ')}
                       loading="lazy"
                       decoding="async"
                       width={240}
@@ -190,7 +191,7 @@ export default function AboutPreview({ onOpenContact }: AboutPreviewProps) {
                   <img
                     src={client.webp || client.png}
                     alt={client.name}
-                    className={['about-client-logo-img', client.contained && 'is-contained'].filter(Boolean).join(' ')}
+                    className={['about-client-logo-img', client.contained && 'is-contained', client.isRevial && 'is-revial'].filter(Boolean).join(' ')}
                     loading="lazy"
                     decoding="async"
                     width={240}

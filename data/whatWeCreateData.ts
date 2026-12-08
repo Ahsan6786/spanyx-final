@@ -43,214 +43,6 @@ export interface ShowcaseCategoryDetail {
 
 export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
   {
-    id: 'erp-solutions',
-    slug: 'erp-solutions',
-    shortLabel: 'ERP',
-    title: 'ERP Solutions',
-    subtitle: 'Custom management software to run your daily operations in one place',
-    image: '/erp.jpeg',
-    heroHeadline:
-      'One simple system to manage your team, data, and daily work.',
-    heroIntro:
-      'We build custom ERP software that brings all your daily operations into one place. Instead of juggling spreadsheets and separate tools, your team gets one clean dashboard to manage staff, students or clients, attendance, reports, and approvals.',
-    keyHighlights: [
-      'Separate login roles for admins & staff',
-      'Automatic daily & monthly reports',
-      'Live charts and clear numbers',
-      'Built around how your team works',
-    ],
-    aboutHeadline:
-      'Stop wasting hours on manual spreadsheets and scattered files.',
-    aboutLead:
-      'As your organization grows, managing everything on Excel sheets and WhatsApp messages becomes slow and confusing. Ready-made software often has too many useless buttons or misses the exact features you actually need.',
-    aboutBody: [
-      'At SPANYX, we build ERP software designed specifically for your organization. Whether you run an institute, a hospital, a factory, or a growing company, we create clean screens where your team can track batches, room bookings, attendance, billing, and daily tasks without confusion.',
-      'You decide who can see or edit each section. Super Admins can see the full picture at a glance, while staff members only see the simple tools they need to finish their daily work quickly.',
-    ],
-    aboutMetrics: [
-      { label: 'Everything in One Place', value: 'Staff, Data & Reports' },
-      { label: 'Access Control', value: 'Admin & Staff Logins' },
-      { label: 'Reports', value: 'One-Click Excel & PDF' },
-    ],
-    mobileShowcase: {
-      image: '/erp-mob.png',
-      badge: 'Mobile Dashboard Experience',
-      heading: 'Manage your operations anywhere, right from your phone.',
-      description:
-        'Business doesn’t stop when you step away from your desk. Our ERP platforms are fully responsive, giving managers and staff instant access to live attendance, batch updates, and one-tap approval requests wherever they are.',
-      details: [
-        'Instant one-tap approvals for managers on the move',
-        'Real-time attendance and staff logs updated live',
-        'Clean mobile interface designed for fast daily decisions',
-      ],
-    },
-    capabilitiesIntro:
-      'Practical features built to save your team time every single day.',
-    capabilities: [
-      {
-        title: 'Daily Work & Task Automation',
-        description:
-          'Turn slow paper forms and manual approvals into simple digital steps so your team finishes daily work in minutes instead of hours.',
-      },
-      {
-        title: 'Clear Admin Dashboards',
-        description:
-          'See total counts, attendance trends, active batches, and important alerts on one clean screen with easy-to-read charts.',
-      },
-      {
-        title: 'Staff Roles & Permissions',
-        description:
-          'Give different access levels to owners, managers, and staff so sensitive data stays safe and everyone sees only what they need.',
-      },
-      {
-        title: 'Room, Stock & Resource Tracking',
-        description:
-          'Know exactly which rooms are occupied, what stock is available, and how resources are being used across your center or office.',
-      },
-      {
-        title: 'Automatic Emails & Alerts',
-        description:
-          'Send instant email updates, reminders, and warning flags automatically when forms are submitted or deadlines are missed.',
-      },
-      {
-        title: 'Easy Data Import & Downloads',
-        description:
-          'Bring in your old Excel records easily and download clean reports anytime with a single click.',
-      },
-    ],
-    approachIntro:
-      'How we build and set up your ERP system step by step.',
-    approach: [
-      {
-        title: 'Understand Your Daily Flow',
-        description:
-          'We sit with your team to see how you currently track work, where time is wasted, and what reports you need every day.',
-      },
-      {
-        title: 'Design Simple Screens',
-        description:
-          'We create clean, uncluttered screens so anyone on your staff can use the software comfortably without long training.',
-      },
-      {
-        title: 'Build & Connect Everything',
-        description:
-          'We code the full system, set up secure logins, and make sure all forms, charts, and downloads work fast and reliably.',
-      },
-      {
-        title: 'Move Your Data & Go Live',
-        description:
-          'We help import your existing records, test everything with your staff, and stay with you to make sure launch day is smooth.',
-      },
-    ],
-    ctaHeadline: 'Have a project in mind? Let’s make it happen.',
-    ctaSubtext:
-      'Tell us how your organization works and we will build a clean ERP system that fits your team.',
-  },
-  {
-    id: 'business-websites',
-    slug: 'business-websites',
-    shortLabel: 'Websites',
-    title: 'Business Websites',
-    subtitle: 'Clean, fast websites that help customers trust your company',
-    image: '/websites.jpeg',
-    heroHeadline:
-      'Professional business websites that make a strong first impression.',
-    heroIntro:
-      'Your website is often the first place people check before doing business with you. SPANYX designs and builds fast, modern websites that clearly explain what you do, build trust with visitors, and bring you more customer inquiries.',
-    keyHighlights: [
-      'Clear message that customers understand',
-      'Loads fast on phones and laptops',
-      'Built to rank well on Google',
-      'Easy contact and inquiry forms',
-    ],
-    aboutHeadline:
-      'A good website explains your business clearly in seconds.',
-    aboutLead:
-      'When someone visits your website, they should immediately understand what you offer, why they can trust you, and how to contact you. If a site is slow, cluttered, or outdated, people leave and go to a competitor.',
-    aboutBody: [
-      'At SPANYX, we build business websites that look sharp, read clearly, and work smoothly on every screen size. We avoid messy layouts and focus on clean design that puts your services, past work, and company strengths front and center.',
-      'Every website we deliver is built for speed, Google search visibility, and easy updates—so your business looks professional and dependable from day one.',
-    ],
-    aboutMetrics: [
-      { label: 'Speed', value: 'Fast Loading Pages' },
-      { label: 'Mobile Friendly', value: 'Works on All Phones' },
-      { label: 'Search Ready', value: 'Built for Google SEO' },
-    ],
-    mobileShowcase: {
-      image: '/businesss-mob.png',
-      badge: 'Responsive Touch Architecture',
-      heading: 'Engineered to turn mobile visitors into direct customer inquiries.',
-      description:
-        'Most of your potential clients will discover your business from their phone. We design every page to load in under a second on mobile data, with thumb-friendly buttons and direct WhatsApp integration that turns casual visits into phone calls and messages.',
-      details: [
-        'Loads in under a second on mobile 4G and 5G connections',
-        'Direct WhatsApp and one-tap click-to-call buttons',
-        'Clean typography that is effortless to read on any screen',
-      ],
-    },
-    capabilitiesIntro:
-      'Everything your company needs for a strong, reliable online presence.',
-    capabilities: [
-      {
-        title: 'Custom Company Website Design',
-        description:
-          'Fresh, modern page layouts designed around your brand colors and business goals—never copied from cheap templates.',
-      },
-      {
-        title: 'Pages Built to Bring Inquiries',
-        description:
-          'Clear service pages, call-to-action buttons, and simple contact forms that make it easy for visitors to reach out to you.',
-      },
-      {
-        title: 'Mobile & Tablet Ready',
-        description:
-          'Most people browse on their phones. We make sure your website looks great and is easy to tap on every screen size.',
-      },
-      {
-        title: 'Easy Content Updates',
-        description:
-          'Need to change text, add a new service, or post an update? We make it simple for your team to keep the website fresh.',
-      },
-      {
-        title: 'Google Search (SEO) Setup',
-        description:
-          'Proper page titles, clean code, and fast image loading so customers can find your business more easily on Google.',
-      },
-      {
-        title: 'WhatsApp, Email & CRM Links',
-        description:
-          'Connect your website forms directly to your email, WhatsApp, or sales tools so you never miss a customer lead.',
-      },
-    ],
-    approachIntro:
-      'A simple, clear process from first idea to launch day.',
-    approach: [
-      {
-        title: 'Plan the Pages',
-        description:
-          'We discuss your business, your customers, and what pages you need so the website structure is clear from the start.',
-      },
-      {
-        title: 'Design the Look',
-        description:
-          'We design clean, modern layouts with readable fonts and balanced spacing that make your business look its best.',
-      },
-      {
-        title: 'Build the Website',
-        description:
-          'We turn the design into a fast, secure website that works smoothly across all modern browsers and phones.',
-      },
-      {
-        title: 'Test & Launch',
-        description:
-          'We check every link, form, and mobile screen, connect your domain name, and launch your website live.',
-      },
-    ],
-    ctaHeadline: 'Have a project in mind? Let’s make it happen.',
-    ctaSubtext:
-      'Let’s build a clean, fast business website that makes your company stand out.',
-  },
-  {
     id: 'ai-agents',
     slug: 'ai-agents',
     shortLabel: 'AI Agents',
@@ -354,6 +146,214 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     ctaHeadline: 'Ready to automate your workflows with intelligent AI agents?',
     ctaSubtext:
       'Tell us about your processes and let’s build custom AI agents that deliver lasting value.',
+  },
+  {
+    id: 'erp-solutions',
+    slug: 'erp-solutions',
+    shortLabel: 'ERP',
+    title: 'ERP Solutions',
+    subtitle: 'Custom management software to run your daily operations in one place',
+    image: '/ltcc.png',
+    heroHeadline:
+      'One simple system to manage your team, data, and daily work.',
+    heroIntro:
+      'We build custom ERP software that brings all your daily operations into one place. Instead of juggling spreadsheets and separate tools, your team gets one clean dashboard to manage staff, students or clients, attendance, reports, and approvals.',
+    keyHighlights: [
+      'Separate login roles for admins & staff',
+      'Automatic daily & monthly reports',
+      'Live charts and clear numbers',
+      'Built around how your team works',
+    ],
+    aboutHeadline:
+      'Stop wasting hours on manual spreadsheets and scattered files.',
+    aboutLead:
+      'As your organization grows, managing everything on Excel sheets and WhatsApp messages becomes slow and confusing. Ready-made software often has too many useless buttons or misses the exact features you actually need.',
+    aboutBody: [
+      'At SPANYX, we build ERP software designed specifically for your organization. Whether you run an institute, a hospital, a factory, or a growing company, we create clean screens where your team can track batches, room bookings, attendance, billing, and daily tasks without confusion.',
+      'You decide who can see or edit each section. Super Admins can see the full picture at a glance, while staff members only see the simple tools they need to finish their daily work quickly.',
+    ],
+    aboutMetrics: [
+      { label: 'Everything in One Place', value: 'Staff, Data & Reports' },
+      { label: 'Access Control', value: 'Admin & Staff Logins' },
+      { label: 'Reports', value: 'One-Click Excel & PDF' },
+    ],
+    mobileShowcase: {
+      image: '/erp-mob.png',
+      badge: 'Mobile Dashboard Experience',
+      heading: 'Manage your operations anywhere, right from your phone.',
+      description:
+        'Business doesn’t stop when you step away from your desk. Our ERP platforms are fully responsive, giving managers and staff instant access to live attendance, batch updates, and one-tap approval requests wherever they are.',
+      details: [
+        'Instant one-tap approvals for managers on the move',
+        'Real-time attendance and staff logs updated live',
+        'Clean mobile interface designed for fast daily decisions',
+      ],
+    },
+    capabilitiesIntro:
+      'Practical features built to save your team time every single day.',
+    capabilities: [
+      {
+        title: 'Daily Work & Task Automation',
+        description:
+          'Turn slow paper forms and manual approvals into simple digital steps so your team finishes daily work in minutes instead of hours.',
+      },
+      {
+        title: 'Clear Admin Dashboards',
+        description:
+          'See total counts, attendance trends, active batches, and important alerts on one clean screen with easy-to-read charts.',
+      },
+      {
+        title: 'Staff Roles & Permissions',
+        description:
+          'Give different access levels to owners, managers, and staff so sensitive data stays safe and everyone sees only what they need.',
+      },
+      {
+        title: 'Room, Stock & Resource Tracking',
+        description:
+          'Know exactly which rooms are occupied, what stock is available, and how resources are being used across your center or office.',
+      },
+      {
+        title: 'Automatic Emails & Alerts',
+        description:
+          'Send instant email updates, reminders, and warning flags automatically when forms are submitted or deadlines are missed.',
+      },
+      {
+        title: 'Easy Data Import & Downloads',
+        description:
+          'Bring in your old Excel records easily and download clean reports anytime with a single click.',
+      },
+    ],
+    approachIntro:
+      'How we build and set up your ERP system step by step.',
+    approach: [
+      {
+        title: 'Understand Your Daily Flow',
+        description:
+          'We sit with your team to see how you currently track work, where time is wasted, and what reports you need every day.',
+      },
+      {
+        title: 'Design Simple Screens',
+        description:
+          'We create clean, uncluttered screens so anyone on your staff can use the software comfortably without long training.',
+      },
+      {
+        title: 'Build & Connect Everything',
+        description:
+          'We code the full system, set up secure logins, and make sure all forms, charts, and downloads work fast and reliably.',
+      },
+      {
+        title: 'Move Your Data & Go Live',
+        description:
+          'We help import your existing records, test everything with your staff, and stay with you to make sure launch day is smooth.',
+      },
+    ],
+    ctaHeadline: 'Have a project in mind? Let’s make it happen.',
+    ctaSubtext:
+      'Tell us how your organization works and we will build a clean ERP system that fits your team.',
+  },
+  {
+    id: 'business-websites',
+    slug: 'business-websites',
+    shortLabel: 'Websites',
+    title: 'Business Websites',
+    subtitle: 'Clean, fast websites that help customers trust your company',
+    image: '/we.png',
+    heroHeadline:
+      'Professional business websites that make a strong first impression.',
+    heroIntro:
+      'Your website is often the first place people check before doing business with you. SPANYX designs and builds fast, modern websites that clearly explain what you do, build trust with visitors, and bring you more customer inquiries.',
+    keyHighlights: [
+      'Clear message that customers understand',
+      'Loads fast on phones and laptops',
+      'Built to rank well on Google',
+      'Easy contact and inquiry forms',
+    ],
+    aboutHeadline:
+      'A good website explains your business clearly in seconds.',
+    aboutLead:
+      'When someone visits your website, they should immediately understand what you offer, why they can trust you, and how to contact you. If a site is slow, cluttered, or outdated, people leave and go to a competitor.',
+    aboutBody: [
+      'At SPANYX, we build business websites that look sharp, read clearly, and work smoothly on every screen size. We avoid messy layouts and focus on clean design that puts your services, past work, and company strengths front and center.',
+      'Every website we deliver is built for speed, Google search visibility, and easy updates—so your business looks professional and dependable from day one.',
+    ],
+    aboutMetrics: [
+      { label: 'Speed', value: 'Fast Loading Pages' },
+      { label: 'Mobile Friendly', value: 'Works on All Phones' },
+      { label: 'Search Ready', value: 'Built for Google SEO' },
+    ],
+    mobileShowcase: {
+      image: '/businesss-mob.png',
+      badge: 'Responsive Touch Architecture',
+      heading: 'Engineered to turn mobile visitors into direct customer inquiries.',
+      description:
+        'Most of your potential clients will discover your business from their phone. We design every page to load in under a second on mobile data, with thumb-friendly buttons and direct WhatsApp integration that turns casual visits into phone calls and messages.',
+      details: [
+        'Loads in under a second on mobile 4G and 5G connections',
+        'Direct WhatsApp and one-tap click-to-call buttons',
+        'Clean typography that is effortless to read on any screen',
+      ],
+    },
+    capabilitiesIntro:
+      'Everything your company needs for a strong, reliable online presence.',
+    capabilities: [
+      {
+        title: 'Custom Company Website Design',
+        description:
+          'Fresh, modern page layouts designed around your brand colors and business goals—never copied from cheap templates.',
+      },
+      {
+        title: 'Pages Built to Bring Inquiries',
+        description:
+          'Clear service pages, call-to-action buttons, and simple contact forms that make it easy for visitors to reach out to you.',
+      },
+      {
+        title: 'Mobile & Tablet Ready',
+        description:
+          'Most people browse on their phones. We make sure your website looks great and is easy to tap on every screen size.',
+      },
+      {
+        title: 'Easy Content Updates',
+        description:
+          'Need to change text, add a new service, or post an update? We make it simple for your team to keep the website fresh.',
+      },
+      {
+        title: 'Google Search (SEO) Setup',
+        description:
+          'Proper page titles, clean code, and fast image loading so customers can find your business more easily on Google.',
+      },
+      {
+        title: 'WhatsApp, Email & CRM Links',
+        description:
+          'Connect your website forms directly to your email, WhatsApp, or sales tools so you never miss a customer lead.',
+      },
+    ],
+    approachIntro:
+      'A simple, clear process from first idea to launch day.',
+    approach: [
+      {
+        title: 'Plan the Pages',
+        description:
+          'We discuss your business, your customers, and what pages you need so the website structure is clear from the start.',
+      },
+      {
+        title: 'Design the Look',
+        description:
+          'We design clean, modern layouts with readable fonts and balanced spacing that make your business look its best.',
+      },
+      {
+        title: 'Build the Website',
+        description:
+          'We turn the design into a fast, secure website that works smoothly across all modern browsers and phones.',
+      },
+      {
+        title: 'Test & Launch',
+        description:
+          'We check every link, form, and mobile screen, connect your domain name, and launch your website live.',
+      },
+    ],
+    ctaHeadline: 'Have a project in mind? Let’s make it happen.',
+    ctaSubtext:
+      'Let’s build a clean, fast business website that makes your company stand out.',
   },
   {
     id: 'scroll-driven-animations',

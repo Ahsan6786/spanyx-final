@@ -137,7 +137,7 @@ export default function AboutPageContent() {
                 <img
                   src="/partners/revial.webp"
                   alt="Revial"
-                  className="about-client-logo-img"
+                  className="about-client-logo-img is-revial"
                   loading="lazy"
                   decoding="async"
                 />

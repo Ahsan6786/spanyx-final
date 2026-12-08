@@ -243,7 +243,7 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
           {/* Left Column: Heading, Description & Concise Value Statement */}
           <div className="contact-left">
             <h2 id="contactTitle">Let’s Build Something Together</h2>
-            <p className="contact-quote" style={{ fontSize: 15, lineHeight: 1.55, marginBottom: 22, color: 'rgba(255, 255, 255, 0.88)', fontWeight: 400 }}>
+            <p className="contact-quote">
               Tell us about your project, and let’s explore how Spanyx can bring your ideas to life.
             </p>
 
@@ -281,8 +281,8 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
               </li>
             </ul>
 
-            <div className="contact-divider" style={{ margin: '22px 0' }}></div>
-            <p className="contact-brand" style={{ marginTop: 0 }}>
+            <div className="contact-divider"></div>
+            <p className="contact-brand">
               Spanyx &middot; Building smarter solutions
             </p>
           </div>

@@ -10,24 +10,6 @@ export interface ServiceListingItem {
 
 export const SERVICES_LIST: ServiceListingItem[] = [
   {
-    id: 'erp-solutions',
-    slug: 'erp-solutions',
-    title: 'ERP Solutions',
-    subtitle: 'Tailored management platforms that connect your daily operations, inventory, client billing, and team workflows in one unified system.',
-    image: '/erp.jpeg',
-    webpImage: '/erp.webp',
-    href: '/what-we-create/erp-solutions',
-  },
-  {
-    id: 'business-websites',
-    slug: 'business-websites',
-    title: 'Business Websites',
-    subtitle: 'Professional corporate websites designed to build trust, present your business clearly, and turn visitors into qualified inquiries.',
-    image: '/websites.jpeg',
-    webpImage: '/websites.webp',
-    href: '/what-we-create/business-websites',
-  },
-  {
     id: 'ai-agents',
     slug: 'ai-agents',
     title: 'AI Agents',
@@ -35,6 +17,24 @@ export const SERVICES_LIST: ServiceListingItem[] = [
     image: '/ai-mockk.png',
     webpImage: '/ai-mockk.webp',
     href: '/what-we-create/ai-agents',
+  },
+  {
+    id: 'erp-solutions',
+    slug: 'erp-solutions',
+    title: 'ERP Solutions',
+    subtitle: 'Tailored management platforms that connect your daily operations, inventory, client billing, and team workflows in one unified system.',
+    image: '/ltcc.png',
+    webpImage: '/ltcc.webp',
+    href: '/what-we-create/erp-solutions',
+  },
+  {
+    id: 'business-websites',
+    slug: 'business-websites',
+    title: 'Business Websites',
+    subtitle: 'Professional corporate websites designed to build trust, present your business clearly, and turn visitors into qualified inquiries.',
+    image: '/we.png',
+    webpImage: '/we.webp',
+    href: '/what-we-create/business-websites',
   },
   {
     id: 'scroll-driven-animations',

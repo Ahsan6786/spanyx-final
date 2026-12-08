@@ -41,6 +41,8 @@ const ShowcaseCards = React.memo(function ShowcaseCards({
             {cat.video ? (
               <video
                 src={cat.video}
+                poster={cat.image.replace(/\.(png|jpe?g)$/i, '.webp')}
+                preload={idx === 0 ? 'auto' : 'metadata'}
                 autoPlay
                 loop
                 muted
