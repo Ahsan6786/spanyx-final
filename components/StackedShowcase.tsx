@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -8,8 +8,24 @@ import {
   SHOWCASE_CATEGORIES,
   ShowcaseCategoryDetail,
 } from '@/data/whatWeCreateData';
+import {
+  clearShowcaseFallbackDescriptor,
+  getPendingShowcaseCardRestore,
+  isHistoryPopRestoring,
+  recordShowcaseDeparture,
+  updatePendingPopTargetY,
+} from '@/components/navigation/ScrollRestorationManager';
 
 gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== 'undefined' && typeof ScrollTrigger.clearScrollMemory === 'function') {
+  ScrollTrigger.clearScrollMemory('manual');
+}
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+const TRANSPARENT_PIXEL =
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 export type ShowcaseCategory = ShowcaseCategoryDetail;
 
@@ -21,61 +37,135 @@ const ShowcaseCards = React.memo(function ShowcaseCards({
   categories,
   cardsRef,
   dimOverlaysRef,
+  unlockedMaxIndex,
+  shouldStreamVideo,
+  isSectionVisible,
 }: {
   categories: ShowcaseCategoryDetail[];
   cardsRef: React.MutableRefObject<(HTMLDivElement | null)[]>;
   dimOverlaysRef: React.MutableRefObject<(HTMLDivElement | null)[]>;
+  unlockedMaxIndex: number;
+  shouldStreamVideo: boolean;
+  isSectionVisible: boolean;
 }) {
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const [videoReadyMap, setVideoReadyMap] = useState<Record<number, boolean>>({});
+  const [preferMobileMedia, setPreferMobileMedia] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    setPreferMobileMedia(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setPreferMobileMedia(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    videoRefs.current.forEach((vid) => {
+      if (!vid) return;
+      if (isSectionVisible && shouldStreamVideo) {
+        vid.play().catch(() => {});
+      } else if (!vid.paused) {
+        vid.pause();
+      }
+    });
+  }, [isSectionVisible, shouldStreamVideo]);
+
   return (
     <div className="showcase-cards-container">
-      {categories.map((cat, idx) => (
-        <article
-          key={cat.id}
-          className="showcase-card"
-          ref={(el) => {
-            cardsRef.current[idx] = el as HTMLDivElement | null;
-          }}
-          aria-label={cat.title}
-        >
-          <div className="showcase-card-inner">
-            {cat.video ? (
-              <video
-                src={cat.video}
-                poster={cat.image.replace(/\.(png|jpe?g)$/i, '.webp')}
-                preload={idx === 0 ? 'auto' : 'metadata'}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="showcase-card-img"
-                style={{ objectFit: 'cover' }}
-              />
-            ) : (
+      {categories.map((cat, idx) => {
+        const isUnlocked = idx <= unlockedMaxIndex;
+        const desktopWebp = cat.image.replace(/\.(png|jpe?g)$/i, '.webp');
+        const mobileWebp = cat.mobileImage || desktopWebp;
+        const videoSrc =
+          cat.video && shouldStreamVideo
+            ? preferMobileMedia && cat.mobileVideo
+              ? cat.mobileVideo
+              : cat.video
+            : undefined;
+        const isVideoReady = Boolean(videoReadyMap[idx] && videoSrc);
+
+        return (
+          <article
+            key={cat.id}
+            className="showcase-card"
+            data-card-index={idx}
+            style={{ zIndex: idx + 1 }}
+            ref={(el) => {
+              cardsRef.current[idx] = el as HTMLDivElement | null;
+            }}
+            aria-label={cat.title}
+          >
+            <div className="showcase-card-inner">
               <picture>
-                <source
-                  srcSet={cat.image.replace(/\.(png|jpe?g)$/i, '.webp')}
-                  type="image/webp"
-                />
+                {isUnlocked ? (
+                  <>
+                    <source
+                      media="(max-width: 767px)"
+                      srcSet={mobileWebp}
+                      type="image/webp"
+                    />
+                    <source
+                      media="(min-width: 768px)"
+                      srcSet={desktopWebp}
+                      type="image/webp"
+                    />
+                  </>
+                ) : (
+                  <source srcSet={TRANSPARENT_PIXEL} />
+                )}
                 <img
-                  src={cat.image}
+                  src={isUnlocked ? cat.image : TRANSPARENT_PIXEL}
                   alt={`${cat.title} — SpanyX project showcase`}
                   className="showcase-card-img"
-                  loading={idx === 0 ? 'eager' : 'lazy'}
-                  decoding={idx === 0 ? 'sync' : 'async'}
+                  width={1280}
+                  height={960}
+                  loading="lazy"
+                  decoding="async"
                 />
               </picture>
-            )}
 
-            <div
-              className="showcase-card-dim"
-              ref={(el) => {
-                dimOverlaysRef.current[idx] = el;
-              }}
-              aria-hidden="true"
-            />
-          </div>
-        </article>
-      ))}
+              {cat.video && videoSrc && (
+                <video
+                  ref={(el) => {
+                    videoRefs.current[idx] = el;
+                  }}
+                  src={videoSrc}
+                  preload="auto"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  onPlaying={() =>
+                    setVideoReadyMap((prev) =>
+                      prev[idx] ? prev : { ...prev, [idx]: true }
+                    )
+                  }
+                  onCanPlay={() =>
+                    setVideoReadyMap((prev) =>
+                      prev[idx] ? prev : { ...prev, [idx]: true }
+                    )
+                  }
+                  className="showcase-card-img showcase-card-video-layer"
+                  style={{
+                    objectFit: 'cover',
+                    opacity: isVideoReady ? 1 : 0,
+                  }}
+                />
+              )}
+
+              <div
+                className="showcase-card-dim"
+                ref={(el) => {
+                  dimOverlaysRef.current[idx] = el;
+                }}
+                aria-hidden="true"
+              />
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 });
@@ -89,8 +179,81 @@ export default function StackedShowcase({
   const dimOverlaysRef = useRef<(HTMLDivElement | null)[]>([]);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [unlockedMaxIndex, setUnlockedMaxIndex] = useState(0);
+  const [shouldStreamVideo, setShouldStreamVideo] = useState(false);
+  const [isSectionVisible, setIsSectionVisible] = useState(false);
 
+  // Preload 2 adjacent cards ahead whenever activeIndex advances
   useEffect(() => {
+    setUnlockedMaxIndex((prev) =>
+      Math.max(prev, Math.min(SHOWCASE_CATEGORIES.length - 1, activeIndex + 2))
+    );
+  }, [activeIndex]);
+
+  // IntersectionObserver: defer video streaming and adjacent card prewarming until user approaches section
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || typeof IntersectionObserver === 'undefined') return;
+
+    let hasScrolledOrApproached = false;
+
+    const unlockApproachMedia = () => {
+      if (hasScrolledOrApproached) return;
+      hasScrolledOrApproached = true;
+      setShouldStreamVideo(true);
+      setUnlockedMaxIndex((prev) =>
+        Math.max(prev, Math.min(SHOWCASE_CATEGORIES.length - 1, 2))
+      );
+    };
+
+    const approachObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            // Defer video & off-screen card downloads until user actually scrolls (or section occupies >=35% of viewport)
+            if (window.scrollY > 24 || entry.intersectionRatio >= 0.35) {
+              unlockApproachMedia();
+            }
+          }
+        }
+      },
+      { rootMargin: '0px', threshold: [0, 0.35] }
+    );
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          setIsSectionVisible(entry.isIntersecting);
+          if (entry.isIntersecting && (window.scrollY > 24 || entry.intersectionRatio >= 0.35)) {
+            unlockApproachMedia();
+          }
+        }
+      },
+      { rootMargin: '40px 0px', threshold: [0, 0.35] }
+    );
+
+    const handleFirstScroll = () => {
+      if (window.scrollY > 24) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 520) {
+          unlockApproachMedia();
+          window.removeEventListener('scroll', handleFirstScroll);
+        }
+      }
+    };
+
+    approachObserver.observe(section);
+    visibilityObserver.observe(section);
+    window.addEventListener('scroll', handleFirstScroll, { passive: true });
+
+    return () => {
+      approachObserver.disconnect();
+      visibilityObserver.disconnect();
+      window.removeEventListener('scroll', handleFirstScroll);
+    };
+  }, []);
+
+  useIsomorphicLayoutEffect(() => {
     const section = sectionRef.current;
     const pinWrap = pinWrapRef.current;
     if (!section || !pinWrap) return;
@@ -197,9 +360,72 @@ export default function StackedShowcase({
       }
 
       tl.to({}, { duration: 0.35 });
+
+      // If returning from a /what-we-create/[slug] detail page (via Browser Back or in-page ← button),
+      // unlock and snap directly to that exact showcase card before paint (zero sweep through earlier cards).
+      const pendingCard = getPendingShowcaseCardRestore();
+      const st = tl.scrollTrigger;
+      if (pendingCard && st) {
+        ScrollTrigger.clearScrollMemory('manual');
+        st.refresh();
+
+        const bySlugIdx = SHOWCASE_CATEGORIES.findIndex(
+          (c) => c.slug === pendingCard.slug
+        );
+        const restoredIdx =
+          bySlugIdx >= 0
+            ? bySlugIdx
+            : Math.max(0, Math.min(total - 1, pendingCard.cardIndex));
+
+        setActiveIndex(restoredIdx);
+        setUnlockedMaxIndex((prev) =>
+          Math.max(prev, Math.min(total - 1, restoredIdx + 2))
+        );
+        if (restoredIdx === 0) {
+          setShouldStreamVideo(true);
+        }
+
+        const totalTimelineDuration = total - 1 + 0.35;
+        const targetProgress =
+          restoredIdx === 0 ? 0 : restoredIdx / totalTimelineDuration;
+        const stStart = Number.isFinite(st.start) ? st.start : 0;
+        const stEnd = Number.isFinite(st.end) && st.end > stStart ? st.end : stStart;
+        const canonicalScrollY = Math.round(
+          stStart + (stEnd - stStart) * targetProgress
+        );
+
+        let exactY = canonicalScrollY;
+        if (
+          pendingCard.mode === 'history' &&
+          typeof pendingCard.scrollY === 'number' &&
+          Number.isFinite(pendingCard.scrollY) &&
+          stEnd > stStart &&
+          pendingCard.scrollY >= stStart &&
+          pendingCard.scrollY <= stEnd
+        ) {
+          const savedProgress =
+            (pendingCard.scrollY - stStart) / (stEnd - stStart);
+          const savedStep = savedProgress * totalTimelineDuration;
+          if (Math.abs(savedStep - restoredIdx) <= 0.55) {
+            exactY = Math.round(pendingCard.scrollY);
+          }
+        }
+
+        if (Number.isFinite(exactY) && exactY >= 0) {
+          updatePendingPopTargetY(exactY);
+          window.scrollTo({ top: exactY, left: 0, behavior: 'instant' });
+          st.update();
+          st.getTween()?.progress(1);
+          tl.progress(st.progress);
+        }
+
+        if (pendingCard.mode === 'fallback') {
+          clearShowcaseFallbackDescriptor();
+        }
+      }
     }, section);
 
-    // Check if URL landed with #what-we-create or #get-started (navigation only, NOT on refresh)
+    // Check if URL landed with #what-we-create or #get-started (fresh forward navigation only, NOT on refresh or showcase card return)
     let timer: NodeJS.Timeout | null = null;
     if (typeof window !== 'undefined') {
       const navEntry = window.performance?.getEntriesByType(
@@ -210,12 +436,13 @@ export default function StackedShowcase({
         // @ts-ignore fallback for legacy browsers
         window.performance?.navigation?.type === 1;
 
-      // On refresh, never auto-scroll down to We create; stay on Hero section
-      if (!isReload) {
+      if (!isReload && !isHistoryPopRestoring() && !getPendingShowcaseCardRestore()) {
         const hash = window.location.hash;
         if (hash === '#what-we-create' || hash === '#get-started') {
           timer = setTimeout(() => {
-            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (!isHistoryPopRestoring() && !getPendingShowcaseCardRestore()) {
+              section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           }, 150);
         }
       }
@@ -228,6 +455,9 @@ export default function StackedShowcase({
   }, []);
 
   const scrollToCard = (targetIndex: number) => {
+    setUnlockedMaxIndex((prev) =>
+      Math.max(prev, Math.min(SHOWCASE_CATEGORIES.length - 1, targetIndex + 1))
+    );
     const st = scrollTriggerRef.current;
     if (!st) return;
     const total = SHOWCASE_CATEGORIES.length;
@@ -251,7 +481,9 @@ export default function StackedShowcase({
 
   return (
     <section
-      className="showcase-section"
+      className={['showcase-section', isSectionVisible && 'is-in-view']
+        .filter(Boolean)
+        .join(' ')}
       id="what-we-create"
       ref={sectionRef}
       aria-label="We Create — Selected Work"
@@ -332,6 +564,9 @@ export default function StackedShowcase({
                 categories={SHOWCASE_CATEGORIES}
                 cardsRef={cardsRef}
                 dimOverlaysRef={dimOverlaysRef}
+                unlockedMaxIndex={unlockedMaxIndex}
+                shouldStreamVideo={shouldStreamVideo}
+                isSectionVisible={isSectionVisible}
               />
             </div>
 
@@ -346,6 +581,13 @@ export default function StackedShowcase({
                 <Link
                   href={`/what-we-create/${activeCategory.slug}`}
                   className="showcase-discover-mobile"
+                  onClick={() =>
+                    recordShowcaseDeparture(
+                      activeCategory.slug,
+                      activeIndex,
+                      typeof window !== 'undefined' ? window.scrollY : 0
+                    )
+                  }
                 >
                   <span>Discover More</span>
                   <svg
@@ -374,6 +616,13 @@ export default function StackedShowcase({
               href={`/what-we-create/${activeCategory.slug}`}
               className="showcase-see-all-card showcase-discover-btn"
               aria-label={`Discover more about ${activeCategory.title}`}
+              onClick={() =>
+                recordShowcaseDeparture(
+                  activeCategory.slug,
+                  activeIndex,
+                  typeof window !== 'undefined' ? window.scrollY : 0
+                )
+              }
             >
               <span className="showcase-see-all-label">Discover More</span>
               <span className="showcase-discover-icon" aria-hidden="true">

@@ -2,6 +2,8 @@
 
 import React, { useState, useMemo, useRef } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
 import Footer from '@/components/Footer';
 import DynamicIslandNav from '@/components/DynamicIslandNav';
 import ContactOverlay, {
@@ -10,6 +12,7 @@ import ContactOverlay, {
 import { CAREERS_DATA, CareerPostingItem } from '@/data/careersData';
 
 export default function CareersPageContent() {
+  const router = useRouter();
   const contactOverlayRef = useRef<ContactOverlayHandle>(null);
 
   const [selectedCategory, setSelectedCategory] = useState('All Opportunities');
@@ -61,6 +64,11 @@ export default function CareersPageContent() {
             className="careers-back-btn"
             title="Back to Home"
             aria-label="Back to Home"
+            onClick={(e) =>
+              handleSmartBackNavigation(e, router, '/', {
+                requireParentMatch: true,
+              })
+            }
           >
             <svg
               width="18"

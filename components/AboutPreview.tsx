@@ -16,14 +16,19 @@ const STATS = [
 
 const CLIENT_LOGOS = [
   {
-    name: 'TradeMax',
-    png: '/partners/trademax.png',
-    webp: '/partners/trademax.webp',
+    name: 'MIT-WPU',
+    png: '/partners/partner-logo-1.png',
+    webp: '/partners/partner-logo-1.webp',
   },
   {
     name: 'LTC',
     png: '/partners/ltc.png',
     webp: '/partners/ltc.webp',
+  },
+  {
+    name: 'TradeMax',
+    png: '/partners/trademax.png',
+    webp: '/partners/trademax.webp',
   },
   {
     name: 'Rural Immersion',
@@ -33,12 +38,6 @@ const CLIENT_LOGOS = [
   {
     name: 'Revial',
     webp: '/partners/revial.webp',
-    isRevial: true,
-  },
-  {
-    name: 'Academic Research Partner',
-    png: '/partners/partner-logo-1.png',
-    webp: '/partners/partner-logo-1.webp',
   },
   {
     name: 'Client Partner',
@@ -180,7 +179,7 @@ export default function AboutPreview({ onOpenContact }: AboutPreviewProps) {
                     <img
                       src={client.png}
                       alt={client.name}
-                      className={['about-client-logo-img', client.contained && 'is-contained', client.isRevial && 'is-revial'].filter(Boolean).join(' ')}
+                      className={['about-client-logo-img', client.contained && 'is-contained'].filter(Boolean).join(' ')}
                       loading="lazy"
                       decoding="async"
                       width={240}
@@ -191,7 +190,7 @@ export default function AboutPreview({ onOpenContact }: AboutPreviewProps) {
                   <img
                     src={client.webp || client.png}
                     alt={client.name}
-                    className={['about-client-logo-img', client.contained && 'is-contained', client.isRevial && 'is-revial'].filter(Boolean).join(' ')}
+                    className={['about-client-logo-img', client.contained && 'is-contained'].filter(Boolean).join(' ')}
                     loading="lazy"
                     decoding="async"
                     width={240}

@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { INDUSTRIES_DATA } from '@/data/industriesData';
+import { INDUSTRIES_SUMMARY } from '@/data/industriesSummary';
+import { prewarmIndustryImage } from '@/lib/performance/imagePrewarm';
 
 interface IndustriesPreviewProps {
   onOpenContact?: (buttonEl: HTMLElement) => void;
@@ -28,13 +29,16 @@ export default function IndustriesPreview({ onOpenContact }: IndustriesPreviewPr
 
         {/* 16 Industry Cards Grid (Clean, minimal: Icon + Title + Explore) */}
         <div className="industries-grid" aria-label="Industries We Work With">
-          {INDUSTRIES_DATA.map((industry) => (
+          {INDUSTRIES_SUMMARY.map((industry) => (
             <Link
               key={industry.id}
               href={`/industries/${industry.slug || industry.id}`}
               className="industry-card"
               id={`home-industry-${industry.id}`}
               title={`View ${industry.name}`}
+              onMouseEnter={() => prewarmIndustryImage(industry.slug || industry.id)}
+              onTouchStart={() => prewarmIndustryImage(industry.slug || industry.id)}
+              onFocus={() => prewarmIndustryImage(industry.slug || industry.id)}
             >
               <div className="industry-card-icon-wrap">
                 <img

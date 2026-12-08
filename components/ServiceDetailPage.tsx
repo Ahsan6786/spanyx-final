@@ -1,13 +1,18 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ShowcaseCategoryDetail } from '@/data/whatWeCreateData';
+import { useRouter } from 'next/navigation';
+import {
+  SHOWCASE_CATEGORIES,
+  ShowcaseCategoryDetail,
+} from '@/data/whatWeCreateData';
 import ContactOverlay, {
   ContactOverlayHandle,
 } from '@/components/ContactOverlay';
 import DynamicIslandNav from '@/components/DynamicIslandNav';
 import Footer from '@/components/Footer';
+import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
 
 interface ServiceDetailPageProps {
   category: ShowcaseCategoryDetail;
@@ -16,7 +21,24 @@ interface ServiceDetailPageProps {
 export default function ServiceDetailPage({
   category,
 }: ServiceDetailPageProps) {
+  const router = useRouter();
   const contactOverlayRef = useRef<ContactOverlayHandle>(null);
+  const [isVideoReady, setIsVideoReady] = useState(false);
+  const [activeVideoSrc, setActiveVideoSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    setIsVideoReady(false);
+    if (!category.video) {
+      setActiveVideoSrc(null);
+      return;
+    }
+    const isMobile =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 767px)').matches;
+    setActiveVideoSrc(
+      isMobile && category.mobileVideo ? category.mobileVideo : category.video
+    );
+  }, [category.video, category.mobileVideo]);
 
   const handleOpenContact = (e?: React.MouseEvent<HTMLElement> | HTMLElement) => {
     if (e && 'preventDefault' in e) {
@@ -54,6 +76,19 @@ export default function ServiceDetailPage({
               className="sdp-circle-back-btn"
               title="Back to We Create"
               aria-label="Back to We Create"
+              onClick={(e) => {
+                const cardIdx = Math.max(
+                  0,
+                  SHOWCASE_CATEGORIES.findIndex((c) => c.slug === category.slug)
+                );
+                handleSmartBackNavigation(e, router, '/#what-we-create', {
+                  requireParentMatch: true,
+                  showcaseFallback: {
+                    slug: category.slug,
+                    cardIndex: cardIdx,
+                  },
+                });
+              }}
             >
               <svg
                 width="16"
@@ -143,31 +178,51 @@ export default function ServiceDetailPage({
 
               <div className="sdp-hero-visual">
                 <div className="sdp-visual-stage">
-                  <div className="sdp-visual-frame">
-                    {category.video ? (
+                  <div className="sdp-visual-frame" style={{ position: 'relative' }}>
+                    <picture>
+                      {category.mobileImage && (
+                        <source
+                          media="(max-width: 767px)"
+                          srcSet={category.mobileImage}
+                          type="image/webp"
+                        />
+                      )}
+                      <source
+                        srcSet={category.image.replace(/\.(png|jpe?g)$/i, '.webp')}
+                        type="image/webp"
+                      />
+                      <img
+                        src={category.image}
+                        alt={`${category.title} — SPANYX Showcase`}
+                        className="sdp-visual-img"
+                        width={1280}
+                        height={960}
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
+                      />
+                    </picture>
+                    {category.video && activeVideoSrc && (
                       <video
-                        src={category.video}
+                        src={activeVideoSrc}
                         autoPlay
                         loop
                         muted
                         playsInline
+                        preload="auto"
+                        onPlaying={() => setIsVideoReady(true)}
+                        onCanPlay={() => setIsVideoReady(true)}
                         className="sdp-visual-img"
-                        style={{ objectFit: 'cover' }}
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          opacity: isVideoReady ? 1 : 0,
+                          transition: 'opacity 0.16s ease-out',
+                        }}
                       />
-                    ) : (
-                      <picture>
-                        <source
-                          srcSet={category.image.replace(/\.(png|jpe?g)$/i, '.webp')}
-                          type="image/webp"
-                        />
-                        <img
-                          src={category.image}
-                          alt={`${category.title} — SPANYX Showcase`}
-                          className="sdp-visual-img"
-                          loading="eager"
-                          decoding="async"
-                        />
-                      </picture>
                     )}
                   </div>
                 </div>
@@ -261,6 +316,8 @@ export default function ServiceDetailPage({
                         src={category.mobileShowcase.image}
                         alt={category.mobileShowcase.heading}
                         className="sdp-mobile-img"
+                        width={1200}
+                        height={900}
                         loading="lazy"
                         decoding="async"
                       />

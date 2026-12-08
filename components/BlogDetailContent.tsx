@@ -2,9 +2,11 @@
 
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactOverlay, { ContactOverlayHandle } from '@/components/ContactOverlay';
+import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
 
 interface BlogItem {
   id: string;
@@ -30,6 +32,7 @@ interface BlogDetailContentProps {
 }
 
 export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
+  const router = useRouter();
   const contactOverlayRef = useRef<ContactOverlayHandle>(null);
   const [copied, setCopied] = useState(false);
 
@@ -411,6 +414,7 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
         <div style={{ textAlign: 'center' }}>
           <Link
             href="/blog"
+            onClick={(e) => handleSmartBackNavigation(e, router, '/blog')}
             style={{
               fontSize: 14,
               fontWeight: 700,

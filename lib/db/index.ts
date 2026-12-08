@@ -1,7 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 import fs from 'node:fs';
-import bcrypt from 'bcryptjs';
 
 function getDatabaseFilePath(): string {
   // If running in Vercel or any serverless/lambda environment with read-only root
@@ -47,14 +46,38 @@ function getDatabaseFilePath(): string {
 let _db: DatabaseSync | null = null;
 let _schemaInitialized = false;
 
+function toPlainRow<T>(row: T): T {
+  if (row && typeof row === 'object' && Object.getPrototypeOf(row) === null) {
+    return { ...(row as Record<string, unknown>) } as T;
+  }
+  return row;
+}
+
+function wrapDatabaseForPlainObjects(db: DatabaseSync): DatabaseSync {
+  const origPrepare = db.prepare.bind(db);
+  (db as any).prepare = (sql: string) => {
+    const stmt = origPrepare(sql);
+    const origGet = stmt.get.bind(stmt);
+    const origAll = stmt.all.bind(stmt);
+
+    (stmt as any).get = (...params: any[]) => toPlainRow(origGet(...params));
+    (stmt as any).all = (...params: any[]) => {
+      const rows = origAll(...params);
+      return Array.isArray(rows) ? rows.map(toPlainRow) : rows;
+    };
+    return stmt;
+  };
+  return db;
+}
+
 export function getDb(): DatabaseSync {
   if (!_db) {
     const dbPath = getDatabaseFilePath();
     try {
-      _db = new DatabaseSync(dbPath);
+      _db = wrapDatabaseForPlainObjects(new DatabaseSync(dbPath));
     } catch (openErr) {
       console.warn(`Failed to open SQLite at ${dbPath}, falling back to in-memory:`, openErr);
-      _db = new DatabaseSync(':memory:');
+      _db = wrapDatabaseForPlainObjects(new DatabaseSync(':memory:'));
     }
 
     // Set busy timeout FIRST to prevent "database is locked" errors during concurrent worker access
@@ -83,7 +106,70 @@ export function getDb(): DatabaseSync {
   return _db;
 }
 
+const SCHEMA_USER_VERSION = 1;
+
+function syncAdminPasswordIfConfigured(db: DatabaseSync) {
+  const ADMIN_EMAIL = 'admin@spanyx.in';
+  const configuredPassword = process.env.ADMIN_INITIAL_PASSWORD;
+  const existingAdmin = db
+    .prepare('SELECT id, password_hash FROM admins WHERE email = ?')
+    .get(ADMIN_EMAIL) as { id: string; password_hash: string } | undefined;
+
+  if (!existingAdmin) {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const bcrypt = require('bcryptjs') as typeof import('bcryptjs');
+    const passwordToUse = configuredPassword || 'Pppp0000@';
+    const passwordHash = bcrypt.hashSync(passwordToUse, bcrypt.genSaltSync(12));
+    const now = new Date().toISOString();
+    db.prepare(`
+      INSERT INTO admins (id, email, password_hash, name, role, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      'admin_' + Math.random().toString(36).substring(2, 9),
+      ADMIN_EMAIL,
+      passwordHash,
+      'Administrator',
+      'superadmin',
+      now,
+      now
+    );
+    return;
+  }
+
+  // Only invoke expensive bcrypt comparison/re-hash on cold start if ADMIN_INITIAL_PASSWORD env var is explicitly set
+  if (configuredPassword) {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const bcrypt = require('bcryptjs') as typeof import('bcryptjs');
+    if (!bcrypt.compareSync(configuredPassword, existingAdmin.password_hash)) {
+      const passwordHash = bcrypt.hashSync(configuredPassword, bcrypt.genSaltSync(12));
+      db.prepare('UPDATE admins SET password_hash = ?, updated_at = ? WHERE email = ?').run(
+        passwordHash,
+        new Date().toISOString(),
+        ADMIN_EMAIL
+      );
+    }
+  }
+}
+
 function initSchema(db: DatabaseSync) {
+  // Fast-path for already-initialized database files (avoids 30+ DDL/seed queries & ~500ms bcrypt hashing on serverless cold starts)
+  try {
+    const versionRow = db.prepare('PRAGMA user_version').get() as { user_version?: number } | undefined;
+    if (versionRow?.user_version === SCHEMA_USER_VERSION) {
+      const hasCareers = db
+        .prepare("SELECT 1 as ok FROM sqlite_master WHERE type = 'table' AND name = 'career_applications'")
+        .get() as { ok?: number } | undefined;
+      if (hasCareers?.ok === 1) {
+        if (process.env.ADMIN_INITIAL_PASSWORD) {
+          syncAdminPasswordIfConfigured(db);
+        }
+        return;
+      }
+    }
+  } catch {
+    // Fall through to full idempotent schema verification
+  }
+
   // 1. Admins table
   db.exec(`
     CREATE TABLE IF NOT EXISTS admins (
@@ -426,36 +512,8 @@ function initSchema(db: DatabaseSync) {
 }
 
 function seedInitialData(db: DatabaseSync) {
-  // Primary administrator account
-  const ADMIN_EMAIL = 'admin@spanyx.in';
-  const ADMIN_PASSWORD = process.env.ADMIN_INITIAL_PASSWORD || 'Pppp0000@';
-  const salt = bcrypt.genSaltSync(12);
-  const passwordHash = bcrypt.hashSync(ADMIN_PASSWORD, salt);
-  const now = new Date().toISOString();
-
-  const existingAdmin = db.prepare('SELECT id FROM admins WHERE email = ?').get(ADMIN_EMAIL) as { id: string } | undefined;
-
-  if (!existingAdmin) {
-    const insertAdmin = db.prepare(`
-      INSERT INTO admins (id, email, password_hash, name, role, created_at, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?)
-    `);
-    insertAdmin.run(
-      'admin_' + Math.random().toString(36).substring(2, 9),
-      ADMIN_EMAIL,
-      passwordHash,
-      'Administrator',
-      'superadmin',
-      now,
-      now
-    );
-  } else {
-    // Keep password in sync with configured credentials
-    const updateAdmin = db.prepare(`
-      UPDATE admins SET password_hash = ?, updated_at = ? WHERE email = ?
-    `);
-    updateAdmin.run(passwordHash, now, ADMIN_EMAIL);
-  }
+  // Primary administrator account (only hashes via bcrypt if admin row is missing or env password explicitly changed)
+  syncAdminPasswordIfConfigured(db);
 
   // Seed default system settings
   const defaultSettings = [
@@ -955,6 +1013,12 @@ Collecting metrics should never slow down the website. Using lightweight asynchr
         nowStr
       );
     }
+  }
+
+  try {
+    db.exec(`PRAGMA user_version = ${SCHEMA_USER_VERSION};`);
+  } catch {
+    // Ignore read-only pragma error if any
   }
 }
 

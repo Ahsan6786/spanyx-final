@@ -1,9 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { usePathname } from 'next/navigation';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import DynamicIslandNav from './DynamicIslandNav';
 import MobileFullscreenMenu from './MobileFullscreenMenu';
+import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
 
 interface HeaderProps {
   onOpenContact: (buttonEl: HTMLElement) => void;
@@ -21,6 +23,7 @@ export default function Header({
   backHref = '/',
 }: HeaderProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const isAdminPage = pathname?.startsWith('/admin');
   const isBlogPage = pathname?.startsWith('/blog');
@@ -48,7 +51,7 @@ export default function Header({
       <div className="header-inner">
         <div className={brandGroupClass}>
           {shouldShowLogo && (
-            <a href="/" className="brand-link" aria-label="Spanyx Homepage">
+            <Link href="/" className="brand-link" aria-label="Spanyx Homepage">
               <picture>
                 <source srcSet="/span/logo.webp" type="image/webp" />
                 <img
@@ -60,14 +63,19 @@ export default function Header({
                   loading="eager"
                 />
               </picture>
-            </a>
+            </Link>
           )}
           {showBackButton && (
-            <a
+            <Link
               href={backHref}
               className="header-back-link"
               aria-label="Back to home"
               title="Back to home"
+              onClick={(e) =>
+                handleSmartBackNavigation(e, router, backHref, {
+                  requireParentMatch: true,
+                })
+              }
             >
               <svg
                 width="16"
@@ -84,7 +92,7 @@ export default function Header({
                   strokeLinejoin="round"
                 />
               </svg>
-            </a>
+            </Link>
           )}
         </div>
 

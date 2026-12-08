@@ -96,10 +96,10 @@ export default function AboutPageContent() {
             <div className="about-clients-logo-grid" aria-label="Our Clients">
               <div className="about-client-logo-card">
                 <picture>
-                  <source srcSet="/partners/trademax.webp" type="image/webp" />
+                  <source srcSet="/partners/partner-logo-1.webp" type="image/webp" />
                   <img
-                    src="/partners/trademax.png"
-                    alt="TradeMax"
+                    src="/partners/partner-logo-1.png"
+                    alt="MIT-WPU"
                     className="about-client-logo-img"
                     loading="lazy"
                     decoding="async"
@@ -113,6 +113,19 @@ export default function AboutPageContent() {
                   <img
                     src="/partners/ltc.png"
                     alt="LTC"
+                    className="about-client-logo-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+
+              <div className="about-client-logo-card">
+                <picture>
+                  <source srcSet="/partners/trademax.webp" type="image/webp" />
+                  <img
+                    src="/partners/trademax.png"
+                    alt="TradeMax"
                     className="about-client-logo-img"
                     loading="lazy"
                     decoding="async"
@@ -137,7 +150,7 @@ export default function AboutPageContent() {
                 <img
                   src="/partners/revial.webp"
                   alt="Revial"
-                  className="about-client-logo-img is-revial"
+                  className="about-client-logo-img"
                   loading="lazy"
                   decoding="async"
                 />
@@ -145,25 +158,15 @@ export default function AboutPageContent() {
 
               <div className="about-client-logo-card">
                 <picture>
-                  <source srcSet="/partners/partner-logo-1.webp" type="image/webp" />
+                  <source srcSet="/partners/logoo.webp" type="image/webp" />
                   <img
-                    src="/partners/partner-logo-1.png"
-                    alt="Academic Research Partner"
-                    className="about-client-logo-img"
+                    src="/partners/logoo.jpg"
+                    alt="Client Partner"
+                    className="about-client-logo-img is-contained"
                     loading="lazy"
                     decoding="async"
                   />
                 </picture>
-              </div>
-
-              <div className="about-client-logo-card">
-                <img
-                  src="/partners/logoo.jpg"
-                  alt="Client Partner"
-                  className="about-client-logo-img is-contained"
-                  loading="lazy"
-                  decoding="async"
-                />
               </div>
             </div>
 

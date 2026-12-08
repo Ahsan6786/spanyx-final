@@ -24,9 +24,23 @@ const nextConfig = {
     return config;
   },
   async headers() {
+    if (process.env.NODE_ENV !== 'production') {
+      return [
+        {
+          source: '/_next/static/:path*',
+          headers: [
+            {
+              key: 'Cache-Control',
+              value: 'no-store, must-revalidate',
+            },
+          ],
+        },
+      ];
+    }
+
     return [
       {
-        // Cache immutable static build assets indefinitely
+        // Cache immutable static build assets indefinitely in production
         source: '/_next/static/:path*',
         headers: [
           {
@@ -36,8 +50,8 @@ const nextConfig = {
         ],
       },
       {
-        // Cache static images and icons in public/ with revalidation
-        source: '/:path*.{webp,avif,png,jpg,jpeg,svg,ico,woff,woff2}',
+        // Cache static images, icons, and fonts in public/ (valid path-to-regexp alternation)
+        source: '/:path*.(webp|avif|png|jpg|jpeg|svg|ico|woff|woff2)',
         headers: [
           {
             key: 'Cache-Control',
@@ -47,7 +61,7 @@ const nextConfig = {
       },
       {
         // Cache static video assets
-        source: '/:path*.mp4',
+        source: '/:path*.(mp4|webm)',
         headers: [
           {
             key: 'Cache-Control',

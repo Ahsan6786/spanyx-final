@@ -57,7 +57,11 @@ export default function DynamicThemeColor() {
 
     updateTheme();
 
-    // Listen to attribute mutations (e.g., admin toggling dark/light theme)
+    // Only observe class/data-theme attribute mutations on /admin routes where dark/light toggle exists
+    if (!pathname.startsWith('/admin')) {
+      return;
+    }
+
     const observer = new MutationObserver((mutations) => {
       for (const m of mutations) {
         if (m.attributeName === 'class' || m.attributeName === 'data-theme') {

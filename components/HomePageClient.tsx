@@ -10,6 +10,9 @@ import Footer from '@/components/Footer';
 import ContactOverlay, {
   ContactOverlayHandle,
 } from '@/components/ContactOverlay';
+import { isHistoryPopRestoring } from '@/components/navigation/ScrollRestorationManager';
+
+let hasHandledInitialReload = false;
 
 export default function HomePageClient() {
   const contactOverlayRef = useRef<ContactOverlayHandle>(null);
@@ -19,36 +22,28 @@ export default function HomePageClient() {
     document.documentElement.classList.add('is-landing-page');
     document.body.classList.add('is-landing-page');
 
-    // Disable automatic browser scroll restoration on refresh
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
+    if (!hasHandledInitialReload && !isHistoryPopRestoring()) {
+      hasHandledInitialReload = true;
+      const navEntry = window.performance?.getEntriesByType(
+        'navigation'
+      )[0] as PerformanceNavigationTiming | undefined;
+      const isReload =
+        navEntry?.type === 'reload' ||
+        // @ts-ignore fallback for legacy browsers
+        window.performance?.navigation?.type === 1;
 
-    const navEntry = window.performance?.getEntriesByType(
-      'navigation'
-    )[0] as PerformanceNavigationTiming | undefined;
-    const isReload =
-      navEntry?.type === 'reload' ||
-      // @ts-ignore fallback for legacy browsers
-      window.performance?.navigation?.type === 1;
-
-    // On page reload/refresh, always scroll straight to top Hero section
-    if (isReload) {
-      if (window.location.hash) {
-        history.replaceState(null, '', window.location.pathname);
+      // On genuine page reload/refresh (never on SPA Back/Forward), scroll to Hero section
+      if (isReload) {
+        if (window.location.hash) {
+          history.replaceState(history.state, '', window.location.pathname);
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       }
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
-
-    const handleBeforeUnload = () => {
-      window.scrollTo(0, 0);
-    };
-    window.addEventListener('beforeunload', handleBeforeUnload);
 
     return () => {
       document.documentElement.classList.remove('is-landing-page');
       document.body.classList.remove('is-landing-page');
-      window.removeEventListener('beforeunload', handleBeforeUnload);
     };
   }, []);
 

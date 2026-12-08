@@ -174,13 +174,21 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
                 ref={shortMockupWrapRef}
               >
                 <picture>
-                  <source srcSet="/span/short-clean.webp" type="image/webp" />
+                  <source
+                    media="(max-width: 767px)"
+                    srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                  />
+                  <source
+                    media="(min-width: 768px)"
+                    srcSet="/span/short-clean.webp"
+                    type="image/webp"
+                  />
                   <img
                     src="/span/short-clean.png"
                     alt="Spanyx Project Management in progress iPhone mockup"
                     className="mockup-img mockup-short"
                     loading="eager"
-                    fetchPriority="high"
+                    decoding="async"
                     width={908}
                     height={1008}
                   />
@@ -194,13 +202,22 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
                 ref={longMockupWrapRef}
               >
                 <picture>
-                  <source srcSet="/span/long1.webp" type="image/webp" />
+                  <source
+                    media="(max-width: 767px)"
+                    srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                  />
+                  <source
+                    media="(min-width: 768px)"
+                    srcSet="/span/long1.webp"
+                    type="image/webp"
+                  />
                   <img
                     src="/span/long1.png"
                     alt="Spanyx Software Solutions iPhone mockup"
                     className="mockup-img mockup-long"
                     loading="eager"
                     fetchPriority="high"
+                    decoding="async"
                     width={1024}
                     height={1536}
                   />

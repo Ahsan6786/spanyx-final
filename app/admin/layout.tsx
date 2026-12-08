@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import './admin.css';
 import AdminLayoutClient from '@/components/admin/AdminLayoutClient';
 
 export const metadata: Metadata = {

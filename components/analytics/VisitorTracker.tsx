@@ -227,7 +227,7 @@ export default function VisitorTracker() {
     };
   }, [isAdmin]);
 
-  // 3. CTA and User Interaction Click Tracking
+  // 3. CTA and User Interaction Click Tracking (zero-reflow, post-paint non-blocking)
   useEffect(() => {
     if (isAdmin) return;
     const handleClick = (e: MouseEvent) => {
@@ -239,9 +239,15 @@ export default function VisitorTracker() {
 
       if (!target) return;
 
-      const text = target.innerText?.trim() || target.getAttribute('title') || target.getAttribute('aria-label') || '';
+      // Use textContent instead of innerText to avoid forcing synchronous browser layout/reflow during INP
+      const text =
+        target.textContent?.replace(/\s+/g, ' ').trim() ||
+        target.getAttribute('title') ||
+        target.getAttribute('aria-label') ||
+        '';
       const href = target.getAttribute('href') || '';
-      const id = target.id || target.className || '';
+      const id = target.id || (typeof target.className === 'string' ? target.className : '') || '';
+      const lowerText = text.toLowerCase();
 
       const isCta =
         target.classList.contains('btn-contact-nav') ||
@@ -249,34 +255,36 @@ export default function VisitorTracker() {
         target.classList.contains('growth-solutions-cta-btn') ||
         target.classList.contains('contact-submit') ||
         href.includes('#contact') ||
-        text.toLowerCase().includes('contact') ||
-        text.toLowerCase().includes('get started') ||
-        text.toLowerCase().includes('conversation') ||
+        lowerText.includes('contact') ||
+        lowerText.includes('get started') ||
+        lowerText.includes('conversation') ||
         target.classList.contains('industry-card');
 
       if (isCta) {
-        const visitorId = getOrCreateVisitorId();
-        const sessionId = getOrCreateSessionId();
-
-        sendPayload({
-          type: 'event',
-          visitor_id: visitorId,
-          session_id: sessionId,
-          page_url: window.location.pathname,
-          event_data: {
-            name: 'cta_click',
-            category: 'conversion_intent',
-            elementId: id,
-            elementText: text.substring(0, 60),
-            metadata: { href },
-          },
-        });
+        const pageUrl = window.location.pathname;
+        setTimeout(() => {
+          const visitorId = getOrCreateVisitorId();
+          const sessionId = getOrCreateSessionId();
+          sendPayload({
+            type: 'event',
+            visitor_id: visitorId,
+            session_id: sessionId,
+            page_url: pageUrl,
+            event_data: {
+              name: 'cta_click',
+              category: 'conversion_intent',
+              elementId: id,
+              elementText: text.substring(0, 60),
+              metadata: { href },
+            },
+          });
+        }, 0);
       }
     };
 
-    document.addEventListener('click', handleClick, { capture: true });
-    return () => document.removeEventListener('click', handleClick, { capture: true });
-  }, []);
+    document.addEventListener('click', handleClick, { passive: true });
+    return () => document.removeEventListener('click', handleClick);
+  }, [isAdmin]);
 
   // 4. Listen for consent updates (starts tracking immediately upon consent grant)
   useEffect(() => {

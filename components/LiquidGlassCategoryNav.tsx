@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ShowcaseCategoryDetail } from '@/data/whatWeCreateData';
 
@@ -417,7 +418,7 @@ export default function LiquidGlassCategoryNav({
             {categories.map((cat, idx) => {
               const isActive = cat.slug === currentSlug;
               return (
-                <a
+                <Link
                   key={cat.slug}
                   href={`/what-we-create/${cat.slug}`}
                   className={`lg-cat-link ${isActive ? 'is-current' : ''}`}
@@ -425,7 +426,7 @@ export default function LiquidGlassCategoryNav({
                 >
                   {getCategoryIcon(cat.slug)}
                   <span className="lg-cat-text">{cat.title}</span>
-                </a>
+                </Link>
               );
             })}
           </nav>

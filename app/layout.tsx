@@ -1,11 +1,40 @@
 import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import './globals.css';
 import CookieManager from '@/components/cookies/CookieManager';
 import VisitorTracker from '@/components/analytics/VisitorTracker';
 import DynamicThemeColor from '@/components/DynamicThemeColor';
+import ScrollRestorationManager from '@/components/navigation/ScrollRestorationManager';
 import JsonLd from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { buildOrganizationSchema, buildWebSiteSchema } from '@/lib/seo/schema';
+
+const dmSans = localFont({
+  src: './fonts/dm-sans-latin.woff2',
+  variable: '--font-dm-sans',
+  weight: '400 800',
+  style: 'normal',
+  display: 'swap',
+  preload: true,
+});
+
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  variable: '--font-inter',
+  weight: '400 700',
+  style: 'normal',
+  display: 'swap',
+  preload: true,
+});
+
+const jetbrainsMono = localFont({
+  src: './fonts/jetbrains-mono-500-latin.woff2',
+  variable: '--font-jetbrains-mono',
+  weight: '500',
+  style: 'normal',
+  display: 'swap',
+  preload: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
@@ -63,8 +92,13 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: '/span/small-logo.png',
-    apple: '/span/small-logo.png',
+    icon: [
+      { url: '/span/favicon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/span/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/span/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
   },
 };
 
@@ -81,7 +115,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -89,36 +127,12 @@ export default function RootLayout({
           name="apple-mobile-web-app-status-bar-style"
           content="default"
         />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap"
-          rel="stylesheet"
-        />
-        {/* Preload strictly the actual Largest Contentful Paint (LCP) hero image */}
-        <link
-          rel="preload"
-          as="image"
-          href="/span/long1.webp"
-          type="image/webp"
-          media="(min-width: 768px)"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/span/short-clean.webp"
-          type="image/webp"
-          media="(max-width: 767px)"
-        />
         <JsonLd schema={[buildOrganizationSchema(), buildWebSiteSchema()]} />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <DynamicThemeColor />
         {children}
+        <ScrollRestorationManager />
         <CookieManager />
         <VisitorTracker />
       </body>

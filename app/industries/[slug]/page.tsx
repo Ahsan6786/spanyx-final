@@ -322,10 +322,37 @@ export default async function IndustrySlugPage({ params }: PageProps) {
     image: industry.image ? `${SITE_CONFIG.domain}${industry.image}` : undefined,
   });
 
+  const heroMobAvif = industry.image
+    ? industry.image.replace(/\.(png|jpe?g)$/i, '-mob.avif')
+    : null;
+  const heroDeskAvif = industry.image
+    ? industry.image.replace(/\.(png|jpe?g)$/i, '.avif')
+    : null;
+
   return (
     <>
-      <JsonLd schema={[breadcrumbSchema, serviceSchema]} />
+      {heroMobAvif && (
+        <link
+          rel="preload"
+          as="image"
+          href={heroMobAvif}
+          type="image/avif"
+          media="(max-width: 767px)"
+          fetchPriority="high"
+        />
+      )}
+      {heroDeskAvif && (
+        <link
+          rel="preload"
+          as="image"
+          href={heroDeskAvif}
+          type="image/avif"
+          media="(min-width: 768px)"
+          fetchPriority="high"
+        />
+      )}
       <IndustryDetailPage industry={industry} />
+      <JsonLd schema={[breadcrumbSchema, serviceSchema]} />
     </>
   );
 }

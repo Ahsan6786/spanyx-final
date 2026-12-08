@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
+import { isHistoryPopRestoring } from '@/components/navigation/ScrollRestorationManager';
 
 interface DynamicIslandNavProps {
   onOpenContact?: (buttonEl: HTMLElement) => void;
@@ -51,11 +53,12 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
   const hasUserInteracted = useRef(false);
 
   useEffect(() => {
-    if (!isLandingPage) return;
+    if (!isLandingPage || isHistoryPopRestoring()) return;
 
     if (
       typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      (window.matchMedia('(max-width: 768px)').matches ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
     ) {
       return;
     }
@@ -86,8 +89,15 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
     };
   }, [isLandingPage]);
 
-  // Re-measure liquid glass track lens when intro or user menu opens
+  // Re-measure liquid glass track lens only on desktop when trackRef is active
   useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      window.matchMedia('(max-width: 768px)').matches ||
+      !trackRef.current
+    ) {
+      return;
+    }
     if (isIntroOpen || isUserOpen) {
       const t1 = setTimeout(() => {
         window.dispatchEvent(new Event('resize'));
@@ -131,6 +141,12 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
   };
 
   useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 768px)').matches
+    ) {
+      return;
+    }
     const island = islandRef.current;
     const track = trackRef.current;
     const lens = lensRef.current;
@@ -492,9 +508,20 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
               }
             >
               {navItems.map((item) => (
-                <a key={item.label} href={item.href}>
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => {
+                    setIsUserOpen(false);
+                    setIsIntroOpen(false);
+                    if (item.href === '/' && pathname === '/') {
+                      e.preventDefault();
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
+                >
                   {item.label}
-                </a>
+                </Link>
               ))}
             </nav>
 

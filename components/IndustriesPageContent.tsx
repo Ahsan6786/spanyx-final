@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactOverlay, {
   ContactOverlayHandle,
 } from '@/components/ContactOverlay';
+import { prewarmIndustryImage } from '@/lib/performance/imagePrewarm';
 
 interface IndustryItem {
   id: string;
@@ -144,7 +145,11 @@ export default function IndustriesPageContent() {
                   href={`/industries/${industry.id}`}
                   className="industry-card"
                   id={industry.id}
+                  data-industry-slug={industry.id}
                   title={`View ${industry.name}`}
+                  onMouseEnter={() => prewarmIndustryImage(industry.id)}
+                  onTouchStart={() => prewarmIndustryImage(industry.id)}
+                  onFocus={() => prewarmIndustryImage(industry.id)}
                 >
                   <div className="industry-card-icon-wrap">
                     <img

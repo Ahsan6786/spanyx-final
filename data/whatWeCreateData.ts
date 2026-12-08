@@ -10,7 +10,9 @@ export interface ServiceApproachStep {
 
 export interface MobileShowcase {
   image: string;
+  mobileImage?: string;
   video?: string;
+  mobileVideo?: string;
   badge?: string;
   heading: string;
   description: string;
@@ -24,7 +26,9 @@ export interface ShowcaseCategoryDetail {
   title: string;
   subtitle: string;
   image: string;
+  mobileImage?: string;
   video?: string;
+  mobileVideo?: string;
   heroHeadline: string;
   heroIntro: string;
   keyHighlights: string[];
@@ -48,8 +52,10 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     shortLabel: 'AI Agents',
     title: 'AI Agents',
     subtitle: 'Autonomous AI agents, intelligent workflows, and custom LLM tools',
-    image: '/im1.png',
+    image: '/ai-poster.png',
+    mobileImage: '/ai-poster-mob.webp',
     video: '/ai.mp4',
+    mobileVideo: '/ai-mob.mp4',
     heroHeadline:
       'Intelligent AI agents that automate complex work and think alongside your team.',
     heroIntro:
@@ -154,6 +160,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     title: 'ERP Solutions',
     subtitle: 'Custom management software to run your daily operations in one place',
     image: '/ltcc.png',
+    mobileImage: '/ltcc-768.webp',
     heroHeadline:
       'One simple system to manage your team, data, and daily work.',
     heroIntro:
@@ -258,6 +265,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     title: 'Business Websites',
     subtitle: 'Clean, fast websites that help customers trust your company',
     image: '/we.png',
+    mobileImage: '/we-768.webp',
     heroHeadline:
       'Professional business websites that make a strong first impression.',
     heroIntro:
@@ -362,6 +370,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     title: 'Scroll-Driven Animations',
     subtitle: "Plot twist — you're literally experiencing one right now",
     image: '/scroll1.png',
+    mobileImage: '/scroll1-768.webp',
     heroHeadline:
       'Smooth scroll animations that make your website feel alive.',
     heroIntro:
@@ -466,6 +475,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     title: 'Brand & Portfolio Websites',
     subtitle: 'Standout websites to showcase your brand, creative work, and story',
     image: '/brand.jpeg',
+    mobileImage: '/brand-768.webp',
     heroHeadline:
       'Show your best work in a way people will remember.',
     heroIntro:
@@ -570,6 +580,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     title: 'Web Applications',
     subtitle: 'Custom web apps, customer portals, and online platforms',
     image: '/WEBAPPS.jpeg',
+    mobileImage: '/WEBAPPS-768.webp',
     heroHeadline:
       'Custom web apps built to launch and grow your digital product.',
     heroIntro:
@@ -674,6 +685,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     title: 'Trading & FinTech Platforms',
     subtitle: 'Trading terminals, live market dashboards, and financial platforms',
     image: '/trading.png',
+    mobileImage: '/trading-768.webp',
     heroHeadline:
       'Clear, fast trading platforms and financial dashboards.',
     heroIntro:

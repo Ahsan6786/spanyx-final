@@ -2,18 +2,33 @@
 
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { IndustryDetail } from '@/data/industriesData';
 import ContactOverlay, {
   ContactOverlayHandle,
 } from '@/components/ContactOverlay';
 import DynamicIslandNav from '@/components/DynamicIslandNav';
 import Footer from '@/components/Footer';
+import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
 
-const OPTIMIZED_INDUSTRY_WEBP = new Set([
-  '/industries/jobs-recruiters.png',
-  '/industries/news-blogs-publications.png',
-  '/industries/real-estate.png',
-]);
+const INDUSTRY_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  'b2b': { width: 1376, height: 768 },
+  'b2c': { width: 1264, height: 848 },
+  'banking-finance': { width: 1376, height: 768 },
+  'community-web-design': { width: 1376, height: 768 },
+  'e-commerce': { width: 1376, height: 768 },
+  'food-beverage': { width: 1264, height: 848 },
+  'health-beauty': { width: 1376, height: 768 },
+  'hotels-restaurants': { width: 1376, height: 768 },
+  'jewelry-fashion': { width: 1376, height: 768 },
+  'jobs-recruiters': { width: 1024, height: 683 },
+  'matrimonial': { width: 1264, height: 848 },
+  'medical-doctors': { width: 1264, height: 848 },
+  'news-blogs-publications': { width: 1445, height: 1088 },
+  'real-estate': { width: 1024, height: 682 },
+  'school-education': { width: 1264, height: 848 },
+  'tours-travel': { width: 1264, height: 848 },
+};
 
 interface GrowthSolutionCard {
   title: string;
@@ -118,6 +133,7 @@ interface IndustryDetailPageProps {
 export default function IndustryDetailPage({
   industry,
 }: IndustryDetailPageProps) {
+  const router = useRouter();
   const contactOverlayRef = useRef<ContactOverlayHandle>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
@@ -150,6 +166,7 @@ export default function IndustryDetailPage({
               className="sdp-circle-back-btn"
               title="Back to Industries We Serve"
               aria-label="Back to Industries We Serve"
+              onClick={(e) => handleSmartBackNavigation(e, router, '/industries')}
             >
               <svg
                 width="16"
@@ -240,30 +257,52 @@ export default function IndustryDetailPage({
 
               <div className="sdp-hero-visual">
                 <div className="sdp-visual-stage">
-                  <div className="sdp-visual-frame">
-                    {OPTIMIZED_INDUSTRY_WEBP.has(industry.image) ? (
-                      <picture>
-                        <source
-                          srcSet={industry.image.replace(/\.(png|jpe?g)$/i, '.webp')}
-                          type="image/webp"
-                        />
-                        <img
-                          src={industry.image}
-                          alt={`${industry.name} — SPANYX Architecture`}
-                          className="sdp-visual-img"
-                          loading="eager"
-                          decoding="async"
-                        />
-                      </picture>
-                    ) : (
+                  <div
+                    className="sdp-visual-frame"
+                    style={{
+                      aspectRatio: `${
+                        (INDUSTRY_IMAGE_DIMENSIONS[industry.slug] || { width: 1264, height: 848 }).width
+                      } / ${
+                        (INDUSTRY_IMAGE_DIMENSIONS[industry.slug] || { width: 1264, height: 848 }).height
+                      }`,
+                    }}
+                  >
+                    <picture>
+                      <source
+                        media="(max-width: 767px)"
+                        srcSet={industry.image.replace(/\.(png|jpe?g)$/i, '-mob.avif')}
+                        type="image/avif"
+                      />
+                      <source
+                        media="(min-width: 768px)"
+                        srcSet={industry.image.replace(/\.(png|jpe?g)$/i, '.avif')}
+                        type="image/avif"
+                      />
+                      <source
+                        media="(max-width: 767px)"
+                        srcSet={industry.image.replace(/\.(png|jpe?g)$/i, '-mob.webp')}
+                        type="image/webp"
+                      />
+                      <source
+                        media="(min-width: 768px)"
+                        srcSet={industry.image.replace(/\.(png|jpe?g)$/i, '.webp')}
+                        type="image/webp"
+                      />
                       <img
                         src={industry.image}
                         alt={`${industry.name} — SPANYX Architecture`}
                         className="sdp-visual-img"
+                        width={
+                          (INDUSTRY_IMAGE_DIMENSIONS[industry.slug] || { width: 1264, height: 848 }).width
+                        }
+                        height={
+                          (INDUSTRY_IMAGE_DIMENSIONS[industry.slug] || { width: 1264, height: 848 }).height
+                        }
                         loading="eager"
+                        fetchPriority="high"
                         decoding="async"
                       />
-                    )}
+                    </picture>
                   </div>
                 </div>
               </div>

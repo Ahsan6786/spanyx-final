@@ -8,7 +8,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { createPortal } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 
 export interface ContactOverlayHandle {
   openFrom: (btn: HTMLElement) => void;
@@ -33,16 +33,12 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
     const formRef = useRef<HTMLFormElement>(null);
     const originRef = useRef<HTMLElement | null>(null);
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const [mounted, setMounted] = useState(false);
+    const [portalMounted, setPortalMounted] = useState(false);
 
     // Form state
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitSuccess, setSubmitSuccess] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
-
-    useEffect(() => {
-      setMounted(true);
-    }, []);
 
     // Compute GPU clip-path inset matching the clicked button's exact screen coordinates
     const getButtonClipPath = (r?: DOMRect | null) => {
@@ -82,6 +78,11 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
     }, []);
 
     const openFrom = useCallback((btn: HTMLElement) => {
+      if (!overlayRef.current) {
+        flushSync(() => {
+          setPortalMounted(true);
+        });
+      }
       const overlay = overlayRef.current;
       if (!overlay) return;
 
@@ -123,6 +124,7 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
     useImperativeHandle(ref, () => ({ openFrom }), [openFrom]);
 
     useEffect(() => {
+      if (!portalMounted) return;
       const handleKeyDown = (e: KeyboardEvent) => {
         if (e.key === 'Escape') {
           close();
@@ -135,7 +137,7 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
           clearTimeout(timerRef.current);
         }
       };
-    }, [close]);
+    }, [portalMounted, close]);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
@@ -211,7 +213,7 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
       }
     };
 
-    if (!mounted) return null;
+    if (!portalMounted) return null;
 
     return createPortal(
       <div

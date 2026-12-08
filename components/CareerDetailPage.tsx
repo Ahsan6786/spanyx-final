@@ -2,6 +2,8 @@
 
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
 import Footer from '@/components/Footer';
 import DynamicIslandNav from '@/components/DynamicIslandNav';
 import ContactOverlay, {
@@ -14,6 +16,7 @@ interface CareerDetailPageProps {
 }
 
 export default function CareerDetailPage({ posting }: CareerDetailPageProps) {
+  const router = useRouter();
   const contactOverlayRef = useRef<ContactOverlayHandle>(null);
 
   // Tailored Application Form State
@@ -128,6 +131,7 @@ export default function CareerDetailPage({ posting }: CareerDetailPageProps) {
             className="careers-back-btn"
             title="Back to Careers & Opportunities"
             aria-label="Back to Careers & Opportunities"
+            onClick={(e) => handleSmartBackNavigation(e, router, '/careers')}
           >
             <svg
               width="18"
