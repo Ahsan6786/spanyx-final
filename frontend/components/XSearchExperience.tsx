@@ -16,6 +16,9 @@ interface XSearchRecommendation {
   category: 'Service' | 'Industry' | 'Client Work' | 'Company';
   summary: string;
   url: string;
+  mediaType?: 'video' | 'image';
+  mediaUrl?: string;
+  posterUrl?: string;
 }
 
 interface XSearchEnquiryContext {
@@ -1095,10 +1098,13 @@ export default function XSearchExperience() {
                   const hideInlineExtras =
                     showDockContactCard || Boolean(contactSubmittedData);
 
+                  const recs = !turn.isStreaming ? turn.recommendations || [] : [];
+                  const mediaRecs = recs.filter((rec) => Boolean(rec.mediaUrl)).slice(0, 2);
+                  const pillRecs = recs.filter((rec) => !rec.mediaUrl).slice(0, 2);
+
                   const hasLinks =
                     !turn.isStreaming &&
-                    ((turn.recommendations &&
-                      turn.recommendations.length > 0) ||
+                    (pillRecs.length > 0 ||
                       (Boolean(turn.enquiryContext?.readyToEnquire) &&
                         !hideInlineExtras));
 
@@ -1116,9 +1122,58 @@ export default function XSearchExperience() {
                           isStreaming={Boolean(turn.isStreaming)}
                         />
 
+                        {mediaRecs.length > 0 && (
+                          <div className="xs-solutions-grid">
+                            {mediaRecs.map((rec) => (
+                              <Link
+                                key={rec.url}
+                                href={rec.url}
+                                className="xs-solution-card"
+                              >
+                                <div className="xs-solution-media">
+                                  {rec.mediaType === 'video' ? (
+                                    <video
+                                      src={rec.mediaUrl}
+                                      poster={rec.posterUrl}
+                                      autoPlay
+                                      muted
+                                      loop
+                                      playsInline
+                                      preload="metadata"
+                                      className="xs-solution-media-el"
+                                    />
+                                  ) : (
+                                    <img
+                                      src={rec.mediaUrl}
+                                      alt={rec.title}
+                                      loading="lazy"
+                                      decoding="async"
+                                      className="xs-solution-media-el"
+                                    />
+                                  )}
+                                </div>
+                                <div className="xs-solution-body">
+                                  <span className="xs-solution-cat">
+                                    {rec.category}
+                                  </span>
+                                  <h3 className="xs-solution-title">
+                                    <span>{rec.title}</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                  </h3>
+                                  {rec.summary && (
+                                    <p className="xs-solution-summary">
+                                      {rec.summary}
+                                    </p>
+                                  )}
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+
                         {hasLinks && (
                           <div className="xs-links-row">
-                            {turn.recommendations?.slice(0, 2).map((rec) => (
+                            {pillRecs.map((rec) => (
                               <Link
                                 key={rec.url}
                                 href={rec.url}

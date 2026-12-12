@@ -7,47 +7,11 @@ import {
   type XSearchChatMessage,
 } from '../../ai/xsearch.ts';
 import { getDb } from '../../db/index.ts';
+import { checkSlidingRateLimit, extractClientIp } from '../../http/rateLimit.ts';
 
 // Sliding-window rate limiter per client IP (25 requests / 60s)
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQUESTS = 25;
-const ipBuckets = new Map<string, number[]>();
-
-function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: number } {
-  const now = Date.now();
-  if (ipBuckets.size > 2000) {
-    for (const [key, timestamps] of ipBuckets) {
-      const fresh = timestamps.filter((t) => now - t < RATE_WINDOW_MS);
-      if (fresh.length === 0) ipBuckets.delete(key);
-      else ipBuckets.set(key, fresh);
-    }
-  }
-
-  const existing = ipBuckets.get(ip) || [];
-  const fresh = existing.filter((t) => now - t < RATE_WINDOW_MS);
-
-  if (fresh.length >= RATE_MAX_REQUESTS) {
-    const oldest = fresh[0];
-    const retryAfterSec = Math.max(
-      1,
-      Math.ceil((RATE_WINDOW_MS - (now - oldest)) / 1000)
-    );
-    ipBuckets.set(ip, fresh);
-    return { allowed: false, retryAfterSec };
-  }
-
-  fresh.push(now);
-  ipBuckets.set(ip, fresh);
-  return { allowed: true, retryAfterSec: 0 };
-}
-
-function getClientIp(req: NextRequest): string {
-  const forwarded = req.headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
-  const realIp = req.headers.get('x-real-ip');
-  if (realIp) return realIp.trim();
-  return 'local';
-}
 
 function sanitizeText(input: unknown, maxLen: number): string {
   if (typeof input !== 'string') return '';
@@ -96,8 +60,8 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const clientIp = getClientIp(req);
-  const rate = checkRateLimit(clientIp);
+  const clientIp = extractClientIp(req);
+  const rate = checkSlidingRateLimit('xsearch', clientIp, RATE_WINDOW_MS, RATE_MAX_REQUESTS);
   if (!rate.allowed) {
     return NextResponse.json(
       {

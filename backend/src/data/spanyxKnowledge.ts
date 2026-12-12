@@ -3,6 +3,9 @@ export interface SpanyxCatalogRoute {
   title: string;
   category: 'Service' | 'Industry' | 'Client Work' | 'Company';
   summary: string;
+  mediaType?: 'video' | 'image';
+  mediaUrl?: string;
+  posterUrl?: string;
 }
 
 export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
@@ -13,6 +16,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Company',
     summary:
       'Independent software engineering studio delivering custom software, enterprise systems, and 100% code ownership.',
+    mediaType: 'image',
+    mediaUrl: '/images/hero/long1.webp',
   },
   {
     url: '/about#team',
@@ -20,6 +25,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Company',
     summary:
       'Meet the core engineering, design, and strategy leadership team behind SPANYX.',
+    mediaType: 'image',
+    mediaUrl: '/images/team/ahsan-imam-khan.webp',
   },
   {
     url: '/services',
@@ -27,6 +34,9 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Service',
     summary:
       'Complete overview of SPANYX custom software, AI agents, SaaS, ERP, web, and fintech capabilities.',
+    mediaType: 'video',
+    mediaUrl: '/videos/ai.mp4',
+    posterUrl: '/images/services/ai-poster.webp',
   },
   {
     url: '/industries',
@@ -34,6 +44,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Tailored digital platforms across 16 sectors including Finance, Education, Healthcare, Real Estate, and E-Commerce.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/real-estate.webp',
   },
   {
     url: '/careers',
@@ -41,6 +53,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Company',
     summary:
       'Engineering and UI/UX design opportunities and remote internships at SPANYX.',
+    mediaType: 'image',
+    mediaUrl: '/images/hero/short-clean.webp',
   },
 
   // 8 Core "What We Create" Service Detail Pages
@@ -50,6 +64,9 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Service',
     summary:
       'Autonomous AI agents, RAG knowledge retrieval, custom LLM workflows, and 24/7 operational automation.',
+    mediaType: 'video',
+    mediaUrl: '/videos/ai.mp4',
+    posterUrl: '/images/services/ai-poster.webp',
   },
   {
     url: '/what-we-create/saas-platforms',
@@ -57,6 +74,9 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Service',
     summary:
       'Multi-tenant cloud software, automated Stripe/Razorpay subscription billing, and scalable product dashboards.',
+    mediaType: 'video',
+    mediaUrl: '/videos/saas.mp4',
+    posterUrl: '/images/services/saas-poster.webp',
   },
   {
     url: '/what-we-create/erp-solutions',
@@ -64,6 +84,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Service',
     summary:
       'Custom operational management software unifying staff roles, attendance, inventory, approvals, and one-click reports.',
+    mediaType: 'image',
+    mediaUrl: '/images/services/ltcc.webp',
   },
   {
     url: '/what-we-create/business-websites',
@@ -71,6 +93,9 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Service',
     summary:
       'High-conversion, fast-loading corporate websites built for SEO visibility, trust, and direct customer inquiries.',
+    mediaType: 'video',
+    mediaUrl: '/videos/business-vid.mp4',
+    posterUrl: '/images/services/business-vid-poster.webp',
   },
   {
     url: '/what-we-create/scroll-driven-animations',
@@ -78,6 +103,9 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Service',
     summary:
       'GPU-accelerated 60fps interactive scroll storytelling, stacked card stages, and smooth product reveals.',
+    mediaType: 'video',
+    mediaUrl: '/videos/scroll.mp4',
+    posterUrl: '/images/services/scroll-poster.webp',
   },
   {
     url: '/what-we-create/brand-portfolio-websites',
@@ -85,6 +113,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Service',
     summary:
       'Bespoke editorial brand showcases and high-resolution case study galleries crafted for studios and luxury brands.',
+    mediaType: 'image',
+    mediaUrl: '/images/services/brand.webp',
   },
   {
     url: '/what-we-create/web-applications',
@@ -92,6 +122,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Service',
     summary:
       'End-to-end custom web apps, client & partner self-service portals, booking systems, and cloud backends.',
+    mediaType: 'image',
+    mediaUrl: '/images/services/WEBAPPS.webp',
   },
   {
     url: '/what-we-create/trading-fintech-platforms',
@@ -99,6 +131,9 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Service',
     summary:
       'Low-latency web trading terminals, live WebSocket market charts, trader analytics, and fintech portals like TradeMax.',
+    mediaType: 'video',
+    mediaUrl: '/videos/crypto.mp4',
+    posterUrl: '/images/services/crypto-poster.webp',
   },
 
   // Highlighted Client & Platform Work Routes
@@ -108,6 +143,9 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Client Work',
     summary:
       'Live market charts, WebSocket price feeds, trader performance dashboards, and trading education portals built by SPANYX.',
+    mediaType: 'video',
+    mediaUrl: '/videos/crypto.mp4',
+    posterUrl: '/images/services/crypto-poster.webp',
   },
   {
     url: '/what-we-create/erp-solutions',
@@ -115,6 +153,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Client Work',
     summary:
       'Unified institutional ERP operations covering batch tracking, room bookings, attendance, role logins, and automated reports.',
+    mediaType: 'image',
+    mediaUrl: '/images/services/ltcc.webp',
   },
   {
     url: '/about',
@@ -122,6 +162,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Client Work',
     summary:
       'Organizations, academic institutions, and digital product brands partnering with SPANYX for custom engineering.',
+    mediaType: 'image',
+    mediaUrl: '/images/clients/rural-immersion.webp',
   },
 
   // 16 Industry Vertical Pages
@@ -131,6 +173,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Property portals, MLS/IDX sync, broker CRM & commission splits, digital leases, and tenant self-service portals.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/real-estate.webp',
   },
   {
     url: '/industries/banking-finance',
@@ -138,6 +182,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Secure financial dashboards, real-time market interfaces, compliant customer onboarding, and transaction workflows.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/banking-finance.webp',
   },
   {
     url: '/industries/school-education',
@@ -145,6 +191,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Academic ERP portals, LMS & video course platforms, batch & attendance management, and student dashboards.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/school-education.webp',
   },
   {
     url: '/industries/medical-doctors',
@@ -152,6 +200,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Clinic & hospital management portals, patient appointment scheduling, electronic records, and billing workflows.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/medical-doctors.webp',
   },
   {
     url: '/industries/e-commerce',
@@ -159,6 +209,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'High-conversion online storefronts, inventory & order fulfillment sync, payment gateways, and mobile checkout.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/e-commerce.webp',
   },
   {
     url: '/industries/b2b',
@@ -166,6 +218,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Distributor & partner ordering portals, tiered pricing catalogs, bulk quoting, and ERP supply-chain integration.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/b2b.webp',
   },
   {
     url: '/industries/b2c',
@@ -173,6 +227,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Consumer web and mobile platforms engineered for speed, retention, personalization, and high traffic.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/b2c.webp',
   },
   {
     url: '/industries/hotels-restaurants',
@@ -180,6 +236,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Hospitality booking engines, room & table reservation management, digital menus, and luxury brand showcases.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/hotels-restaurants.webp',
   },
   {
     url: '/industries/tours-travel',
@@ -187,6 +245,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Custom itinerary builders, tour booking engines, availability calendars, and partner agency portals.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/tours-travel.webp',
   },
   {
     url: '/industries/jobs-recruiters',
@@ -194,6 +254,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Recruitment portals, applicant tracking systems (ATS), resume parsing workflows, and employer dashboards.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/jobs-recruiters.webp',
   },
   {
     url: '/industries/food-beverage',
@@ -201,6 +263,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Direct-to-consumer ordering, kitchen & delivery dispatch operations, subscription boxes, and distributor tracking.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/food-beverage.webp',
   },
   {
     url: '/industries/health-beauty',
@@ -208,6 +272,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Appointment & membership booking, wellness D2C storefronts, and editorial brand experiences.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/health-beauty.webp',
   },
   {
     url: '/industries/jewelry-fashion',
@@ -215,6 +281,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Editorial luxury showcases, high-resolution lookbooks, bespoke consultation booking, and secure commerce.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/jewelry-fashion.webp',
   },
   {
     url: '/industries/matrimonial',
@@ -222,6 +290,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Verified member profiles, privacy-first matchmaking filters, secure messaging, and subscription plans.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/matrimonial.webp',
   },
   {
     url: '/industries/community-web-design',
@@ -229,6 +299,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Member directories, event & program portals, donor management, and transparent impact reporting.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/community-web-design.webp',
   },
   {
     url: '/industries/news-blogs-publications',
@@ -236,6 +308,8 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     category: 'Industry',
     summary:
       'Fast editorial publishing platforms, custom CMS workflows, paid reader memberships, and SEO architecture.',
+    mediaType: 'image',
+    mediaUrl: '/images/industries/news-blogs-publications.webp',
   },
 ];
 

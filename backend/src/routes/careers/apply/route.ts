@@ -1,8 +1,18 @@
 import { NextRequest, NextResponse } from '../../../http/nextCompat.ts';
 import { createCareerApplication, getCareerPostingById } from '../../../db/queries.ts';
+import { checkSlidingRateLimit, extractClientIp } from '../../../http/rateLimit.ts';
 
 export async function POST(request: NextRequest) {
   try {
+    const clientIp = extractClientIp(request);
+    const rate = checkSlidingRateLimit('careers_apply', clientIp, 10 * 60_000, 12);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { success: false, error: `Too many applications submitted. Please wait ${rate.retryAfterSec} seconds.` },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSec) } }
+      );
+    }
+
     const body = await request.json();
 
     const {

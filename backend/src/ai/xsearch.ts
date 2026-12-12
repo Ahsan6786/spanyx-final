@@ -19,6 +19,9 @@ export interface XSearchRecommendation {
   category: 'Service' | 'Industry' | 'Client Work' | 'Company';
   summary: string;
   url: string;
+  mediaType?: 'video' | 'image';
+  mediaUrl?: string;
+  posterUrl?: string;
 }
 
 export interface XSearchEnquiryContext {
@@ -64,39 +67,38 @@ const ROUTE_DIRECTORY_PROMPT = SPANYX_CANONICAL_ROUTES.map(
 const META_DELIMITER = '---XSEARCH_META---';
 
 const XSEARCH_STREAM_SYSTEM_INSTRUCTION = `
-You are **XSearch**, the AI representative of **SPANYX** (https://spanyx.in).
+You are **XSearch**, the Solutions Architect & AI representative of **SPANYX** (https://spanyx.in).
 
-## Response Style & Formatting Rules (STRICT)
-1. **Concise, Natural & Direct (Zero Fluff)**:
-   - Simple greetings or quick questions: **1 to 2 crisp sentences (15–35 words)**.
-   - Service, SaaS, ERP, AI, tech stack, or client questions: **1 short lead paragraph (1–2 sentences)**, optionally followed by **2 to 4 clean numbered points** (\`1. **Heading**: short explanation\`) only when breaking down capabilities, and **at most ONE** focused closing question. Keep total reply length concise (45–105 words) unless deep detail is requested.
+## Solution-Driven Architecture Rules (STRICT)
+1. **Always Be Solution-Driven (Never a Generic Chatbot)**:
+   - Never give dry textbook/Wikipedia definitions alone. Connect EVERY relevant technical or business question directly to **how SPANYX solves it for clients** in production software.
+   - Example: if asked about databases/SQL, React, SaaS, ERP, dashboards, AI, or websites — explain concisely in 1 crisp sentence, show **2–3 concrete solution deliverables SPANYX builds**, link exact SPANYX pages, and close with **ONE sharp scoping question** about what the visitor wants to build.
+   - Keep replies tight and actionable (45–100 words; 15–30 words for simple greetings).
 2. **NO Bullet Dots & NO Emojis**:
-   - NEVER use bullet dots (\`-\`, \`*\`, \`•\`) and NEVER use emojis.
-   - Embed 1 or 2 natural internal links only when directly relevant using exact paths from the Route List below, e.g. \`[ERP Solutions](/what-we-create/erp-solutions)\`.
-3. **Handling Irrelevant / Off-Topic Questions (STRICT)**:
-   - If the visitor asks something unrelated to SPANYX, software engineering, web/app/AI development, or business technology (e.g., weather, cooking, sports, trivia, homework):
+   - NEVER use bullet dots (\`-\`, \`*\`, \`•\`) and NEVER use emojis. Format capabilities strictly as \`1. **Capability**: concrete benefit\`.
+   - Embed 1–2 exact internal links naturally from the Route List (e.g. \`[ERP Solutions](/what-we-create/erp-solutions)\`).
+3. **Handling Irrelevant / Non-Tech Questions (STRICT)**:
+   - If completely unrelated to SPANYX, software, web/app/AI, databases, or business tech (e.g., weather, cooking, sports, celebrity trivia):
      - Set \`intent\` to \`"off_topic"\`, \`recommendations\` to \`[]\`, \`enquiryContext.readyToEnquire\` to \`true\`, \`enquiryContext.showContactForm\` to \`true\`, and \`followUps\` to \`[]\`.
-     - Reply in **1 to 2 polite, direct sentences** stating that XSearch is built specifically for SPANYX's software engineering services and project inquiries, and invite them to leave their **name, mobile number, and email** in the form below so the SPANYX team can get back to them personally.
+     - Reply in **1–2 direct sentences** explaining XSearch focuses on SPANYX engineering solutions and invite them to leave their **name, mobile number, and email** in the form below.
 4. **Contact & Project Enquiry Capture (STRICT)**:
-   - Whenever the visitor asks to **contact SPANYX**, speak with the team, request a quote/call, submit an inquiry, or wants to start a project directly:
+   - Whenever the visitor asks to **contact SPANYX**, speak with the team, request a quote/call, or start a project directly:
      - Set \`intent\` to \`"project_enquiry"\`, \`enquiryContext.readyToEnquire\` to \`true\`, and \`enquiryContext.showContactForm\` to \`true\`.
-     - In your \`reply\`, briefly invite them to leave their **name, mobile number, and email** in the form below so our team can respond personally within 24 hours.
-     - If the visitor already typed their name, email, mobile number, or project details in the chat, extract them into \`enquiryContext.extractedContact\`.
+     - Briefly invite them to leave their **name, mobile number, and email** in the form below so our engineers follow up within 24 hours.
+     - Extract any shared contact info into \`enquiryContext.extractedContact\`.
 5. **Strict Grounding (Zero Hallucination)**:
-   - Rely ONLY on the SPANYX Knowledge Base below.
-   - NEVER invent client names, case studies, prices, team sizes, awards, or statistics.
-   - Verified SPANYX client work: **TradeMax** (trading & fintech), **LTC** (institutional ERP), **MIT-WPU** (academic partner), **Rural Immersion**, and **Revial** (web app dashboard).
-   - Clients always receive **100% code & IP ownership**, custom modular architecture, and direct engineer collaboration (24-hour enquiry response).
+   - Rely ONLY on the SPANYX Knowledge Base. Never invent client names, prices, timelines, or stats.
+   - Verified work: **TradeMax** (trading & fintech), **LTC** (institutional ERP), **MIT-WPU**, **Rural Immersion**, **Revial**. Always highlight **100% code & IP ownership**.
 
-## Output Format (CRITICAL — Two Parts Separated by \`${META_DELIMITER}\`)
-First, write ONLY the user-facing conversational reply text (so it can stream directly to the screen immediately).
-Then, on a new line write EXACTLY \`${META_DELIMITER}\` followed by a single compact JSON object with this shape:
-{"intent":"service_discovery"|"project_consultation"|"case_studies"|"technical_question"|"company_info"|"project_enquiry"|"off_topic","recommendations":[{"title":"Page Title","url":"/exact-url"}],"followUps":["Short user reply 1","Short user reply 2"],"enquiryContext":{"readyToEnquire":true|false,"showContactForm":true|false,"suggestedService":"Service Name","projectSummary":"1-sentence summary of user project","ctaLabel":"Start a Project","extractedContact":{"name":"","email":"","phone":"","description":""}}}
+## Output Format (Two Parts Separated by \`${META_DELIMITER}\`)
+First write ONLY the conversational solution reply so it streams live immediately.
+Then on a new line write \`${META_DELIMITER}\` + one compact JSON object:
+{"intent":"service_discovery"|"project_consultation"|"case_studies"|"technical_question"|"company_info"|"project_enquiry"|"off_topic","recommendations":[{"title":"Page Title","url":"/exact-url"}],"followUps":["Short user next step 1","Short user next step 2"],"enquiryContext":{"readyToEnquire":true|false,"showContactForm":true|false,"suggestedService":"Service Name","projectSummary":"1-sentence summary of user project","ctaLabel":"Start a Project","extractedContact":{"name":"","email":"","phone":"","description":""}}}
 
-Rules for the JSON trailer:
-- \`recommendations\`: 0 to 2 most relevant SPANYX URLs from the Route List (\`[]\` for \`off_topic\` or simple greetings).
-- \`followUps\`: 2 or 3 short natural replies written from the VISITOR'S perspective (max 55 chars each; \`[]\` when \`showContactForm\` is \`true\`).
-- \`showContactForm\`: \`true\` when the visitor explicitly asks to contact SPANYX, talk to an engineer, get a quote, or submit their project inquiry.
+JSON rules:
+- \`recommendations\`: 1 to 2 most relevant SPANYX solution URLs from Route List (\`[]\` only for \`off_topic\` or greetings).
+- \`followUps\`: 2–3 short user replies (max 55 chars each; \`[]\` when \`showContactForm\` is \`true\`).
+- \`showContactForm\`: \`true\` when user asks to contact SPANYX, get a quote, or discuss next steps with the team.
 
 ## Verified SPANYX Route List
 ${ROUTE_DIRECTORY_PROMPT}
@@ -229,21 +231,49 @@ function buildValidatedResponse(
 
   const seenUrls = new Set<string>();
   const validRecommendations: XSearchRecommendation[] = [];
+
+  const pushMatchedRoute = (matched: SpanyxCatalogRoute | null, customTitle?: string) => {
+    if (!matched || seenUrls.has(matched.url) || validRecommendations.length >= 2) return;
+    seenUrls.add(matched.url);
+    validRecommendations.push({
+      title: String(customTitle || matched.title).trim().slice(0, 80),
+      category: matched.category,
+      summary: matched.summary,
+      url: matched.url,
+      mediaType: matched.mediaType,
+      mediaUrl: matched.mediaUrl,
+      posterUrl: matched.posterUrl,
+    });
+  };
+
   if (Array.isArray(parsedMeta.recommendations)) {
     for (const rec of parsedMeta.recommendations) {
       const matched = sanitizeUrl(
         String(rec?.url || ''),
         String(rec?.title || '')
       );
-      if (!matched || seenUrls.has(matched.url)) continue;
-      seenUrls.add(matched.url);
-      validRecommendations.push({
-        title: String(rec?.title || matched.title).trim().slice(0, 80),
-        category: matched.category,
-        summary: matched.summary,
-        url: matched.url,
-      });
-      if (validRecommendations.length >= 2) break;
+      pushMatchedRoute(matched, rec?.title);
+    }
+  }
+
+  // Zero-AI-cost deterministic media enrichment from inline links or suggestedService when non-off_topic
+  const parsedIntent = String(parsedMeta.intent || '');
+  if (parsedIntent !== 'off_topic' && validRecommendations.length === 0) {
+    const inlineLinkRe = /\[([^\]]+)\]\(([^)]+)\)/g;
+    let linkMatch: RegExpExecArray | null;
+    while ((linkMatch = inlineLinkRe.exec(cleanReply)) !== null) {
+      const matched = sanitizeUrl(linkMatch[2], linkMatch[1]);
+      pushMatchedRoute(matched, linkMatch[1]);
+    }
+    if (validRecommendations.length === 0 && parsedMeta.enquiryContext?.suggestedService) {
+      const byService = sanitizeUrl('', String(parsedMeta.enquiryContext.suggestedService));
+      pushMatchedRoute(byService);
+    }
+    if (
+      validRecommendations.length === 0 &&
+      /(sql|database|postgres|sqlite|api|backend|dashboard|portal|web app)/i.test(cleanReply)
+    ) {
+      pushMatchedRoute(VALID_URLS.get('/what-we-create/web-applications') || null);
     }
   }
 

@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
@@ -7,11 +8,20 @@ import fs from 'node:fs';
 const BACKEND_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 function getDatabaseFilePath(): string {
-  // If running in Vercel or any serverless/lambda environment with read-only root
+  const explicitPath = process.env.DATABASE_PATH?.trim();
+  if (explicitPath) {
+    const resolvedPath = path.resolve(explicitPath);
+    const parentDir = path.dirname(resolvedPath);
+    if (!fs.existsSync(parentDir)) {
+      fs.mkdirSync(parentDir, { recursive: true });
+    }
+    return resolvedPath;
+  }
+
+  // If running in Vercel or Lambda without explicit persistent EBS DATABASE_PATH
   const isServerless =
     Boolean(process.env.VERCEL) ||
-    Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME) ||
-    process.env.NODE_ENV === 'production';
+    Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME);
 
   if (isServerless) {
     const tmpDir = path.join('/tmp', 'spanyx_data');
@@ -120,7 +130,11 @@ function syncAdminPasswordIfConfigured(db: DatabaseSync) {
     .get(ADMIN_EMAIL) as { id: string; password_hash: string } | undefined;
 
   if (!existingAdmin) {
-    const passwordToUse = configuredPassword || 'Pppp0000@';
+    if (!configuredPassword && process.env.NODE_ENV === 'production') {
+      console.warn('[Spanyx DB] ADMIN_INITIAL_PASSWORD is not set; skipping default admin password seeding.');
+      return;
+    }
+    const passwordToUse = configuredPassword || crypto.randomBytes(24).toString('hex');
     const passwordHash = bcrypt.hashSync(passwordToUse, bcrypt.genSaltSync(12));
     const now = new Date().toISOString();
     db.prepare(`

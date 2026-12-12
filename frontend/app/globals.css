@@ -21,6 +21,9 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  touch-action: pan-y;
+  overflow-x: clip;
 }
 
 body {
@@ -28,7 +31,16 @@ body {
   background: #fff;
   color: #000;
   overflow-x: clip;
+  touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
 }
 
 .page-wrapper {
@@ -10450,5 +10462,218 @@ body.is-page-navigating .legal-page {
 
   .spx-404-legal {
     justify-content: center;
+  }
+}
+
+/* =========================================================================
+   FULL-SCREEN XSEARCH WELCOME POPUP (10s delay, 3s smooth entrance)
+   ========================================================================= */
+.spx-xsearch-welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100dvh;
+  background: #ffffff;
+  color: #060e24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 5vw, 56px) clamp(20px, 5vw, 40px);
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition: opacity 3s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.spx-xsearch-welcome-overlay.is-entered {
+  opacity: 1;
+}
+
+.spx-xsearch-welcome-overlay.is-closing {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.spx-xsearch-welcome-inner {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  transition: opacity 3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 3s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.spx-xsearch-welcome-overlay.is-entered .spx-xsearch-welcome-inner {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.spx-xsearch-welcome-overlay.is-closing .spx-xsearch-welcome-inner {
+  opacity: 0;
+  transform: translateY(4px) scale(0.985);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.spx-xsearch-welcome-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.spx-xsearch-welcome-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 52px;
+}
+
+.spx-xsearch-welcome-logo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.spx-xsearch-welcome-eyebrow {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.spx-xsearch-welcome-title {
+  font-family: var(--font);
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: #060e24;
+  margin: 0 0 16px;
+}
+
+.spx-xsearch-welcome-x {
+  color: #1d5cff;
+}
+
+.spx-xsearch-welcome-desc {
+  font-family: var(--font);
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.62;
+  color: #475569;
+  max-width: 440px;
+  margin: 0 auto 32px;
+}
+
+.spx-xsearch-welcome-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.spx-xsearch-welcome-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  min-width: 224px;
+  padding: 0 32px;
+  border-radius: 9999px;
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s ease,
+              background 0.2s ease;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+
+.spx-xsearch-welcome-cta:hover {
+  background: #000000;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+
+.spx-xsearch-welcome-dismiss {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 8px 18px;
+  color: #64748b;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.spx-xsearch-welcome-dismiss:hover {
+  color: #060e24;
+}
+
+@media (max-width: 640px) {
+  .spx-xsearch-welcome-overlay {
+    padding: 28px 22px;
+  }
+
+  .spx-xsearch-welcome-inner {
+    max-width: 360px;
+  }
+
+  .spx-xsearch-welcome-brand {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .spx-xsearch-welcome-logo-wrap {
+    width: 48px;
+    height: 44px;
+  }
+
+  .spx-xsearch-welcome-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .spx-xsearch-welcome-title {
+    font-size: 34px;
+    margin-bottom: 14px;
+  }
+
+  .spx-xsearch-welcome-desc {
+    font-size: 15px;
+    line-height: 1.58;
+    max-width: 330px;
+    margin-bottom: 28px;
+  }
+
+  .spx-xsearch-welcome-cta {
+    width: min(100%, 248px);
+    min-width: 0;
+    height: 46px;
   }
 }

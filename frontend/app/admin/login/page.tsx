@@ -37,7 +37,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#09090b', padding: 20 }}>
+    <div className="admin-login-root" style={{ minHeight: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#09090b', padding: 16, boxSizing: 'border-box' }}>
       <div
         style={{
           width: '100%',
@@ -46,7 +46,8 @@ export default function AdminLoginPage() {
           border: '1px solid #27272a',
           borderRadius: 20,
           boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6)',
-          padding: '40px 32px',
+          padding: '32px 24px',
+          boxSizing: 'border-box',
         }}
       >
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
@@ -106,7 +107,7 @@ export default function AdminLoginPage() {
                 border: '1px solid #3f3f46',
                 background: '#18181b',
                 color: '#ffffff',
-                fontSize: 14,
+                fontSize: 16,
                 outline: 'none',
                 boxSizing: 'border-box',
               }}
@@ -130,7 +131,7 @@ export default function AdminLoginPage() {
                 border: '1px solid #3f3f46',
                 background: '#18181b',
                 color: '#ffffff',
-                fontSize: 14,
+                fontSize: 16,
                 outline: 'none',
                 boxSizing: 'border-box',
               }}

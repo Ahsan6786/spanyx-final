@@ -1,10 +1,25 @@
 import { fileURLToPath } from 'node:url';
-const BACKEND_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../..');
-import { NextRequest, NextResponse } from '../../../../http/nextCompat.ts';
-import { getAdminFromRequest } from '../../../../auth/index.ts';
 import path from 'node:path';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import { NextRequest, NextResponse } from '../../../../http/nextCompat.ts';
+import { getAdminFromRequest } from '../../../../auth/index.ts';
+
+const BACKEND_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../..');
+const UPLOADS_ROOT = process.env.UPLOADS_DIR?.trim()
+  ? path.resolve(process.env.UPLOADS_DIR.trim())
+  : path.join(BACKEND_ROOT, 'public', 'uploads');
+
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
+const ALLOWED_EXT_BY_MIME: Record<string, string> = {
+  'image/png': 'png',
+  'image/jpeg': 'jpg',
+  'image/jpg': 'jpg',
+  'image/webp': 'webp',
+  'image/avif': 'avif',
+  'image/gif': 'gif',
+};
+const ALLOWED_EXTENSIONS = new Set(['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif']);
 
 export async function POST(req: NextRequest) {
   try {
@@ -15,34 +30,48 @@ export async function POST(req: NextRequest) {
 
     const contentType = req.headers.get('content-type') || '';
 
-    // Handle JSON payload (base64 or remote URL)
+    // Handle JSON payload (base64 or safe URL)
     if (contentType.includes('application/json')) {
       const body = await req.json();
-      if (body.url) {
-        return NextResponse.json({ success: true, url: body.url });
-      }
-      if (body.data) {
-        // Base64 data string
-        const matches = body.data.match(/^data:([A-Za-z-+/]+);base64,(.+)$/);
-        if (matches) {
-          const ext = matches[1].split('/')[1] || 'png';
-          const filename = `blog_${crypto.randomBytes(8).toString('hex')}.${ext}`;
-          const uploadDir = path.join(BACKEND_ROOT, 'public', 'uploads', 'blogs');
-
-          try {
-            if (!fs.existsSync(uploadDir)) {
-              fs.mkdirSync(uploadDir, { recursive: true });
-            }
-            const buffer = Buffer.from(matches[2], 'base64');
-            const filePath = path.join(uploadDir, filename);
-            fs.writeFileSync(filePath, buffer);
-            return NextResponse.json({ success: true, url: `/uploads/blogs/${filename}` });
-          } catch {
-            // Fallback to storing data URL directly
-            return NextResponse.json({ success: true, url: body.data });
-          }
+      if (typeof body.url === 'string' && body.url.trim()) {
+        const cleanUrl = body.url.trim();
+        if (
+          cleanUrl.startsWith('/') ||
+          cleanUrl.startsWith('https://') ||
+          cleanUrl.startsWith('http://')
+        ) {
+          return NextResponse.json({ success: true, url: cleanUrl });
         }
+        return NextResponse.json({ error: 'Invalid image URL protocol.' }, { status: 400 });
       }
+      if (typeof body.data === 'string' && body.data) {
+        const matches = body.data.match(/^data:(image\/(?:png|jpeg|jpg|webp|avif|gif));base64,([A-Za-z0-9+/=]+)$/i);
+        if (!matches) {
+          return NextResponse.json(
+            { error: 'Unsupported image format. Allowed: PNG, JPG, WebP, AVIF, GIF.' },
+            { status: 400 }
+          );
+        }
+        const mime = matches[1].toLowerCase();
+        const ext = ALLOWED_EXT_BY_MIME[mime] || 'png';
+        const buffer = Buffer.from(matches[2], 'base64');
+        if (buffer.length === 0 || buffer.length > MAX_UPLOAD_BYTES) {
+          return NextResponse.json(
+            { error: 'Image size must be between 1 byte and 5 MB.' },
+            { status: 413 }
+          );
+        }
+
+        const filename = `blog_${crypto.randomBytes(8).toString('hex')}.${ext}`;
+        const uploadDir = path.join(UPLOADS_ROOT, 'blogs');
+
+        if (!fs.existsSync(uploadDir)) {
+          fs.mkdirSync(uploadDir, { recursive: true });
+        }
+        fs.writeFileSync(path.join(uploadDir, filename), buffer);
+        return NextResponse.json({ success: true, url: `/uploads/blogs/${filename}` });
+      }
+      return NextResponse.json({ error: 'No image data provided.' }, { status: 400 });
     }
 
     // Handle multipart FormData file upload
@@ -53,29 +82,36 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'No file provided' }, { status: 400 });
     }
 
+    if (file.size > MAX_UPLOAD_BYTES) {
+      return NextResponse.json({ error: 'Image size exceeds 5 MB limit.' }, { status: 413 });
+    }
+
+    const mimeExt = ALLOWED_EXT_BY_MIME[(file.type || '').toLowerCase()];
+    const rawNameExt = (file.name.split('.').pop() || '').toLowerCase();
+    const ext = mimeExt || (ALLOWED_EXTENSIONS.has(rawNameExt) ? rawNameExt : '');
+    if (!ext) {
+      return NextResponse.json(
+        { error: 'Unsupported image type. Allowed: PNG, JPG, WebP, AVIF, GIF.' },
+        { status: 400 }
+      );
+    }
+
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
-
-    const ext = file.name.split('.').pop() || 'jpg';
-    const filename = `blog_${crypto.randomBytes(8).toString('hex')}.${ext}`;
-    const uploadDir = path.join(BACKEND_ROOT, 'public', 'uploads', 'blogs');
-
-    try {
-      if (!fs.existsSync(uploadDir)) {
-        fs.mkdirSync(uploadDir, { recursive: true });
-      }
-      const filePath = path.join(uploadDir, filename);
-      fs.writeFileSync(filePath, buffer);
-      return NextResponse.json({ success: true, url: `/uploads/blogs/${filename}` });
-    } catch {
-      // Fallback: convert to base64 data URL
-      const base64 = buffer.toString('base64');
-      const mime = file.type || 'image/jpeg';
-      return NextResponse.json({ success: true, url: `data:${mime};base64,${base64}` });
+    if (buffer.length > MAX_UPLOAD_BYTES) {
+      return NextResponse.json({ error: 'Image size exceeds 5 MB limit.' }, { status: 413 });
     }
+
+    const filename = `blog_${crypto.randomBytes(8).toString('hex')}.${ext}`;
+    const uploadDir = path.join(UPLOADS_ROOT, 'blogs');
+
+    if (!fs.existsSync(uploadDir)) {
+      fs.mkdirSync(uploadDir, { recursive: true });
+    }
+    fs.writeFileSync(path.join(uploadDir, filename), buffer);
+    return NextResponse.json({ success: true, url: `/uploads/blogs/${filename}` });
   } catch (err: any) {
     console.error('Failed to upload blog image:', err);
     return NextResponse.json({ error: 'Failed to upload image' }, { status: 500 });
   }
 }
-

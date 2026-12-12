@@ -3,9 +3,19 @@ import { getDb } from '../../db/index.ts';
 import crypto from 'node:crypto';
 import { calculateLeadScore } from '../../analytics/leadScoring.ts';
 import { analyzeLeadWithGemini } from '../../ai/gemini.ts';
+import { checkSlidingRateLimit, extractClientIp } from '../../http/rateLimit.ts';
 
 export async function POST(req: NextRequest) {
   try {
+    const clientIp = extractClientIp(req);
+    const rate = checkSlidingRateLimit('leads', clientIp, 10 * 60_000, 12);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: `Too many requests. Please wait ${rate.retryAfterSec} seconds and try again.` },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSec) } }
+      );
+    }
+
     const body = await req.json();
     const {
       name,

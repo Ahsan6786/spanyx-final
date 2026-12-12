@@ -1,6 +1,16 @@
 import React, { Suspense } from 'react';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import XSearchExperience from '@/components/XSearchExperience';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: 'cover',
+  interactiveWidget: 'resizes-content',
+  themeColor: '#ffffff',
+};
 import JsonLd from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { buildBreadcrumbSchema } from '@/lib/seo/schema';

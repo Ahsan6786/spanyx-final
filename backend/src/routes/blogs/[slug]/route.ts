@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from '../../../http/nextCompat.ts';
 import { getBlogBySlug, getBlogById, incrementBlogViews } from '../../../db/queries.ts';
+import { getAdminFromRequest } from '../../../auth/index.ts';
 
 export async function GET(
   req: NextRequest,
@@ -18,16 +19,17 @@ export async function GET(
       return NextResponse.json({ error: 'Blog not found' }, { status: 404 });
     }
 
-    // Only allow viewing if published, unless accessed with an admin preview query
+    // Only allow viewing drafts when authenticated as an admin with ?preview=true
     const url = new URL(req.url);
-    const isPreview = url.searchParams.get('preview') === 'true';
+    const wantsPreview = url.searchParams.get('preview') === 'true';
+    const isAdminPreview = wantsPreview && Boolean(getAdminFromRequest(req));
 
-    if (blog.status !== 'published' && !isPreview) {
+    if (blog.status !== 'published' && !isAdminPreview) {
       return NextResponse.json({ error: 'Blog not published' }, { status: 404 });
     }
 
     // Increment views asynchronously if public published view
-    if (blog.status === 'published' && !isPreview) {
+    if (blog.status === 'published' && !isAdminPreview) {
       incrementBlogViews(blog.id);
     }
 

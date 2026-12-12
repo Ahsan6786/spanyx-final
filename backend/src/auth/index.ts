@@ -6,9 +6,22 @@ import { NextRequest, NextResponse } from '../http/nextCompat.ts';
 export const ADMIN_COOKIE_NAME = 'spx_admin_token';
 export const SESSION_EXPIRY_DAYS = 7;
 
-// Rate limiting disabled per user configuration
-export function checkRateLimit(_ipAddress: string): { allowed: boolean; remaining: number } {
-  return { allowed: true, remaining: 999 };
+// IP brute-force protection: max 10 failed login attempts per 15 minutes
+export function checkRateLimit(ipAddress: string): { allowed: boolean; remaining: number } {
+  const db = getDb();
+  const windowStart = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+  const row = db.prepare(`
+    SELECT COUNT(*) as failures
+    FROM login_attempts
+    WHERE ip_address = ? AND success = 0 AND attempted_at >= ?
+  `).get(ipAddress, windowStart) as { failures?: number } | undefined;
+
+  const failures = Number(row?.failures || 0);
+  const maxAttempts = 10;
+  return {
+    allowed: failures < maxAttempts,
+    remaining: Math.max(0, maxAttempts - failures),
+  };
 }
 
 export function recordLoginAttempt(ipAddress: string, email: string, success: boolean) {

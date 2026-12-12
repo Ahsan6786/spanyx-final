@@ -39,6 +39,10 @@ import * as publicXSearch from './routes/xsearch/route.ts';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const BACKEND_ROOT = path.resolve(__dirname, '..');
+const UPLOADS_ROOT = process.env.UPLOADS_DIR?.trim()
+  ? path.resolve(process.env.UPLOADS_DIR.trim())
+  : path.join(BACKEND_ROOT, 'public', 'uploads');
+const MAX_REQUEST_BODY_BYTES = 6 * 1024 * 1024; // 6 MB safety ceiling
 
 type RouteHandler = (
   req: NextRequest,
@@ -159,12 +163,36 @@ function applyCorsHeaders(req: http.IncomingMessage, res: http.ServerResponse): 
   }
 }
 
+class PayloadTooLargeError extends Error {
+  constructor() {
+    super('Request body exceeds maximum allowed size');
+    this.name = 'PayloadTooLargeError';
+  }
+}
+
 function readRequestBody(req: http.IncomingMessage): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
-    req.on('data', (chunk: Buffer) => chunks.push(chunk));
-    req.on('end', () => resolve(Buffer.concat(chunks)));
-    req.on('error', reject);
+    let totalBytes = 0;
+    let aborted = false;
+
+    req.on('data', (chunk: Buffer) => {
+      if (aborted) return;
+      totalBytes += chunk.length;
+      if (totalBytes > MAX_REQUEST_BODY_BYTES) {
+        aborted = true;
+        reject(new PayloadTooLargeError());
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      if (!aborted) resolve(Buffer.concat(chunks));
+    });
+    req.on('error', (err) => {
+      if (!aborted) reject(err);
+    });
   });
 }
 
@@ -238,11 +266,12 @@ export async function handleHttpRequest(
   // 2. Serve uploaded blog images (/uploads/blogs/:filename)
   if (pathname.startsWith('/uploads/blogs/') && method === 'GET') {
     const filename = path.basename(pathname);
-    const filePath = path.join(BACKEND_ROOT, 'public', 'uploads', 'blogs', filename);
+    const filePath = path.join(UPLOADS_ROOT, 'blogs', filename);
     if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
       const ext = path.extname(filename).toLowerCase();
       res.statusCode = 200;
       res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
       res.setHeader('Cache-Control', 'public, max-age=604800');
       fs.createReadStream(filePath).pipe(res);
       return;
@@ -308,6 +337,13 @@ export async function handleHttpRequest(
     const webRes = await handler(webReq, { params: Promise.resolve(routeParams) });
     await sendWebResponse(webRes, res);
   } catch (err) {
+    if (err instanceof PayloadTooLargeError) {
+      await sendWebResponse(
+        NextResponse.json({ error: 'Payload too large (6 MB max).' }, { status: 413 }),
+        res
+      );
+      return;
+    }
     console.error(`[Spanyx Backend] Unhandled error on ${method} ${pathname}:`, err);
     await sendWebResponse(
       NextResponse.json({ error: 'Internal server error' }, { status: 500 }),

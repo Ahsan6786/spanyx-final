@@ -6,6 +6,7 @@ import VisitorTracker from '@/components/analytics/VisitorTracker';
 import DynamicThemeColor from '@/components/DynamicThemeColor';
 import ScrollRestorationManager from '@/components/navigation/ScrollRestorationManager';
 import ScrollToTopButton from '@/components/navigation/ScrollToTopButton';
+import XSearchWelcomeModal from '@/components/XSearchWelcomeModal';
 import JsonLd from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { buildOrganizationSchema, buildWebSiteSchema } from '@/lib/seo/schema';
@@ -106,6 +107,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
   viewportFit: 'cover',
   themeColor: '#ffffff',
 };
@@ -135,6 +138,7 @@ export default function RootLayout({
         {children}
         <ScrollRestorationManager />
         <ScrollToTopButton />
+        <XSearchWelcomeModal />
         <CookieManager />
         <VisitorTracker />
       </body>
