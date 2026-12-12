@@ -320,8 +320,11 @@ export async function getDashboardAiSummary(
   try {
     const prompt = `
 You are the Executive Analytics Advisor for SPANYX, an engineering firm.
-Based on the provided website data, write a crisp, professional, 10-second executive summary.
-Keep every insight to 1 or 2 concise sentences. Be strictly data-driven.
+Based on the provided website data, write an ultra-concise, metric-dense executive summary.
+Rules:
+- Headline: max 10 words with key metric.
+- Insights: exactly 3 crisp takeaways, max 14 words each, packing exact numbers, routes, and sources. No markdown backticks or filler phrases.
+- Recommended action: 1 concrete action, max 14 words.
 
 Metrics:
 - Total Unique Visitors: ${metrics.totalVisitors}

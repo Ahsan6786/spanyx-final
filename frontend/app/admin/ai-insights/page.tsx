@@ -109,31 +109,16 @@ export default function AdminAiInsightsPage() {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          {insights?.cached && (
-            <span
-              style={{
-                fontSize: 12,
-                color: 'var(--text-muted, #64748b)',
-                background: 'rgba(0,0,0,0.03)',
-                padding: '4px 10px',
-                borderRadius: 6,
-                border: '1px solid var(--border-color, #e2e8f0)',
-              }}
-            >
-              Cached (Zero API Cost)
-            </span>
-          )}
-
           <button
             type="button"
             onClick={() => fetchInsights(true)}
             disabled={isRefreshing}
             style={{
-              background: '#0066FF',
-              color: '#ffffff',
+              background: 'var(--admin-text)',
+              color: 'var(--admin-card-bg)',
               border: 'none',
-              borderRadius: 6,
-              padding: '6px 14px',
+              borderRadius: 9999,
+              padding: '8px 16px',
               fontSize: 12.5,
               fontWeight: 600,
               cursor: isRefreshing ? 'wait' : 'pointer',
@@ -142,18 +127,12 @@ export default function AdminAiInsightsPage() {
               gap: 6,
             }}
           >
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              style={{ animation: isRefreshing ? 'spin 1s linear infinite' : 'none' }}
-            >
-              <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15" />
-            </svg>
-            {isRefreshing ? 'Synthesizing with Gemini...' : 'Regenerate Insights'}
+            <span className="admin-mobile-hide">
+              {isRefreshing ? 'Synthesizing...' : 'Regenerate Insights'}
+            </span>
+            <span className="admin-mobile-only">
+              {isRefreshing ? 'Updating...' : 'Refresh'}
+            </span>
           </button>
         </div>
       </div>
@@ -174,67 +153,53 @@ export default function AdminAiInsightsPage() {
               key={cat.key}
               className="admin-card"
               style={{
-                padding: '22px',
+                padding: '20px 22px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                borderTop: `3px solid ${cat.color}`,
+                gap: 14,
               }}
             >
               <div>
                 {/* Category Header */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-                  <div
-                    style={{
-                      width: 34,
-                      height: 34,
-                      borderRadius: 8,
-                      background: `rgba(${cat.color === '#0066FF' ? '0,102,255' : cat.color === '#10b981' ? '16,185,129' : cat.color === '#f59e0b' ? '245,158,11' : '139,92,246'}, 0.1)`,
-                      color: cat.color,
-                      display: 'grid',
-                      placeItems: 'center',
-                    }}
-                  >
-                    {cat.icon}
-                  </div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 12 }}>
                   <div>
-                    <h3 style={{ fontSize: 14.5, fontWeight: 700, margin: 0, color: 'var(--text-primary, #0f172a)' }}>
+                    <h3 style={{ fontSize: 13.5, fontWeight: 700, margin: 0, color: 'var(--text-primary)' }}>
                       {cat.label}
                     </h3>
-                    <p style={{ fontSize: 11.5, color: 'var(--text-muted, #64748b)', margin: '1px 0 0' }}>
+                    <p style={{ fontSize: 11.5, color: 'var(--text-muted)', margin: '2px 0 0' }}>
                       {cat.subtitle}
                     </p>
                   </div>
                 </div>
 
                 {/* Insight Title */}
-                <h4 style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary, #0f172a)', margin: '0 0 8px' }}>
+                <h4 style={{ fontSize: 15.5, fontWeight: 700, lineHeight: 1.35, color: 'var(--text-primary)', margin: '0 0 8px' }}>
                   {item?.title || 'Evaluating telemetry...'}
                 </h4>
 
-                {/* Description (1-2 sentences) */}
-                <p style={{ fontSize: 13.5, color: 'var(--text-secondary, #334155)', margin: '0 0 14px', lineHeight: 1.55 }}>
+                {/* Description */}
+                <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', margin: '0 0 12px', lineHeight: 1.55 }}>
                   {item?.description || 'Gathering historical user browsing sessions to detect performance patterns.'}
                 </p>
 
                 {/* Supporting Metric Pill */}
                 {item?.metric && (
-                  <div style={{ marginBottom: 14 }}>
+                  <div style={{ marginBottom: 4 }}>
                     <span
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
-                        gap: 5,
-                        padding: '3px 9px',
-                        background: 'rgba(0,0,0,0.03)',
-                        borderRadius: 6,
-                        border: '1px solid var(--border-color, #e2e8f0)',
+                        padding: '4px 10px',
+                        background: 'var(--surface-subtle)',
+                        borderRadius: 9999,
+                        border: '1px solid var(--border-color)',
                         fontSize: 12,
                         fontWeight: 600,
-                        color: 'var(--text-primary, #0f172a)',
+                        color: 'var(--text-primary)',
                       }}
                     >
-                      <span style={{ color: cat.color }}>●</span> Supporting Signal: {item.metric}
+                      Signal: {item.metric}
                     </span>
                   </div>
                 )}
@@ -244,16 +209,16 @@ export default function AdminAiInsightsPage() {
               {item?.action && (
                 <div
                   style={{
-                    padding: '10px 12px',
-                    background: `rgba(${cat.color === '#0066FF' ? '0,102,255' : cat.color === '#10b981' ? '16,185,129' : cat.color === '#f59e0b' ? '245,158,11' : '139,92,246'}, 0.06)`,
-                    borderLeft: `3px solid ${cat.color}`,
-                    borderRadius: '0 6px 6px 0',
+                    padding: '11px 14px',
+                    background: 'var(--surface-subtle)',
+                    border: '1px solid var(--border-color)',
+                    borderRadius: 10,
                     fontSize: 12.5,
-                    color: 'var(--text-primary, #0f172a)',
-                    marginTop: 6,
+                    lineHeight: 1.5,
+                    color: 'var(--text-primary)',
                   }}
                 >
-                  <strong style={{ color: cat.color, marginRight: 5 }}>Recommended Action:</strong>
+                  <strong style={{ marginRight: 6 }}>Action:</strong>
                   {item.action}
                 </div>
               )}

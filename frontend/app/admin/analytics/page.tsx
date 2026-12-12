@@ -69,10 +69,10 @@ export default function UnifiedAnalyticsPage() {
 
         <div className="admin-filter-pills" style={{ display: 'inline-flex', gap: 4 }}>
           {[
-            { id: 'today', label: 'Today' },
-            { id: '7d', label: 'Last 7 Days' },
-            { id: '30d', label: 'Last 30 Days' },
-            { id: '90d', label: 'Last 90 Days' },
+            { id: 'today', label: 'Today', shortLabel: 'Today' },
+            { id: '7d', label: 'Last 7 Days', shortLabel: '7D' },
+            { id: '30d', label: 'Last 30 Days', shortLabel: '30D' },
+            { id: '90d', label: 'Last 90 Days', shortLabel: '90D' },
           ].map((pill) => (
             <button
               key={pill.id}
@@ -80,7 +80,8 @@ export default function UnifiedAnalyticsPage() {
               className={`admin-filter-pill ${range === pill.id ? 'is-active' : ''}`}
               onClick={() => setRange(pill.id)}
             >
-              {pill.label}
+              <span className="admin-mobile-hide">{pill.label}</span>
+              <span className="admin-mobile-only">{pill.shortLabel}</span>
             </button>
           ))}
         </div>

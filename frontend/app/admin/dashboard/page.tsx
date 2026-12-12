@@ -55,6 +55,12 @@ export default function AdminDashboardPage() {
     fetchAiSummary(false);
   }, []);
 
+  const cleanAiText = (text: string) =>
+    text
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .trim();
+
   const overview = data?.overview || {};
   const popularPages = (data?.popularPages || []).slice(0, 5);
   const sources = (data?.sources || []).slice(0, 5);
@@ -93,10 +99,10 @@ export default function AdminDashboardPage() {
 
         <div className="admin-filter-pills" style={{ display: 'inline-flex', gap: 4 }}>
           {[
-            { id: 'today', label: 'Today' },
-            { id: '7d', label: 'Last 7 Days' },
-            { id: '30d', label: 'Last 30 Days' },
-            { id: '90d', label: 'Last 90 Days' },
+            { id: 'today', label: 'Today', shortLabel: 'Today' },
+            { id: '7d', label: 'Last 7 Days', shortLabel: '7D' },
+            { id: '30d', label: 'Last 30 Days', shortLabel: '30D' },
+            { id: '90d', label: 'Last 90 Days', shortLabel: '90D' },
           ].map((pill) => (
             <button
               key={pill.id}
@@ -104,7 +110,8 @@ export default function AdminDashboardPage() {
               className={`admin-filter-pill ${range === pill.id ? 'is-active' : ''}`}
               onClick={() => setRange(pill.id)}
             >
-              {pill.label}
+              <span className="admin-mobile-hide">{pill.label}</span>
+              <span className="admin-mobile-only">{pill.shortLabel}</span>
             </button>
           ))}
         </div>
@@ -198,105 +205,173 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* AI Business Summary Card */}
+      {/* AI Business Summary Card (Clean Solid Editorial Surface — Zero Glassmorphism) */}
       <div
         className="admin-card"
         style={{
           padding: '20px 22px',
           marginBottom: 22,
-          background: 'linear-gradient(135deg, rgba(0, 102, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%)',
-          borderColor: 'rgba(0, 102, 255, 0.2)',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 5,
-                background: '#0066FF',
-                color: '#ffffff',
-                fontSize: 11,
-                fontWeight: 700,
-                padding: '3px 8px',
-                borderRadius: 6,
-                letterSpacing: '0.03em',
-              }}
-            >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
-              </svg>
-              AI BUSINESS SUMMARY
-            </span>
-            {aiSummary?.cached && (
-              <span style={{ fontSize: 11, color: 'var(--text-muted, #64748b)' }}>
-                • Persistent Cache (Zero API Cost)
-              </span>
-            )}
-          </div>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: 12,
+            marginBottom: 14,
+          }}
+        >
+          <span
+            style={{
+              fontSize: 11.5,
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              letterSpacing: '0.07em',
+              color: 'var(--text-muted)',
+            }}
+          >
+            AI Summary
+          </span>
 
           <button
             type="button"
             onClick={() => fetchAiSummary(true)}
             disabled={isAiLoading}
             style={{
-              background: 'transparent',
-              border: '1px solid var(--border-color, #e2e8f0)',
-              borderRadius: 6,
-              padding: '4px 10px',
+              background: 'var(--admin-text)',
+              color: 'var(--admin-card-bg)',
+              border: 'none',
+              borderRadius: 9999,
+              padding: '6px 14px',
               fontSize: 12,
               fontWeight: 600,
-              color: 'var(--text-primary, #0f172a)',
               cursor: isAiLoading ? 'wait' : 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 5,
+              gap: 6,
+              whiteSpace: 'nowrap',
             }}
           >
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              style={{ animation: isAiLoading ? 'spin 1s linear infinite' : 'none' }}
-            >
-              <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15" />
-            </svg>
-            {isAiLoading ? 'Analyzing...' : 'Refresh Insights'}
+            <span className="admin-mobile-hide">
+              {isAiLoading ? 'Analyzing...' : 'Refresh Insights'}
+            </span>
+            <span className="admin-mobile-only">
+              {isAiLoading ? 'Updating...' : 'Refresh'}
+            </span>
           </button>
         </div>
 
-        <p style={{ fontSize: 14.5, fontWeight: 600, color: 'var(--text-primary, #0f172a)', margin: '0 0 10px' }}>
-          {aiSummary?.headline || 'Analyzing platform audience trajectory and conversion telemetry...'}
+        <p
+          style={{
+            fontSize: 15,
+            fontWeight: 700,
+            lineHeight: 1.4,
+            color: 'var(--text-primary)',
+            margin: '0 0 12px',
+          }}
+        >
+          {cleanAiText(
+            aiSummary?.headline ||
+              'Analyzing platform audience trajectory and conversion telemetry...'
+          )}
         </p>
 
         {aiSummary?.insights && (
-          <ul style={{ margin: '0 0 12px 18px', padding: 0, fontSize: 13.5, color: 'var(--text-secondary, #334155)', lineHeight: 1.6 }}>
-            {aiSummary.insights.map((pt: string, idx: number) => (
-              <li key={idx} style={{ marginBottom: 4 }}>
-                {pt}
-              </li>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 6,
+              marginBottom: aiSummary?.recommended_action ? 12 : 0,
+            }}
+          >
+            {aiSummary.insights.slice(0, 3).map((pt: string, idx: number) => (
+              <div
+                key={idx}
+                style={{
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  gap: 8,
+                  fontSize: 13,
+                  lineHeight: 1.45,
+                  color: 'var(--text-secondary)',
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 700,
+                    color: 'var(--text-muted)',
+                    flexShrink: 0,
+                  }}
+                >
+                  0{idx + 1}
+                </span>
+                <span>{cleanAiText(pt)}</span>
+              </div>
             ))}
-          </ul>
+          </div>
+        )}
+
+        {/* Dense Signal Strip */}
+        {(popularPages[0] || sources[0]) && (
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 8,
+              marginBottom: aiSummary?.recommended_action ? 12 : 0,
+            }}
+          >
+            {popularPages[0] && (
+              <span
+                style={{
+                  fontSize: 11.5,
+                  fontWeight: 600,
+                  padding: '4px 10px',
+                  borderRadius: 9999,
+                  background: 'var(--surface-subtle)',
+                  border: '1px solid var(--border-color)',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                Top Page: {popularPages[0].page_path} ({popularPages[0].views})
+              </span>
+            )}
+            {sources[0] && (
+              <span
+                style={{
+                  fontSize: 11.5,
+                  fontWeight: 600,
+                  padding: '4px 10px',
+                  borderRadius: 9999,
+                  background: 'var(--surface-subtle)',
+                  border: '1px solid var(--border-color)',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                Top Source: {sources[0].source} ({sources[0].count})
+              </span>
+            )}
+          </div>
         )}
 
         {aiSummary?.recommended_action && (
           <div
             style={{
-              padding: '8px 12px',
-              background: 'rgba(0, 102, 255, 0.05)',
-              borderLeft: '3px solid #0066FF',
-              borderRadius: '0 6px 6px 0',
-              fontSize: 13,
+              padding: '10px 13px',
+              background: 'var(--surface-subtle)',
+              border: '1px solid var(--border-color)',
+              borderRadius: 10,
+              fontSize: 12.5,
+              lineHeight: 1.45,
               fontWeight: 500,
-              color: 'var(--text-primary, #0f172a)',
+              color: 'var(--text-primary)',
             }}
           >
-            <strong style={{ color: '#0066FF', marginRight: 6 }}>Next Action:</strong>
-            {aiSummary.recommended_action}
+            <strong style={{ marginRight: 6 }}>Action:</strong>
+            {cleanAiText(aiSummary.recommended_action)}
           </div>
         )}
       </div>

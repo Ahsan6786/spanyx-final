@@ -85,23 +85,24 @@ export default function AdminBlogManagementPage() {
         style={{
           display: 'inline-flex',
           alignItems: 'center',
-          gap: 8,
-          padding: '9px 18px',
-          borderRadius: 8,
-          background: '#0071e3',
-          color: '#ffffff',
+          gap: 7,
+          padding: '8px 16px',
+          borderRadius: 9999,
+          background: 'var(--admin-text, #000000)',
+          color: 'var(--admin-card-bg, #ffffff)',
           fontWeight: 600,
-          fontSize: 13.5,
+          fontSize: 13,
           textDecoration: 'none',
-          boxShadow: '0 4px 14px rgba(0, 113, 227, 0.35)',
-          transition: 'all 0.18s ease',
+          whiteSpace: 'nowrap',
+          transition: 'transform 0.18s ease, opacity 0.18s ease',
         }}
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
           <line x1="12" y1="5" x2="12" y2="19" />
           <line x1="5" y1="12" x2="19" y2="12" />
         </svg>
-        <span>Write New Article</span>
+        <span className="admin-mobile-hide">Write New Article</span>
+        <span className="admin-mobile-only">New Post</span>
       </Link>
     ),
     []
@@ -212,18 +213,26 @@ export default function AdminBlogManagementPage() {
           target="_blank"
           rel="noopener noreferrer"
           style={{
-            fontSize: 13,
-            fontWeight: 600,
-            color: '#0071e3',
-            textDecoration: 'none',
             display: 'inline-flex',
             alignItems: 'center',
-            gap: 6,
+            justifyContent: 'center',
+            gap: 7,
+            height: 38,
+            padding: '0 16px',
+            borderRadius: 9999,
+            background: 'var(--admin-text, #000000)',
+            color: 'var(--admin-card-bg, #ffffff)',
+            fontSize: 13,
+            fontWeight: 600,
+            textDecoration: 'none',
+            whiteSpace: 'nowrap',
+            flexShrink: 0,
+            transition: 'transform 0.18s ease, opacity 0.18s ease',
           }}
         >
           <span>View Public Blog</span>
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M4 12L12 4M12 4H5.5M12 4V10.5" />
+            <path d="M4 12L12 4M12 4H5.5M12 4V10.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
       </div>

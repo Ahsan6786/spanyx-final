@@ -123,55 +123,62 @@ main,
   z-index: 110;
 }
 
-/* Header Menu / Sidebar Button: Hidden on desktop, active on mobile */
+/* Header Menu / Sidebar Three-Line Button: Visible on both Desktop & Mobile */
 .header-menu-btn {
-  display: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .header-menu-btn * {
   cursor: pointer !important;
 }
 
-/* Hover: Simple clean button elevation */
 .header-menu-btn:hover {
   background: #141416;
-  border-color: rgba(255, 255, 255, 0.6);
   transform: translateY(-1px);
-  box-shadow:
-    0 0 20px rgba(255, 255, 255, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
 }
 
 .header-menu-btn:active,
 .header-menu-btn.is-active {
-  background: #0f172a;
-  border-color: #3b82f6;
+  background: #000000;
   transform: translateY(0);
-  box-shadow: 0 0 16px rgba(59, 130, 246, 0.35);
 }
 
-/* 6-Dots Matrix Icon */
+/* Horizontal 3-Line Sidebar Icon */
 .header-menu-dots {
-  display: grid;
-  grid-template-columns: repeat(2, 3px);
-  grid-template-rows: repeat(3, 3px);
-  gap: 2.5px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 4px;
+  width: 18px;
+  height: 14px;
 }
 
 .header-menu-dots span {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.95);
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff;
   transition: background 0.2s ease;
 }
 
 .header-menu-btn:hover .header-menu-dots span {
   background: #ffffff;
-  box-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
 }
 
 .header-menu-title {
@@ -192,6 +199,8 @@ main,
   align-items: center;
   justify-content: center;
   gap: 10px;
+  border: 0;
+  font-family: inherit;
   background: #000;
   color: #fff;
   border-radius: 9999px;
@@ -1938,10 +1947,11 @@ main,
   padding-top: 6px;
 }
 
-/* Hide mobile fullscreen menu on screens >= 768px */
+/* Keep sidebar/fullscreen menu cleanly centered on desktop when opened via 3-line button */
 @media (min-width: 768px) {
-  .spx-mobile-fullscreen-menu {
-    display: none !important;
+  .spx-mfm-inner {
+    max-width: 640px !important;
+    margin: 0 auto !important;
   }
 }
 
@@ -4573,7 +4583,7 @@ body.contact-open {
 }
 
 .about-header-wrapper .header-menu-btn {
-  display: none !important;
+  display: inline-flex !important;
 }
 
 .about-header-wrapper .lg {
@@ -5492,7 +5502,12 @@ body.contact-open {
 
   .about-header-wrapper .header-actions {
     right: 16px;
-    gap: 6px;
+    gap: 8px;
+  }
+
+  .about-header-wrapper .header-menu-btn {
+    width: 38px !important;
+    height: 38px !important;
   }
 
   .about-header-wrapper .btn-contact-nav {

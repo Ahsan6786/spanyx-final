@@ -11,13 +11,15 @@ interface FooterProps {
 
 export default function Footer({ onOpenContact, hideContactForm = false }: FooterProps) {
   const handleContactClick = (e: React.MouseEvent<HTMLElement>) => {
+    if (onOpenContact) {
+      e.preventDefault();
+      onOpenContact(e.currentTarget);
+      return;
+    }
     const contactEl = document.getElementById('contact');
     if (contactEl) {
       e.preventDefault();
       contactEl.scrollIntoView({ behavior: 'smooth' });
-    } else if (onOpenContact) {
-      e.preventDefault();
-      onOpenContact(e.currentTarget);
     }
   };
 

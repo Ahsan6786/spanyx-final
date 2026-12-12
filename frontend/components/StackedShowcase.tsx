@@ -535,8 +535,8 @@ export default function StackedShowcase({
                 })}
               </nav>
 
-              <a
-                href="#contact"
+              <button
+                type="button"
                 className="showcase-all-link"
                 id="showcaseStartProjectBtn"
                 onClick={handleContactTrigger}
@@ -557,7 +557,7 @@ export default function StackedShowcase({
                     strokeLinejoin="round"
                   />
                 </svg>
-              </a>
+              </button>
             </div>
           </div>
 

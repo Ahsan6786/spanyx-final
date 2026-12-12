@@ -34,7 +34,7 @@ export default function Header({
     setIsMobileNavOpen(false);
   }, [pathname]);
 
-  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleContactClick = (e: React.MouseEvent<HTMLElement>) => {
     e.preventDefault();
     e.stopPropagation();
     onOpenContact(e.currentTarget);
@@ -118,8 +118,8 @@ export default function Header({
             </span>
           </button>
 
-          <a
-            href="#contact"
+          <button
+            type="button"
             className="btn-contact-nav"
             id="navContactBtn"
             onClick={handleContactClick}
@@ -142,7 +142,7 @@ export default function Header({
                 strokeLinejoin="round"
               />
             </svg>
-          </a>
+          </button>
         </div>
       </div>
 

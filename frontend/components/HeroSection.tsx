@@ -61,7 +61,7 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
     }
   };
 
-  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleContactClick = (e: React.MouseEvent<HTMLElement>) => {
     e.preventDefault();
     e.stopPropagation();
     onOpenContact(e.currentTarget);
@@ -127,14 +127,14 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
                   </svg>
                 </Link>
 
-                <a
-                  href="#contact"
+                <button
+                  type="button"
                   className="btn-secondary"
                   id="btnContact"
                   onClick={handleContactClick}
                 >
                   <span>Contact Us</span>
-                </a>
+                </button>
               </div>
             </div>
 
