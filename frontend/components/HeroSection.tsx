@@ -68,7 +68,7 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
   };
 
   return (
-    <main>
+    <main id="main-content">
       <section className="hero-section" id="hero">
         <div className="hero-container">
           {/* Hero Heading */}
@@ -91,11 +91,11 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
             {/* Left Info Block */}
             <div className="hero-card-content">
               <p className="hero-card-description">
-                We engineer custom software, enterprise platforms, and AI-driven
-                automation for businesses and institutions. From architecture
-                and UI/UX design to production deployment and long-term support,
-                we manage the full development lifecycle to deliver dependable
-                digital products.
+                As a custom software development company in India, SPANYX
+                engineers enterprise platforms, SaaS products, and AI-driven
+                automation for businesses and institutions across India and
+                worldwide. From architecture and UI/UX design to deployment and
+                long-term support, we deliver dependable digital products.
               </p>
 
               {/* Apple-style Glass Cards */}

@@ -60,8 +60,11 @@ export default function TeamSection({
                   <img
                     src={member.image}
                     alt={member.name}
+                    width={480}
+                    height={560}
                     className="about-team-photo-img"
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <div

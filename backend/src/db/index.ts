@@ -4,6 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 import fs from 'node:fs';
+import {
+  initializeCommunicationSchema,
+  syncAllContactsFromDatabase,
+} from './communicationSchema.ts';
 
 const BACKEND_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -120,7 +124,7 @@ export function getDb(): DatabaseSync {
   return _db;
 }
 
-const SCHEMA_USER_VERSION = 1;
+const SCHEMA_USER_VERSION = 2;
 
 function syncAdminPasswordIfConfigured(db: DatabaseSync) {
   const ADMIN_EMAIL = 'admin@spanyx.in';
@@ -1028,6 +1032,10 @@ Collecting metrics should never slow down the website. Using lightweight asynchr
       );
     }
   }
+
+  // 14. Communication Centre Schema + Contact Sync
+  initializeCommunicationSchema(db);
+  syncAllContactsFromDatabase(db);
 
   try {
     db.exec(`PRAGMA user_version = ${SCHEMA_USER_VERSION};`);

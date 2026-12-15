@@ -62,6 +62,7 @@ export default function CookieManager() {
           version: '1.0.0',
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        window.dispatchEvent(new Event('spx-consent-resolved'));
 
         const visitorId = getOrCreateVisitorId();
 
@@ -116,22 +117,44 @@ export default function CookieManager() {
   // 1. Initial mount: read once from localStorage without looping
   useEffect(() => {
     setHasLoaded(true);
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let shown = false;
+    const triggerBanner = () => {
+      if (shown) return;
+      shown = true;
+      if (timer) clearTimeout(timer);
+      window.removeEventListener('scroll', triggerBanner);
+      window.removeEventListener('pointerdown', triggerBanner);
+      window.removeEventListener('keydown', triggerBanner);
+      setShowBanner(true);
+    };
+    const scheduleBanner = () => {
+      window.addEventListener('scroll', triggerBanner, { passive: true, once: true });
+      window.addEventListener('pointerdown', triggerBanner, { passive: true, once: true });
+      window.addEventListener('keydown', triggerBanner, { passive: true, once: true });
+      timer = setTimeout(triggerBanner, 6000);
+    };
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (!stored) {
-        // First time visitor: show banner
-        setShowBanner(true);
+        scheduleBanner();
       } else {
         const parsed = JSON.parse(stored);
         if (parsed && parsed.preferences) {
           setPreferences(parsed.preferences);
         } else {
-          setShowBanner(true);
+          scheduleBanner();
         }
       }
     } catch {
-      setShowBanner(true);
+      scheduleBanner();
     }
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener('scroll', triggerBanner);
+      window.removeEventListener('pointerdown', triggerBanner);
+      window.removeEventListener('keydown', triggerBanner);
+    };
   }, []);
 
   // 2. Global window object binding for footer link & runtime checks

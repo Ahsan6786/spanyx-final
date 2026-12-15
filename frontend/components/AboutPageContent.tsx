@@ -28,7 +28,7 @@ export default function AboutPageContent() {
         />
       </div>
 
-      <main className="about-main">
+      <main id="main-content" className="about-main">
         {/* ============================================================
             SECTION 1: HERO SECTION
             ============================================================ */}
@@ -36,10 +36,10 @@ export default function AboutPageContent() {
           <div className="about-container">
             <div className="about-hero-header">
               <h1 className="about-hero-title">
-                About us
+                Custom Software Engineering Company in India
               </h1>
               <p className="about-hero-subtitle">
-                We engineer custom software, enterprise platforms, and digital systems built for stability, clarity, and real-world performance.
+                We engineer custom software, enterprise platforms, and digital systems built for stability, clarity, and real-world performance across India.
               </p>
             </div>
           </div>
@@ -59,7 +59,7 @@ export default function AboutPageContent() {
               </div>
               <div className="about-story-body">
                 <p className="about-story-paragraph">
-                  Spanyx is an independent software engineering studio. We partner with enterprises, growing businesses, and academic institutions to build software that handles real operational complexity. Rather than relying on off-the-shelf templates or fragile integrations, we engineer custom systems designed around how our clients actually work.
+                  Spanyx is an independent software engineering company in India. We partner with Indian and global enterprises, growing businesses, and academic institutions to build software that handles real operational complexity. Rather than relying on off-the-shelf templates or fragile integrations, we engineer custom systems designed around how our clients actually work.
                 </p>
                 <p className="about-story-paragraph">
                   Our work spans enterprise management portals, institutional platforms, fintech dashboards, custom web applications, and automated AI workflows. We design every system with clear interfaces, maintainable architectures, and resilient backends that can scale predictably as your organization grows.
@@ -100,6 +100,8 @@ export default function AboutPageContent() {
                   <img
                     src="/images/clients/partner-logo-1.png"
                     alt="MIT-WPU"
+                    width={240}
+                    height={96}
                     className="about-client-logo-img"
                     loading="lazy"
                     decoding="async"
@@ -113,6 +115,8 @@ export default function AboutPageContent() {
                   <img
                     src="/images/clients/ltc.png"
                     alt="LTC"
+                    width={240}
+                    height={96}
                     className="about-client-logo-img"
                     loading="lazy"
                     decoding="async"
@@ -126,6 +130,8 @@ export default function AboutPageContent() {
                   <img
                     src="/images/clients/trademax.png"
                     alt="TradeMax"
+                    width={240}
+                    height={96}
                     className="about-client-logo-img"
                     loading="lazy"
                     decoding="async"
@@ -139,6 +145,8 @@ export default function AboutPageContent() {
                   <img
                     src="/images/clients/rural-immersion.png"
                     alt="Rural Immersion"
+                    width={240}
+                    height={96}
                     className="about-client-logo-img is-contained"
                     loading="lazy"
                     decoding="async"
@@ -150,6 +158,8 @@ export default function AboutPageContent() {
                 <img
                   src="/images/clients/revial.webp"
                   alt="Revial"
+                  width={240}
+                  height={96}
                   className="about-client-logo-img"
                   loading="lazy"
                   decoding="async"
@@ -162,6 +172,8 @@ export default function AboutPageContent() {
                   <img
                     src="/images/clients/logoo.jpg"
                     alt="Client Partner"
+                    width={240}
+                    height={96}
                     className="about-client-logo-img is-contained"
                     loading="lazy"
                     decoding="async"

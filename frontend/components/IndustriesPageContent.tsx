@@ -30,7 +30,7 @@ export default function IndustriesPageContent() {
         />
       </div>
 
-      <main className="industries-main">
+      <main id="main-content" className="industries-main">
         {/* ============================================================
             HERO SECTION (Clean, Minimal, Consistent with Spanyx Theme)
             ============================================================ */}
@@ -99,6 +99,8 @@ export default function IndustriesPageContent() {
                           <img
                             src={industry.heroMobileWebp}
                             alt=""
+                            width={600}
+                            height={750}
                             className="industry-book-back-img"
                             loading="lazy"
                             decoding="async"

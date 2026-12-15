@@ -35,14 +35,17 @@ export default function ServiceDetailPage({
   const [isMobileVideoReady, setIsMobileVideoReady] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  // Hero video visibility observer: play when visible, pause when scrolled away
+  // Hero video visibility observer: auto-play immediately on open, pause when scrolled away
   useEffect(() => {
     setIsVideoReady(false);
     if (!category.video) return;
 
     const vid = heroVideoRef.current;
-    if (vid && vid.readyState >= 2) {
-      setIsVideoReady(true);
+    if (vid) {
+      if (vid.readyState >= 2) {
+        setIsVideoReady(true);
+      }
+      vid.play().catch(() => {});
     }
 
     const frame = heroFrameRef.current;
@@ -65,7 +68,7 @@ export default function ServiceDetailPage({
     const vid = heroVideoRef.current;
     if (!vid || !category.video) return;
     if (isHeroInView) {
-      vid.play().catch(() => {});
+      vid.play().catch(() => { });
     } else if (!vid.paused) {
       vid.pause();
     }
@@ -140,7 +143,7 @@ export default function ServiceDetailPage({
       setIsMobileVideoReady(true);
     }
     if (isMobileInView) {
-      vid.play().catch(() => {});
+      vid.play().catch(() => { });
     } else if (!vid.paused) {
       vid.pause();
     }
@@ -242,7 +245,7 @@ export default function ServiceDetailPage({
         </div>
       </header>
 
-      <main className="sdp-main">
+      <main id="main-content" className="sdp-main">
         {/* A. HERO SECTION */}
         <section className="sdp-hero" aria-labelledby="sdp-hero-title">
           <div className="sdp-container">
@@ -279,6 +282,30 @@ export default function ServiceDetailPage({
                       />
                     </svg>
                   </button>
+
+                  {category.slug === 'scroll-driven-animations' && (
+                    <Link
+                      href="/what-we-create/scroll-driven-animations/demo"
+                      className="sdp-btn-secondary sdp-btn-demo"
+                    >
+                      <span>Demo Preview</span>
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M4 12L12 4H5.5M12 4V10.5"
+                          stroke="currentColor"
+                          strokeWidth="1.7"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </Link>
+                  )}
                 </div>
               </div>
 
@@ -326,9 +353,16 @@ export default function ServiceDetailPage({
                         muted
                         playsInline
                         preload="auto"
-                        onLoadedData={() => setIsVideoReady(true)}
+                        poster={category.mobileImage || category.image.replace(/\.(png|jpe?g)$/i, '.webp')}
+                        onLoadedData={(e) => {
+                          setIsVideoReady(true);
+                          e.currentTarget.play().catch(() => {});
+                        }}
                         onPlaying={() => setIsVideoReady(true)}
-                        onCanPlay={() => setIsVideoReady(true)}
+                        onCanPlay={(e) => {
+                          setIsVideoReady(true);
+                          e.currentTarget.play().catch(() => {});
+                        }}
                         className="sdp-visual-img"
                         style={{
                           position: 'absolute',
@@ -476,14 +510,14 @@ export default function ServiceDetailPage({
                         onLoadedData={(e) => {
                           setIsMobileVideoReady(true);
                           if (isMobileInView) {
-                            e.currentTarget.play().catch(() => {});
+                            e.currentTarget.play().catch(() => { });
                           }
                         }}
                         onPlaying={() => setIsMobileVideoReady(true)}
                         onCanPlay={(e) => {
                           setIsMobileVideoReady(true);
                           if (isMobileInView) {
-                            e.currentTarget.play().catch(() => {});
+                            e.currentTarget.play().catch(() => { });
                           }
                         }}
                         className="sdp-mobile-video-layer"
@@ -605,6 +639,42 @@ export default function ServiceDetailPage({
             </div>
           </section>
         )}
+
+        <section className="sdp-offer-section" aria-label="Related Industries and Contact">
+          <div className="sdp-container">
+            <div className="sdp-offer-inner">
+              <h2 className="sdp-section-title">
+                Industries &amp; Next Steps
+              </h2>
+              <p className="sdp-section-desc">
+                Explore how SPANYX applies {category.title.toLowerCase()} across
+                Indian and global industries, or speak directly with our
+                engineering team.
+              </p>
+              <div className="sdp-offer-actions">
+                <Link href="/industries/real-estate" className="sdp-btn-secondary">
+                  Real Estate Software India
+                </Link>
+                <Link href="/industries/banking-finance" className="sdp-btn-secondary">
+                  Banking &amp; FinTech Software India
+                </Link>
+                <Link href="/industries/e-commerce" className="sdp-btn-secondary">
+                  Custom E-Commerce Development India
+                </Link>
+                <Link href="/industries" className="sdp-btn-secondary">
+                  All 16 Industries
+                </Link>
+                <button
+                  type="button"
+                  className="sdp-btn-primary"
+                  onClick={(e) => handleOpenContact(e)}
+                >
+                  Contact Us
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* FULL-WIDTH ATMOSPHERIC GRADIENT FOOTER (REFERENCE DESIGN) */}

@@ -21,6 +21,7 @@ const MENU_ITEMS: MenuItem[] = [
   { label: 'XSEARCH AI', href: '/xsearch' },
   { label: 'WORK', href: '/#what-we-create' },
   { label: 'SERVICES', href: '/services' },
+  { label: 'STORIES', href: '/testimonials' },
   { label: 'ABOUT', href: '/about' },
   { label: 'TEAM', href: '/about#team' },
   { label: 'INDUSTRIES', href: '/industries' },
@@ -284,7 +285,7 @@ export default function MobileFullscreenMenu({
 
             {/* Email */}
             <a
-              href="mailto:contact@spanyx.in"
+              href="mailto:spanyx.ai@gmail.com"
               className="spx-mfm-social-btn"
               aria-label="Email"
               title="Email Us"

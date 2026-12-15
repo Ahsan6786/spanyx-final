@@ -5,12 +5,14 @@ import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 import { fetchPublishedBlogs } from '@/lib/api/backendClient';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Engineering Blog & Technical Publications',
+  title: {
+    absolute: 'Software Architecture Blog & Guides | SPANYX',
+  },
   description:
-    'Deep architectural explorations, system design blueprints, and technical case studies from the Spanyx software engineering squad.',
+    'Read software architecture guides, system design notes, and AI engineering lessons from SPANYX engineers building platforms in India. Explore posts.',
   keywords: [
     'Software Engineering Blog',
     'System Design Case Studies',
@@ -80,7 +82,7 @@ export default async function BlogPage() {
   return (
     <>
       <JsonLd schema={[breadcrumbSchema, collectionSchema]} />
-      <BlogPageContent />
+      <BlogPageContent initialBlogs={blogs} />
     </>
   );
 }

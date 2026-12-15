@@ -24,6 +24,40 @@ const nextConfig = {
     }
     return config;
   },
+  async redirects() {
+    return [
+      {
+        source: '/about-us',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/privacy',
+        destination: '/privacy-policy',
+        permanent: true,
+      },
+      {
+        source: '/terms',
+        destination: '/terms-and-conditions',
+        permanent: true,
+      },
+      {
+        source: '/team',
+        destination: '/about#team',
+        permanent: true,
+      },
+      {
+        source: '/what-we-create',
+        destination: '/#what-we-create',
+        permanent: true,
+      },
+      {
+        source: '/demo/gemini-supply/:path*',
+        destination: '/demo/spanyx-supply/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

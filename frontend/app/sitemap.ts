@@ -3,6 +3,7 @@ import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { SHOWCASE_CATEGORIES } from '@/data/whatWeCreateData';
 import { INDUSTRIES_DATA } from '@/data/industriesData';
 import { fetchPublishedBlogs, fetchPublishedCareers } from '@/lib/api/backendClient';
+import { getPermittedStories } from '@/lib/data/clientStories';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,6 +31,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/testimonials`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/industries`,
       lastModified: now,
       changeFrequency: 'weekly',
@@ -51,6 +58,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/blog`,
       lastModified: now,
       changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified: now,
+      changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
@@ -111,10 +124,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  const storyRoutes: MetadataRoute.Sitemap = getPermittedStories().map((story) => ({
+    url: `${baseUrl}/testimonials/${story.slug}`,
+    lastModified: story.publishedAt ? new Date(story.publishedAt) : now,
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }));
+
   return [
     ...staticRoutes,
     ...serviceRoutes,
     ...industryRoutes,
+    ...storyRoutes,
     ...careerRoutes,
     ...blogRoutes,
   ];

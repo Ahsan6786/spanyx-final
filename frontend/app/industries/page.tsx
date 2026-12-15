@@ -6,9 +6,11 @@ import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 import { INDUSTRIES_DATA } from '@/data/industriesData';
 
 export const metadata: Metadata = {
-  title: 'Industries We Serve — Specialized Software Engineering',
+  title: {
+    absolute: 'Industry Software Engineering India | SPANYX',
+  },
   description:
-    'Explore specialized software engineering, portals, and cloud solutions engineered for 16 core industry sectors: Real Estate, FinTech, Higher Education, E-Commerce, Healthcare, and more.',
+    'Custom software engineering for 16 industries across India, from real estate and FinTech to healthcare, EdTech, and e-commerce. Book a discovery call.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/industries`,
   },

@@ -2923,7 +2923,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
           "Multi-Publication Network Single Sign-On (SSO)",
           "Shared Editorial Content Syndication Network",
           "Corporate Group Subscription Licensing Portal",
-          "Custom Brand Studio Sponsored Content Modules",
+          "Custom Brand Sponsored Content Modules",
           "Virtual Live Event & Webinar Ticketing Hub",
           "Print Edition PDF Viewer & Digital Archive Vault"
         ]

@@ -112,7 +112,7 @@ export default function AboutPreview({ onOpenContact }: AboutPreviewProps) {
         {/* Centered Editorial Copy + CTA */}
         <div className="about-preview-centered-copy">
           <p className="about-preview-lead-desc">
-            Spanyx is an independent software studio. We design, build, and maintain custom web applications, enterprise management platforms, and AI-powered systems that solve operational challenges and scale reliably.
+            Spanyx is an independent software company. We design, build, and maintain custom web applications, enterprise management platforms, and AI-powered systems that solve operational challenges and scale reliably.
           </p>
 
           <div className="about-preview-action-row">

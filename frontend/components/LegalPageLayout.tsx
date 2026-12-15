@@ -66,7 +66,7 @@ export default function LegalPageLayout({
         />
       </div>
 
-      <main className="legal-main">
+      <main id="main-content" className="legal-main">
         {/* ============================================================
             HERO SECTION (Centered, Clean, Consistent with Spanyx UI)
             ============================================================ */}

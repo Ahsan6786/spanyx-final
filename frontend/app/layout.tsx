@@ -107,8 +107,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   viewportFit: 'cover',
   themeColor: '#ffffff',
 };
@@ -120,7 +118,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${dmSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
@@ -134,6 +132,9 @@ export default function RootLayout({
         <JsonLd schema={[buildOrganizationSchema(), buildWebSiteSchema()]} />
       </head>
       <body suppressHydrationWarning>
+        <a href="#main-content" className="spx-skip-link">
+          Skip to content
+        </a>
         <DynamicThemeColor />
         {children}
         <ScrollRestorationManager />

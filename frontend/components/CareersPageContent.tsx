@@ -115,10 +115,12 @@ export default function CareersPageContent() {
       </header>
 
       {/* 2. Main Content Container */}
-      <main className="careers-main-container">
+      <main id="main-content" className="careers-main-container">
         {/* Top Header Block: Clean, Professional */}
         <div className="careers-hero-header">
-          <h1 className="careers-hero-title">Careers &amp; Opportunities</h1>
+          <h1 className="careers-hero-title">
+            Software Engineering Careers &amp; Internships
+          </h1>
 
           <p className="careers-hero-desc">
             Join SPANYX to engineer mission-critical digital systems. We offer
@@ -166,7 +168,7 @@ export default function CareersPageContent() {
               background: '#f8fafc',
             }}
           >
-            <h3
+            <h2
               style={{
                 fontSize: 18,
                 fontWeight: 700,
@@ -175,7 +177,7 @@ export default function CareersPageContent() {
               }}
             >
               No openings found in this category
-            </h3>
+            </h2>
             <p style={{ fontSize: 14, color: '#64748b', margin: '0 0 20px' }}>
               Try selecting another category or clear your search query.
             </p>
@@ -213,7 +215,7 @@ export default function CareersPageContent() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="careers-card-title">{posting.title}</h3>
+                  <h2 className="careers-card-title">{posting.title}</h2>
 
                   {/* Description preview */}
                   <p className="careers-card-desc">{posting.description}</p>

@@ -4,17 +4,17 @@ import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'SPANYX — Custom Software Development & Enterprise Digital Engineering',
+    absolute: 'SPANYX | Custom Software Development Company India',
   },
   description:
-    'Spanyx engineers robust custom web applications, enterprise ERP platforms, AI agent workflows, and mission-critical digital systems for forward-thinking enterprises.',
+    'Custom software development company in India engineering web platforms, enterprise ERP, SaaS products, and AI agents. Start your project with SPANYX.',
   alternates: {
     canonical: SITE_CONFIG.domain,
   },
   openGraph: {
-    title: 'SPANYX — Custom Software Development & Enterprise Digital Engineering',
+    title: 'SPANYX | Custom Software Development Company India',
     description:
-      'Spanyx engineers robust custom web applications, enterprise ERP platforms, AI agent workflows, and mission-critical digital systems for forward-thinking enterprises.',
+      'Custom software development company in India engineering web platforms, enterprise ERP, SaaS products, and AI agents. Start your project with SPANYX.',
     url: SITE_CONFIG.domain,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
@@ -24,15 +24,15 @@ export const metadata: Metadata = {
         url: '/images/hero/long1.webp',
         width: 1200,
         height: 630,
-        alt: 'SPANYX — Custom Software Development & Enterprise Digital Engineering',
+        alt: 'SPANYX — Custom Software Development Company India',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SPANYX — Custom Software Development & Enterprise Digital Engineering',
+    title: 'SPANYX | Custom Software Development Company India',
     description:
-      'Spanyx engineers robust custom web applications, enterprise ERP platforms, AI agent workflows, and mission-critical digital systems.',
+      'Custom software development company in India engineering web platforms, enterprise ERP, SaaS products, and AI agents. Start your project with SPANYX.',
     images: ['/images/hero/long1.webp'],
   },
 };

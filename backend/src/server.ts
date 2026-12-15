@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NextRequest, NextResponse } from './http/nextCompat.ts';
+import { getDb } from './db/index.ts';
 
 import * as adminAiInsights from './routes/admin/ai/insights/route.ts';
 import * as adminAiSummary from './routes/admin/ai/summary/route.ts';
@@ -13,6 +14,12 @@ import * as adminBlogs from './routes/admin/blogs/route.ts';
 import * as adminBlogsUpload from './routes/admin/blogs/upload/route.ts';
 import * as adminBlogById from './routes/admin/blogs/[id]/route.ts';
 import * as adminCareers from './routes/admin/careers/route.ts';
+import * as adminCommunicationContacts from './routes/admin/communication/contacts/route.ts';
+import * as adminCommunicationTemplates from './routes/admin/communication/templates/route.ts';
+import * as adminCommunicationCampaigns from './routes/admin/communication/campaigns/route.ts';
+import * as adminCommunicationLogs from './routes/admin/communication/logs/route.ts';
+import * as publicCommunicationUnsubscribe from './routes/communication/unsubscribe/route.ts';
+import * as resendWebhook from './routes/webhooks/resend/route.ts';
 import * as adminCareerApplications from './routes/admin/careers/applications/route.ts';
 import * as adminCareerApplicationById from './routes/admin/careers/applications/[id]/route.ts';
 import * as adminCareerById from './routes/admin/careers/[id]/route.ts';
@@ -24,6 +31,7 @@ import * as adminLeadById from './routes/admin/leads/[id]/route.ts';
 import * as adminPrivacyRequests from './routes/admin/privacy/requests/route.ts';
 import * as adminReportsExport from './routes/admin/reports/export/route.ts';
 import * as adminSettings from './routes/admin/settings/route.ts';
+import * as adminSettingsReset from './routes/admin/settings/reset/route.ts';
 import * as adminVisitors from './routes/admin/visitors/route.ts';
 import * as adminVisitorById from './routes/admin/visitors/[id]/route.ts';
 import * as analyticsCollect from './routes/analytics/collect/route.ts';
@@ -63,6 +71,12 @@ const STATIC_ROUTES: Record<string, RouteModule> = {
   '/api/admin/blogs/upload': adminBlogsUpload as RouteModule,
   '/api/admin/careers': adminCareers as RouteModule,
   '/api/admin/careers/applications': adminCareerApplications as RouteModule,
+  '/api/admin/communication/contacts': adminCommunicationContacts as RouteModule,
+  '/api/admin/communication/templates': adminCommunicationTemplates as RouteModule,
+  '/api/admin/communication/campaigns': adminCommunicationCampaigns as RouteModule,
+  '/api/admin/communication/logs': adminCommunicationLogs as RouteModule,
+  '/api/communication/unsubscribe': publicCommunicationUnsubscribe as RouteModule,
+  '/api/webhooks/resend': resendWebhook as RouteModule,
   '/api/admin/cookies': adminCookies as RouteModule,
   '/api/admin/cookies/inventory': adminCookiesInventory as RouteModule,
   '/api/admin/dashboard': adminDashboard as RouteModule,
@@ -70,6 +84,7 @@ const STATIC_ROUTES: Record<string, RouteModule> = {
   '/api/admin/privacy/requests': adminPrivacyRequests as RouteModule,
   '/api/admin/reports/export': adminReportsExport as RouteModule,
   '/api/admin/settings': adminSettings as RouteModule,
+  '/api/admin/settings/reset': adminSettingsReset as RouteModule,
   '/api/admin/visitors': adminVisitors as RouteModule,
   '/api/analytics/collect': analyticsCollect as RouteModule,
   '/api/blogs': publicBlogs as RouteModule,
@@ -135,12 +150,15 @@ const MIME_TYPES: Record<string, string> = {
 };
 
 function getAllowedOrigins(): Set<string> {
-  const defaults = [
-    'http://localhost:9001',
-    'http://127.0.0.1:9001',
-    'http://localhost:3000',
-    'http://127.0.0.1:3000',
-  ];
+  const isProd = process.env.NODE_ENV === 'production';
+  const defaults = isProd
+    ? ['https://spanyx.in', 'https://www.spanyx.in']
+    : [
+        'http://localhost:9001',
+        'http://127.0.0.1:9001',
+        'http://localhost:3000',
+        'http://127.0.0.1:3000',
+      ];
   if (process.env.FRONTEND_URL) {
     for (const o of process.env.FRONTEND_URL.split(',')) {
       const trimmed = o.trim().replace(/\/+$/, '');
@@ -250,16 +268,39 @@ export async function handleHttpRequest(
   const parsedUrl = new URL(rawUrl, `http://${host}`);
   const pathname = parsedUrl.pathname.replace(/\/+$/, '') || '/';
 
-  // 1. Health check endpoint
+  // 1. Health check endpoint (verifies SQLite readiness with SELECT 1)
   if (pathname === '/api/health' && method === 'GET') {
-    await sendWebResponse(
-      NextResponse.json({
-        status: 'ok',
-        service: 'spanyx-backend',
-        timestamp: new Date().toISOString(),
-      }),
-      res
-    );
+    try {
+      const db = getDb();
+      const ping = db.prepare('SELECT 1 as ok').get() as { ok?: number } | undefined;
+      const jm = db.prepare('PRAGMA journal_mode').get() as { journal_mode?: string } | undefined;
+      if (ping?.ok !== 1) throw new Error('Database ping failed');
+
+      await sendWebResponse(
+        NextResponse.json({
+          status: 'ok',
+          service: 'spanyx-backend',
+          db: 'connected',
+          journalMode: jm?.journal_mode || 'unknown',
+          uptimeSeconds: Math.round(process.uptime()),
+          timestamp: new Date().toISOString(),
+        }),
+        res
+      );
+    } catch {
+      await sendWebResponse(
+        NextResponse.json(
+          {
+            status: 'degraded',
+            service: 'spanyx-backend',
+            db: 'unreachable',
+            timestamp: new Date().toISOString(),
+          },
+          { status: 503 }
+        ),
+        res
+      );
+    }
     return;
   }
 

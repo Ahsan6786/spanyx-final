@@ -1,10 +1,76 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import AdminLayout from '@/components/admin/AdminLayout';
 
 export default function UnifiedSettingsPage() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<'profile' | 'ai' | 'tracking' | 'retention' | 'security'>('profile');
+  // Danger Zone Reset State
+  const [resetStep, setResetStep] = useState<'closed' | 'warning' | 'verify' | 'done'>('closed');
+  const [resetCounts, setResetCounts] = useState<{
+    leads: number;
+    analytics: number;
+    communication: number;
+    careers: number;
+    total: number;
+  } | null>(null);
+  const [isLoadingCounts, setIsLoadingCounts] = useState(false);
+  const [confirmPhrase, setConfirmPhrase] = useState('');
+  const [isResettingData, setIsResettingData] = useState(false);
+  const [resetError, setResetError] = useState('');
+  const [resetResult, setResetResult] = useState<{
+    leads: number;
+    analytics: number;
+    communication: number;
+    careers: number;
+    total: number;
+  } | null>(null);
+
+  const openResetModal = async () => {
+    setResetError('');
+    setConfirmPhrase('');
+    setResetResult(null);
+    setResetStep('warning');
+    setIsLoadingCounts(true);
+    try {
+      const res = await fetch('/api/admin/settings/reset');
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setResetCounts(data.counts);
+      }
+    } catch {
+      // Counts optional if network briefly fails
+    } finally {
+      setIsLoadingCounts(false);
+    }
+  };
+
+  const handleConfirmReset = async () => {
+    if (confirmPhrase !== 'RESET SPANYX DATA' || isResettingData) return;
+    setIsResettingData(true);
+    setResetError('');
+    try {
+      const res = await fetch('/api/admin/settings/reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ confirmationPhrase: confirmPhrase }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setResetError(data.error || 'Failed to reset business data.');
+        return;
+      }
+      setResetResult(data.deleted);
+      setResetStep('done');
+    } catch {
+      setResetError('Network error while resetting data. Please try again.');
+    } finally {
+      setIsResettingData(false);
+    }
+  };
+
   const [admin, setAdmin] = useState<any>(null);
 
   // Tracking weights state
@@ -344,6 +410,176 @@ export default function UnifiedSettingsPage() {
                 <p style={{ fontSize: 12.5, color: 'var(--admin-text-sub, #475569)', margin: 0, lineHeight: 1.5 }}>{item.desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Danger Zone (Dedicated Bottom Section) */}
+      <section className="admin-card admin-danger-zone" aria-labelledby="danger-zone-title" style={{ maxWidth: 760, marginTop: 28 }}>
+        <div className="admin-danger-header">
+          <div>
+            <h3 id="danger-zone-title" className="admin-danger-title">Danger Zone</h3>
+            <p className="admin-danger-desc">
+              Manage destructive administrative actions. These operations permanently remove selected business data and cannot be undone.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="admin-danger-btn"
+            onClick={openResetModal}
+          >
+            Reset All Business Data
+          </button>
+        </div>
+      </section>
+
+      {/* Multi-Step Reset Confirmation Modal */}
+      {resetStep !== 'closed' && (
+        <div className="comm-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+          <div className="comm-modal admin-reset-modal">
+            {resetStep === 'warning' && (
+              <>
+                <h2 id="reset-modal-title" className="admin-reset-title">
+                  Reset All Business Data?
+                </h2>
+                <p className="admin-reset-text">
+                  This action will permanently delete your existing business leads, website analytics, communication records, career applications, and related operational data.
+                </p>
+                <p className="admin-reset-text">
+                  Your administrator account, website configuration, templates, and system settings will remain untouched.
+                </p>
+                <p className="admin-reset-warn-strong">
+                  This operation cannot be undone.
+                </p>
+
+                <div className="admin-reset-summary-box">
+                  <div className="admin-reset-summary-row">
+                    <span>Lead Management (leads, Contact Us, XSearch, activities)</span>
+                    <strong>{isLoadingCounts ? '...' : (resetCounts?.leads ?? '—')}</strong>
+                  </div>
+                  <div className="admin-reset-summary-row">
+                    <span>Analytics (visitors, sessions, pageviews, events, AI cache)</span>
+                    <strong>{isLoadingCounts ? '...' : (resetCounts?.analytics ?? '—')}</strong>
+                  </div>
+                  <div className="admin-reset-summary-row">
+                    <span>Communication (contacts, inquiries, campaigns, email logs)</span>
+                    <strong>{isLoadingCounts ? '...' : (resetCounts?.communication ?? '—')}</strong>
+                  </div>
+                  <div className="admin-reset-summary-row">
+                    <span>Career Applications &amp; Deletion Requests</span>
+                    <strong>{isLoadingCounts ? '...' : (resetCounts?.careers ?? '—')}</strong>
+                  </div>
+                  <div className="admin-reset-summary-row is-total">
+                    <span>Total Records Affected</span>
+                    <strong>{isLoadingCounts ? '...' : (resetCounts?.total ?? '—')}</strong>
+                  </div>
+                </div>
+
+                <div className="admin-reset-actions">
+                  <button type="button" className="comm-btn-secondary" onClick={() => setResetStep('closed')}>
+                    Cancel
+                  </button>
+                  <button type="button" className="admin-danger-btn" onClick={() => setResetStep('verify')}>
+                    Continue
+                  </button>
+                </div>
+              </>
+            )}
+
+            {resetStep === 'verify' && (
+              <>
+                <h2 id="reset-modal-title" className="admin-reset-title">
+                  Final Verification Required
+                </h2>
+                <p className="admin-reset-warn-strong">
+                  Are you absolutely sure? All selected business data will be permanently deleted.
+                </p>
+                <p className="admin-reset-text">
+                  Type <code>RESET SPANYX DATA</code> below to confirm permanent deletion:
+                </p>
+
+                <input
+                  type="text"
+                  className="comm-input"
+                  value={confirmPhrase}
+                  onChange={(e) => setConfirmPhrase(e.target.value)}
+                  placeholder="RESET SPANYX DATA"
+                  autoFocus
+                  aria-label="Type RESET SPANYX DATA to confirm"
+                />
+
+                {resetError && (
+                  <p className="admin-reset-error">{resetError}</p>
+                )}
+
+                <div className="admin-reset-actions">
+                  <button
+                    type="button"
+                    className="comm-btn-secondary"
+                    disabled={isResettingData}
+                    onClick={() => setResetStep('closed')}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    className="admin-danger-btn"
+                    disabled={confirmPhrase !== 'RESET SPANYX DATA' || isResettingData}
+                    onClick={handleConfirmReset}
+                  >
+                    {isResettingData ? 'Resetting Data...' : 'Permanently Reset Data'}
+                  </button>
+                </div>
+              </>
+            )}
+
+            {resetStep === 'done' && (
+              <>
+                <h2 id="reset-modal-title" className="admin-reset-title" style={{ color: '#16a34a' }}>
+                  Business Data Reset Successfully
+                </h2>
+                <p className="admin-reset-text">
+                  All operational business records have been cleared. Your admin account, templates, and website configuration remain intact.
+                </p>
+
+                <div className="admin-reset-summary-box">
+                  <div className="admin-reset-summary-row">
+                    <span>Leads deleted</span>
+                    <strong>{resetResult?.leads ?? 0}</strong>
+                  </div>
+                  <div className="admin-reset-summary-row">
+                    <span>Analytics records deleted</span>
+                    <strong>{resetResult?.analytics ?? 0}</strong>
+                  </div>
+                  <div className="admin-reset-summary-row">
+                    <span>Communication records deleted</span>
+                    <strong>{resetResult?.communication ?? 0}</strong>
+                  </div>
+                  <div className="admin-reset-summary-row">
+                    <span>Career applications deleted</span>
+                    <strong>{resetResult?.careers ?? 0}</strong>
+                  </div>
+                  <div className="admin-reset-summary-row is-total">
+                    <span>Total records deleted</span>
+                    <strong>{resetResult?.total ?? 0}</strong>
+                  </div>
+                </div>
+
+                <div className="admin-reset-actions">
+                  <button
+                    type="button"
+                    className="comm-btn-primary"
+                    onClick={() => {
+                      setResetStep('closed');
+                      router.push('/admin/dashboard');
+                      router.refresh();
+                    }}
+                  >
+                    Go to Dashboard
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}

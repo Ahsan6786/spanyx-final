@@ -73,7 +73,7 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
         />
       </div>
 
-      <main className="spx-blog-detail-main">
+      <main id="main-content" className="spx-blog-detail-main">
         <div className="spx-blog-detail-container">
           {/* Editorial Header */}
           <header className="spx-blog-detail-header">
@@ -132,7 +132,9 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
               <img
                 src={blog.featured_image}
                 alt={blog.title}
-                loading="lazy"
+                width={1200}
+                height={675}
+                fetchPriority="high"
                 decoding="async"
               />
             </div>

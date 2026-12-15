@@ -26,12 +26,12 @@ const INDUSTRY_SEO_MAP: Record<
   }
 > = {
   'real-estate': {
-    title: 'Real Estate Software & Property Portal Development | SPANYX',
+    title: 'Real Estate Software Development India | SPANYX',
     description:
-      'High-performance property portals, broker workflow systems, MLS integrations, and automated leasing software engineered for modern real estate enterprises.',
+      'Real estate software development in India for property portals, RERA workflows, broker CRMs, and automated leasing systems. Start your project.',
     serviceType: 'Real Estate Software Development',
     keywords: [
-      'Real Estate Software Development',
+      'Real Estate Software Development India',
       'Property Portal Engineering',
       'MLS Integration India',
       'Broker Management Systems',
@@ -39,12 +39,12 @@ const INDUSTRY_SEO_MAP: Record<
     ],
   },
   'jobs-recruiters': {
-    title: 'Recruitment Platform & ATS Job Board Engineering | SPANYX',
+    title: 'Recruitment & ATS Portal Development | SPANYX',
     description:
-      'Intelligent applicant tracking systems (ATS), AI resume parsing, candidate pipeline workflows, and high-volume job board portals.',
+      'Recruitment software development in India for applicant tracking systems, AI resume parsing, and high-volume job boards. Request a consultation.',
     serviceType: 'Recruitment Software Development',
     keywords: [
-      'Recruitment Platform Development',
+      'Recruitment Software Development India',
       'ATS Software Engineering',
       'Job Board Portal Developers',
       'AI Resume Screening Software',
@@ -52,25 +52,25 @@ const INDUSTRY_SEO_MAP: Record<
     ],
   },
   'matrimonial': {
-    title: 'Custom Matrimonial Platforms & Matchmaking Software Development | SPANYX',
+    title: 'Matrimonial Platform Development India | SPANYX',
     description:
-      'Secure, verified matchmaking engines, privacy-first user profiles, high-concurrency search architectures, and real-time chat platforms.',
+      'Matrimonial software development in India featuring verified profiles, privacy-first matchmaking, and real-time chat. Discuss your platform.',
     serviceType: 'Matrimonial Platform Engineering',
     keywords: [
-      'Matrimonial Platform Development',
+      'Matrimonial Platform Development India',
       'Matchmaking Software Engineering',
-      'Dating and Community Portals',
+      'Community Portals',
       'Private Matchmaking Engine',
       'Verified Profile Systems',
     ],
   },
   'medical-doctors': {
-    title: 'Healthcare & Clinic Management Software Development | SPANYX',
+    title: 'Healthcare & Clinic Software India | SPANYX',
     description:
-      'HIPAA-ready clinical management software, automated patient scheduling, telemedicine portals, and electronic health record (EHR) integrations.',
+      'Healthcare software development in India for clinic scheduling, telemedicine portals, ABDM-ready EHRs, and UPI billing. Talk to our engineers.',
     serviceType: 'Healthcare Software Engineering',
     keywords: [
-      'Healthcare Software Development',
+      'Healthcare Software Development India',
       'Clinic Management Software',
       'Telemedicine Portal Developers',
       'Patient Scheduling Software',
@@ -78,12 +78,12 @@ const INDUSTRY_SEO_MAP: Record<
     ],
   },
   'food-beverage': {
-    title: 'Restaurant Ordering & Food Supply Chain Management Systems | SPANYX',
+    title: 'Restaurant & Food Delivery Software | SPANYX',
     description:
-      'Zero-commission online food ordering platforms, multi-outlet POS syncing, automated kitchen display systems, and inventory tracking software.',
+      'Food and beverage software development in India for direct ordering, POS syncing, UPI checkout, and kitchen display systems. Get a quote.',
     serviceType: 'Food & Beverage Software Solutions',
     keywords: [
-      'Restaurant Ordering System Development',
+      'Restaurant Ordering Software India',
       'Cloud Kitchen Software',
       'Food Delivery App Engineering',
       'Restaurant POS Integration',
@@ -91,12 +91,12 @@ const INDUSTRY_SEO_MAP: Record<
     ],
   },
   'school-education': {
-    title: 'EdTech Platforms & Student Information Systems (SIS) | SPANYX',
+    title: 'EdTech & School ERP Software India | SPANYX',
     description:
-      'Next-generation virtual classrooms, student information systems, automated fee processing, examination engines, and institutional ERPs.',
+      'Education software development in India for LMS classrooms, student information systems, fee automation, and institutional ERPs. Book a demo.',
     serviceType: 'EdTech & Education Software Engineering',
     keywords: [
-      'EdTech Software Development',
+      'EdTech Software Development India',
       'School Management Systems',
       'Learning Management System LMS',
       'Student Information System SIS',
@@ -104,12 +104,12 @@ const INDUSTRY_SEO_MAP: Record<
     ],
   },
   'tours-travel': {
-    title: 'Travel Booking Engine & Itinerary Software Engineering | SPANYX',
+    title: 'Travel Booking Software India | SPANYX',
     description:
-      'Multi-currency travel booking engines, dynamic tour itinerary generators, GDS/hotel API integrations, and payment automation for travel operators.',
+      'Travel software development in India for booking engines, dynamic tour itineraries, GDS/hotel APIs, and automated payments. Start building.',
     serviceType: 'Travel Software & Booking Engine Development',
     keywords: [
-      'Travel Booking Engine Development',
+      'Travel Booking Software India',
       'Tour Operator Software',
       'Flight Hotel API Integration',
       'Travel Agency Portals',
@@ -117,12 +117,12 @@ const INDUSTRY_SEO_MAP: Record<
     ],
   },
   'b2c': {
-    title: 'High-Conversion B2C Digital Platforms & Consumer Portals | SPANYX',
+    title: 'B2C & D2C Digital Platform Engineering | SPANYX',
     description:
-      'Ultra-fast consumer-facing web platforms, loyalty ecosystems, frictionless customer checkout flows, and personalized digital experiences.',
+      'B2C software development in India for high-conversion consumer portals, UPI/Razorpay checkout, and loyalty ecosystems. Launch with SPANYX.',
     serviceType: 'B2C Digital Platform Development',
     keywords: [
-      'B2C Portal Development',
+      'B2C Portal Development India',
       'Consumer Web Applications',
       'Direct to Consumer D2C Platforms',
       'High Conversion Web Systems',
@@ -130,12 +130,12 @@ const INDUSTRY_SEO_MAP: Record<
     ],
   },
   'b2b': {
-    title: 'B2B Wholesale Platforms, Portals & Vendor Management Systems | SPANYX',
+    title: 'B2B Portal & Wholesale Software India | SPANYX',
     description:
-      'Self-service wholesale customer portals, tiered bulk pricing engines, vendor catalogs, automated quotation workflows, and enterprise ERP integrations.',
+      'B2B software development in India for wholesale portals, GST invoicing, tiered pricing, vendor catalogs, and ERP integrations. Plan your build.',
     serviceType: 'B2B Wholesale Portal Development',
     keywords: [
-      'B2B Portal Development',
+      'B2B Portal Development India',
       'Wholesale Ecommerce Platforms',
       'Vendor Management Systems',
       'Bulk Ordering Systems',
@@ -143,12 +143,12 @@ const INDUSTRY_SEO_MAP: Record<
     ],
   },
   'e-commerce': {
-    title: 'Custom E-Commerce Development & High-Volume Storefronts | SPANYX',
+    title: 'Custom E-Commerce Development India | SPANYX',
     description:
-      'Headless ecommerce architectures, high-concurrency checkout engines, sub-second product search, and multi-channel inventory synchronization.',
+      'Custom e-commerce development in India for headless storefronts, sub-second search, UPI payments, and multi-warehouse inventory. Scale with us.',
     serviceType: 'Custom E-Commerce Development',
     keywords: [
-      'Custom Ecommerce Development',
+      'Custom Ecommerce Development India',
       'Headless Commerce Developers',
       'High Volume Online Storefronts',
       'Nextjs Ecommerce Architecture',
@@ -156,12 +156,12 @@ const INDUSTRY_SEO_MAP: Record<
     ],
   },
   'banking-finance': {
-    title: 'Banking & FinTech Digital Infrastructure Engineering | SPANYX',
+    title: 'Banking & FinTech Software India | SPANYX',
     description:
-      'Regulatory-compliant financial platforms, automated lending workflows, multi-currency wallets, and bank-grade transaction infrastructure.',
+      'FinTech software development in India for lending workflows, payment rails, DPDP-aligned security, and real-time dashboards. Contact SPANYX.',
     serviceType: 'Banking & FinTech Software Engineering',
     keywords: [
-      'Fintech Software Development',
+      'Fintech Software Development India',
       'Banking Web Applications',
       'Lending Platform Engineering',
       'Payment Gateway Integration',
@@ -169,12 +169,12 @@ const INDUSTRY_SEO_MAP: Record<
     ],
   },
   'health-beauty': {
-    title: 'Salon, Wellness & Beauty Booking Platform Development | SPANYX',
+    title: 'Salon & Wellness Booking Software | SPANYX',
     description:
-      'Interactive service booking calendars, automated client reminders, membership management, and product commerce engines for wellness brands.',
+      'Wellness and beauty software development in India for appointment calendars, memberships, WhatsApp reminders, and commerce. Discuss your app.',
     serviceType: 'Beauty & Wellness Software Development',
     keywords: [
-      'Salon Booking Software',
+      'Salon Booking Software India',
       'Spa Wellness Management System',
       'Appointment Scheduling Software',
       'Beauty Commerce Platform',
@@ -182,12 +182,12 @@ const INDUSTRY_SEO_MAP: Record<
     ],
   },
   'community-web-design': {
-    title: 'Community & Membership Platform Development | SPANYX',
+    title: 'Community & Membership Portals India | SPANYX',
     description:
-      'Engaging community forums, private membership portals, discussion hubs, tiered subscription access, and integrated events software.',
+      'Community software development in India for private member portals, paid subscriptions, discussion hubs, and event workflows. Start today.',
     serviceType: 'Community & Membership Platform Engineering',
     keywords: [
-      'Community Platform Development',
+      'Community Platform Development India',
       'Membership Portal Software',
       'Private Forum Web Development',
       'Subscription Community Websites',
@@ -195,12 +195,12 @@ const INDUSTRY_SEO_MAP: Record<
     ],
   },
   'hotels-restaurants': {
-    title: 'Hospitality Management & Hotel Booking Systems | SPANYX',
+    title: 'Hotel Booking & PMS Software India | SPANYX',
     description:
-      'Direct hotel room reservation engines, channel manager integrations, guest experience mobile portals, and property management systems (PMS).',
+      'Hospitality software development in India for direct hotel reservation engines, channel managers, and property management systems. Request a quote.',
     serviceType: 'Hospitality Software Development',
     keywords: [
-      'Hotel Booking Engine Software',
+      'Hotel Booking Software India',
       'Property Management System PMS',
       'Hospitality Web Development',
       'Direct Hotel Reservation Systems',
@@ -208,12 +208,12 @@ const INDUSTRY_SEO_MAP: Record<
     ],
   },
   'jewelry-fashion': {
-    title: 'Luxury Fashion & Jewelry E-Commerce Storefronts | SPANYX',
+    title: 'Jewelry & Fashion E-Commerce India | SPANYX',
     description:
-      'Ultra-high-definition visual showcases, 360-degree product viewers, bespoke ring/customizer configurators, and luxury brand storefronts.',
+      'Jewelry and fashion e-commerce development in India featuring HD lookbooks, product configurators, and fast mobile checkout. Build with SPANYX.',
     serviceType: 'Luxury Fashion & Jewelry E-Commerce Engineering',
     keywords: [
-      'Jewelry Website Design',
+      'Jewelry Website Design India',
       'Luxury Fashion Ecommerce',
       'Product Configurator Development',
       'High End Brand Web Development',
@@ -221,12 +221,12 @@ const INDUSTRY_SEO_MAP: Record<
     ],
   },
   'news-blogs-publications': {
-    title: 'Digital Publishing Platforms & High-Traffic Media CMS | SPANYX',
+    title: 'Media CMS & Publishing Platforms | SPANYX',
     description:
-      'Sub-second page speeds, editorial collaboration workflows, automated paywall subscriptions, and ad-tech optimization for digital publications.',
+      'Digital publishing software development in India for high-traffic news portals, editorial workflows, and paywall subscriptions. Talk to us.',
     serviceType: 'Digital Publishing & Media Platform Development',
     keywords: [
-      'News Portal Development',
+      'News Portal Development India',
       'High Traffic CMS Engineering',
       'Media Publishing Software',
       'Paywall Subscription Systems',
@@ -254,25 +254,22 @@ export async function generateMetadata({
   }
 
   const seoData = slug ? INDUSTRY_SEO_MAP[slug] : undefined;
-  const displayName = industry.name.toLowerCase().includes('website')
-    ? industry.name
-    : `${industry.name} Websites`;
-
-  const rawTitle =
-    seoData?.title || `${displayName} — Specialized Software Engineering`;
-  const cleanTitle = rawTitle.replace(/\s*\|\s*SPANYX$/i, '');
+  const fullTitle =
+    seoData?.title || `${industry.name} Software India | SPANYX`.slice(0, 60);
   const description = seoData?.description || industry.heroIntro;
   const canonicalUrl = `${SITE_CONFIG.domain}/industries/${industry.slug}`;
 
   return {
-    title: cleanTitle,
+    title: {
+      absolute: fullTitle,
+    },
     description,
     keywords: seoData?.keywords,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${cleanTitle} | SPANYX`,
+      title: fullTitle,
       description,
       url: canonicalUrl,
       siteName: SITE_CONFIG.name,
@@ -289,7 +286,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${cleanTitle} | SPANYX`,
+      title: fullTitle,
       description,
       images: [industry.image || '/images/hero/long1.webp'],
     },

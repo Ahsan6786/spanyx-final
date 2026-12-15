@@ -6,9 +6,11 @@ import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
-  title: 'Services & Digital Solutions | SPANYX',
+  title: {
+    absolute: 'Enterprise Digital Solutions India | SPANYX',
+  },
   description:
-    'Explore SPANYX digital solutions and custom software: AI Agents, SaaS Platforms, ERP Solutions, Business Websites, Scroll-Driven Animations, Brand Portfolios, Web Apps, and FinTech Platforms.',
+    'Explore enterprise digital solutions in India: AI agents, SaaS platforms, custom ERP, business websites, and FinTech systems. Discuss your scope.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/services`,
   },

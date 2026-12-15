@@ -5,9 +5,11 @@ import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
-  title: 'Terms & Conditions — Website & Client Terms of Service',
+  title: {
+    absolute: 'Terms & Conditions of Service | SPANYX',
+  },
   description:
-    'Review the terms governing the use of the Spanyx website, software services, and preliminary business communications.',
+    'Review the terms governing your use of the SPANYX website, digital services, and software project inquiries in India. Reach out for clarifications.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/terms-and-conditions`,
   },

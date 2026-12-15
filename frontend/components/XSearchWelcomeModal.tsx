@@ -17,6 +17,8 @@ export default function XSearchWelcomeModal() {
   const [entered, setEntered] = useState(false);
   const [closing, setClosing] = useState(false);
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
 
   // If the user navigates into /xsearch or /admin while open, close immediately
   useEffect(() => {
@@ -30,7 +32,7 @@ export default function XSearchWelcomeModal() {
     }
   }, [pathname, mounted]);
 
-  // Schedule 10-second delayed appearance once per browser session
+  // Schedule 10-second delayed appearance once per browser session (after cookie consent is resolved)
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -47,28 +49,55 @@ export default function XSearchWelcomeModal() {
       return;
     }
 
-    const timer = setTimeout(() => {
-      const currentPath = pathnameRef.current || '';
-      if (
-        currentPath.startsWith('/admin') ||
-        currentPath.startsWith('/xsearch')
-      ) {
-        return;
-      }
-
-      try {
-        if (sessionStorage.getItem(SESSION_STORAGE_KEY) === '1') {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const scheduleModal = () => {
+      if (timer) return;
+      timer = setTimeout(() => {
+        const currentPath = pathnameRef.current || '';
+        if (
+          currentPath.startsWith('/admin') ||
+          currentPath.startsWith('/xsearch')
+        ) {
           return;
         }
-        sessionStorage.setItem(SESSION_STORAGE_KEY, '1');
+
+        try {
+          if (sessionStorage.getItem(SESSION_STORAGE_KEY) === '1') {
+            return;
+          }
+          sessionStorage.setItem(SESSION_STORAGE_KEY, '1');
+        } catch {
+          // Ignore restricted storage environments
+        }
+
+        prevFocusRef.current = document.activeElement as HTMLElement | null;
+        setMounted(true);
+      }, APPEAR_DELAY_MS);
+    };
+
+    const hasConsentResolved = (() => {
+      try {
+        return Boolean(localStorage.getItem('spx_consent_preferences'));
       } catch {
-        // Ignore restricted storage environments
+        return true;
       }
+    })();
 
-      setMounted(true);
-    }, APPEAR_DELAY_MS);
+    if (hasConsentResolved) {
+      scheduleModal();
+      return () => {
+        if (timer) clearTimeout(timer);
+      };
+    }
 
-    return () => clearTimeout(timer);
+    const onConsentResolved = () => {
+      scheduleModal();
+    };
+    window.addEventListener('spx-consent-resolved', onConsentResolved, { once: true });
+    return () => {
+      window.removeEventListener('spx-consent-resolved', onConsentResolved);
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   // Trigger smooth 3-second entrance transition on the frame after mount
@@ -109,15 +138,41 @@ export default function XSearchWelcomeModal() {
     exitTimerRef.current = setTimeout(() => {
       setMounted(false);
       setClosing(false);
+      prevFocusRef.current?.focus();
+      prevFocusRef.current = null;
     }, EXIT_DURATION_MS);
   }, [closing]);
 
-  // Support Escape key dismissal cleanly
+  // Focus trap & Escape key dismissal inside dialog
   useEffect(() => {
     if (!mounted) return;
+    const dialog = dialogRef.current;
+    if (dialog) {
+      const firstFocusable = dialog.querySelector<HTMLElement>(
+        'a[href], button:not([disabled])'
+      );
+      firstFocusable?.focus();
+    }
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         handleDismiss();
+        return;
+      }
+      if (e.key === 'Tab' && dialog) {
+        const focusables = Array.from(
+          dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -155,6 +210,7 @@ export default function XSearchWelcomeModal() {
 
   return (
     <div
+      ref={dialogRef}
       className={overlayClass}
       role="dialog"
       aria-modal="true"

@@ -713,7 +713,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     heroHeadline:
       'Show your best work in a way people will remember.',
     heroIntro:
-      'Whether you are a growing brand, a design or architecture studio, a restaurant, or a creative founder, your website should reflect the quality of your work. SPANYX creates custom brand and portfolio websites that look distinct, polished, and unforgettable.',
+      'Whether you are a growing brand, a design or architecture firm, a restaurant, or a creative founder, your website should reflect the quality of your work. SPANYX creates custom brand and portfolio websites that look distinct, polished, and unforgettable.',
     keyHighlights: [
       'Unique look tailored to your brand',
       'Clean project & photo galleries',
@@ -820,7 +820,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       {
         question: 'Who is a custom brand or portfolio website best suited for?',
         answer:
-          'Design and architecture studios, luxury and hospitality brands, creative agencies, and founders who want an editorial presentation that reflects the quality of their work.',
+          'Design and architecture firms, luxury and hospitality brands, creative agencies, and founders who want an editorial presentation that reflects the quality of their work.',
       },
       {
         question: 'Will the portfolio look great when shared on WhatsApp or LinkedIn?',

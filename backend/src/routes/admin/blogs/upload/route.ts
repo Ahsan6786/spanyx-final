@@ -21,6 +21,27 @@ const ALLOWED_EXT_BY_MIME: Record<string, string> = {
 };
 const ALLOWED_EXTENSIONS = new Set(['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif']);
 
+function detectImageMagicBytes(buf: Buffer): string | null {
+  if (buf.length < 12) return null;
+  // PNG: 89 50 4E 47
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return 'png';
+  // JPEG: FF D8 FF
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'jpg';
+  // GIF: GIF87a / GIF89a
+  if (buf.subarray(0, 4).toString('ascii') === 'GIF8') return 'gif';
+  // WebP: RIFF....WEBP
+  if (
+    buf.subarray(0, 4).toString('ascii') === 'RIFF' &&
+    buf.subarray(8, 12).toString('ascii') === 'WEBP'
+  ) {
+    return 'webp';
+  }
+  // AVIF: ....ftypavif or ....ftypavis
+  const ftyp = buf.subarray(4, 12).toString('ascii');
+  if (ftyp === 'ftypavif' || ftyp === 'ftypavis') return 'avif';
+  return null;
+}
+
 export async function POST(req: NextRequest) {
   try {
     const admin = getAdminFromRequest(req);
@@ -37,12 +58,14 @@ export async function POST(req: NextRequest) {
         const cleanUrl = body.url.trim();
         if (
           cleanUrl.startsWith('/') ||
-          cleanUrl.startsWith('https://') ||
-          cleanUrl.startsWith('http://')
+          cleanUrl.startsWith('https://')
         ) {
           return NextResponse.json({ success: true, url: cleanUrl });
         }
-        return NextResponse.json({ error: 'Invalid image URL protocol.' }, { status: 400 });
+        return NextResponse.json(
+          { error: 'Image URL must use HTTPS or a relative /uploads path.' },
+          { status: 400 }
+        );
       }
       if (typeof body.data === 'string' && body.data) {
         const matches = body.data.match(/^data:(image\/(?:png|jpeg|jpg|webp|avif|gif));base64,([A-Za-z0-9+/=]+)$/i);
@@ -61,8 +84,15 @@ export async function POST(req: NextRequest) {
             { status: 413 }
           );
         }
+        const detectedExt = detectImageMagicBytes(buffer);
+        if (!detectedExt) {
+          return NextResponse.json(
+            { error: 'File contents do not match a valid image signature.' },
+            { status: 400 }
+          );
+        }
 
-        const filename = `blog_${crypto.randomBytes(8).toString('hex')}.${ext}`;
+        const filename = `blog_${crypto.randomBytes(8).toString('hex')}.${detectedExt}`;
         const uploadDir = path.join(UPLOADS_ROOT, 'blogs');
 
         if (!fs.existsSync(uploadDir)) {
@@ -101,8 +131,15 @@ export async function POST(req: NextRequest) {
     if (buffer.length > MAX_UPLOAD_BYTES) {
       return NextResponse.json({ error: 'Image size exceeds 5 MB limit.' }, { status: 413 });
     }
+    const detectedExt = detectImageMagicBytes(buffer);
+    if (!detectedExt) {
+      return NextResponse.json(
+        { error: 'Uploaded file is not a valid PNG, JPG, WebP, AVIF, or GIF image.' },
+        { status: 400 }
+      );
+    }
 
-    const filename = `blog_${crypto.randomBytes(8).toString('hex')}.${ext}`;
+    const filename = `blog_${crypto.randomBytes(8).toString('hex')}.${detectedExt}`;
     const uploadDir = path.join(UPLOADS_ROOT, 'blogs');
 
     if (!fs.existsSync(uploadDir)) {

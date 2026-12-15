@@ -78,6 +78,8 @@ export default function IndustriesPreview({ onOpenContact }: IndustriesPreviewPr
                       <img
                         src={industry.heroMobileWebp}
                         alt=""
+                        width={600}
+                        height={750}
                         className="industry-book-back-img"
                         loading="lazy"
                         decoding="async"

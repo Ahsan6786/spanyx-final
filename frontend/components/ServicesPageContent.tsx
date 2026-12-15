@@ -9,7 +9,13 @@ import ContactOverlay, {
 } from '@/components/ContactOverlay';
 import { SERVICES_LIST, ServiceListingItem } from '@/data/servicesData';
 
-function ServiceCardVisual({ service }: { service: ServiceListingItem }) {
+function ServiceCardVisual({
+  service,
+  isPriority = false,
+}: {
+  service: ServiceListingItem;
+  isPriority?: boolean;
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
@@ -34,7 +40,7 @@ function ServiceCardVisual({ service }: { service: ServiceListingItem }) {
           }
         }
       },
-      { rootMargin: '600px 0px', threshold: 0 }
+      { rootMargin: '150px 0px', threshold: 0 }
     );
 
     const playObserver = new IntersectionObserver(
@@ -86,7 +92,8 @@ function ServiceCardVisual({ service }: { service: ServiceListingItem }) {
           src={service.image}
           alt={`${service.title} — SPANYX Service`}
           className="service-card-img"
-          loading="lazy"
+          loading={isPriority ? 'eager' : 'lazy'}
+          fetchPriority={isPriority ? 'high' : undefined}
           decoding="async"
           width={1280}
           height={960}
@@ -100,7 +107,8 @@ function ServiceCardVisual({ service }: { service: ServiceListingItem }) {
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
+          poster={service.mobileImage || service.webpImage}
           onLoadedData={(e) => {
             setIsVideoReady(true);
             if (isInView) {
@@ -138,7 +146,8 @@ export default function ServicesPageContent() {
     if (buttonEl) {
       contactOverlayRef.current?.openFrom(buttonEl);
     } else {
-      const fallbackBtn = document.querySelector('.sdp-nav-contact-btn') as HTMLElement;
+      const fallbackBtn = (document.getElementById('navContactBtn') ||
+        document.querySelector('.btn-contact-nav')) as HTMLElement | null;
       contactOverlayRef.current?.openFrom(fallbackBtn || document.body);
     }
   };
@@ -156,7 +165,7 @@ export default function ServicesPageContent() {
         />
       </div>
 
-      <main className="services-main">
+      <main id="main-content" className="services-main">
         {/* ============================================================
             HERO SECTION
             ============================================================ */}
@@ -179,7 +188,7 @@ export default function ServicesPageContent() {
         <section className="services-grid-section" aria-label="Services Catalog">
           <div className="services-container">
             <div className="services-grid">
-              {SERVICES_LIST.map((service) => (
+              {SERVICES_LIST.map((service, index) => (
                 <Link
                   key={service.id}
                   href={service.href}
@@ -187,7 +196,7 @@ export default function ServicesPageContent() {
                   title={`View ${service.title}`}
                 >
                   {/* Service Visual Preview Frame (Exact 4:3 fit) */}
-                  <ServiceCardVisual service={service} />
+                  <ServiceCardVisual service={service} isPriority={index === 0} />
 
                   {/* Concise Service Card Content */}
                   <div className="service-card-body">

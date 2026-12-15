@@ -9,6 +9,19 @@ import React, {
   useState,
 } from 'react';
 import { createPortal, flushSync } from 'react-dom';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+
+const CONTACT_NAV_ITEMS = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Team', href: '/about#team' },
+  { label: 'Services', href: '/services' },
+  { label: 'Industries', href: '/industries' },
+  { label: 'XSearch', href: '/xsearch' },
+  { label: 'Career', href: '/careers' },
+  { label: 'Blog', href: '/blog' },
+];
 
 export interface ContactPrefill {
   service?: string;
@@ -66,8 +79,13 @@ function matchAvailableService(hint?: string): string {
   return 'Custom Software Development';
 }
 
-const ContactOverlay = forwardRef<ContactOverlayHandle>(
-  function ContactOverlay(_, ref) {
+export interface ContactOverlayProps {
+  standalone?: boolean;
+}
+
+const ContactOverlay = forwardRef<ContactOverlayHandle, ContactOverlayProps>(
+  function ContactOverlay({ standalone = false }, ref) {
+    const router = useRouter();
     const overlayRef = useRef<HTMLDivElement>(null);
     const formRef = useRef<HTMLFormElement>(null);
     const originRef = useRef<HTMLElement | null>(null);
@@ -78,6 +96,32 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitSuccess, setSubmitSuccess] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
+    const [pillState, setPillState] = useState<'compact' | 'message' | 'menu'>('compact');
+    const pillTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const pillShrinkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const runPillIntro = useCallback(() => {
+      if (pillTimerRef.current) clearTimeout(pillTimerRef.current);
+      if (pillShrinkTimerRef.current) clearTimeout(pillShrinkTimerRef.current);
+      setPillState('compact');
+      pillTimerRef.current = setTimeout(() => {
+        setPillState('message');
+        pillShrinkTimerRef.current = setTimeout(() => {
+          setPillState((prev) => (prev === 'message' ? 'compact' : prev));
+        }, 3500);
+      }, 450);
+    }, []);
+
+    useEffect(() => {
+      if (standalone) {
+        runPillIntro();
+        return () => {
+          if (pillTimerRef.current) clearTimeout(pillTimerRef.current);
+          if (pillShrinkTimerRef.current) clearTimeout(pillShrinkTimerRef.current);
+        };
+      }
+      return undefined;
+    }, [standalone, runPillIntro]);
 
     // Compute GPU clip-path inset matching the clicked button's exact screen coordinates
     const getButtonClipPath = (r?: DOMRect | null) => {
@@ -102,6 +146,9 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
       const origin = originRef.current;
       if (!overlay || !origin) return;
 
+      if (pillTimerRef.current) clearTimeout(pillTimerRef.current);
+      if (pillShrinkTimerRef.current) clearTimeout(pillShrinkTimerRef.current);
+      setPillState('compact');
       overlay.classList.remove('show');
       const r = origin.getBoundingClientRect();
       overlay.classList.remove('full');
@@ -155,6 +202,7 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
 
       overlay.style.transition = 'none';
       overlay.classList.remove('full', 'show');
+      setPillState('compact');
       overlay.style.clipPath = startClip;
       overlay.classList.add('open');
       overlay.setAttribute('aria-hidden', 'false');
@@ -165,17 +213,20 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
       btn.style.visibility = 'hidden';
 
       requestAnimationFrame(() => {
-        // Full screen expansion with completely opened square corners
-        overlay.style.clipPath = 'inset(0px 0px 0px 0px round 0px)';
-        overlay.classList.add('full');
-        overlay.classList.add('show');
+        requestAnimationFrame(() => {
+          // Full screen expansion with completely opened square corners
+          overlay.style.clipPath = 'inset(0px 0px 0px 0px round 0px)';
+          overlay.classList.add('full');
+          overlay.classList.add('show');
+        });
       });
 
+      runPillIntro();
       setTimeout(() => {
         const firstInput = formRef.current?.querySelector('input');
         firstInput?.focus({ preventScroll: true });
-      }, 650);
-    }, []);
+      }, 520);
+    }, [runPillIntro]);
 
     useImperativeHandle(ref, () => ({ openFrom }), [openFrom]);
 
@@ -228,6 +279,7 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
       const service = formData.get('service') as string;
       const budget = formData.get('budget') as string;
       const message = formData.get('message') as string;
+      const _spx_hp = (formData.get('_spx_hp') as string) || '';
 
       const visitorId = typeof window !== 'undefined' ? localStorage.getItem('spx_vid') : null;
       const sessionId = typeof window !== 'undefined' ? localStorage.getItem('spx_sid') : null;
@@ -247,6 +299,7 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
             visitor_id: visitorId,
             session_id: sessionId,
             source_page: sourcePage,
+            _spx_hp,
           }),
         });
 
@@ -256,7 +309,7 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
           form.reset();
           setTimeout(() => {
             setSubmitSuccess(false);
-            close();
+            if (!standalone) close();
           }, 1800);
         } else {
           setErrorMessage(data.error || 'Submission failed. Please try again.');
@@ -269,23 +322,37 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
       }
     };
 
-    if (!portalMounted) return null;
+    const handleStandaloneClose = useCallback(() => {
+      if (typeof window !== 'undefined' && window.history.length > 1) {
+        router.back();
+      } else {
+        router.push('/');
+      }
+    }, [router]);
 
-    return createPortal(
+    if (!standalone && !portalMounted) return null;
+
+    const HeadingTag = standalone ? 'h1' : 'h2';
+
+    const content = (
       <div
-        className="contact-overlay"
-        id="contactOverlay"
-        role="dialog"
-        aria-modal="true"
+        className={
+          standalone
+            ? 'contact-overlay contact-overlay--standalone open full show'
+            : 'contact-overlay'
+        }
+        id={standalone ? undefined : 'contactOverlay'}
+        role={standalone ? undefined : 'dialog'}
+        aria-modal={standalone ? undefined : 'true'}
         aria-labelledby="contactTitle"
-        aria-hidden="true"
+        aria-hidden={standalone ? undefined : 'true'}
         ref={overlayRef}
       >
         <button
           className="contact-close"
-          id="contactClose"
+          id={standalone ? undefined : 'contactClose'}
           aria-label="Close contact form"
-          onClick={close}
+          onClick={standalone ? handleStandaloneClose : close}
         >
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
             <path
@@ -297,52 +364,90 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
           </svg>
         </button>
 
+        {/* Cream-White Morphing Top Pill (Desktop only, matches homepage Dynamic Island spring) */}
+        <div className="contact-cream-pill-wrap">
+          <div
+            className={`contact-cream-pill is-${pillState}`}
+            onMouseEnter={() => {
+              if (pillState === 'compact') setPillState('menu');
+            }}
+            onMouseLeave={() => {
+              if (pillState === 'menu') setPillState('compact');
+            }}
+          >
+            <button
+              type="button"
+              className="contact-cream-pill-face"
+              onClick={() => {
+                if (pillTimerRef.current) clearTimeout(pillTimerRef.current);
+                if (pillShrinkTimerRef.current) clearTimeout(pillShrinkTimerRef.current);
+                setPillState((prev) => (prev === 'menu' ? 'compact' : 'menu'));
+              }}
+              aria-expanded={pillState === 'menu'}
+            >
+              Menu
+            </button>
+
+            <button
+              type="button"
+              className="contact-cream-pill-msg"
+              onClick={() => {
+                if (pillShrinkTimerRef.current) clearTimeout(pillShrinkTimerRef.current);
+                setPillState('compact');
+                const firstInput = formRef.current?.querySelector('input');
+                firstInput?.focus();
+              }}
+              tabIndex={pillState === 'message' ? 0 : -1}
+            >
+              Fill out the form below to book a free discovery call &amp; discuss your project
+            </button>
+
+            <nav
+              className="contact-cream-pill-nav"
+              aria-label="Site navigation"
+              aria-hidden={pillState !== 'menu'}
+            >
+              {CONTACT_NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="contact-cream-pill-link"
+                  tabIndex={pillState === 'menu' ? 0 : -1}
+                  onClick={() => {
+                    if (!standalone) close();
+                  }}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </div>
+
         <div className="contact-inner">
           {/* Left Column: Heading, Description & Concise Value Statement */}
           <div className="contact-left">
-            <h2 id="contactTitle">Let’s Build Something Together</h2>
+            <HeadingTag id="contactTitle">Let’s Build Something Together</HeadingTag>
             <p className="contact-quote">
               Tell us about your project, and let’s explore how Spanyx can bring your ideas to life.
             </p>
 
-            <ul className="contact-points">
-              <li>
-                <span className="pt-icon">
-                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                    <path
-                      d="M3 8.5L6.5 12L13 4.5"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-                <p>
-                  Rapid concept-to-deployment engineering with precision architecture and design.
-                </p>
-              </li>
-              <li>
-                <span className="pt-icon">
-                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                    <path
-                      d="M8.8 1.5L3 9h4.2l-.8 5.5L13 7H8.8l0-5.5z"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-                <p>
-                  High-performance web apps, AI systems, cloud infrastructure, and custom software.
-                </p>
-              </li>
-            </ul>
+            <div className="contact-points">
+              <p>
+                Rapid concept-to-deployment engineering with precision architecture and design.
+              </p>
+              <p>
+                High-performance web apps, AI systems, cloud infrastructure, and custom software.
+              </p>
+            </div>
 
             <div className="contact-divider"></div>
             <p className="contact-brand">
               Spanyx &middot; Building smarter solutions
             </p>
+            <a href="mailto:spanyx.ai@gmail.com" className="contact-email-link">
+              spanyx.ai@gmail.com
+            </a>
           </div>
 
           {/* Right Column: Clean, Compact, Laptop-Responsive Form */}
@@ -353,6 +458,15 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
             ref={formRef}
             onSubmit={handleSubmit}
           >
+            <input
+              type="text"
+              name="_spx_hp"
+              defaultValue=""
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
+            />
             {/* Row 1: Full Name * & Work Email * */}
             <div className="row contact-form-row">
               <label className="half">
@@ -423,9 +537,10 @@ const ContactOverlay = forwardRef<ContactOverlayHandle>(
             )}
           </form>
         </div>
-      </div>,
-      document.body
+      </div>
     );
+
+    return standalone ? content : createPortal(content, document.body);
   }
 );
 

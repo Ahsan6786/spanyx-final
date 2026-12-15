@@ -4,6 +4,8 @@ import crypto from 'node:crypto';
 import { calculateLeadScore } from '../../analytics/leadScoring.ts';
 import { analyzeLeadWithGemini } from '../../ai/gemini.ts';
 import { checkSlidingRateLimit, extractClientIp } from '../../http/rateLimit.ts';
+import { isValidEmailAddress, sendLeadConfirmationEmail } from '../../email/emailService.ts';
+import { upsertCommunicationContact } from '../../db/communicationSchema.ts';
 
 export async function POST(req: NextRequest) {
   try {
@@ -33,14 +35,52 @@ export async function POST(req: NextRequest) {
       visitor_id,
       session_id,
       source_page,
+      _spx_hp,
     } = body;
+
+    // Silent honeypot trap for automated bot submissions
+    if (typeof _spx_hp === 'string' && _spx_hp.trim().length > 0) {
+      return NextResponse.json({
+        success: true,
+        message: 'Thank you! Your inquiry has been submitted.',
+      });
+    }
 
     if (!name || !email) {
       return NextResponse.json({ error: 'Name and email are required.' }, { status: 400 });
     }
+    if (!isValidEmailAddress(email)) {
+      return NextResponse.json({ error: 'Please provide a valid email address.' }, { status: 400 });
+    }
 
     const db = getDb();
     const now = new Date().toISOString();
+    const normalizedEmail = email.trim().toLowerCase();
+    const cleanMessage = message ? String(message).trim() : null;
+
+    // Duplicate-submission guard: same email + identical message within 120 seconds
+    const recentCutoff = new Date(Date.now() - 120_000).toISOString();
+    const recentDup = db
+      .prepare(`
+        SELECT id, lead_score
+        FROM leads
+        WHERE email = ? AND COALESCE(message, '') = ? AND created_at >= ?
+        ORDER BY created_at DESC
+        LIMIT 1
+      `)
+      .get(normalizedEmail, cleanMessage || '', recentCutoff) as
+      | { id: string; lead_score: number }
+      | undefined;
+
+    if (recentDup) {
+      return NextResponse.json({
+        success: true,
+        deduplicated: true,
+        lead_id: recentDup.id,
+        lead_score: recentDup.lead_score,
+        message: 'Thank you! Your inquiry has been submitted.',
+      });
+    }
 
     // 1. Gather visitor analytics history to compute accurate lead score
     let servicePageCount = 0;
@@ -177,6 +217,35 @@ export async function POST(req: NextRequest) {
     // 5. Asynchronously trigger initial Gemini AI evaluation & cache
     analyzeLeadWithGemini(leadId).catch((err) => {
       console.warn(`Initial background Gemini analysis for ${leadId}:`, err);
+    });
+
+    // 6. Sync into centralized Communication Contacts + send acknowledgement email
+    const emailChannel = finalSourcePage === '/xsearch' ? 'xsearch' : 'contact_us';
+    const emailSubject =
+      (interested_service && String(interested_service).trim()) ||
+      (emailChannel === 'xsearch' ? 'X Search Inquiry' : (company && String(company).trim()) || 'Contact Us Inquiry');
+
+    upsertCommunicationContact(db, {
+      email: email.trim().toLowerCase(),
+      fullName: name.trim(),
+      phone: phone ? phone.trim() : null,
+      company: company ? company.trim() : null,
+      subject: emailSubject,
+      message: message ? message.trim() : null,
+      source: emailChannel,
+      serviceInterest: interested_service || null,
+      leadId,
+      createdAt: now,
+    });
+
+    sendLeadConfirmationEmail({
+      leadId,
+      name: name.trim(),
+      email: email.trim().toLowerCase(),
+      subject: emailSubject,
+      channel: emailChannel,
+    }).catch(() => {
+      // Delivery errors are already recorded in email_deliveries
     });
 
     return NextResponse.json({

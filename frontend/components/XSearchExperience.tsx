@@ -280,6 +280,7 @@ function DockContactCard({
           visitor_id: visitorId,
           session_id: sessionId,
           source_page: '/xsearch',
+          _spx_hp: '',
         }),
       });
       const data = await res.json().catch(() => null);
@@ -1025,7 +1026,7 @@ export default function XSearchExperience() {
         </div>
       </header>
 
-      <main className="xs-main">
+      <main id="main-content" className="xs-main">
         {!isConversationActive ? (
           /* ================================================================
              WELCOME STATE — Centered Hey there! + Bottom Composer on Mobile
@@ -1033,12 +1034,12 @@ export default function XSearchExperience() {
           <section className="xs-welcome" aria-labelledby="xs-heading">
             <div className="xs-welcome-inner">
               <div className="xs-welcome-center">
-                <h1 id="xs-heading" className="xs-welcome-heading">
-                  Hey there!
-                </h1>
                 <p className="xs-welcome-caption">
-                  XSearch — Intelligence by SPANYX
+                  Hey there! &middot; XSearch by SPANYX
                 </p>
+                <h1 id="xs-heading" className="xs-welcome-heading">
+                  AI Solution &amp; Software Project Discovery
+                </h1>
 
                 <div className="xs-welcome-input-desktop">
                   {renderInputBar('How can we help you?', true)}
@@ -1123,7 +1124,9 @@ export default function XSearchExperience() {
                         />
 
                         {mediaRecs.length > 0 && (
-                          <div className="xs-solutions-grid">
+                          <>
+                            <h2 className="xs-sr-only">Recommended SPANYX Solutions</h2>
+                            <div className="xs-solutions-grid">
                             {mediaRecs.map((rec) => (
                               <Link
                                 key={rec.url}
@@ -1146,6 +1149,8 @@ export default function XSearchExperience() {
                                     <img
                                       src={rec.mediaUrl}
                                       alt={rec.title}
+                                      width={640}
+                                      height={400}
                                       loading="lazy"
                                       decoding="async"
                                       className="xs-solution-media-el"
@@ -1168,7 +1173,8 @@ export default function XSearchExperience() {
                                 </div>
                               </Link>
                             ))}
-                          </div>
+                            </div>
+                          </>
                         )}
 
                         {hasLinks && (

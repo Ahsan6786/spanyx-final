@@ -7,32 +7,36 @@ import Footer from '@/components/Footer';
 import ContactOverlay, { ContactOverlayHandle } from '@/components/ContactOverlay';
 import BlogMetaRow from '@/components/blog/BlogMetaRow';
 
-interface BlogItem {
+export interface BlogItem {
   id: string;
   title: string;
   slug: string;
   excerpt: string | null;
-  content: string;
+  content?: string;
   featured_image: string | null;
   author_name: string;
   author_role: string | null;
-  author_avatar: string | null;
+  author_avatar?: string | null;
   category: string;
   tags: string | null;
   read_time_minutes: number;
-  status: 'draft' | 'published';
-  views: number;
+  status?: 'draft' | 'published';
+  views?: number;
   published_at: string | null;
   created_at: string;
 }
 
-export default function BlogPageContent() {
+export default function BlogPageContent({
+  initialBlogs = [],
+}: {
+  initialBlogs?: BlogItem[];
+}) {
   const contactOverlayRef = useRef<ContactOverlayHandle>(null);
 
-  const [blogs, setBlogs] = useState<BlogItem[]>([]);
+  const [blogs, setBlogs] = useState<BlogItem[]>(initialBlogs);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(initialBlogs.length === 0);
 
   const handleOpenContact = (buttonEl: HTMLElement) => {
     contactOverlayRef.current?.openFrom(buttonEl);
@@ -83,11 +87,13 @@ export default function BlogPageContent() {
         />
       </div>
 
-      <main className="spx-blog-main">
+      <main id="main-content" className="spx-blog-main">
         {/* Hero Header (Matching /about and /services) */}
         <section className="spx-blog-hero">
           <div className="spx-blog-container">
-            <h1 className="spx-blog-hero-title">Blog</h1>
+            <h1 className="spx-blog-hero-title">
+              Blogs
+            </h1>
             <p className="spx-blog-hero-subtitle">
               Engineering notes and system guides from SPANYX.
             </p>
@@ -97,7 +103,7 @@ export default function BlogPageContent() {
         <section className="spx-blog-content-section">
           <div className="spx-blog-container">
             {isLoading && (
-              <div className="spx-blog-state-box">
+              <div className="spx-blog-state-box" style={{ minHeight: '75vh' }}>
                 <p className="spx-blog-state-text">Loading articles...</p>
               </div>
             )}
@@ -194,6 +200,8 @@ export default function BlogPageContent() {
                             <img
                               src={featuredBlog.featured_image}
                               alt={featuredBlog.title}
+                              width={960}
+                              height={540}
                               loading="lazy"
                               decoding="async"
                             />
@@ -214,6 +222,8 @@ export default function BlogPageContent() {
                                 <img
                                   src={b.featured_image}
                                   alt={b.title}
+                                  width={640}
+                                  height={360}
                                   loading="lazy"
                                   decoding="async"
                                 />

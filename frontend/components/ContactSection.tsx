@@ -118,8 +118,8 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <span className="spx-contact-detail-label">Email Us</span>
-                    <a href="mailto:contact@spanyx.in" className="spx-contact-detail-val">
-                      contact@spanyx.in
+                    <a href="mailto:spanyx.ai@gmail.com" className="spx-contact-detail-val">
+                      spanyx.ai@gmail.com
                     </a>
                   </div>
                 </div>

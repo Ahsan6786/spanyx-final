@@ -5,9 +5,11 @@ import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Data Protection & Privacy Practices',
+  title: {
+    absolute: 'Privacy Policy & Data Protection | SPANYX',
+  },
   description:
-    'Learn how Spanyx collects, uses, and protects information submitted through our website and business inquiry channels.',
+    'Read how SPANYX collects, uses, and protects inquiry data in India under transparent privacy and DPDP-aligned practices. Contact us with questions.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/privacy-policy`,
   },

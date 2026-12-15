@@ -1,9 +1,25 @@
 import { NextRequest, NextResponse } from '../../../../http/nextCompat.ts';
 import { getAdminFromRequest } from '../../../../auth/index.ts';
 import { getDb } from '../../../../db/index.ts';
-import { createRequire } from 'node:module';
-const require = createRequire(import.meta.url);
-const XLSX = require('xlsx') as typeof import('xlsx');
+import writeXlsxFile from 'write-excel-file/node';
+
+function escapeCsvCell(value: unknown): string {
+  const str = value === null || value === undefined ? '' : String(value);
+  if (/[",\r\n]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+}
+
+function toCsv(rows: Record<string, unknown>[]): string {
+  if (!rows.length) return '';
+  const headers = Object.keys(rows[0]);
+  const lines = [
+    headers.map(escapeCsvCell).join(','),
+    ...rows.map((row) => headers.map((h) => escapeCsvCell(row[h])).join(',')),
+  ];
+  return lines.join('\r\n');
+}
 
 export async function GET(req: NextRequest) {
   try {
@@ -172,14 +188,24 @@ export async function GET(req: NextRequest) {
         data = [{ message: 'No data available for this report type.' }];
     }
 
-    // Build Worksheet
-    const ws = XLSX.utils.json_to_sheet(data);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Report');
-
     if (format === 'xlsx') {
-      const buf = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
-      return new NextResponse(buf, {
+      const safeRows = data.length > 0 ? data : [{ message: 'No data available.' }];
+      const headers = Object.keys(safeRows[0]);
+      const sheetData = [
+        headers.map((h) => ({ value: h, fontWeight: 'bold' as const })),
+        ...safeRows.map((row) =>
+          headers.map((h) => {
+            const v = row[h];
+            if (typeof v === 'number' || typeof v === 'boolean' || v instanceof Date) {
+              return { value: v };
+            }
+            return { value: v === null || v === undefined ? '' : String(v) };
+          })
+        ),
+      ];
+      const out = await writeXlsxFile(sheetData as any, {});
+      const buf = await (out as any).toBuffer();
+      return new NextResponse(new Uint8Array(buf), {
         headers: {
           'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
           'Content-Disposition': `attachment; filename="${filename}.xlsx"`,
@@ -187,7 +213,7 @@ export async function GET(req: NextRequest) {
       });
     } else {
       // Default CSV
-      const csv = XLSX.utils.sheet_to_csv(ws);
+      const csv = toCsv(data);
       return new NextResponse(csv, {
         headers: {
           'Content-Type': 'text/csv; charset=utf-8',

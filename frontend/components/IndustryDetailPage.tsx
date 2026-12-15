@@ -213,7 +213,7 @@ export default function IndustryDetailPage({
         </div>
       </header>
 
-      <main className="sdp-main">
+      <main id="main-content" className="sdp-main">
         {/* ============================================================
             A. HERO SECTION
             ============================================================ */}
@@ -470,7 +470,8 @@ export default function IndustryDetailPage({
             </div>
           </section>
         )}
-      </main>
+
+        </main>
 
       {/* Atmospheric Footer & Contact Overlay */}
       <Footer

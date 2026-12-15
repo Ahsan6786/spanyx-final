@@ -26,12 +26,12 @@ const SERVICE_SEO_MAP: Record<
   }
 > = {
   'erp-solutions': {
-    title: 'Custom ERP Software Development & Enterprise Management Systems | SPANYX',
+    title: 'Custom ERP Software Development India | SPANYX',
     description:
-      'Scalable enterprise resource planning (ERP) systems tailored to automate workflows, manage supply chains, unify data, and eliminate operational bottlenecks.',
+      'Custom ERP software development company in India automating operations, GST billing, inventory, and approvals for enterprises. Book a discovery call.',
     serviceType: 'Enterprise Resource Planning Software Development',
     keywords: [
-      'Custom ERP Software Development',
+      'Custom ERP Software Development India',
       'Enterprise Resource Planning India',
       'Cloud ERP Solutions',
       'Workflow Automation Systems',
@@ -39,25 +39,25 @@ const SERVICE_SEO_MAP: Record<
     ],
   },
   'business-websites': {
-    title: 'Corporate Business Website Design & High-Performance Web Development | SPANYX',
+    title: 'Business Website Development India | SPANYX',
     description:
-      'High-conversion corporate websites engineered for lightning-fast speeds, responsive elegance, modern typography, and robust enterprise security.',
+      'Business website development company in India engineering fast, high-conversion corporate sites built for clarity, SEO, and security. Start your project.',
     serviceType: 'Corporate Web Design & Development',
     keywords: [
+      'Business Website Development India',
       'Corporate Website Design',
       'Enterprise Web Development',
       'B2B Website Engineering',
       'High Performance Websites',
-      'Modern Business Websites',
     ],
   },
   'ai-agents': {
-    title: 'Autonomous AI Agents & Enterprise LLM Workflow Automation | SPANYX',
+    title: 'Enterprise AI Agents & LLM Workflows | SPANYX',
     description:
-      'Intelligent autonomous agents, generative AI integrations, and private LLM workflows engineered to execute multi-step operations and elevate productivity.',
+      'AI agent development company in India building autonomous LLM workflows, support copilots, and operational automation for businesses. Request a demo.',
     serviceType: 'Artificial Intelligence & Autonomous Agent Engineering',
     keywords: [
-      'Autonomous AI Agents',
+      'AI Agent Development India',
       'Enterprise LLM Development',
       'Generative AI Integration',
       'Custom AI Solutions India',
@@ -65,12 +65,12 @@ const SERVICE_SEO_MAP: Record<
     ],
   },
   'saas-platforms': {
-    title: 'Custom SaaS Platform Development & Multi-Tenant Cloud Architecture | SPANYX',
+    title: 'SaaS Platform Development India | SPANYX',
     description:
-      'End-to-end SaaS product engineering with multi-tenant workspaces, automated subscription billing, interactive dashboards, and scalable cloud infrastructure.',
+      'SaaS platform development company in India engineering multi-tenant cloud apps, Razorpay/Stripe billing, and scalable dashboards. Launch with SPANYX.',
     serviceType: 'SaaS Platform Design & Engineering',
     keywords: [
-      'SaaS Platform Development',
+      'SaaS Platform Development India',
       'Multi-Tenant SaaS Architecture',
       'Subscription Software Engineering',
       'Custom B2B SaaS Development',
@@ -78,51 +78,51 @@ const SERVICE_SEO_MAP: Record<
     ],
   },
   'scroll-driven-animations': {
-    title: 'Interactive Web Experiences & Scroll-Driven Animation Engineering | SPANYX',
+    title: 'Scroll-Driven Web Animations | SPANYX',
     description:
-      'Cutting-edge web experiences, GPU-accelerated GSAP animations, interactive 3D elements, and smooth scroll transitions that captivate users.',
+      'Scroll-driven animation development company in India crafting GPU-accelerated GSAP and WebGL2 interactive web experiences. Explore our live demo.',
     serviceType: 'Interactive & Motion Frontend Engineering',
     keywords: [
-      'Interactive Web Design',
+      'Scroll-Driven Animations India',
       'GSAP Web Development',
-      'Scroll Driven Animations',
+      'Interactive Web Design',
       'Creative Frontend Engineering',
       'WebGL and Three.js Experiences',
     ],
   },
   'brand-portfolio-websites': {
-    title: 'Brand & Portfolio Website Development for Modern Businesses | SPANYX',
+    title: 'Brand & Portfolio Website Design | SPANYX',
     description:
-      'Signature portfolio websites, bespoke brand storytelling platforms, and digital showcases engineered to establish authority and command attention.',
+      'Brand and portfolio website development company in India creating bespoke digital showcases and editorial storytelling sites. Discuss your brand vision.',
     serviceType: 'Brand & Portfolio Website Development',
     keywords: [
+      'Brand Portfolio Website India',
       'Portfolio Website Development',
       'Brand Identity Websites',
       'Creative Showcase Development',
-      'Luxury Web Design',
       'High End Brand Portals',
     ],
   },
   'web-applications': {
-    title: 'Custom Web Application Development & Scalable SaaS Engineering | SPANYX',
+    title: 'Custom Web Application Development | SPANYX',
     description:
-      'End-to-end custom web applications, SaaS platforms, client portals, and cloud backends architected for resilience, high concurrency, and speed.',
+      'Custom web application development company in India building client portals, booking systems, and high-concurrency cloud backends. Get an architecture plan.',
     serviceType: 'Custom Web Application Development',
     keywords: [
-      'Custom Web Application Development',
-      'SaaS Platform Engineering',
+      'Custom Web Application Development India',
       'Full-Stack Web Development',
       'Cloud Software Architecture',
       'Enterprise Web Portals',
+      'Next.js Web Applications',
     ],
   },
   'trading-fintech-platforms': {
-    title: 'FinTech & Trading Platform Engineering — High-Frequency Architecture | SPANYX',
+    title: 'FinTech & Trading Platform Engineering | SPANYX',
     description:
-      'Ultra-low latency financial interfaces, algorithmic trading dashboards, secure payment rails, and regulatory-grade fintech architectures.',
+      'FinTech and trading platform development company in India building low-latency dashboards, UPI/payment rails, and secure financial tools. Talk to us.',
     serviceType: 'FinTech & Trading Platform Engineering',
     keywords: [
-      'FinTech Software Development',
+      'FinTech Software Development India',
       'Trading Platform Architecture',
       'Financial Technology Solutions',
       'Secure Banking Web Apps',
@@ -149,20 +149,22 @@ export async function generateMetadata({
   }
 
   const seoData = SERVICE_SEO_MAP[slug];
-  const rawTitle = seoData?.title || `${category.title} — Custom Software Engineering`;
-  const cleanTitle = rawTitle.replace(/\s*\|\s*SPANYX$/i, '');
+  const fullTitle =
+    seoData?.title || `${category.title} India | SPANYX`.slice(0, 60);
   const description = seoData?.description || category.heroIntro;
   const canonicalUrl = `${SITE_CONFIG.domain}/what-we-create/${slug}`;
 
   return {
-    title: cleanTitle,
+    title: {
+      absolute: fullTitle,
+    },
     description,
     keywords: seoData?.keywords,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${cleanTitle} | SPANYX`,
+      title: fullTitle,
       description,
       url: canonicalUrl,
       siteName: SITE_CONFIG.name,
@@ -179,7 +181,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${cleanTitle} | SPANYX`,
+      title: fullTitle,
       description,
       images: [category.ogImage || category.image || '/images/hero/long1.webp'],
     },

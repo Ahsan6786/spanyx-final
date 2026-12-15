@@ -8,7 +8,7 @@ import type {
 } from '@/lib/api/backendClient';
 
 export default function AdminCareersPage() {
-  const [activeTab, setActiveTab] = useState<'postings' | 'applications'>('postings');
+  const [activeTab, setActiveTab] = useState<'postings' | 'applications'>('applications');
 
   // Postings state
   const [postings, setPostings] = useState<CareerPostingItem[]>([]);

@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   tagline: 'Custom Software Development & Enterprise Digital Engineering',
   description:
     'Spanyx engineers robust custom web applications, enterprise ERP platforms, AI agent workflows, and mission-critical digital systems for forward-thinking enterprises.',
-  email: 'contact@spanyx.in',
+  email: 'spanyx.ai@gmail.com',
   logoUrl: 'https://spanyx.in/logos/small-logo.png',
   defaultOgImage: 'https://spanyx.in/images/hero/long1.webp',
   themeColor: '#ffffff',

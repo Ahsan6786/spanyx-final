@@ -5,9 +5,11 @@ import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
-  title: 'About Us — Engineering Team & Digital Vision',
+  title: {
+    absolute: 'About SPANYX | Software Engineering Company India',
+  },
   description:
-    'Learn how Spanyx builds scalable, resilient software platforms, enterprise applications, and AI integrations designed for measurable business impact.',
+    'Software engineering company in India building scalable custom platforms, enterprise ERP systems, and AI workflows for businesses. Meet our team.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/about`,
   },

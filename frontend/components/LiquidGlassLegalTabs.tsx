@@ -74,11 +74,11 @@ export default function LiquidGlassLegalTabs({
 
     const cItems = Array.from(copy.querySelectorAll<HTMLButtonElement>('.lg-tab-btn'));
 
-    const M = 28; // refraction margin around lens (px)
-    const PRESS = 0.28; // growth when pressed
-    const STRETCH = 0.32; // stretch at speed
-    const KX = 220, CX = 24; // position spring
-    const KP = 260, CP = 18; // press spring
+    const M = 24; // refraction margin around lens (px)
+    const PRESS = 0.22; // optical lens swell when pressed/dragged
+    const STRETCH = 0.36; // fluid horizontal stretch at speed
+    const KX = 280, CX = 26; // crisp position spring
+    const KP = 300, CP = 20; // responsive press spring
 
     let W = 0, H = 0, Y = 0;
     let trackLeft = 0;
@@ -177,13 +177,16 @@ export default function LiquidGlassLegalTabs({
       const sx = S * (1 + STRETCH * speed);
       const sy = S * (1 - 0.1 * speed);
       const pad = items[0].offsetLeft;
-      const hw = (W * sx) / 2;
-      const cx = Math.max(pad + hw, Math.min(track.offsetWidth - pad - hw, st.x + W / 2));
+      const cx = Math.max(
+        pad + W / 2,
+        Math.min(track.offsetWidth - pad - W / 2, st.x + W / 2)
+      );
       const x = cx - W / 2;
 
       lens.style.transform = `translate3d(${x}px,${Y}px,0) scale(${sx},${sy})`;
-      const kx = S / sx;
-      const ky = S / sy;
+      const opticalZoom = 1 + 0.05 * st.p;
+      const kx = (S * opticalZoom) / sx;
+      const ky = (S * opticalZoom) / sy;
       const ccx = x + W / 2;
       const ccy = Y + H / 2;
 
@@ -191,7 +194,7 @@ export default function LiquidGlassLegalTabs({
       lens.style.setProperty('--p', Math.max(0, Math.min(1, st.p)).toFixed(3));
       fd.setAttribute(
         'scale',
-        (8 + 50 * Math.max(0, Math.min(1.1, Math.max(st.p, st.s)))).toFixed(1)
+        (10 + 54 * Math.max(0, Math.min(1.1, Math.max(st.p, st.s)))).toFixed(1)
       );
     }
 
@@ -392,12 +395,13 @@ export default function LiquidGlassLegalTabs({
       </svg>
 
       {/* Liquid Glass Legal Tabs Container */}
-      <div className="lg-legal-wrapper" role="tablist" aria-label="Legal document tabs">
+      <div className="lg-legal-wrapper">
         <div className="lg-in" data-theme="light">
           <nav
             className="track"
             ref={trackRef}
-            aria-label="Legal documents"
+            role="tablist"
+            aria-label="Legal document tabs"
           >
             {TABS.map((tab, idx) => {
               const isActive = idx === activeIndex;

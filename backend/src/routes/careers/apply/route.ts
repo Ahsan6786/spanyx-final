@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from '../../../http/nextCompat.ts';
 import { createCareerApplication, getCareerPostingById } from '../../../db/queries.ts';
 import { checkSlidingRateLimit, extractClientIp } from '../../../http/rateLimit.ts';
+import { getDb } from '../../../db/index.ts';
+import { upsertCommunicationContact } from '../../../db/communicationSchema.ts';
 
 export async function POST(request: NextRequest) {
   try {
@@ -14,6 +16,13 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
+
+    if (typeof body?._spx_hp === 'string' && body._spx_hp.trim().length > 0) {
+      return NextResponse.json({
+        success: true,
+        message: 'Application submitted successfully',
+      });
+    }
 
     const {
       posting_id,
@@ -66,6 +75,19 @@ export async function POST(request: NextRequest) {
       portfolio_or_linkedin: portfolio_or_linkedin?.trim(),
       resume_url_or_text: resume_url_or_text?.trim(),
       cover_note: cover_note?.trim(),
+    });
+
+    upsertCommunicationContact(getDb(), {
+      email: String(body.applicant_email).trim().toLowerCase(),
+      fullName: String(body.applicant_name).trim(),
+      phone: body.applicant_phone ? String(body.applicant_phone).trim() : null,
+      company: body.current_college_or_company ? String(body.current_college_or_company).trim() : null,
+      subject: `Career Application: ${posting.title}`,
+      message: body.cover_note ? String(body.cover_note).trim() : null,
+      source: 'career_application',
+      serviceInterest: posting.title,
+      leadId: `career_${application.id}`,
+      createdAt: application.created_at,
     });
 
     return NextResponse.json({

@@ -125,7 +125,7 @@ export default function UnifiedLegalPage({ initialTab }: UnifiedLegalPageProps) 
         />
       </div>
 
-      <main className="legal-main">
+      <main id="main-content" className="legal-main">
         {/* ============================================================
             HERO SECTION WITH LIQUID GLASS SLIDER
             ============================================================ */}
@@ -342,7 +342,7 @@ export default function UnifiedLegalPage({ initialTab }: UnifiedLegalPageProps) 
                       </ul>
                       <p>
                         To exercise any of these rights, please contact us via our website contact
-                        form or email <code>contact@spanyx.in</code>. We will verify and process
+                        form or email <code>spanyx.ai@gmail.com</code>. We will verify and process
                         your request in a timely manner.
                       </p>
                     </div>
@@ -384,7 +384,7 @@ export default function UnifiedLegalPage({ initialTab }: UnifiedLegalPageProps) 
                         please reach out to us:
                       </p>
                       <ul className="legal-list">
-                        <li><strong>Email:</strong> <code>contact@spanyx.in</code></li>
+                        <li><strong>Email:</strong> <code>spanyx.ai@gmail.com</code></li>
                         <li><strong>Website:</strong> Interactive Contact Form on <code>spanyx.in</code></li>
                         <li><strong>Entity:</strong> Spanyx (India)</li>
                       </ul>
@@ -602,7 +602,7 @@ export default function UnifiedLegalPage({ initialTab }: UnifiedLegalPageProps) 
                       </p>
                       <p>
                         If you have questions regarding these terms, please contact us at{' '}
-                        <code>contact@spanyx.in</code> or submit an inquiry through our on-site
+                        <code>spanyx.ai@gmail.com</code> or submit an inquiry through our on-site
                         contact form.
                       </p>
                     </div>

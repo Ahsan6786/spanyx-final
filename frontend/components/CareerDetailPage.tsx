@@ -84,6 +84,7 @@ export default function CareerDetailPage({ posting }: CareerDetailPageProps) {
           portfolio_or_linkedin: portfolioOrLinkedin.trim() || null,
           resume_url_or_text: resumeUrl.trim(),
           cover_note: combinedNote || null,
+          _spx_hp: '',
         }),
       });
 
@@ -178,7 +179,7 @@ export default function CareerDetailPage({ posting }: CareerDetailPageProps) {
       </header>
 
       {/* 2. MAIN BODY */}
-      <main className="career-detail-container">
+      <main id="main-content" className="career-detail-container">
         {/* Role Header Banner */}
         <section className="career-detail-hero">
           <div className="career-detail-badge-row">

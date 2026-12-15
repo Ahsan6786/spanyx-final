@@ -288,3 +288,94 @@ export function buildArticleSchema({
   };
 }
 
+export function buildClientStoryArticleSchema({
+  headline,
+  description,
+  slug,
+  publishedAt,
+  authorName,
+  image,
+}: {
+  headline: string;
+  description: string;
+  slug: string;
+  publishedAt: string;
+  authorName?: string;
+  image?: string;
+}) {
+  const fullUrl = `${SITE_CONFIG.domain}/testimonials/${slug}`;
+  const resolvedImage = image
+    ? image.startsWith('http')
+      ? image
+      : `${SITE_CONFIG.domain}${image}`
+    : SITE_CONFIG.defaultOgImage;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${fullUrl}/#article`,
+    isPartOf: {
+      '@id': `${SITE_CONFIG.domain}/#website`,
+    },
+    headline,
+    description,
+    url: fullUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': fullUrl,
+    },
+    datePublished: publishedAt,
+    dateModified: publishedAt,
+    author: {
+      '@type': 'Organization',
+      name: authorName || SITE_CONFIG.name,
+      url: SITE_CONFIG.domain,
+    },
+    publisher: {
+      '@id': `${SITE_CONFIG.domain}/#organization`,
+    },
+    inLanguage: 'en-IN',
+    image: {
+      '@type': 'ImageObject',
+      url: resolvedImage,
+    },
+  };
+}
+
+export function buildVideoObjectSchema({
+  name,
+  description,
+  thumbnailUrl,
+  contentUrl,
+  uploadDate,
+  duration,
+}: {
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  contentUrl: string;
+  uploadDate: string;
+  duration?: string;
+}) {
+  const absThumb = thumbnailUrl.startsWith('http')
+    ? thumbnailUrl
+    : `${SITE_CONFIG.domain}${thumbnailUrl}`;
+  const absContent = contentUrl.startsWith('http')
+    ? contentUrl
+    : `${SITE_CONFIG.domain}${contentUrl}`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name,
+    description,
+    thumbnailUrl: absThumb,
+    contentUrl: absContent,
+    uploadDate,
+    ...(duration ? { duration } : {}),
+    publisher: {
+      '@id': `${SITE_CONFIG.domain}/#organization`,
+    },
+  };
+}
+

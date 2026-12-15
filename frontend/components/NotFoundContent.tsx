@@ -27,7 +27,7 @@ export default function NotFoundContent() {
         />
       </div>
 
-      <main className="spx-404-main">
+      <main id="main-content" className="spx-404-main">
         <div className="spx-404-stage">
           <div className="spx-404-graphic" aria-hidden="true">
             <svg

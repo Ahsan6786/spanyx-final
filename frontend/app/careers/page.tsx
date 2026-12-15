@@ -6,9 +6,11 @@ import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 import { CAREERS_DATA } from '@/data/careersData';
 
 export const metadata: Metadata = {
-  title: 'Careers & Internship Opportunities — Software Engineering Squad',
+  title: {
+    absolute: 'Software Engineering Internships India | SPANYX',
+  },
   description:
-    'Join the Spanyx engineering squad. Explore full-time roles, fresher engineering positions, and paid software internships in remote and hybrid settings.',
+    'Apply for remote software engineering internships and fresher developer roles in India at SPANYX. Build production Next.js, Node.js, and AI systems.',
   keywords: [
     'Software Engineering Careers India',
     'Remote Web Developer Jobs',

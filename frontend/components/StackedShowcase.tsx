@@ -140,7 +140,8 @@ const ShowcaseCards = React.memo(function ShowcaseCards({
                     videoRefs.current[idx] = el;
                   }}
                   src={videoSrc}
-                  preload="auto"
+                  preload="metadata"
+                  poster={cat.mobileImage || cat.image.replace(/\.(png|jpe?g)$/i, '.webp')}
                   autoPlay={shouldAutoPlayCard}
                   loop
                   muted
@@ -235,7 +236,7 @@ export default function StackedShowcase({
           }
         }
       },
-      { rootMargin: '650px 0px', threshold: [0, 0.25] }
+      { rootMargin: '200px 0px', threshold: [0, 0.25] }
     );
 
     const visibilityObserver = new IntersectionObserver(
@@ -276,6 +277,13 @@ export default function StackedShowcase({
     const pinWrap = pinWrapRef.current;
     if (!section || !pinWrap) return;
 
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
     const total = SHOWCASE_CATEGORIES.length;
 
     const ctx = gsap.context(() => {
@@ -302,8 +310,8 @@ export default function StackedShowcase({
           trigger: section,
           pin: pinWrap,
           start: 'top top',
-          end: () => `+=${window.innerHeight * (isMobile ? total * 0.28 : total - 0.35)}`,
-          scrub: isMobile ? 0.25 : 0.65,
+          end: () => `+=${window.innerHeight * (isMobile ? total * 0.25 : total * 0.62)}`,
+          scrub: isMobile ? 0.14 : 0.24,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             const rawStep = self.progress * (total - 0.65);

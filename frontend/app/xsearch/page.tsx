@@ -5,8 +5,6 @@ import XSearchExperience from '@/components/XSearchExperience';
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   viewportFit: 'cover',
   interactiveWidget: 'resizes-content',
   themeColor: '#ffffff',
@@ -17,16 +15,18 @@ import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 import './xsearch.css';
 
 export const metadata: Metadata = {
-  title: 'XSearch – Intelligence by SPANYX | AI Solution & Project Discovery',
+  title: {
+    absolute: 'XSearch: AI Software Project Discovery | SPANYX',
+  },
   description:
-    'Explore SPANYX engineering capabilities, AI agents, SaaS platforms, ERP systems, industry solutions, and client work through XSearch — conversational AI discovery by SPANYX.',
+    'Discover SPANYX AI agents, SaaS, ERP, and industry solutions via XSearch — interactive AI software project discovery for India. Ask now.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/xsearch`,
   },
   openGraph: {
-    title: 'XSearch – Intelligence by SPANYX',
+    title: 'XSearch: AI Software Project Discovery | SPANYX',
     description:
-      'Discover SPANYX services, technical architecture, and client work or scope your custom software project with XSearch.',
+      'Discover SPANYX AI agents, SaaS, ERP, and industry solutions via XSearch — interactive AI software project discovery for India. Ask now.',
     url: `${SITE_CONFIG.domain}/xsearch`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
@@ -79,7 +79,26 @@ export default function XSearchPage() {
   return (
     <>
       <JsonLd schema={[breadcrumbSchema, webAppSchema]} />
-      <Suspense fallback={<div className="xs-page" />}>
+      <Suspense
+        fallback={
+          <div className="xs-page">
+            <main id="main-content" className="xs-main">
+              <section className="xs-welcome" aria-labelledby="xs-heading-fallback">
+                <div className="xs-welcome-inner">
+                  <div className="xs-welcome-center">
+                    <p className="xs-welcome-caption">
+                      Hey there! &middot; XSearch by SPANYX
+                    </p>
+                    <h1 id="xs-heading-fallback" className="xs-welcome-heading">
+                      AI Solution &amp; Software Project Discovery
+                    </h1>
+                  </div>
+                </div>
+              </section>
+            </main>
+          </div>
+        }
+      >
         <XSearchExperience />
       </Suspense>
     </>

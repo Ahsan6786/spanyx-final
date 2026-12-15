@@ -15,7 +15,7 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     title: 'About SPANYX',
     category: 'Company',
     summary:
-      'Independent software engineering studio delivering custom software, enterprise systems, and 100% code ownership.',
+      'Independent software engineering company delivering custom software, enterprise systems, and 100% code ownership.',
     mediaType: 'image',
     mediaUrl: '/images/hero/long1.webp',
   },
@@ -112,7 +112,7 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     title: 'Brand & Portfolio Websites',
     category: 'Service',
     summary:
-      'Bespoke editorial brand showcases and high-resolution case study galleries crafted for studios and luxury brands.',
+      'Bespoke editorial brand showcases and high-resolution case study galleries crafted for agencies and luxury brands.',
     mediaType: 'image',
     mediaUrl: '/images/services/brand.webp',
   },
@@ -319,9 +319,9 @@ export const SPANYX_KNOWLEDGE_DOCUMENT = `
 ## 1. Company Identity & Positioning
 - **Name**: SPANYX (Tagline: "Beyond What's Possible" — Custom Software Development & Enterprise Digital Engineering)
 - **Website**: https://spanyx.in
-- **Contact Email**: contact@spanyx.in
+- **Contact Email**: spanyx.ai@gmail.com
 - **Response Time**: Within 24 hours
-- **Location & Operations**: Independent software engineering studio based in India, operating Remote & Worldwide.
+- **Location & Operations**: Independent software engineering company based in India, operating Remote & Worldwide.
 - **What SPANYX Does**: SPANYX engineers custom software, web platforms, mobile applications (Android & iOS), SaaS products, enterprise ERP management systems, trading/fintech platforms, interactive websites, and autonomous AI agent workflows for enterprises, growing businesses, startups, and academic institutions.
 - **Core Delivery Commitments**:
   1. **Full Lifecycle Delivery**: From initial system architecture, data modeling, and UI/UX design to full-stack development, deployment, and long-term post-launch support.
@@ -410,7 +410,7 @@ CRITICAL GROUNDING RULE: NEVER invent client names, fake project names, unverifi
   - Secure Member Logins, Biometric/MFA support, and Paid Subscription Plans.
 
 ### G. Brand & Portfolio Websites (/what-we-create/brand-portfolio-websites)
-- **Summary**: Editorial-grade digital showcases for creative studios, architecture firms, luxury & hospitality brands, and founders.
+- **Summary**: Editorial-grade digital showcases for creative agencies, architecture firms, luxury & hospitality brands, and founders.
 - **Key Capabilities**: Bespoke visual identity & typography, dedicated case study pages with before/after sliders, fast lossless high-resolution photo/video galleries, brand story & team timelines, fluid page transitions, and effortless CMS portfolio updates.
 
 ### H. Scroll-Driven Animations (/what-we-create/scroll-driven-animations)
@@ -446,7 +446,7 @@ SPANYX builds domain-specific platforms across 16 industries:
 16. News, Blogs & Publications (/industries/news-blogs-publications) — High-speed editorial CMS & reader subscriptions.
 
 ## 6. Project Enquiry & Engagement Process
-- Visitors can start an enquiry directly inside XSearch (by clicking the project brief action or Contact Us) or email **contact@spanyx.in**.
+- Visitors can start an enquiry directly inside XSearch (by clicking the project brief action or Contact Us) or email **spanyx.ai@gmail.com**.
 - SPANYX responds personally within **24 hours** to review requirements, recommend a clear technical architecture, and scope milestones.
 - Typical engagement flow: Discovery & Workflow Mapping -> UI/UX Architecture & Prototyping -> Full-Stack Iterative Engineering (with live preview links) -> Testing, Data Migration, Launch & Long-Term Support.
 
