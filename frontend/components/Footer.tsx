@@ -42,9 +42,6 @@ export default function Footer({ onOpenContact, hideContactForm = false }: Foote
             <Link href="/#get-started" className="sp-foot-nav-item">
               Work
             </Link>
-            <Link href="/testimonials" className="sp-foot-nav-item">
-              Stories
-            </Link>
             <Link href="/xsearch" className="sp-foot-nav-item">
               XSearch
             </Link>

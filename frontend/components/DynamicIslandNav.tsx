@@ -14,7 +14,6 @@ const DEFAULT_NAV_ITEMS = [
   { label: 'About', href: '/about' },
   { label: 'Team', href: '/about#team' },
   { label: 'Services', href: '/services' },
-  { label: 'Stories', href: '/testimonials' },
   { label: 'Industries', href: '/industries' },
   { label: 'XSearch', href: '/xsearch' },
   { label: 'Career', href: '/careers' },
