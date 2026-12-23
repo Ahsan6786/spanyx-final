@@ -17,6 +17,10 @@ const nextConfig = (phase) => ({
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
   },
   webpack: (config, { dev }) => {
+    config.resolve.alias = {
+      ...(config.resolve.alias || {}),
+      '@': __dirname,
+    };
     if (dev) {
       // Prevent macOS APFS race conditions with Webpack packfile cache
       config.watchOptions = {
