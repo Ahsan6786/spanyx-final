@@ -92,9 +92,10 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
             <div className="hero-card-content">
               <p className="hero-card-description">
                 As a custom software development company in India, SPANYX
-                engineers enterprise platforms, SaaS products, and AI-driven
-                automation for businesses and institutions across India and
-                worldwide. From architecture and UI/UX design to deployment and
+                engineers enterprise web platforms, multi-tenant SaaS products,
+                custom ERP systems, and autonomous AI agents for businesses
+                across India, Dubai, and global markets. From Next.js and
+                Node.js architecture to UI/UX design, cloud deployment, and
                 long-term support, we deliver dependable digital products.
               </p>
 

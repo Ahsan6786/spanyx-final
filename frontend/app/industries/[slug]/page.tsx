@@ -326,6 +326,22 @@ export default async function IndustrySlugPage({ params }: PageProps) {
     ? industry.image.replace(/\.(png|jpe?g)$/i, '.avif')
     : null;
 
+  const faqSchema =
+    industry.faqs && industry.faqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: industry.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
+
   return (
     <>
       {heroMobAvif && (
@@ -349,7 +365,13 @@ export default async function IndustrySlugPage({ params }: PageProps) {
         />
       )}
       <IndustryDetailPage industry={industry} />
-      <JsonLd schema={[breadcrumbSchema, serviceSchema]} />
+      <JsonLd
+        schema={
+          faqSchema
+            ? [breadcrumbSchema, serviceSchema, faqSchema]
+            : [breadcrumbSchema, serviceSchema]
+        }
+      />
     </>
   );
 }

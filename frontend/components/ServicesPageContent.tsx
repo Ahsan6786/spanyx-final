@@ -158,7 +158,7 @@ export default function ServicesPageContent() {
       <div className="about-header-wrapper">
         <Header
           onOpenContact={(buttonEl) => handleOpenContact(buttonEl)}
-          alwaysOpen={true}
+          alwaysOpen={false}
           showBackButton={true}
           showLogo={false}
           backHref="/"
@@ -173,10 +173,10 @@ export default function ServicesPageContent() {
           <div className="services-container">
             <div className="services-hero-header">
               <h1 className="services-hero-title" id="services-hero-title">
-                Services &amp; Digital Solutions
+                Software, AI &amp; Web Development Services
               </h1>
               <p className="services-hero-subtitle">
-                We build custom software, modern business websites, and intelligent digital systems tailored to help your company run efficiently and grow.
+                Choose what you need: AI agents, SaaS, ERP, business websites, scroll experiences, portfolios, web apps or FinTech platforms—engineered for businesses across the USA, UK, UAE, Saudi Arabia, GCC and worldwide.
               </p>
             </div>
           </div>
@@ -224,6 +224,78 @@ export default function ServicesPageContent() {
                   </div>
                 </Link>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            ENTERPRISE ENGINEERING GUIDE (High-SEO Keyword Depth)
+            ============================================================ */}
+        <section
+          className="sdp-section sdp-edu-section"
+          aria-labelledby="services-edu-title"
+        >
+          <div className="sdp-container">
+            <div className="sdp-edu-layout">
+              <div className="sdp-edu-intro-col">
+                <h2 className="sdp-edu-title" id="services-edu-title">
+                  Custom Software &amp; Enterprise AI Engineering for Global Teams
+                </h2>
+                <p className="sdp-edu-intro">
+                  SPANYX partners with funded startups, SMEs, and enterprises across the USA, UK, UAE, Saudi Arabia, and global markets to architect Next.js web applications, multi-tenant SaaS platforms, custom ERP systems, and autonomous AI agents with full source-code ownership.
+                </p>
+                <div className="sdp-edu-banner-wrap">
+                  <img
+                    src="/images/services/black-square.svg"
+                    alt="SPANYX Enterprise Software Engineering Architecture"
+                    width={1600}
+                    height={891}
+                    loading="lazy"
+                    decoding="async"
+                    className="sdp-edu-banner-img"
+                  />
+                </div>
+              </div>
+
+              <div className="sdp-edu-chapters-col">
+                <article className="sdp-edu-chapter">
+                  <h3 className="sdp-edu-chapter-heading">
+                    1. Custom Software Engineering vs. Rigid Off-the-Shelf Suites
+                  </h3>
+                  <p className="sdp-edu-chapter-p">
+                    Growing businesses outgrow fragmented spreadsheets and per-seat SaaS subscriptions quickly. Generic tools force finance, operations, and sales teams into manual workarounds, duplicate data entry, and disconnected reporting.
+                  </p>
+                  <p className="sdp-edu-chapter-p">
+                    As a global custom software development partner, SPANYX designs unified cloud ERPs, client portals, and B2B platforms tailored to your exact approval hierarchies, Stripe and regional payment gateways, and ERP accounting integrations.
+                  </p>
+                </article>
+
+                <article className="sdp-edu-chapter">
+                  <h3 className="sdp-edu-chapter-heading">
+                    2. Full-Stack Architecture: Next.js, Node.js, PostgreSQL &amp; Agentic AI
+                  </h3>
+                  <p className="sdp-edu-chapter-p">
+                    Every digital product is engineered on a modern, type-safe stack—React and Next.js App Router for fast Core Web Vitals, Node.js and Python APIs for concurrent backends, and PostgreSQL or SQLite WAL for ACID-compliant data integrity.
+                  </p>
+                  <p className="sdp-edu-chapter-p">
+                    For AI automation, we combine deterministic business rules with Retrieval-Augmented Generation (RAG), structured JSON tool-calling, and human-in-the-loop checkpoints aligned with regional privacy standards including GDPR, UK GDPR, UAE PDPL, and India&apos;s DPDP Act.
+                  </p>
+                  <ul className="sdp-edu-takeaways">
+                    <li>Full source-code and intellectual property ownership with zero per-user licensing fees from us.</li>
+                    <li>Built for global &amp; GCC operations: multi-currency billing, VAT/tax readiness, e-invoicing workflows, Stripe, and regional payment rails.</li>
+                    <li>Technical SEO, JSON-LD structured data, and fast mobile loading engineered into every public web platform.</li>
+                  </ul>
+                </article>
+
+                <article className="sdp-edu-chapter">
+                  <h3 className="sdp-edu-chapter-heading">
+                    3. Transparent Sprint Delivery Across USA, UK, UAE, KSA &amp; Global Markets
+                  </h3>
+                  <p className="sdp-edu-chapter-p">
+                    You collaborate directly with senior full-stack and AI engineers—reviewing weekly staging builds, API documentation, and automated test suites from architecture discovery through cloud deployment and long-term SLA maintenance.
+                  </p>
+                </article>
+              </div>
             </div>
           </div>
         </section>

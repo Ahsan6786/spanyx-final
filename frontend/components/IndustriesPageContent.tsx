@@ -39,7 +39,7 @@ export default function IndustriesPageContent() {
             <div className="industries-hero-header">
               <h1 className="industries-hero-title">Industries We Serve</h1>
               <p className="industries-hero-subtitle">
-                We build custom software and digital platforms designed for businesses across every industry.
+                We build custom software, compliance-ready portals, and AI-enabled digital platforms for 16 specialized industries across India, Dubai, and global markets—from real estate and healthcare to FinTech, EdTech, B2B, and e-commerce.
               </p>
             </div>
           </div>

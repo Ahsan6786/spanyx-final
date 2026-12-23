@@ -277,7 +277,7 @@ const ContactOverlay = forwardRef<ContactOverlayHandle, ContactOverlayProps>(
       const email = formData.get('email') as string;
       const phone = formData.get('phone') as string;
       const service = formData.get('service') as string;
-      const budget = formData.get('budget') as string;
+      const budget = '';
       const message = formData.get('message') as string;
       const _spx_hp = (formData.get('_spx_hp') as string) || '';
 
@@ -480,26 +480,11 @@ const ContactOverlay = forwardRef<ContactOverlayHandle, ContactOverlayProps>(
               </label>
             </div>
 
-            {/* Row 2: Phone Number & Project Budget (Starting from $3,000) */}
-            <div className="row contact-form-row">
-              <label className="half">
-                PHONE NUMBER
-                <input type="tel" name="phone" autoComplete="tel" placeholder="+1 (555) 000-0000" />
-              </label>
-
-              <label className="half">
-                PROJECT BUDGET
-                <select name="budget" defaultValue="$3,000 - $5,000">
-                  <option value="$3,000 - $5,000">$3,000 - $5,000</option>
-                  <option value="$5,000 - $10,000">$5,000 - $10,000</option>
-                  <option value="$10,000 - $25,000">$10,000 - $25,000</option>
-                  <option value="$25,000 - $50,000">$25,000 - $50,000</option>
-                  <option value="$50,000 - $100,000">$50,000 - $100,000</option>
-                  <option value="$100,000+">$100,000+</option>
-                  <option value="Flexible / Open">Flexible / Open</option>
-                </select>
-              </label>
-            </div>
+            {/* Row 2: Phone Number */}
+            <label>
+              PHONE NUMBER
+              <input type="tel" name="phone" autoComplete="tel" placeholder="+1 (555) 000-0000" />
+            </label>
 
             {/* Services Interested In * (Dropdown) */}
             <label>

@@ -7,17 +7,17 @@ import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Enterprise Digital Solutions India | SPANYX',
+    absolute: 'Software & AI Development Services | Spanyx',
   },
   description:
-    'Explore enterprise digital solutions in India: AI agents, SaaS platforms, custom ERP, business websites, and FinTech systems. Discuss your scope.',
+    'AI agents, SaaS, ERP, websites, web apps and FinTech platforms designed and built by Spanyx for businesses across Asia, the GCC, the Middle East, Europe and North America.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/services`,
   },
   openGraph: {
-    title: 'Services & Digital Solutions | SPANYX',
+    title: 'Software & AI Development Services | Spanyx',
     description:
-      'Explore SPANYX digital solutions and custom software: AI Agents, SaaS Platforms, ERP Solutions, Business Websites, Scroll-Driven Animations, Brand Portfolios, Web Apps, and FinTech Platforms.',
+      'AI agents, SaaS, ERP, websites, web apps and FinTech platforms designed and built by Spanyx for businesses across Asia, the GCC, the Middle East, Europe and North America.',
     url: `${SITE_CONFIG.domain}/services`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
@@ -27,15 +27,15 @@ export const metadata: Metadata = {
         url: '/images/hero/long1.webp',
         width: 1200,
         height: 630,
-        alt: 'Services & Digital Solutions — SPANYX',
+        alt: 'Software & AI Development Services — SPANYX',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Services & Digital Solutions | SPANYX',
+    title: 'Software & AI Development Services | Spanyx',
     description:
-      'Explore SPANYX digital solutions and custom software: AI Agents, SaaS Platforms, ERP Solutions, Business Websites, Scroll-Driven Animations, Brand Portfolios, Web Apps, and FinTech Platforms.',
+      'AI agents, SaaS, ERP, websites, web apps and FinTech platforms designed and built by Spanyx for businesses across Asia, the GCC, the Middle East, Europe and North America.',
     images: ['/images/hero/long1.webp'],
   },
   robots: {

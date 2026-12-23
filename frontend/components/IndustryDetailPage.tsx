@@ -11,6 +11,28 @@ import DynamicIslandNav from '@/components/DynamicIslandNav';
 import Footer from '@/components/Footer';
 import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
 
+const INDUSTRIES_WITH_VIDEO = new Set([
+  'b2c',
+  'medical-doctors',
+  'real-estate',
+  'school-education',
+  'tours-travel',
+]);
+
+const INDUSTRY_COVER_FALLBACK_VIDEOS: Record<string, string> = {
+  'b2b': '/videos/covers/devops.mp4',
+  'banking-finance': '/videos/covers/banking.mp4',
+  'e-commerce': '/videos/covers/sas-dev.mp4',
+  'jobs-recruiters': '/videos/covers/video6.mp4',
+  'hotels-restaurants': '/videos/covers/restraunt.mp4',
+  'food-beverage': '/videos/covers/restraunt.mp4',
+  'health-beauty': '/videos/covers/health.mp4',
+  'jewelry-fashion': '/videos/covers/mobile-add-dev.mp4',
+  'news-blogs-publications': '/videos/covers/ai-agent.mp4',
+  'community-web-design': '/videos/covers/video4.mp4',
+  'matrimonial': '/videos/covers/erp.mp4',
+};
+
 const INDUSTRY_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
   'b2b': { width: 1376, height: 768 },
   'b2c': { width: 1264, height: 848 },
@@ -147,13 +169,22 @@ export default function IndustryDetailPage({
     ? industry.name
     : `${industry.name} Websites`;
 
+  const hasDedicatedVideo = INDUSTRIES_WITH_VIDEO.has(industry.slug);
+  const coverVideoSrc = hasDedicatedVideo
+    ? `/videos/industries/${industry.slug}.mp4`
+    : INDUSTRY_COVER_FALLBACK_VIDEOS[industry.slug];
+  const coverVideoMobSrc =
+    coverVideoSrc && coverVideoSrc.startsWith('/videos/covers/')
+      ? coverVideoSrc.replace(/\.mp4$/i, '-mob.mp4')
+      : undefined;
+
   const growthCards =
     industry.growthSolutions && industry.growthSolutions.length > 0
       ? industry.growthSolutions
       : FALLBACK_GROWTH_SOLUTIONS;
 
   return (
-    <div className="sdp-page apple-page-root">
+    <div className="sdp-page apple-page-root ind-has-top-banner">
       {/* Dynamic Island Navigation Bar */}
       <DynamicIslandNav onOpenContact={(btn) => contactOverlayRef.current?.openFrom(btn)} />
 
@@ -215,15 +246,52 @@ export default function IndustryDetailPage({
 
       <main id="main-content" className="sdp-main">
         {/* ============================================================
-            A. HERO SECTION
+            0. FULL-WIDTH 70VH TOP BANNER (Video if present, else Black)
+            Covers behind the top navbar; centered title only.
+            ============================================================ */}
+        <section className="ind-cinematic-hero" aria-labelledby="ind-banner-title">
+          {coverVideoSrc && (
+            <div className="ind-cinematic-media" aria-hidden="true">
+              <video
+                key={coverVideoSrc}
+                className="ind-cinematic-video"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                poster={industry.image.replace(/\.(png|jpe?g)$/i, '.webp')}
+              >
+                {coverVideoMobSrc && (
+                  <source
+                    media="(max-width: 767px)"
+                    src={coverVideoMobSrc}
+                    type="video/mp4"
+                  />
+                )}
+                <source src={coverVideoSrc} type="video/mp4" />
+              </video>
+              <div className="ind-cinematic-scrim" />
+            </div>
+          )}
+
+          <div className="ind-cinematic-content">
+            <h1 className="ind-cinematic-title" id="ind-banner-title">
+              {displayName}
+            </h1>
+          </div>
+        </section>
+
+        {/* ============================================================
+            A. ORIGINAL HERO SECTION (Unchanged Structure & Image)
             ============================================================ */}
         <section className="sdp-hero" aria-labelledby="sdp-hero-title">
           <div className="sdp-container">
             <div className="sdp-hero-grid">
               <div className="sdp-hero-copy">
-                <h1 className="sdp-hero-category-title" id="sdp-hero-title">
+                <h2 className="sdp-hero-category-title" id="sdp-hero-title">
                   {displayName}
-                </h1>
+                </h2>
 
                 <p className="sdp-hero-headline">{industry.heroHeadline}</p>
 
@@ -244,7 +312,7 @@ export default function IndustryDetailPage({
                       aria-hidden="true"
                     >
                       <path
-                        d="M4 12L12 4H5.5M12 4V10.5"
+                        d="M4 12L12 4M12 4H5.5M12 4V10.5"
                         stroke="currentColor"
                         strokeWidth="1.7"
                         strokeLinecap="round"
@@ -343,9 +411,42 @@ export default function IndustryDetailPage({
 
 
         {/* ============================================================
+            C. CORE INDUSTRY CAPABILITIES (6 Domain-Specific Cards)
+            ============================================================ */}
+        {industry.capabilities && industry.capabilities.length > 0 && (
+          <section
+            className="sdp-section sdp-offer-clean-section"
+            aria-labelledby="ind-capabilities-title"
+          >
+            <div className="sdp-container">
+              <div className="sdp-offer-clean-header">
+                <h2 className="sdp-offer-clean-title" id="ind-capabilities-title">
+                  Core {industry.name} Software Capabilities
+                </h2>
+                {industry.capabilitiesIntro && (
+                  <p className="sdp-offer-clean-subtitle">
+                    {industry.capabilitiesIntro}
+                  </p>
+                )}
+              </div>
+
+              <div className="sdp-offer-clean-grid">
+                {industry.capabilities.map((cap) => (
+                  <div key={cap.title} className="sdp-offer-clean-card">
+                    <h3 className="sdp-offer-clean-card-title">{cap.title}</h3>
+                    <p className="sdp-offer-clean-card-desc">{cap.description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ============================================================
             D. GROWTH-DRIVEN SOLUTIONS (8 Bespoke Domain Black Cards)
             ============================================================ */}
         <section
+          id="industry-capabilities"
           className="growth-solutions-section"
           aria-labelledby="growth-solutions-title"
         >
@@ -405,6 +506,58 @@ export default function IndustryDetailPage({
         </section>
 
         {/* ============================================================
+            D2. IN-DEPTH INDUSTRY ENGINEERING GUIDE (Matches AI Agents)
+            ============================================================ */}
+        {industry.educationalGuide && (
+          <section
+            className="sdp-section sdp-edu-section"
+            aria-labelledby="ind-edu-title"
+          >
+            <div className="sdp-container">
+              <div className="sdp-edu-layout">
+                <div className="sdp-edu-intro-col">
+                  <h2 className="sdp-edu-title" id="ind-edu-title">
+                    {industry.educationalGuide.title}
+                  </h2>
+                  <p className="sdp-edu-intro">{industry.educationalGuide.intro}</p>
+                  <div className="sdp-edu-banner-wrap">
+                    <img
+                      src={industry.educationalGuide.image}
+                      alt={industry.educationalGuide.imageAlt}
+                      width={1600}
+                      height={891}
+                      loading="lazy"
+                      decoding="async"
+                      className="sdp-edu-banner-img"
+                    />
+                  </div>
+                </div>
+
+                <div className="sdp-edu-chapters-col">
+                  {industry.educationalGuide.chapters.map((chapter) => (
+                    <article key={chapter.heading} className="sdp-edu-chapter">
+                      <h3 className="sdp-edu-chapter-heading">{chapter.heading}</h3>
+                      {chapter.paragraphs.map((p, idx) => (
+                        <p key={idx} className="sdp-edu-chapter-p">
+                          {p}
+                        </p>
+                      ))}
+                      {chapter.takeaways && chapter.takeaways.length > 0 && (
+                        <ul className="sdp-edu-takeaways">
+                          {chapter.takeaways.map((point) => (
+                            <li key={point}>{point}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ============================================================
             E. FREQUENTLY ASKED QUESTIONS (Smooth Accordion, Black Active/Hover)
             ============================================================ */}
         {industry.faqs && industry.faqs.length > 0 && (
@@ -420,48 +573,59 @@ export default function IndustryDetailPage({
                   </p>
                 </div>
 
-                <div className="ind-faq-list">
-                  {industry.faqs.map((faq, idx) => {
-                    const isOpen = openFaqIndex === idx;
+                <div className="ind-faq-columns">
+                  {[
+                    industry.faqs.slice(0, Math.ceil(industry.faqs.length / 2)),
+                    industry.faqs.slice(Math.ceil(industry.faqs.length / 2)),
+                  ].map((colFaqs, colIdx) => {
+                    const offset = colIdx === 0 ? 0 : Math.ceil(industry.faqs!.length / 2);
                     return (
-                      <div
-                        key={idx}
-                        className={`ind-faq-item ${isOpen ? 'is-open' : ''}`}
-                      >
-                        <button
-                          type="button"
-                          className="ind-faq-button"
-                          onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                          aria-expanded={isOpen}
-                        >
-                          <span className="ind-faq-question">{faq.question}</span>
-                          <span className="ind-faq-icon" aria-hidden="true">
-                            <svg
-                              width="16"
-                              height="16"
-                              viewBox="0 0 16 16"
-                              fill="none"
+                      <div key={colIdx} className="ind-faq-col">
+                        {colFaqs.map((faq, localIdx) => {
+                          const idx = offset + localIdx;
+                          const isOpen = openFaqIndex === idx;
+                          return (
+                            <div
+                              key={idx}
+                              className={`ind-faq-item ${isOpen ? 'is-open' : ''}`}
                             >
-                              <path
-                                d="M4 6L8 10L12 6"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                            </svg>
-                          </span>
-                        </button>
-                        <div
-                          className="ind-faq-collapse"
-                          aria-hidden={!isOpen}
-                        >
-                          <div className="ind-faq-answer-inner">
-                            <div className="ind-faq-answer">
-                              <p>{faq.answer}</p>
+                              <button
+                                type="button"
+                                className="ind-faq-button"
+                                onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                                aria-expanded={isOpen}
+                              >
+                                <span className="ind-faq-question">{faq.question}</span>
+                                <span className="ind-faq-icon" aria-hidden="true">
+                                  <svg
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 16 16"
+                                    fill="none"
+                                  >
+                                    <path
+                                      d="M4 6L8 10L12 6"
+                                      stroke="currentColor"
+                                      strokeWidth="2"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                    />
+                                  </svg>
+                                </span>
+                              </button>
+                              <div
+                                className="ind-faq-collapse"
+                                aria-hidden={!isOpen}
+                              >
+                                <div className="ind-faq-answer-inner">
+                                  <div className="ind-faq-answer">
+                                    <p>{faq.answer}</p>
+                                  </div>
+                                </div>
+                              </div>
                             </div>
-                          </div>
-                        </div>
+                          );
+                        })}
                       </div>
                     );
                   })}

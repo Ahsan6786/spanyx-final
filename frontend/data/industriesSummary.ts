@@ -7,6 +7,7 @@ export interface IndustrySummaryItem {
   /** Primary hero WebP image path for intelligent hover/touch prewarming */
   heroWebp: string;
   heroMobileWebp: string;
+  highlights: string[];
 }
 
 export const INDUSTRIES_SUMMARY: IndustrySummaryItem[] = [
@@ -18,60 +19,12 @@ export const INDUSTRIES_SUMMARY: IndustrySummaryItem[] = [
     iconSrc: '/icons/real-estate.svg',
     heroWebp: '/images/industries/real-estate.webp',
     heroMobileWebp: '/images/industries/real-estate-mob.webp',
-  },
-  {
-    id: 'jobs-recruiters',
-    slug: 'jobs-recruiters',
-    name: 'Jobs & Recruiters',
-    subtitle: 'Applicant tracking systems, candidate portals, and hiring pipelines.',
-    iconSrc: '/icons/jobs-recruiters.svg',
-    heroWebp: '/images/industries/jobs-recruiters.webp',
-    heroMobileWebp: '/images/industries/jobs-recruiters-mob.webp',
-  },
-  {
-    id: 'matrimonial',
-    slug: 'matrimonial',
-    name: 'Matrimonial',
-    subtitle: 'Verified matchmaking portals with granular privacy controls.',
-    iconSrc: '/icons/matrimonial.svg',
-    heroWebp: '/images/industries/matrimonial.webp',
-    heroMobileWebp: '/images/industries/matrimonial-mob.webp',
-  },
-  {
-    id: 'medical-doctors',
-    slug: 'medical-doctors',
-    name: 'Medical & Doctors',
-    subtitle: 'Telemedicine, electronic health records, and clinic scheduling.',
-    iconSrc: '/icons/medical-doctors.svg',
-    heroWebp: '/images/industries/medical-doctors.webp',
-    heroMobileWebp: '/images/industries/medical-doctors-mob.webp',
-  },
-  {
-    id: 'food-beverage',
-    slug: 'food-beverage',
-    name: 'Food & Beverage',
-    subtitle: 'Cloud kitchen systems, online ordering, and recipe inventory.',
-    iconSrc: '/icons/food-beverage.svg',
-    heroWebp: '/images/industries/food-beverage.webp',
-    heroMobileWebp: '/images/industries/food-beverage-mob.webp',
-  },
-  {
-    id: 'school-education',
-    slug: 'school-education',
-    name: 'School & Education',
-    subtitle: 'Campus ERPs, digital admissions, fee billing, and LMS portals.',
-    iconSrc: '/icons/school-education.svg',
-    heroWebp: '/images/industries/school-education.webp',
-    heroMobileWebp: '/images/industries/school-education-mob.webp',
-  },
-  {
-    id: 'tours-travel',
-    slug: 'tours-travel',
-    name: 'Tours & Travel',
-    subtitle: 'Dynamic itinerary builders and multi-currency booking engines.',
-    iconSrc: '/icons/tours-travel.svg',
-    heroWebp: '/images/industries/tours-travel.webp',
-    heroMobileWebp: '/images/industries/tours-travel-mob.webp',
+    highlights: [
+      'Real-time MLS & IDX property synchronization',
+      'Automated tenant lease & documentation pipelines',
+      'Broker commissions & transaction tracking',
+      'Interactive property search & map filters',
+    ],
   },
   {
     id: 'b2c',
@@ -81,6 +34,102 @@ export const INDUSTRIES_SUMMARY: IndustrySummaryItem[] = [
     iconSrc: '/icons/b2c.svg',
     heroWebp: '/images/industries/b2c.webp',
     heroMobileWebp: '/images/industries/b2c-mob.webp',
+    highlights: [
+      'Sub-second headless storefront architecture',
+      'Personalized product discovery & smart search',
+      'Omnichannel loyalty & tiered memberships',
+      'Automated multi-carrier order tracking',
+    ],
+  },
+  {
+    id: 'tours-travel',
+    slug: 'tours-travel',
+    name: 'Tours & Travel',
+    subtitle: 'Dynamic itinerary builders and multi-currency booking engines.',
+    iconSrc: '/icons/tours-travel.svg',
+    heroWebp: '/images/industries/tours-travel.webp',
+    heroMobileWebp: '/images/industries/tours-travel-mob.webp',
+    highlights: [
+      'Interactive day-by-day itinerary builders',
+      'Live flight, hotel & transfer API sync',
+      'Multi-currency pricing & split checkouts',
+      'Automated travel vouchers & document vaults',
+    ],
+  },
+  {
+    id: 'jobs-recruiters',
+    slug: 'jobs-recruiters',
+    name: 'Jobs & Recruiters',
+    subtitle: 'Applicant tracking systems, candidate portals, and hiring pipelines.',
+    iconSrc: '/icons/jobs-recruiters.svg',
+    heroWebp: '/images/industries/jobs-recruiters.webp',
+    heroMobileWebp: '/images/industries/jobs-recruiters-mob.webp',
+    highlights: [
+      'Automated resume parsing & semantic matching',
+      'Interactive Kanban recruitment pipelines',
+      'Client candidate review & interview portals',
+      'Job board multi-posting & SEO career hubs',
+    ],
+  },
+  {
+    id: 'matrimonial',
+    slug: 'matrimonial',
+    name: 'Matrimonial',
+    subtitle: 'Verified matchmaking portals with granular privacy controls.',
+    iconSrc: '/icons/matrimonial.svg',
+    heroWebp: '/images/industries/matrimonial.webp',
+    heroMobileWebp: '/images/industries/matrimonial-mob.webp',
+    highlights: [
+      'Multi-factor identity & photo watermarking',
+      'Granular profile privacy & contact permissions',
+      'Community & compatibility matching engines',
+      'In-app encrypted chat & verification badges',
+    ],
+  },
+  {
+    id: 'medical-doctors',
+    slug: 'medical-doctors',
+    name: 'Medical & Doctors',
+    subtitle: 'Telemedicine, electronic health records, and clinic scheduling.',
+    iconSrc: '/icons/medical-doctors.svg',
+    heroWebp: '/images/industries/medical-doctors.webp',
+    heroMobileWebp: '/images/industries/medical-doctors-mob.webp',
+    highlights: [
+      'Encrypted telemedicine video & e-prescriptions',
+      'OPD scheduling & queue token management',
+      'Electronic Health Records & diagnostic vaults',
+      'Healthcare compliance & security protocols',
+    ],
+  },
+  {
+    id: 'food-beverage',
+    slug: 'food-beverage',
+    name: 'Food & Beverage',
+    subtitle: 'Cloud kitchen systems, online ordering, and recipe inventory.',
+    iconSrc: '/icons/food-beverage.svg',
+    heroWebp: '/images/industries/food-beverage.webp',
+    heroMobileWebp: '/images/industries/food-beverage-mob.webp',
+    highlights: [
+      'Zero-commission direct ordering & payments',
+      'Multi-station Kitchen Display Systems (KDS)',
+      'Real-time recipe costing & stock depletion',
+      'QR table ordering & split-bill checkout',
+    ],
+  },
+  {
+    id: 'school-education',
+    slug: 'school-education',
+    name: 'School & Education',
+    subtitle: 'Campus ERPs, digital admissions, fee billing, and LMS portals.',
+    iconSrc: '/icons/school-education.svg',
+    heroWebp: '/images/industries/school-education.webp',
+    heroMobileWebp: '/images/industries/school-education-mob.webp',
+    highlights: [
+      'Digital admissions & document verification',
+      'Automated fee billing, UPI & receipting',
+      'Hybrid LMS portals & digital gradebooks',
+      'Parent notifications & live transport tracking',
+    ],
   },
   {
     id: 'b2b',
@@ -90,6 +139,12 @@ export const INDUSTRIES_SUMMARY: IndustrySummaryItem[] = [
     iconSrc: '/icons/b2b.svg',
     heroWebp: '/images/industries/b2b.webp',
     heroMobileWebp: '/images/industries/b2b-mob.webp',
+    highlights: [
+      'Customer-specific tiered & volume pricing',
+      'Digital RFQ & quote negotiation pipelines',
+      'Corporate credit limits & GST invoicing',
+      'Two-way ERP sync (SAP, Oracle, Tally, Zoho)',
+    ],
   },
   {
     id: 'e-commerce',
@@ -99,6 +154,12 @@ export const INDUSTRIES_SUMMARY: IndustrySummaryItem[] = [
     iconSrc: '/icons/e-commerce.svg',
     heroWebp: '/images/industries/e-commerce.webp',
     heroMobileWebp: '/images/industries/e-commerce-mob.webp',
+    highlights: [
+      'Ultra-fast headless commerce with edge cache',
+      'Dynamic inventory & real-time stock holds',
+      'Multi-gateway global & UPI payments',
+      'Unified 3PL fulfillment & reverse logistics',
+    ],
   },
   {
     id: 'banking-finance',
@@ -108,6 +169,12 @@ export const INDUSTRIES_SUMMARY: IndustrySummaryItem[] = [
     iconSrc: '/icons/banking-finance.svg',
     heroWebp: '/images/industries/banking-finance.webp',
     heroMobileWebp: '/images/industries/banking-finance-mob.webp',
+    highlights: [
+      'Bank-grade encryption & compliance controls',
+      'Automated e-KYC & identity verification',
+      'Digital loan origination & credit workflows',
+      'Immutable double-entry transaction ledgers',
+    ],
   },
   {
     id: 'health-beauty',
@@ -117,6 +184,12 @@ export const INDUSTRIES_SUMMARY: IndustrySummaryItem[] = [
     iconSrc: '/icons/health-beauty.svg',
     heroWebp: '/images/industries/health-beauty.webp',
     heroMobileWebp: '/images/industries/health-beauty-mob.webp',
+    highlights: [
+      'Visual stylist & chair booking calendars',
+      'Client formula cards & treatment history',
+      'Membership packages & tiered loyalty perks',
+      'Automated SMS & WhatsApp rebooking flows',
+    ],
   },
   {
     id: 'community-web-design',
@@ -126,6 +199,12 @@ export const INDUSTRIES_SUMMARY: IndustrySummaryItem[] = [
     iconSrc: '/icons/community-web-design.svg',
     heroWebp: '/images/industries/community-web-design.webp',
     heroMobileWebp: '/images/industries/community-web-design-mob.webp',
+    highlights: [
+      'Recurring donor plans & 80G tax receipts',
+      'Verified member directories & communities',
+      'Event ticketing & QR check-in systems',
+      'Transparent impact & fund reporting',
+    ],
   },
   {
     id: 'hotels-restaurants',
@@ -135,6 +214,12 @@ export const INDUSTRIES_SUMMARY: IndustrySummaryItem[] = [
     iconSrc: '/icons/hotels-restaurants.svg',
     heroWebp: '/images/industries/hotels-restaurants.webp',
     heroMobileWebp: '/images/industries/hotels-restaurants-mob.webp',
+    highlights: [
+      'Zero-commission direct room booking engine',
+      'Two-way PMS & OTA channel synchronization',
+      'Table reservation & guest preference CRM',
+      'Contactless check-in & digital keycards',
+    ],
   },
   {
     id: 'jewelry-fashion',
@@ -144,6 +229,12 @@ export const INDUSTRIES_SUMMARY: IndustrySummaryItem[] = [
     iconSrc: '/icons/jewelry-fashion.svg',
     heroWebp: '/images/industries/jewelry-fashion.webp',
     heroMobileWebp: '/images/industries/jewelry-fashion-mob.webp',
+    highlights: [
+      'Interactive 360° 3D jewelry configurators',
+      'Live bullion gold & diamond rate pricing',
+      'GIA & IGI certificate verification vaults',
+      'Private atelier & video concierge booking',
+    ],
   },
   {
     id: 'news-blogs-publications',
@@ -153,5 +244,11 @@ export const INDUSTRIES_SUMMARY: IndustrySummaryItem[] = [
     iconSrc: '/icons/news-blogs-publications.svg',
     heroWebp: '/images/industries/news-blogs-publications.webp',
     heroMobileWebp: '/images/industries/news-blogs-publications-mob.webp',
+    highlights: [
+      'Sub-second edge-rendered article delivery',
+      'Intelligent metered paywalls & subscriptions',
+      'Multi-author editorial & revision workflows',
+      'Core Web Vitals tuned for Google Discover',
+    ],
   },
 ];

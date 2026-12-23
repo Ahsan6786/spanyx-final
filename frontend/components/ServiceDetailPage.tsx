@@ -18,6 +18,17 @@ interface ServiceDetailPageProps {
   category: ShowcaseCategoryDetail;
 }
 
+const SERVICE_COVER_VIDEOS: Record<string, string> = {
+  'ai-agents': '/videos/covers/ai-agent-dev.mp4',
+  'saas-platforms': '/videos/covers/sas-dev.mp4',
+  'erp-solutions': '/videos/covers/erp.mp4',
+  'business-websites': '/videos/covers/business.mp4',
+  'scroll-driven-animations': '/videos/covers/video4.mp4',
+  'brand-portfolio-websites': '/videos/covers/video5.mp4',
+  'web-applications': '/videos/covers/mobile-add-dev.mp4',
+  'trading-fintech-platforms': '/videos/covers/blockchain-development-hero-video.mp4',
+};
+
 export default function ServiceDetailPage({
   category,
 }: ServiceDetailPageProps) {
@@ -34,6 +45,37 @@ export default function ServiceDetailPage({
   const [isMobileInView, setIsMobileInView] = useState(false);
   const [isMobileVideoReady, setIsMobileVideoReady] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [activeEduId, setActiveEduId] = useState<string | null>(
+    () => category.educationalGuide?.chapters.find((c) => c.id)?.id ?? null
+  );
+
+  // Scroll-spy for the sticky guide Table of Contents
+  useEffect(() => {
+    const chapters = category.educationalGuide?.chapters;
+    if (!chapters || typeof window === 'undefined') return;
+    const ids = chapters.map((c) => c.id).filter(Boolean) as string[];
+    if (ids.length === 0) return;
+
+    setActiveEduId(ids[0]);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveEduId(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-18% 0px -68% 0px', threshold: 0 }
+    );
+
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [category.slug, category.educationalGuide]);
 
   // Hero video visibility observer: auto-play immediately on open, pause when scrolled away
   useEffect(() => {
@@ -45,7 +87,7 @@ export default function ServiceDetailPage({
       if (vid.readyState >= 2) {
         setIsVideoReady(true);
       }
-      vid.play().catch(() => {});
+      vid.play().catch(() => { });
     }
 
     const frame = heroFrameRef.current;
@@ -170,8 +212,13 @@ export default function ServiceDetailPage({
     }
   };
 
+  const coverVideoSrc = SERVICE_COVER_VIDEOS[category.slug];
+  const coverVideoMobSrc = coverVideoSrc
+    ? coverVideoSrc.replace(/\.mp4$/i, '-mob.mp4')
+    : undefined;
+
   return (
-    <div className="sdp-page">
+    <div className="sdp-page ind-has-top-banner">
       {/* Dynamic Island Navigation Bar */}
       <DynamicIslandNav onOpenContact={(btn) => handleOpenContact(btn)} />
 
@@ -246,13 +293,50 @@ export default function ServiceDetailPage({
       </header>
 
       <main id="main-content" className="sdp-main">
+        {/* 0. FULL-WIDTH 70VH TOP COVER VIDEO (Matches /industries/real-estate) */}
+        <section className="ind-cinematic-hero" aria-labelledby="sdp-banner-title">
+          {coverVideoSrc && (
+            <div className="ind-cinematic-media" aria-hidden="true">
+              <video
+                key={coverVideoSrc}
+                className="ind-cinematic-video"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                poster={category.mobileImage || category.image.replace(/\.(png|jpe?g)$/i, '.webp')}
+              >
+                {coverVideoMobSrc && (
+                  <source
+                    media="(max-width: 767px)"
+                    src={coverVideoMobSrc}
+                    type="video/mp4"
+                  />
+                )}
+                <source src={coverVideoSrc} type="video/mp4" />
+              </video>
+              <div className="ind-cinematic-scrim" />
+            </div>
+          )}
+
+          <div className="ind-cinematic-content sdp-cinematic-content">
+            <p className="ind-cinematic-title" id="sdp-banner-title">
+              {category.title}
+            </p>
+            {category.coverSummary && (
+              <p className="sdp-cinematic-subtitle">{category.coverSummary}</p>
+            )}
+          </div>
+        </section>
+
         {/* A. HERO SECTION */}
         <section className="sdp-hero" aria-labelledby="sdp-hero-title">
           <div className="sdp-container">
             <div className="sdp-hero-grid">
               <div className="sdp-hero-copy">
                 <h1 className="sdp-hero-category-title" id="sdp-hero-title">
-                  {category.title}
+                  {category.heroTitle || category.title}
                 </h1>
 
                 <p className="sdp-hero-headline">{category.heroHeadline}</p>
@@ -335,7 +419,7 @@ export default function ServiceDetailPage({
                       />
                       <img
                         src={category.image}
-                        alt={`${category.title} — SPANYX Showcase`}
+                        alt={category.heroImageAlt || `${category.title} — SPANYX Showcase`}
                         className="sdp-visual-img"
                         width={1280}
                         height={960}
@@ -356,12 +440,12 @@ export default function ServiceDetailPage({
                         poster={category.mobileImage || category.image.replace(/\.(png|jpe?g)$/i, '.webp')}
                         onLoadedData={(e) => {
                           setIsVideoReady(true);
-                          e.currentTarget.play().catch(() => {});
+                          e.currentTarget.play().catch(() => { });
                         }}
                         onPlaying={() => setIsVideoReady(true)}
                         onCanPlay={(e) => {
                           setIsVideoReady(true);
-                          e.currentTarget.play().catch(() => {});
+                          e.currentTarget.play().catch(() => { });
                         }}
                         className="sdp-visual-img"
                         style={{
@@ -554,7 +638,7 @@ export default function ServiceDetailPage({
             <div className="sdp-container">
               <div className="sdp-offer-clean-header">
                 <h2 className="sdp-offer-clean-title" id="sdp-offer-title">
-                  What We Offer
+                  {category.offerHeading || 'What We Offer'}
                 </h2>
                 {category.capabilitiesIntro && (
                   <p className="sdp-offer-clean-subtitle">
@@ -564,11 +648,190 @@ export default function ServiceDetailPage({
               </div>
 
               <div className="sdp-offer-clean-grid">
-                {category.capabilities.slice(0, 3).map((item) => (
+                {category.capabilities.map((item) => (
                   <div key={item.title} className="sdp-offer-clean-card">
                     <h3 className="sdp-offer-clean-card-title">{item.title}</h3>
                     <p className="sdp-offer-clean-card-desc">{item.description}</p>
                   </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* IN-DEPTH EDUCATIONAL GUIDE & VISUAL (When provided, e.g. AI Agents) */}
+        {category.educationalGuide && (
+          <section
+            className="sdp-section sdp-edu-section"
+            aria-labelledby="sdp-edu-title"
+          >
+            <div className="sdp-container">
+              <div className="sdp-edu-header-box">
+                <h2 className="sdp-edu-title" id="sdp-edu-title">
+                  {category.educationalGuide.title}
+                </h2>
+                <p className="sdp-edu-intro">{category.educationalGuide.intro}</p>
+              </div>
+
+              <div className="sdp-edu-layout">
+                <div className="sdp-edu-intro-col">
+                  <div className="sdp-edu-banner-wrap">
+                    <img
+                      src={category.educationalGuide.image}
+                      alt={category.educationalGuide.imageAlt}
+                      width={1600}
+                      height={891}
+                      loading="lazy"
+                      decoding="async"
+                      className="sdp-edu-banner-img"
+                    />
+                  </div>
+                  {category.educationalGuide.chapters.some((c) => c.id) && (
+                    <nav className="sdp-edu-toc" aria-label="On this page">
+                      <p className="sdp-edu-toc-title">On this page</p>
+                      <ul className="sdp-edu-toc-list">
+                        {category.educationalGuide.chapters.map((chapter) =>
+                          chapter.id ? (
+                            <li key={chapter.id}>
+                              <a
+                                href={`#${chapter.id}`}
+                                className={`sdp-edu-toc-link${
+                                  activeEduId === chapter.id ? ' is-active' : ''
+                                }`}
+                                onClick={(e) => {
+                                  setActiveEduId(chapter.id!);
+                                  handleScrollToSection(e, chapter.id!);
+                                }}
+                              >
+                                <span>{chapter.heading}</span>
+                                <span className="sdp-edu-toc-arrow" aria-hidden="true">
+                                  →
+                                </span>
+                              </a>
+                            </li>
+                          ) : null
+                        )}
+                      </ul>
+                    </nav>
+                  )}
+                </div>
+
+                <div className="sdp-edu-chapters-col">
+                  {category.educationalGuide.chapters.map((chapter) => (
+                    <article
+                      key={chapter.heading}
+                      id={chapter.id}
+                      className="sdp-edu-chapter"
+                    >
+                      <h3 className="sdp-edu-chapter-heading">{chapter.heading}</h3>
+                      {chapter.paragraphs.map((p, idx) => (
+                        <p key={idx} className="sdp-edu-chapter-p">
+                          {p}
+                        </p>
+                      ))}
+                      {chapter.table && (
+                        <div className="sdp-edu-table-wrap">
+                          <table className="sdp-edu-table">
+                            <caption className="sdp-edu-table-caption">
+                              {chapter.table.caption}
+                            </caption>
+                            <thead>
+                              <tr>
+                                {chapter.table.headers.map((header) => (
+                                  <th
+                                    key={header}
+                                    scope="col"
+                                    className="sdp-edu-th"
+                                  >
+                                    {header}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {chapter.table.rows.map((row, rowIdx) => (
+                                <tr key={rowIdx}>
+                                  {row.map((cell, cellIdx) =>
+                                    cellIdx === 0 ? (
+                                      <th
+                                        key={cellIdx}
+                                        scope="row"
+                                        className="sdp-edu-td-head"
+                                      >
+                                        {cell}
+                                      </th>
+                                    ) : (
+                                      <td key={cellIdx} className="sdp-edu-td">
+                                        {cell}
+                                      </td>
+                                    )
+                                  )}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                      {chapter.takeaways && chapter.takeaways.length > 0 && (
+                        <ul className="sdp-edu-takeaways">
+                          {chapter.takeaways.map((point) => (
+                            <li key={point}>{point}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {chapter.closingParagraph && (
+                        <p className="sdp-edu-closing">
+                          {chapter.closingParagraph}
+                        </p>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* RECOMMENDED RESEARCH & ARTICLES (Above FAQs) */}
+        {category.recommendedArticles && category.recommendedArticles.length > 0 && (
+          <section
+            className="sdp-section sdp-reading-section"
+            aria-labelledby="sdp-reading-title"
+          >
+            <div className="sdp-container">
+              <div className="sdp-reading-header">
+                <h2 className="sdp-reading-title" id="sdp-reading-title">
+                  Latest Publications
+                </h2>
+                <p className="sdp-reading-subtitle">
+                  SPANYX research, engineering benchmarks, and practical guides on AI systems, search visibility, and modern software delivery.
+                </p>
+              </div>
+
+              <div className="sdp-reading-grid">
+                {category.recommendedArticles.map((article) => (
+                  <Link
+                    key={article.url}
+                    href={article.url}
+                    className={`sdp-reading-card${article.accent === 'purple' ? ' is-purple' : ''}`}
+                  >
+                    <div className="sdp-reading-cover-wrap">
+                      <img
+                        src={article.image}
+                        alt={article.title}
+                        width={640}
+                        height={400}
+                        loading="lazy"
+                        decoding="async"
+                        className="sdp-reading-cover"
+                      />
+                    </div>
+                    <span className="sdp-reading-source">{article.source}</span>
+                    <span className="sdp-reading-date">{article.publishedDate}</span>
+                    <h3 className="sdp-reading-card-title">{article.title}</h3>
+                    <p className="sdp-reading-card-desc">{article.summary}</p>
+                    <span className="sdp-reading-cta">Read Now</span>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -582,55 +845,66 @@ export default function ServiceDetailPage({
               <div className="ind-faq-container">
                 <div className="ind-section-header ind-faq-header">
                   <h2 className="ind-section-title" id="sdp-faq-title">
-                    Frequently Asked Questions
+                    {category.faqHeading || 'Frequently Asked Questions'}
                   </h2>
                   <p className="ind-section-subtitle">
                     Clear answers on architecture, ownership, security, and delivery for {category.title}.
                   </p>
                 </div>
 
-                <div className="ind-faq-list">
-                  {category.faqs.map((faq, idx) => {
-                    const isOpen = openFaqIndex === idx;
+                <div className="ind-faq-columns">
+                  {[
+                    category.faqs.slice(0, Math.ceil(category.faqs.length / 2)),
+                    category.faqs.slice(Math.ceil(category.faqs.length / 2)),
+                  ].map((colFaqs, colIdx) => {
+                    const offset = colIdx === 0 ? 0 : Math.ceil(category.faqs!.length / 2);
                     return (
-                      <div
-                        key={idx}
-                        className={`ind-faq-item ${isOpen ? 'is-open' : ''}`}
-                      >
-                        <button
-                          type="button"
-                          className="ind-faq-button"
-                          onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                          aria-expanded={isOpen}
-                        >
-                          <span className="ind-faq-question">{faq.question}</span>
-                          <span className="ind-faq-icon" aria-hidden="true">
-                            <svg
-                              width="16"
-                              height="16"
-                              viewBox="0 0 16 16"
-                              fill="none"
+                      <div key={colIdx} className="ind-faq-col">
+                        {colFaqs.map((faq, localIdx) => {
+                          const idx = offset + localIdx;
+                          const isOpen = openFaqIndex === idx;
+                          return (
+                            <div
+                              key={idx}
+                              className={`ind-faq-item ${isOpen ? 'is-open' : ''}`}
                             >
-                              <path
-                                d="M4 6L8 10L12 6"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                            </svg>
-                          </span>
-                        </button>
-                        <div
-                          className="ind-faq-collapse"
-                          aria-hidden={!isOpen}
-                        >
-                          <div className="ind-faq-answer-inner">
-                            <div className="ind-faq-answer">
-                              <p>{faq.answer}</p>
+                              <button
+                                type="button"
+                                className="ind-faq-button"
+                                onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                                aria-expanded={isOpen}
+                              >
+                                <h3 className="ind-faq-question">{faq.question}</h3>
+                                <span className="ind-faq-icon" aria-hidden="true">
+                                  <svg
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 16 16"
+                                    fill="none"
+                                  >
+                                    <path
+                                      d="M4 6L8 10L12 6"
+                                      stroke="currentColor"
+                                      strokeWidth="2"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                    />
+                                  </svg>
+                                </span>
+                              </button>
+                              <div
+                                className="ind-faq-collapse"
+                                aria-hidden={!isOpen}
+                              >
+                                <div className="ind-faq-answer-inner">
+                                  <div className="ind-faq-answer">
+                                    <p>{faq.answer}</p>
+                                  </div>
+                                </div>
+                              </div>
                             </div>
-                          </div>
-                        </div>
+                          );
+                        })}
                       </div>
                     );
                   })}
@@ -644,32 +918,114 @@ export default function ServiceDetailPage({
           <div className="sdp-container">
             <div className="sdp-offer-inner">
               <h2 className="sdp-section-title">
-                Industries &amp; Next Steps
+                {category.ctaHeadline || 'Industries & Next Steps'}
               </h2>
               <p className="sdp-section-desc">
-                Explore how SPANYX applies {category.title.toLowerCase()} across
-                Indian and global industries, or speak directly with our
-                engineering team.
+                {category.ctaSubtext ||
+                  `Explore how SPANYX applies ${category.title.toLowerCase()} across global industries, or speak directly with our engineering team.`}
               </p>
               <div className="sdp-offer-actions">
-                <Link href="/industries/real-estate" className="sdp-btn-secondary">
-                  Real Estate Software India
-                </Link>
-                <Link href="/industries/banking-finance" className="sdp-btn-secondary">
-                  Banking &amp; FinTech Software India
-                </Link>
-                <Link href="/industries/e-commerce" className="sdp-btn-secondary">
-                  Custom E-Commerce Development India
-                </Link>
-                <Link href="/industries" className="sdp-btn-secondary">
-                  All 16 Industries
-                </Link>
+                {category.slug === 'ai-agents' && (
+                  <>
+                    <Link href="/what-we-create/saas-platforms" className="sdp-btn-secondary">
+                      SaaS Platforms
+                    </Link>
+                    <Link href="/what-we-create/erp-solutions" className="sdp-btn-secondary">
+                      ERP Solutions
+                    </Link>
+                    <Link href="/what-we-create/web-applications" className="sdp-btn-secondary">
+                      Web Applications
+                    </Link>
+                  </>
+                )}
+                {category.slug === 'saas-platforms' && (
+                  <>
+                    <Link href="/what-we-create/web-applications" className="sdp-btn-secondary">
+                      Web Applications
+                    </Link>
+                    <Link href="/what-we-create/ai-agents" className="sdp-btn-secondary">
+                      AI Agents
+                    </Link>
+                    <Link href="/what-we-create/erp-solutions" className="sdp-btn-secondary">
+                      ERP Solutions
+                    </Link>
+                  </>
+                )}
+                {category.slug === 'erp-solutions' && (
+                  <>
+                    <Link href="/what-we-create/web-applications" className="sdp-btn-secondary">
+                      Web Applications
+                    </Link>
+                    <Link href="/what-we-create/ai-agents" className="sdp-btn-secondary">
+                      AI Agents
+                    </Link>
+                    <Link href="/what-we-create/saas-platforms" className="sdp-btn-secondary">
+                      SaaS Platforms
+                    </Link>
+                  </>
+                )}
+                {category.slug === 'business-websites' && (
+                  <>
+                    <Link href="/what-we-create/brand-portfolio-websites" className="sdp-btn-secondary">
+                      Brand &amp; Portfolio Websites
+                    </Link>
+                    <Link href="/what-we-create/scroll-driven-animations" className="sdp-btn-secondary">
+                      Scroll-Driven Animations
+                    </Link>
+                    <Link href="/what-we-create/web-applications" className="sdp-btn-secondary">
+                      Web Applications
+                    </Link>
+                  </>
+                )}
+                {category.slug === 'scroll-driven-animations' && (
+                  <>
+                    <Link href="/what-we-create/brand-portfolio-websites" className="sdp-btn-secondary">
+                      Brand &amp; Portfolio Websites
+                    </Link>
+                    <Link href="/what-we-create/business-websites" className="sdp-btn-secondary">
+                      Business Websites
+                    </Link>
+                  </>
+                )}
+                {category.slug === 'brand-portfolio-websites' && (
+                  <>
+                    <Link href="/what-we-create/scroll-driven-animations" className="sdp-btn-secondary">
+                      Scroll-Driven Animations
+                    </Link>
+                    <Link href="/what-we-create/business-websites" className="sdp-btn-secondary">
+                      Business Websites
+                    </Link>
+                  </>
+                )}
+                {category.slug === 'web-applications' && (
+                  <>
+                    <Link href="/what-we-create/saas-platforms" className="sdp-btn-secondary">
+                      SaaS Platforms
+                    </Link>
+                    <Link href="/what-we-create/ai-agents" className="sdp-btn-secondary">
+                      AI Agents
+                    </Link>
+                    <Link href="/what-we-create/trading-fintech-platforms" className="sdp-btn-secondary">
+                      Trading &amp; FinTech
+                    </Link>
+                  </>
+                )}
+                {category.slug === 'trading-fintech-platforms' && (
+                  <>
+                    <Link href="/what-we-create/web-applications" className="sdp-btn-secondary">
+                      Web Applications
+                    </Link>
+                    <Link href="/what-we-create/saas-platforms" className="sdp-btn-secondary">
+                      SaaS Platforms
+                    </Link>
+                  </>
+                )}
                 <button
                   type="button"
                   className="sdp-btn-primary"
                   onClick={(e) => handleOpenContact(e)}
                 >
-                  Contact Us
+                  {category.ctaButtonLabel || 'Contact Us'}
                 </button>
               </div>
             </div>

@@ -13,7 +13,7 @@ const PORT = 9001;
 const DATA_DIR = path.join(ROOT_DIR, '.cache');
 const PID_FILE = path.join(DATA_DIR, '.dev-server.pid');
 const BUILD_PID_FILE = path.join(DATA_DIR, '.build.pid');
-const NEXT_DIR = path.join(ROOT_DIR, '.next');
+const NEXT_DIR = path.join(ROOT_DIR, '.next-dev');
 const BUILD_ID_FILE = path.join(NEXT_DIR, 'BUILD_ID');
 
 if (!fs.existsSync(DATA_DIR)) {

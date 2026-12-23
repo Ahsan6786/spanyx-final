@@ -9,6 +9,45 @@ interface DynamicIslandNavProps {
   onOpenContact?: (buttonEl: HTMLElement) => void;
 }
 
+type DropdownMenuKey = 'About' | 'Services' | 'Industries';
+
+const ABOUT_DROPDOWN_ITEMS = [
+  { label: 'Events', href: '/events' },
+  { label: 'Blogs', href: '/blog' },
+  { label: 'Career', href: '/careers' },
+  { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+];
+
+const SERVICES_DROPDOWN_ITEMS = [
+  { label: 'AI Agents', href: '/what-we-create/ai-agents' },
+  { label: 'SaaS Platforms', href: '/what-we-create/saas-platforms' },
+  { label: 'ERP Solutions', href: '/what-we-create/erp-solutions' },
+  { label: 'Business Websites', href: '/what-we-create/business-websites' },
+  { label: 'Trading & FinTech', href: '/what-we-create/trading-fintech-platforms' },
+  { label: 'Web Applications', href: '/what-we-create/web-applications' },
+  { label: 'Scroll Animations', href: '/what-we-create/scroll-driven-animations' },
+  { label: 'Brand & Portfolios', href: '/what-we-create/brand-portfolio-websites' },
+];
+
+const INDUSTRIES_DROPDOWN_ITEMS = [
+  { label: 'Real Estate', href: '/industries/real-estate' },
+  { label: 'B2C & Retail', href: '/industries/b2c' },
+  { label: 'Tours & Travel', href: '/industries/tours-travel' },
+  { label: 'Jobs & Recruiters', href: '/industries/jobs-recruiters' },
+  { label: 'Matrimonial', href: '/industries/matrimonial' },
+  { label: 'Medical & Doctors', href: '/industries/medical-doctors' },
+  { label: 'Food & Beverage', href: '/industries/food-beverage' },
+  { label: 'School & Education', href: '/industries/school-education' },
+  { label: 'B2B Enterprise', href: '/industries/b2b' },
+  { label: 'E-Commerce', href: '/industries/e-commerce' },
+  { label: 'Banking & Finance', href: '/industries/banking-finance' },
+  { label: 'Health & Beauty', href: '/industries/health-beauty' },
+  { label: 'Community Platforms', href: '/industries/community-web-design' },
+  { label: 'Hotels & Restaurants', href: '/industries/hotels-restaurants' },
+  { label: 'Jewelry & Fashion', href: '/industries/jewelry-fashion' },
+  { label: 'News & Publications', href: '/industries/news-blogs-publications' },
+];
+
 const DEFAULT_NAV_ITEMS = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
@@ -52,7 +91,33 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
   const [isWelcome, setIsWelcome] = useState(false);
   const [isIntroOpen, setIsIntroOpen] = useState(false);
   const [isUserOpen, setIsUserOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<DropdownMenuKey | null>(null);
+  const [dropdownLeft, setDropdownLeft] = useState<number | null>(null);
+  const dropdownCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hasUserInteracted = useRef(false);
+
+  const openDropdownMenu = (key: DropdownMenuKey, anchorEl?: HTMLElement | null) => {
+    if (dropdownCloseTimerRef.current) {
+      clearTimeout(dropdownCloseTimerRef.current);
+      dropdownCloseTimerRef.current = null;
+    }
+    if (anchorEl && islandRef.current) {
+      const anchorRect = anchorEl.getBoundingClientRect();
+      const wrapRect = islandRef.current.parentElement?.getBoundingClientRect();
+      if (wrapRect) {
+        const rawCenter = anchorRect.left - wrapRect.left + anchorRect.width / 2;
+        setDropdownLeft(rawCenter);
+      }
+    }
+    setActiveDropdown(key);
+  };
+
+  const scheduleCloseDropdown = () => {
+    if (dropdownCloseTimerRef.current) clearTimeout(dropdownCloseTimerRef.current);
+    dropdownCloseTimerRef.current = setTimeout(() => {
+      setActiveDropdown(null);
+    }, 140);
+  };
 
   useEffect(() => {
     if (!isLandingPage || isHistoryPopRestoring()) return;
@@ -432,7 +497,7 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
   const islandClass = [
     'island',
     isWelcome && 'is-welcome',
-    (isIntroOpen || isUserOpen) && 'open',
+    (isIntroOpen || isUserOpen || activeDropdown !== null) && 'open',
     isIntroOpen && 'is-intro-open',
   ].filter(Boolean).join(' ');
 
@@ -492,6 +557,9 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
           if (isWelcome) setIsWelcome(false);
           if (isIntroOpen) setIsIntroOpen(false);
         }}
+        onMouseLeave={() => {
+          scheduleCloseDropdown();
+        }}
       >
         <div className="face" aria-hidden="true">
           <span className={labelClass}>{collapsedLabel}</span>
@@ -509,22 +577,42 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
                   : 'Main Navigation'
               }
             >
-              {navItems.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={(e) => {
-                    setIsUserOpen(false);
-                    setIsIntroOpen(false);
-                    if (item.href === '/' && pathname === '/') {
-                      e.preventDefault();
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }
-                  }}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {navItems.map((item) => {
+                const dropdownKey: DropdownMenuKey | null =
+                  !isWhatWeCreate &&
+                  (item.label === 'About' ||
+                    item.label === 'Services' ||
+                    item.label === 'Industries')
+                    ? item.label
+                    : null;
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onMouseEnter={(e) => {
+                      if (dropdownKey) {
+                        openDropdownMenu(dropdownKey, e.currentTarget);
+                      } else {
+                        setActiveDropdown(null);
+                      }
+                    }}
+                    onFocus={(e) => {
+                      if (dropdownKey) openDropdownMenu(dropdownKey, e.currentTarget);
+                    }}
+                    onClick={(e) => {
+                      setIsUserOpen(false);
+                      setIsIntroOpen(false);
+                      setActiveDropdown(null);
+                      if (item.href === '/' && pathname === '/') {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
             </nav>
 
             <div
@@ -554,6 +642,84 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
           </button>
         </div>
       </div>
+
+      {/* Whitish Hover Dropdown Card for About, Services & Industries */}
+      {!isWhatWeCreate && activeDropdown && (
+        <div
+          className={`island-about-dropdown${
+            activeDropdown === 'Services'
+              ? ' is-services-grid'
+              : activeDropdown === 'Industries'
+                ? ' is-industries-grid'
+                : ''
+          }`}
+          style={
+            dropdownLeft !== null && activeDropdown === 'About'
+              ? { left: `${dropdownLeft}px` }
+              : undefined
+          }
+          onMouseEnter={() => openDropdownMenu(activeDropdown)}
+          onMouseLeave={scheduleCloseDropdown}
+          role="menu"
+          aria-label={`${activeDropdown} Links`}
+        >
+          <div className="island-dropdown-items">
+            {(activeDropdown === 'About'
+              ? ABOUT_DROPDOWN_ITEMS
+              : activeDropdown === 'Services'
+                ? SERVICES_DROPDOWN_ITEMS
+                : INDUSTRIES_DROPDOWN_ITEMS
+            ).map((sub) => (
+              <Link
+                key={sub.href}
+                href={sub.href}
+                role="menuitem"
+                className={`island-about-dropdown-link${
+                  pathname === sub.href ? ' is-active' : ''
+                }`}
+                onClick={() => {
+                  setActiveDropdown(null);
+                  setIsUserOpen(false);
+                  setIsIntroOpen(false);
+                }}
+              >
+                <span>{sub.label}</span>
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 12L12 4M12 4H5.5M12 4V10.5"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+            ))}
+          </div>
+
+          {activeDropdown !== 'About' && (
+            <div className="island-dropdown-footer">
+              <Link
+                href={activeDropdown === 'Services' ? '/services' : '/industries'}
+                role="menuitem"
+                className="island-dropdown-footer-link"
+                onClick={() => {
+                  setActiveDropdown(null);
+                  setIsUserOpen(false);
+                  setIsIntroOpen(false);
+                }}
+              >
+                <span>
+                  {activeDropdown === 'Services'
+                    ? 'Explore All Services'
+                    : 'Explore All 16 Industries'}
+                </span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

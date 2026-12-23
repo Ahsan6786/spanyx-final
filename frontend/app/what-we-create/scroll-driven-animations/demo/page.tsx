@@ -5,7 +5,7 @@ import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 
 const DEMO_TITLE = 'Scroll-Driven Storefront Demo | SPANYX';
 const DEMO_DESCRIPTION =
-  'Interactive WebGL2 and GSAP ScrollTrigger demo engineered by SPANYX in India to showcase high-frame-rate scroll-driven web animations.';
+  'Interactive WebGL2 and GSAP ScrollTrigger demo engineered by SPANYX to showcase high-frame-rate scroll-driven web animations.';
 const DEMO_URL = `${SITE_CONFIG.domain}/what-we-create/scroll-driven-animations/demo`;
 
 export const metadata: Metadata = {
@@ -139,7 +139,7 @@ export default function ScrollDrivenDemoPage() {
           }}
         >
           This interactive demo showcases how SPANYX engineers custom scroll-driven
-          animations for brands, SaaS launches, and digital storefronts in India.
+          animations for brands, SaaS launches, and digital storefronts worldwide.
           Built with WebGL2 signed-distance shaders, GSAP ScrollTrigger choreography,
           and smooth Lenis wheel physics, every scroll step drives real-time 3D
           perspective transforms, optical aperture transitions, and responsive

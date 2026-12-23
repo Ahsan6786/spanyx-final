@@ -5,6 +5,7 @@ import CookieManager from '@/components/cookies/CookieManager';
 import VisitorTracker from '@/components/analytics/VisitorTracker';
 import DynamicThemeColor from '@/components/DynamicThemeColor';
 import ScrollRestorationManager from '@/components/navigation/ScrollRestorationManager';
+import ScrollRevealObserver from '@/components/navigation/ScrollRevealObserver';
 import ScrollToTopButton from '@/components/navigation/ScrollToTopButton';
 import XSearchWelcomeModal from '@/components/XSearchWelcomeModal';
 import JsonLd from '@/components/seo/JsonLd';
@@ -138,6 +139,7 @@ export default function RootLayout({
         <DynamicThemeColor />
         {children}
         <ScrollRestorationManager />
+        <ScrollRevealObserver />
         <ScrollToTopButton />
         <XSearchWelcomeModal />
         <CookieManager />

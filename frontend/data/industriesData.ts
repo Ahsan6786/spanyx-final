@@ -18,6 +18,20 @@ export interface IndustryFaq {
   answer: string;
 }
 
+export interface IndustryEducationalChapter {
+  heading: string;
+  paragraphs: string[];
+  takeaways?: string[];
+}
+
+export interface IndustryEducationalGuide {
+  image: string;
+  imageAlt: string;
+  title: string;
+  intro: string;
+  chapters: IndustryEducationalChapter[];
+}
+
 export interface IndustryDetail {
   id: string;
   slug: string;
@@ -33,6 +47,7 @@ export interface IndustryDetail {
   aboutBody: string[];
   capabilitiesIntro: string;
   capabilities: IndustryCapability[];
+  educationalGuide?: IndustryEducationalGuide;
   approachIntro: string;
   approach: IndustryApproachStep[];
   growthSolutions?: GrowthSolutionCard[];
@@ -61,7 +76,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Commercial brokerages and multi-property managers often lose time wrangling fragmented listings, missed lease expiries, and delayed commission payouts across disconnected tools.",
     "aboutBody": [
       "At SPANYX, we build end-to-end real estate software tailored to how your firm closes deals and manages units. We build unified dashboards where property managers track maintenance tickets, digital lease signings, payment histories, and vacancy rates in real time.",
-      "Our platforms support role-based permissions for brokers, buyers, tenants, and property accountants—ensuring smooth transactions, instant lead routing, and dependable compliance."
+      "Our platforms support role-based permissions for brokers, buyers, tenants, and property accountants—ensuring smooth transactions, instant lead routing, and dependable compliance.",
+      "For Indian developers and PropTech firms, SPANYX builds RERA-aligned project portals, Construction-Linked Payment (CLP) milestone billing schedules, and channel-partner lock-in CRMs that prevent duplicate broker claims. In Dubai and UAE markets, we support multi-currency AED/INR/USD pricing, off-plan unit reservation flows, and WhatsApp Business API lead routing.",
+      "Our custom real estate software integrates directly with Google Maps/Mapbox, Razorpay/Stripe booking tokens, automated GST demand letters, and AI-assisted lead qualification—giving builders and brokerages fast Core Web Vitals performance alongside full source-code ownership."
     ],
     "capabilitiesIntro": "Engineered capabilities to automate property discovery and portfolio management.",
     "capabilities": [
@@ -219,10 +236,51 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "Can owners and investors access dedicated financial statements?",
         "answer": "We provide dedicated owner portals where landlords view real-time occupancy rates, monthly rental yields, maintenance expense deductions, and download automated tax-ready statements."
+      },
+      {
+        "question": "Can SPANYX build RERA-compliant payment schedules and channel partner CRMs for Indian builders?",
+        "answer": "Yes. We engineer Construction-Linked Payment (CLP) demand notes, GST-compliant booking receipts, unit inventory locking, and timestamped channel-partner lead attribution to eliminate commission disputes."
+      },
+      {
+        "question": "Do you support Dubai and UAE real estate portals with multi-currency listings?",
+        "answer": "Yes. We build high-speed Next.js property portals supporting AED, INR, and USD displays, off-plan project microsites, and instant WhatsApp CRM routing for regional and international buyers."
       }
     ],
     "ctaHeadline": "Ready to build custom software for your real estate operations?",
-    "ctaSubtext": "Speak with our engineering team about your properties, workflows, and platform goals for a tailored architectural proposal."
+    "ctaSubtext": "Speak with our engineering team about your properties, workflows, and platform goals for a tailored architectural proposal.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "Real Estate Software Architecture — SPANYX",
+      "title": "Real Estate Software Architecture: RERA, CLP Billing & PropTech Portals",
+      "intro": "Modern property developers and brokerages in India and Dubai need more than a static listing site. Here is how SPANYX engineers real-time inventory, channel-partner attribution, and compliant leasing systems.",
+      "chapters": [
+        {
+          "heading": "1. Static Property Brochures vs. Live Inventory & Map Portals",
+          "paragraphs": [
+            "Traditional real estate websites display outdated PDF brochures while sales teams manage unit availability in spreadsheets. Buyers call about units that were sold weeks ago, hurting trust and conversion.",
+            "A custom SPANYX PropTech portal syncs tower, floor, and unit status in real time with interactive map filters, carpet-area comparisons, and instant site-visit scheduling."
+          ]
+        },
+        {
+          "heading": "2. RERA Compliance, CLP Demand Notes & Channel-Partner Lock-In",
+          "paragraphs": [
+            "Indian real estate developers require Construction-Linked Payment (CLP) schedules, GST-compliant demand letters, and timestamped channel-partner lead lock-in so broker commissions are never disputed.",
+            "For Dubai and UAE portfolios, we support multi-currency AED/INR/USD pricing, off-plan booking tokens via Stripe/Razorpay, and automated WhatsApp CRM follow-ups."
+          ],
+          "takeaways": [
+            "Real-time unit inventory prevents double-booking across sales offices and brokers.",
+            "Automated CLP milestones and GST demand letters streamline post-sales collections.",
+            "Timestamped channel-partner attribution eliminates duplicate commission claims."
+          ]
+        },
+        {
+          "heading": "3. Tenant Self-Service & Digital Lease Workflows",
+          "paragraphs": [
+            "Commercial and residential property managers save dozens of hours monthly when tenants sign digital leases, upload KYC documents, pay rent via UPI/NACH, and log maintenance tickets in one portal."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "jobs-recruiters",
@@ -243,7 +301,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Staffing firms lose valuable billable placements when candidate resumes get buried in email chains, interview feedback is delayed, and recruiter notes are scattered across personal spreadsheets.",
     "aboutBody": [
       "SPANYX engineers custom staffing and recruitment software designed around your agency workflows. We build centralized talent databases with instant full-text search, skills taxonomy tagging, and automated candidate submission decks for client hiring managers.",
-      "Our recruitment platforms include automated interview scheduling, real-time candidate status alerts, and integrated placement billing—giving recruitment leadership full transparency over recruiter productivity and pipeline revenue."
+      "Our recruitment platforms include automated interview scheduling, real-time candidate status alerts, and integrated placement billing—giving recruitment leadership full transparency over recruiter productivity and pipeline revenue.",
+      "Indian staffing agencies, enterprise HR teams, and niche job boards in India and the UAE rely on fast candidate screening without per-seat SaaS bloat. We build custom Applicant Tracking Systems (ATS) with AI resume parsing, Boolean and semantic skill matching, and automated interview scheduling.",
+      "Every recruitment portal we engineer outputs structured Google JobPosting JSON-LD schema for organic job-search visibility, supports Razorpay/Stripe employer credit packs, and enforces DPDP-aligned candidate consent and PII access controls."
     ],
     "capabilitiesIntro": "Built-in tools to accelerate candidate sourcing, evaluation, and client placement.",
     "capabilities": [
@@ -401,10 +461,51 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "Can the ATS track contractor hours, timesheets, and billable placements?",
         "answer": "Yes. We build modular timesheet tracking and vendor management modules that calculate agency gross margins, contractor rates, and automate client billing cycles."
+      },
+      {
+        "question": "Do your job portals automatically generate Google JobPosting structured data?",
+        "answer": "Yes. Every published role can output validated JobPosting JSON-LD schema alongside fast SSR job pages so openings are eligible for Google Jobs search indexing."
+      },
+      {
+        "question": "Can we monetize our recruitment portal with employer subscriptions and resume database credits?",
+        "answer": "Yes. We integrate Razorpay and Stripe for tiered employer plans, featured job boosts, and pay-per-unlock candidate contact credits with automated GST invoicing."
       }
     ],
     "ctaHeadline": "Ready to build custom software for your recruitment agency?",
-    "ctaSubtext": "Speak with our senior engineers about your staffing workflows, client requirements, and candidate scale goals for an actionable technical plan."
+    "ctaSubtext": "Speak with our senior engineers about your staffing workflows, client requirements, and candidate scale goals for an actionable technical plan.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "Jobs & Recruiters Software Architecture — SPANYX",
+      "title": "Recruitment & ATS Software Engineering: Resume Parsing, Matching & Job SEO",
+      "intro": "Staffing agencies and enterprise HR teams lose placements to slow spreadsheets and fragmented job boards. Learn how custom ATS and recruitment portals accelerate candidate-to-offer velocity.",
+      "chapters": [
+        {
+          "heading": "1. Why Generic Job Plugins Bottleneck High-Volume Recruiters",
+          "paragraphs": [
+            "Off-the-shelf job plugins struggle when thousands of CVs arrive weekly. Recruiters waste hours manually opening PDFs and copying phone numbers into spreadsheets.",
+            "SPANYX builds custom Applicant Tracking Systems (ATS) with automated PDF/DOCX resume parsing, duplicate candidate detection, and Boolean plus AI semantic skill matching."
+          ]
+        },
+        {
+          "heading": "2. Google Jobs Structured Data & Employer Monetization",
+          "paragraphs": [
+            "Every job listing we render outputs validated JobPosting JSON-LD schema alongside fast SSR pages so openings rank in Google Jobs search without paid aggregator dependency.",
+            "For commercial job boards, we integrate Razorpay and Stripe for employer subscription plans, featured job boosts, and pay-per-unlock resume credits."
+          ],
+          "takeaways": [
+            "Structured JobPosting JSON-LD drives free organic candidate traffic from Google.",
+            "Automated resume parsing extracts skills, CTC, notice period, and experience in seconds.",
+            "DPDP-aligned candidate consent and role-based PII masking protect applicant data."
+          ]
+        },
+        {
+          "heading": "3. Unified Client, Recruiter & Candidate Portals",
+          "paragraphs": [
+            "Hiring managers review shortlists and submit interview feedback in one click, while candidates track application stages live via email and WhatsApp notifications."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "matrimonial",
@@ -425,7 +526,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Generic social apps fail matchmaking communities because they lack rigorous identity checks, privacy safeguards, and family-approved recommendation criteria.",
     "aboutBody": [
       "At SPANYX, we build specialized matchmaking systems designed for community leaders, niche matrimonial agencies, and modern relationship platforms. Our systems feature multi-tier verification (Government ID, phone, photo liveness checks) to eliminate fake profiles and fraud.",
-      "We engineer granular privacy controls—allowing members to control exactly who sees their photos, contact details, and family background. With custom compatibility logic and administrative moderation tools, your platform maintains an atmosphere of safety, credibility, and cultural respect."
+      "We engineer granular privacy controls—allowing members to control exactly who sees their photos, contact details, and family background. With custom compatibility logic and administrative moderation tools, your platform maintains an atmosphere of safety, credibility, and cultural respect.",
+      "Modern matrimonial and community matchmaking platforms across India and the NRI diaspora require strict trust verification without sacrificing speed. We engineer DigiLocker/Aadhaar-ready KYC workflows, watermarked photo privacy controls, and granular visibility rules.",
+      "Our backends handle real-time encrypted messaging, horoscope or preference compatibility scoring, Razorpay/UPI recurring memberships, and AI-assisted profile moderation to keep fake accounts out."
     ],
     "capabilitiesIntro": "Security, privacy, and compatibility features engineered for serious matchmaking.",
     "capabilities": [
@@ -583,10 +686,51 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "What monetization models can be built into the platform?",
         "answer": "We support recurring monthly/annual tiers, pay-per-contact reveal bundles, profile highlight boosts, and high-ticket personalized human matchmaker assistance packages."
+      },
+      {
+        "question": "How do you handle KYC verification and privacy controls for matrimonial profiles?",
+        "answer": "We integrate government ID/KYC verification workflows, blurred or request-only photo access, masked phone numbers, and granular privacy toggles controlled directly by each member or family."
+      },
+      {
+        "question": "Can the platform support regional communities, languages, and NRI payment gateways?",
+        "answer": "Yes. We build multi-language interfaces, community-specific preference filters, and dual Razorpay (UPI/INR) and Stripe (USD/AED/GBP) subscription billing."
       }
     ],
     "ctaHeadline": "Ready to build a trusted matrimonial platform for your community?",
-    "ctaSubtext": "Speak with our product engineering team about your privacy requirements, matching algorithms, and monetization model."
+    "ctaSubtext": "Speak with our product engineering team about your privacy requirements, matching algorithms, and monetization model.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "Matrimonial Software Architecture — SPANYX",
+      "title": "Matrimonial Platform Architecture: KYC Trust, Privacy & Matchmaking Scale",
+      "intro": "Successful matrimonial portals in India and across global NRI communities balance effortless discovery with strict identity verification, photo protection, and subscription monetization.",
+      "chapters": [
+        {
+          "heading": "1. Verified Profiles & Privacy-First Photo Controls",
+          "paragraphs": [
+            "Fake profiles destroy member trust faster than anything else. We engineer DigiLocker/Aadhaar-ready KYC verification, phone OTP checks, and AI-assisted profile moderation queues.",
+            "Members control exactly who views their photos or contact details through request-only albums, dynamic watermarking, and masked in-app calling."
+          ]
+        },
+        {
+          "heading": "2. Preference Compatibility & Real-Time Encrypted Messaging",
+          "paragraphs": [
+            "Our matching engines filter across community, education, profession, location, and optional horoscope criteria—delivering fast search results across hundreds of thousands of profiles.",
+            "Once mutual interest is accepted, members communicate securely inside real-time WebSocket chat rooms with abuse reporting and family-assisted account modes."
+          ],
+          "takeaways": [
+            "KYC verification and AI moderation keep member directories authentic.",
+            "Granular photo/contact privacy builds confidence for families and professionals.",
+            "Dual Razorpay (UPI/INR) and Stripe (NRI currencies) power recurring memberships."
+          ]
+        },
+        {
+          "heading": "3. Regional Language & Community Niche Flexibility",
+          "paragraphs": [
+            "Whether launching a pan-India platform or a specialized community portal, our modular Next.js architecture adapts cleanly to regional languages and custom onboarding flows."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "medical-doctors",
@@ -607,7 +751,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Healthcare practices struggle with crowded waiting rooms, paper prescription errors, fragmented patient records, and cumbersome telehealth software.",
     "aboutBody": [
       "SPANYX develops custom healthcare platforms designed specifically for clinics, multi-specialty hospitals, and individual practitioners. Our systems integrate real-time appointment booking with automated SMS/WhatsApp reminders to reduce patient no-shows.",
-      "We engineer digital prescription generators with drug database auto-suggestions, diagnostic lab integrations, and secure patient portals where individuals view their test results and visit history. Everything is protected with enterprise encryption and role-based permissions."
+      "We engineer digital prescription generators with drug database auto-suggestions, diagnostic lab integrations, and secure patient portals where individuals view their test results and visit history. Everything is protected with enterprise encryption and role-based permissions.",
+      "Healthcare clinics, diagnostic chains, and telemedicine startups in India need systems built for ABDM (Ayushman Bharat Digital Mission) readiness, DPDP patient consent, and HL7/FHIR interoperability. We engineer OPD/IPD scheduling, digital e-prescriptions, and unified EMR/EHR records.",
+      "Whether for a multi-specialty hospital in India or a private medical group in Dubai, our healthcare platforms integrate HD teleconsultation rooms, WhatsApp appointment reminders, and UPI/Razorpay co-pay billing with encrypted audit trails."
     ],
     "capabilitiesIntro": "Clinical and administrative tools engineered for modern healthcare providers.",
     "capabilities": [
@@ -765,10 +911,51 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "Can external diagnostic labs push test results directly into patient charts?",
         "answer": "Yes. We build HL7 and REST API endpoints allowing partnered diagnostic centers and imaging labs to securely push PDF reports and structured lab values straight into patient profiles."
+      },
+      {
+        "question": "Can SPANYX build ABDM-ready and DPDP-compliant healthcare platforms in India?",
+        "answer": "Yes. We architect patient records with explicit consent logs, encrypted storage at rest and in transit, role-based clinician access, and modular APIs ready for ABDM health ID and HL7/FHIR integrations."
+      },
+      {
+        "question": "Does the clinic software support WhatsApp reminders and UPI consultation payments?",
+        "answer": "Yes. Patients can book slots online, pay consultation fees via UPI or Razorpay, receive automated WhatsApp confirmations, and join browser-based telemedicine video calls."
       }
     ],
     "ctaHeadline": "Ready to build custom healthcare software for your medical practice?",
-    "ctaSubtext": "Consult with our healthcare technology specialists to plan your clinic workflows, telemedicine features, and compliance requirements."
+    "ctaSubtext": "Consult with our healthcare technology specialists to plan your clinic workflows, telemedicine features, and compliance requirements.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "Medical & Doctors Software Architecture — SPANYX",
+      "title": "Healthcare & Clinic Software: ABDM Readiness, Telemedicine & Patient Portals",
+      "intro": "Clinics, diagnostic centers, and digital health startups in India and the UAE need dependable software that unites appointment scheduling, EMR/EHR records, and DPDP-compliant patient privacy.",
+      "chapters": [
+        {
+          "heading": "1. Eliminating Waiting-Room Chaos With Smart OPD/IPD Scheduling",
+          "paragraphs": [
+            "Manual phone bookings and paper registers lead to double-booked doctors and high no-show rates. SPANYX builds real-time doctor slot calendars with automated WhatsApp confirmations and queue displays.",
+            "Patients book in-clinic or video consultations in under 30 seconds on mobile and pay consultation fees upfront via UPI or Razorpay."
+          ]
+        },
+        {
+          "heading": "2. ABDM Interoperability, HL7/FHIR & DPDP Consent Architecture",
+          "paragraphs": [
+            "Modern Indian healthcare platforms must treat patient data as sacred. We engineer encrypted EMR/EHR storage, explicit DPDP consent audit trails, and modular APIs aligned with ABDM Health ID and HL7/FHIR standards.",
+            "Clinicians issue structured digital prescriptions, order lab tests, and review longitudinal patient histories from a single fast dashboard."
+          ],
+          "takeaways": [
+            "Automated WhatsApp reminders and UPI pre-payment slash clinic no-shows.",
+            "Role-based access and encryption protect sensitive clinical records.",
+            "Built-in WebRTC telemedicine connects doctors and patients without third-party apps."
+          ]
+        },
+        {
+          "heading": "3. Multi-Branch Diagnostic & Pharmacy Integration",
+          "paragraphs": [
+            "For multi-specialty groups, we unify lab report PDFs, pharmacy stock, and GST medical billing across every branch in one cloud platform."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "food-beverage",
@@ -789,7 +976,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Restaurants and multi-brand cloud kitchens suffer massive revenue erosion paying 25–35% aggregator commissions while lacking control over customer data and kitchen bottlenecks.",
     "aboutBody": [
       "SPANYX builds custom food and beverage technology that puts you in complete control. We engineer direct ordering storefronts with dynamic delivery radiuses, instant UPI/card checkouts, and automated rider dispatch integration.",
-      "Inside the kitchen, our systems connect frontline orders to Kitchen Display Systems (KDS) with station routing (fryer, grill, packing), live inventory deductions down to the gram, and real-time food preparation analytics."
+      "Inside the kitchen, our systems connect frontline orders to Kitchen Display Systems (KDS) with station routing (fryer, grill, packing), live inventory deductions down to the gram, and real-time food preparation analytics.",
+      "Cloud kitchens, QSR chains, and D2C food brands in India and the UAE lose 20–30% of margins to third-party aggregators. SPANYX engineers direct online ordering platforms with zero per-order commissions, POS synchronization, and live Kitchen Display System (KDS) routing.",
+      "Our food and beverage software handles FSSAI/GST-compliant invoicing, hyperlocal delivery-zone pricing, Dunzo/Porter/Shadowfax dispatch webhooks, and one-tap UPI checkout to maximize repeat direct orders."
     ],
     "capabilitiesIntro": "High-speed culinary technology engineered for high-volume hospitality.",
     "capabilities": [
@@ -947,10 +1136,51 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "Can customers split dine-in bills using QR codes?",
         "answer": "Yes. Guests at the same table can scan the table QR code, see the unified bill, select their individual dishes or split evenly, and pay using UPI, Apple Pay, or credit cards."
+      },
+      {
+        "question": "Can our direct ordering website integrate with local delivery fleets and POS systems?",
+        "answer": "Yes. We connect your storefront to POS terminals, Kitchen Display Systems, and hyperlocal courier APIs so orders flow from checkout to dispatch automatically."
+      },
+      {
+        "question": "How do you handle multi-outlet menus, GST billing, and peak-hour traffic?",
+        "answer": "We build branch-aware inventory toggles, automated CGST/SGST tax breakdowns, and edge-cached Next.js storefronts engineered to stay fast during weekend dinner rushes."
       }
     ],
     "ctaHeadline": "Ready to build custom food & beverage software for your brand?",
-    "ctaSubtext": "Talk with our engineering team about your restaurant operations, cloud kitchen expansion, or direct ordering strategy."
+    "ctaSubtext": "Talk with our engineering team about your restaurant operations, cloud kitchen expansion, or direct ordering strategy.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "Food & Beverage Software Architecture — SPANYX",
+      "title": "Direct Restaurant & Cloud Kitchen Software: Zero-Commission Ordering & POS Sync",
+      "intro": "Food brands, QSRs, and cloud kitchens lose up to 30% per order to aggregator commissions. Here is how SPANYX builds owned D2C ordering, KDS routing, and hyperlocal delivery.",
+      "chapters": [
+        {
+          "heading": "1. Reclaiming Customer Data & Margins From Aggregators",
+          "paragraphs": [
+            "When customers order through third-party apps, you lose both margin and direct relationship data. Our mobile-first Next.js ordering storefronts load instantaneously from QR codes, Instagram links, and Google Maps.",
+            "One-tap UPI checkout, saved delivery addresses, and loyalty points turn first-time diners into repeat direct buyers."
+          ]
+        },
+        {
+          "heading": "2. POS Synchronization, KDS Screens & Hyperlocal Dispatch",
+          "paragraphs": [
+            "Orders placed online flow straight into your POS and Kitchen Display System (KDS) with modifier rules, prep-time timers, and branch-level out-of-stock toggles.",
+            "We integrate Dunzo, Porter, Shadowfax, and in-house rider tracking alongside FSSAI/GST-compliant thermal and digital receipts."
+          ],
+          "takeaways": [
+            "Zero per-order marketplace commissions on direct web and QR orders.",
+            "Automated KDS routing and real-time rider tracking reduce kitchen errors.",
+            "Branch-level menu availability and GST slab calculation work out of the box."
+          ]
+        },
+        {
+          "heading": "3. Catering, Subscriptions & Corporate Meal Portals",
+          "paragraphs": [
+            "Beyond instant delivery, we build scheduled tiffin subscriptions, corporate meal-box portals, and bulk event catering quote workflows."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "school-education",
@@ -971,7 +1201,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Educational institutions often struggle with disconnected systems—paper admissions, overdue fee chasing, chaotic exam grading spreadsheets, and frustrated parents.",
     "aboutBody": [
       "SPANYX engineers custom education platforms that bring campus operations into one cohesive cloud environment. We automate student enrollments, generate instant fee vouchers with multi-gateway payments, and provide teachers with intuitive digital gradebooks.",
-      "Our parent portals deliver peace of mind with real-time attendance alerts, examination report cards, homework tracking, and live school bus GPS telemetry—all compliant with student data privacy laws."
+      "Our parent portals deliver peace of mind with real-time attendance alerts, examination report cards, homework tracking, and live school bus GPS telemetry—all compliant with student data privacy laws.",
+      "Schools, coaching institutes, and EdTech platforms in India face strict operational requirements—from CBSE/ICSE/NEP 2020 grading formats and UDISE+ data exports to high-volume Admission CRM pipelines. SPANYX builds unified School ERPs and LMS classrooms tailored to your institution.",
+      "Parents and students get a clean mobile-first portal for Razorpay/UPI fee payments, automated GST/fee receipts, biometric or RFID attendance alerts, live/recorded classes, and report card downloads."
     ],
     "capabilitiesIntro": "Institutional capabilities engineered for schools, colleges, and training institutes.",
     "capabilities": [
@@ -1129,10 +1361,50 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "Can the software scale to support multiple schools under one trust?",
         "answer": "Our architecture is inherently multi-tenant: central trustees can view aggregated financial and academic reports across all campuses while individual principals manage their local staff."
+      },
+      {
+        "question": "Does your School ERP support CBSE/ICSE grading, NEP 2020 structures, and UDISE+ exports?",
+        "answer": "Yes. We configure custom mark-sheet templates, NEP-aligned holistic progress cards, and structured student data exports compatible with Indian board and UDISE+ reporting."
+      },
+      {
+        "question": "Can parents pay school fees via UPI and receive automated receipts on WhatsApp?",
+        "answer": "Yes. Our fee module supports term installments, sibling discounts, late-fee rules, Razorpay/UPI checkout, and instant PDF receipts via email and WhatsApp."
       }
     ],
     "ctaHeadline": "Ready to build custom education software for your institution?",
-    "ctaSubtext": "Speak with our educational software engineers to plan your admissions portal, campus ERP, and LMS roadmap."
+    "ctaSubtext": "Speak with our educational software engineers to plan your admissions portal, campus ERP, and LMS roadmap.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "School & Education Software Architecture — SPANYX",
+      "title": "School ERP & EdTech Architecture: Admission CRM, NEP 2020 & Fee Automation",
+      "intro": "Schools, colleges, and coaching academies in India require unified software connecting admissions, academic records, Razorpay/UPI fee collection, and parent communication.",
+      "chapters": [
+        {
+          "heading": "1. Replacing Disconnected Registers With Unified School ERP",
+          "paragraphs": [
+            "Institutions often run separate tools for enquiry leads, attendance, report cards, and fee receipts. SPANYX consolidates the entire student lifecycle into one role-based cloud system for principals, teachers, accountants, and parents."
+          ]
+        },
+        {
+          "heading": "2. CBSE/ICSE/NEP 2020 Grading, UDISE+ & Automated UPI Fees",
+          "paragraphs": [
+            "Our academic modules generate custom CBSE/ICSE and NEP 2020 holistic report cards alongside structured UDISE+ student exports.",
+            "On the finance side, parents receive automated WhatsApp fee reminders, pay term installments via UPI/Razorpay, and download instant PDF receipts while reconciliation updates automatically."
+          ],
+          "takeaways": [
+            "Admission CRM tracks enquiries from web forms and walk-ins through enrollment.",
+            "Automated Razorpay/UPI fee collection eliminates manual receipt books.",
+            "Parent mobile portal delivers live attendance, homework, and exam results."
+          ]
+        },
+        {
+          "heading": "3. Integrated LMS for Hybrid & Coaching Classrooms",
+          "paragraphs": [
+            "Coaching institutes and EdTech brands can pair ERP administration with structured video courses, timed mock tests, and automated rank analytics."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "tours-travel",
@@ -1153,7 +1425,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Travel agencies lose high-margin bookings when itinerary preparation takes days, flight/hotel price quotes expire mid-negotiation, and travelers are forced to pay via clumsy manual bank transfers.",
     "aboutBody": [
       "At SPANYX, we build modern travel technology that accelerates the booking cycle. We engineer visual itinerary builders that allow travel consultants to assemble day-by-day vacation packages with live pricing in minutes.",
-      "Our platforms integrate with Amadeus, Sabre, Hotelbeds, and custom local supplier inventories, allowing agencies to accept instant deposits in multiple currencies and issue automated branded travel vouchers."
+      "Our platforms integrate with Amadeus, Sabre, Hotelbeds, and custom local supplier inventories, allowing agencies to accept instant deposits in multiple currencies and issue automated branded travel vouchers.",
+      "Tour operators, DMCs, and OTAs across India and Dubai need fast booking engines connected to live GDS and supplier inventories. SPANYX integrates Amadeus, Sabre, TBO, and hotel channel APIs into custom travel portals with instant availability and dynamic markup rules.",
+      "Our travel software combines multi-currency INR/AED/USD checkouts, visual itinerary builders, agent B2B sub-portals, and automated voucher generation—turning complex multi-city packages into frictionless online bookings."
     ],
     "capabilitiesIntro": "Modern travel engineering capabilities to automate bookings and travel operations.",
     "capabilities": [
@@ -1311,10 +1585,50 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "Can we connect direct contract hotels alongside GDS wholesaler feeds?",
         "answer": "Yes. The engine blends your proprietary direct contract hotel rates with live GDS feeds, applying your custom markup algorithms and prioritizing high-margin direct contracts."
+      },
+      {
+        "question": "Which GDS, flight, and hotel supplier APIs can SPANYX integrate?",
+        "answer": "We integrate Amadeus, Sabre, Travelport, TBO, Hotelbeds, and custom DMC XML/JSON supplier feeds with unified search caching and dynamic markup controls."
+      },
+      {
+        "question": "Can we run both a B2C holiday website and a B2B travel agent portal?",
+        "answer": "Yes. We build multi-channel travel platforms where retail travelers book online while registered travel agents log into a dedicated B2B portal with net rates and credit limits."
       }
     ],
     "ctaHeadline": "Ready to build custom travel software for your agency or tour operations?",
-    "ctaSubtext": "Consult with our travel technology team to plan your itinerary builder, booking engine, and supplier API integrations."
+    "ctaSubtext": "Consult with our travel technology team to plan your itinerary builder, booking engine, and supplier API integrations.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "Tours & Travel Software Architecture — SPANYX",
+      "title": "Travel Portal & Booking Engine Engineering: GDS APIs, Itineraries & Multi-Currency",
+      "intro": "Tour operators, DMCs, and OTAs in India and Dubai win direct bookings when complex multi-city trips feel effortless to search, customize, and pay for online.",
+      "chapters": [
+        {
+          "heading": "1. Real-Time GDS, Flight & Hotel Supplier Integrations",
+          "paragraphs": [
+            "Manual email quotes lose impatient travelers. SPANYX integrates Amadeus, Sabre, Travelport, TBO, and Hotelbeds XML/JSON feeds with intelligent response caching and dynamic markup rules."
+          ]
+        },
+        {
+          "heading": "2. Dynamic Package Builders & B2B Travel Agent Portals",
+          "paragraphs": [
+            "Your team can assemble day-by-day itineraries with hotels, transfers, and activities—generating branded web links and PDF proposals in minutes.",
+            "We support multi-currency INR, AED, and USD checkout alongside B2B sub-agent portals featuring net rates, credit limits, and automated booking vouchers."
+          ],
+          "takeaways": [
+            "Unified flight, hotel, and holiday search with configurable markup rules.",
+            "Multi-currency Razorpay and Stripe checkout with automated GST/TCS invoices.",
+            "Dedicated B2C storefront and B2B agent portal powered by one inventory engine."
+          ]
+        },
+        {
+          "heading": "3. SEO-Ready Destination & Package Landing Pages",
+          "paragraphs": [
+            "Every destination and curated tour package renders as fast, indexable HTML with structured schema so travelers discover your agency organically on Google."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "b2c",
@@ -1335,7 +1649,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Consumer brands lose up to 50% of potential buyers due to slow page loads, clunky multi-step checkouts, and generic storefront designs that fail to build emotional brand connection.",
     "aboutBody": [
       "At SPANYX, we build custom B2C software engineered for conversion. We utilize headless modern architectures (Next.js, fast edge APIs) delivering instantaneous product browsing and frictionless 1-click checkouts.",
-      "Our retail platforms integrate real-time inventory across physical stores and warehouses, automated courier fulfillment routing, and intelligent retention funnels that turn one-time shoppers into lifelong brand advocates."
+      "Our retail platforms integrate real-time inventory across physical stores and warehouses, automated courier fulfillment routing, and intelligent retention funnels that turn one-time shoppers into lifelong brand advocates.",
+      "High-growth B2C brands in India and the MENA region outgrow rigid template themes quickly when scaling paid acquisition and SEO. SPANYX engineers headless Next.js B2C platforms tuned for sub-second mobile LCP, rich product storytelling, and high checkout conversion.",
+      "We connect WhatsApp conversational commerce, UPI/Razorpay/COD verification, loyalty wallets, and automated courier tracking (Shiprocket, Delhivery, Aramex) into a single owned digital flagship."
     ],
     "capabilitiesIntro": "Engineered capabilities to maximize consumer conversion, speed, and repeat purchase.",
     "capabilities": [
@@ -1493,10 +1809,51 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "How fast can the platform handle flash sales with high traffic spikes?",
         "answer": "By leveraging serverless edge compute, Redis inventory locking, and decoupled checkout queues, our architectures effortlessly process tens of thousands of concurrent checkouts during festive flash sales."
+      },
+      {
+        "question": "How does a custom Next.js B2C platform improve ad ROAS and organic SEO?",
+        "answer": "Sub-second mobile page loads reduce paid-click bounce rates, while clean semantic HTML, product schema, and Core Web Vitals speed help category and product pages rank higher on Google."
+      },
+      {
+        "question": "Can you integrate WhatsApp order updates and COD verification?",
+        "answer": "Yes. We automate WhatsApp order confirmations, abandoned-cart nudges, and OTP/WhatsApp COD confirmation flows to reduce RTO (Return to Origin) losses."
       }
     ],
     "ctaHeadline": "Ready to build custom B2C software for your brand or retail business?",
-    "ctaSubtext": "Speak with our senior consumer engineering team about your catalog size, conversion bottlenecks, and omnichannel growth goals."
+    "ctaSubtext": "Speak with our senior consumer engineering team about your catalog size, conversion bottlenecks, and omnichannel growth goals.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "B2C Platforms & Retail Software Architecture — SPANYX",
+      "title": "B2C & D2C Platform Engineering: Core Web Vitals, WhatsApp Commerce & Loyalty",
+      "intro": "Consumer brands competing across India and MENA cannot afford sluggish template stores. Learn how custom Next.js B2C platforms boost ad ROAS, organic SEO, and repeat purchases.",
+      "chapters": [
+        {
+          "heading": "1. Why Sub-Second Mobile Speed Directly Drives Ad ROAS",
+          "paragraphs": [
+            "Most paid social clicks arrive on mid-range phones over 4G. Every extra second of load time drops checkout conversion sharply.",
+            "SPANYX engineers edge-cached Next.js storefronts with AVIF/WebP imagery and zero plugin bloat—delivering near-instant product discovery and smooth cart interactions."
+          ]
+        },
+        {
+          "heading": "2. WhatsApp Commerce, COD Verification & Logistics Automation",
+          "paragraphs": [
+            "Indian B2C brands face high Return-to-Origin (RTO) rates on Cash-on-Delivery orders. We automate OTP and WhatsApp COD confirmation alongside smart risk scoring before shipping.",
+            "Orders sync automatically with Shiprocket, Delhivery, or Aramex for AWB generation and live WhatsApp delivery tracking."
+          ],
+          "takeaways": [
+            "Sub-second mobile LCP improves both Google SEO rankings and paid ad conversion.",
+            "Automated WhatsApp COD verification and abandoned-cart recovery protect margins.",
+            "Built-in loyalty wallets and referral loops increase customer lifetime value."
+          ]
+        },
+        {
+          "heading": "3. Omnichannel Retail & ERP Inventory Sync",
+          "paragraphs": [
+            "Connect your online storefront with physical retail POS stock and GST accounting so inventory counts never oversell."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "b2b",
@@ -1517,7 +1874,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Wholesalers and industrial suppliers lose orders when buyers must wait days for phone/email price quotes, decipher outdated paper catalogs, and reconcile purchase orders manually.",
     "aboutBody": [
       "SPANYX builds specialized B2B commerce platforms designed for the nuances of wholesale trade. We engineer custom client portals where approved business buyers view contract pricing, check warehouse availability, and place multi-line bulk orders in seconds.",
-      "Our systems include corporate approval workflows, Net payment terms with automated credit checks, and deep integration with your existing ERP—eliminating manual order re-entry and accelerating order-to-cash cycles."
+      "Our systems include corporate approval workflows, Net payment terms with automated credit checks, and deep integration with your existing ERP—eliminating manual order re-entry and accelerating order-to-cash cycles.",
+      "Indian manufacturers, wholesalers, and industrial distributors lose hours processing phone and WhatsApp orders manually. SPANYX builds custom B2B ordering portals with GSTIN validation, HSN/SAC tax rules, MOQ enforcement, and bulk CSV/PO upload workflows.",
+      "Our B2B platforms sync two-way with TallyPrime, Zoho Books, and SAP—giving dealers real-time visibility into tiered contract pricing, credit limits, ledger statements, and dispatch tracking."
     ],
     "capabilitiesIntro": "Enterprise wholesale capabilities built for complex procurement workflows.",
     "capabilities": [
@@ -1675,10 +2034,50 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "How are credit terms (Net-30/60) managed on the platform?",
         "answer": "Approved accounts have assigned credit limits and payment windows. Buyers can checkout using \"Purchase Order\", uploading their internal PO PDF, while finance teams monitor aging balances and issue statements."
+      },
+      {
+        "question": "Can our B2B portal sync two-way with TallyPrime or SAP for invoices and ledgers?",
+        "answer": "Yes. We build reliable sync connectors and structured export pipelines so orders, GST invoices, credit notes, and outstanding dealer balances stay aligned with Tally or SAP."
+      },
+      {
+        "question": "Do you support GSTIN verification, HSN tax slabs, and bulk PO uploads?",
+        "answer": "Yes. Dealers can upload bulk SKU/CSV purchase orders, validate GSTIN details, view HSN-wise tax breakdowns, and download e-way/GST-ready invoices."
       }
     ],
     "ctaHeadline": "Ready to build custom B2B software for your wholesale operations?",
-    "ctaSubtext": "Speak with our enterprise commerce architects to plan your client portal, custom pricing rules, and ERP integrations."
+    "ctaSubtext": "Speak with our enterprise commerce architects to plan your client portal, custom pricing rules, and ERP integrations.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "B2B Platforms & Wholesale Software Architecture — SPANYX",
+      "title": "B2B Wholesale & Distributor Portals: Tally Sync, GSTIN & Bulk Ordering",
+      "intro": "Manufacturers, importers, and wholesalers waste huge operational bandwidth taking dealer orders over phone calls and WhatsApp. Custom B2B portals automate repeat trade cleanly.",
+      "chapters": [
+        {
+          "heading": "1. Replacing Manual Order Desks With Self-Service Dealer Portals",
+          "paragraphs": [
+            "B2B buyers know their SKUs—they do not want to browse a slow retail carousel. We build fast grid ordering, bulk CSV/PO uploads, and one-click reorder lists tailored for distributors and procurement teams."
+          ]
+        },
+        {
+          "heading": "2. Tiered Contract Pricing, GSTIN Validation & TallyPrime/SAP Sync",
+          "paragraphs": [
+            "Every dealer sees their negotiated price list, Minimum Order Quantity (MOQ) rules, and available credit limit upon login.",
+            "At checkout, the portal validates GSTIN numbers, computes HSN/SAC tax slabs, and syncs invoices, credit notes, and outstanding ledger balances with TallyPrime, Zoho Books, or SAP."
+          ],
+          "takeaways": [
+            "Bulk CSV/PO upload and quick SKU matrix cut dealer ordering time by 80%.",
+            "Automated GSTIN verification and HSN-wise CGST/SGST/IGST invoicing.",
+            "Two-way TallyPrime and ERP sync keeps finance ledgers accurate without re-entry."
+          ]
+        },
+        {
+          "heading": "3. RFQ Workflows & Multi-Approver Corporate Accounts",
+          "paragraphs": [
+            "Enterprise buyers can submit Request-for-Quote (RFQ) baskets, route internal manager approvals, and pay via NEFT/RTGS, UPI, or credit terms."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "e-commerce",
@@ -1699,7 +2098,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Growing eCommerce brands suffer crippling cart abandonment when pages lag during marketing surges, inventory oversells during flash sales, and customer checkout flows feel cumbersome.",
     "aboutBody": [
       "SPANYX engineers bespoke eCommerce platforms built on modern headless stacks. We decouple frontend user interfaces from backend commerce engines, ensuring pages load in milliseconds regardless of catalog size or traffic spikes.",
-      "Our platforms feature intelligent inventory locking, predictive search, personalized dynamic bundling, and seamless integrations with regional 3PL logistics networks—giving you the infrastructure to scale from hundreds to millions of orders."
+      "Our platforms feature intelligent inventory locking, predictive search, personalized dynamic bundling, and seamless integrations with regional 3PL logistics networks—giving you the infrastructure to scale from hundreds to millions of orders.",
+      "Scaling online stores in India and the UAE require resilient checkout, multi-warehouse inventory routing, and fast faceted search. SPANYX builds custom e-commerce platforms on Next.js, Node.js, and PostgreSQL with zero plugin bloat.",
+      "We integrate Razorpay, UPI, Stripe, ONDC-ready catalogs, Shiprocket/Delhivery fulfillment, automated GST credit-note handling, and AI-powered product recommendations engineered to maximize average order value."
     ],
     "capabilitiesIntro": "Modern eCommerce engineering to power high-growth digital commerce.",
     "capabilities": [
@@ -1857,10 +2258,50 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "How does the platform handle returns and exchanges without staff overhead?",
         "answer": "Customers log into a self-service returns portal, select the items and return reasons, and receive automated return shipping labels. Once scanned at the warehouse, refunds or size exchanges trigger automatically."
+      },
+      {
+        "question": "Can SPANYX build custom e-commerce platforms with UPI, COD, and Shiprocket/Delhivery sync?",
+        "answer": "Yes. We integrate Razorpay/UPI, Stripe, smart COD risk rules, and automated shipping label and AWB tracking webhooks with Indian and UAE logistics providers."
+      },
+      {
+        "question": "How do you handle multi-warehouse stock and GST invoicing across states?",
+        "answer": "Our inventory engine routes orders to the nearest fulfillment hub, calculates CGST/SGST vs IGST automatically based on buyer state, and generates compliant GST tax invoices."
       }
     ],
     "ctaHeadline": "Ready to build custom eCommerce software for high-growth digital sales?",
-    "ctaSubtext": "Consult with our senior eCommerce engineers to plan your headless storefront, inventory architecture, and global fulfillment strategy."
+    "ctaSubtext": "Consult with our senior eCommerce engineers to plan your headless storefront, inventory architecture, and global fulfillment strategy.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "E-Commerce Software Architecture — SPANYX",
+      "title": "Custom E-Commerce Architecture: Headless Next.js, UPI & Multi-Warehouse Scale",
+      "intro": "When your online store outgrows template limits and plugin conflicts, a custom headless Next.js e-commerce platform delivers unmatched speed, checkout control, and scalability.",
+      "chapters": [
+        {
+          "heading": "1. Headless Next.js Storefronts vs. Plugin-Heavy Templates",
+          "paragraphs": [
+            "Adding dozens of third-party plugins slows down checkout and creates security vulnerabilities. SPANYX builds unified, type-safe storefronts with faceted search, instant filtering, and resilient PostgreSQL inventory locking."
+          ]
+        },
+        {
+          "heading": "2. Multi-Warehouse Fulfillment, GST Invoices & ONDC Readiness",
+          "paragraphs": [
+            "Our e-commerce backends route orders automatically to the nearest warehouse, calculate state-wise CGST/SGST vs. IGST taxes, and generate compliant credit notes for partial returns.",
+            "We integrate Razorpay, UPI, Stripe, smart COD rules, and courier webhooks (Shiprocket, Delhivery, BlueDart) with zero manual CSV exports."
+          ],
+          "takeaways": [
+            "ACID inventory locking prevents overselling during flash sales and festive launches.",
+            "Faceted search and clean category URLs capture high-intent commercial SEO traffic.",
+            "100% platform ownership with zero recurring SaaS revenue-share fees."
+          ]
+        },
+        {
+          "heading": "3. Multi-Vendor Marketplaces & AI Product Discovery",
+          "paragraphs": [
+            "Need seller onboarding, split payouts, or semantic product search? Our modular commerce architecture scales cleanly into multi-vendor marketplaces."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "banking-finance",
@@ -1881,7 +2322,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Financial institutions and FinTech startups face intense scrutiny: security vulnerabilities destroy customer trust, while sluggish legacy systems cripple digital product innovation.",
     "aboutBody": [
       "SPANYX engineers custom banking and financial technology built on zero-trust security foundations. We build digital loan origination systems that pull credit scores, verify banking statements via account aggregators, and underwrite approvals in minutes.",
-      "Our platforms incorporate double-entry immutable ledgers, real-time fraud monitoring, and automated regulatory reporting—ensuring complete financial accuracy and compliance with central banking regulations."
+      "Our platforms incorporate double-entry immutable ledgers, real-time fraud monitoring, and automated regulatory reporting—ensuring complete financial accuracy and compliance with central banking regulations.",
+      "NBFCs, wealth advisors, and FinTech startups in India and the UAE require software built on strict transactional integrity. SPANYX engineers loan origination systems (LOS), EMI collection portals, portfolio dashboards, and double-entry financial ledgers.",
+      "Every system is built with immutable audit logs, KYC/CKYC/PAN verification workflows, eNACH/UPI AutoPay mandate integration, and role-based compliance controls designed for RBI, SEBI, and regional audit readiness."
     ],
     "capabilitiesIntro": "FinTech and banking capabilities engineered for security and financial precision.",
     "capabilities": [
@@ -2039,10 +2482,50 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "How does Video KYC (V-KYC) operate within the platform?",
         "answer": "We engineer WebRTC video KYC with geolocation tagging, facial liveness verification against government IDs, and concurrent agent verification checklists with encrypted video audit archiving."
+      },
+      {
+        "question": "Can you integrate PAN, Aadhaar/DigiLocker KYC, and UPI AutoPay/eNACH mandates?",
+        "answer": "Yes. We integrate regulated KYC verification APIs alongside Razorpay/Cashfree eNACH and UPI AutoPay recurring mandates for automated EMI and SIP collections."
+      },
+      {
+        "question": "How do you prevent race conditions or duplicate ledger entries in financial workflows?",
+        "answer": "We use ACID database transactions, idempotency keys on all payment and webhook endpoints, and double-entry accounting tables with automated reconciliation checks."
       }
     ],
     "ctaHeadline": "Ready to build custom banking or FinTech software for your financial enterprise?",
-    "ctaSubtext": "Speak with our financial engineering specialists to plan your digital lending engine, transaction ledgers, and compliance roadmap."
+    "ctaSubtext": "Speak with our financial engineering specialists to plan your digital lending engine, transaction ledgers, and compliance roadmap.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "Banking & Finance Software Architecture — SPANYX",
+      "title": "Banking & FinTech Software: LOS, Double-Entry Ledgers & Compliance Controls",
+      "intro": "NBFCs, wealth platforms, and FinTech innovators in India and the UAE need bulletproof transactional backends paired with intuitive borrower and investor dashboards.",
+      "chapters": [
+        {
+          "heading": "1. Double-Entry Ledger Integrity & Idempotent Transactions",
+          "paragraphs": [
+            "Financial software cannot tolerate race conditions or rounding drift. We engineer ACID-compliant PostgreSQL double-entry ledgers with idempotency keys across every disbursement, repayment, and webhook event."
+          ]
+        },
+        {
+          "heading": "2. Digital KYC, Loan Origination (LOS) & eNACH/UPI AutoPay",
+          "paragraphs": [
+            "We automate borrower onboarding with PAN, Aadhaar/DigiLocker KYC, bank-statement parsing, and automated underwriting rules.",
+            "Once approved, borrowers sign e-agreements and authorize eNACH or UPI AutoPay mandates for automated EMI and SIP collection."
+          ],
+          "takeaways": [
+            "Tamper-evident audit logs track every credit decision and ledger entry.",
+            "End-to-end encryption, RBAC, and DPDP-aligned PII isolation.",
+            "Real-time portfolio, NPA aging, and collection dashboards for risk teams."
+          ]
+        },
+        {
+          "heading": "3. Built for RBI, SEBI & Regional Audit Readiness",
+          "paragraphs": [
+            "Clear separation of duties, maker-checker approvals, and exportable compliance reports ensure your engineering matches regulatory expectations."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "health-beauty",
@@ -2063,7 +2546,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Salons and aesthetic clinics lose thousands in revenue each month to last-minute client no-shows, double-booked treatment rooms, and lost client hair/skin formula notes.",
     "aboutBody": [
       "SPANYX builds specialized health and beauty technology designed for premium salons, day spas, and aesthetic dermatology clinics. Our systems let clients book preferred stylists, select treatments, and pay reservation deposits online.",
-      "Our platforms equip therapists with digital formula cards—recording hair dye recipes, skin treatment parameters, and before/after photos—ensuring consistent luxury service across visits and multiple salon branches."
+      "Our platforms equip therapists with digital formula cards—recording hair dye recipes, skin treatment parameters, and before/after photos—ensuring consistent luxury service across visits and multiple salon branches.",
+      "Salons, aesthetic clinics, dermatology studios, and D2C beauty brands across India and Dubai need seamless booking paired with retail retention. SPANYX builds custom appointment platforms with practitioner calendars, room/chair allocation, and package/wallet memberships.",
+      "Clients book treatments in seconds on mobile, pay deposits via UPI/Razorpay, receive automated WhatsApp reminders, and reorder skincare products directly from your integrated D2C storefront."
     ],
     "capabilitiesIntro": "Engineered capabilities to streamline salon operations and maximize client lifetime value.",
     "capabilities": [
@@ -2221,10 +2706,50 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "Can the software track stylist commissions on retail products?",
         "answer": "Yes. The checkout system automatically credits product sales and service revenues to the assigned stylist, calculating tiered commissions and generating transparent weekly payout reports."
+      },
+      {
+        "question": "Can clients book specific stylists or doctors and pay deposits online?",
+        "answer": "Yes. Our booking engine shows real-time slot availability per practitioner and branch, collects partial or full UPI/card deposits, and syncs directly with staff calendars."
+      },
+      {
+        "question": "Do you support membership wallets, gift cards, and retail product upsells?",
+        "answer": "Yes. Clients can redeem session packages, loyalty points, and gift cards across appointments while purchasing home-care products in the same unified checkout."
       }
     ],
     "ctaHeadline": "Ready to build custom salon or spa software for your beauty business?",
-    "ctaSubtext": "Speak with our product team to plan your stylist booking workflows, client formula vaults, and multi-branch management system."
+    "ctaSubtext": "Speak with our product team to plan your stylist booking workflows, client formula vaults, and multi-branch management system.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "Health & Beauty Software Architecture — SPANYX",
+      "title": "Salon, Clinic & Wellness Software: Smart Booking, Memberships & D2C Retail",
+      "intro": "Salons, aesthetic clinics, and wellness studios thrive on repeat visits and retail add-ons. Here is how custom booking and membership software eliminates no-shows and boosts LTV.",
+      "chapters": [
+        {
+          "heading": "1. Practitioner-Specific Calendars & Deposit Protection",
+          "paragraphs": [
+            "Clients want to book their preferred stylist or dermatologist in seconds without calling reception. Our mobile-first booking flow shows live slot availability across branches and collects UPI/card deposits to prevent last-minute cancellations."
+          ]
+        },
+        {
+          "heading": "2. Automated WhatsApp Reminders, Packages & Gift Wallets",
+          "paragraphs": [
+            "Automated WhatsApp reminders 24 hours and 2 hours before appointments dramatically cut no-shows.",
+            "Inside the same portal, clients track remaining package sessions, redeem loyalty points, and purchase recommended skincare or haircare products."
+          ],
+          "takeaways": [
+            "Zero-friction mobile booking synced with staff and room availability.",
+            "UPI deposits and automated WhatsApp reminders slash empty chair time.",
+            "Unified POS billing combines services, memberships, and retail SKUs."
+          ]
+        },
+        {
+          "heading": "3. Multi-Branch Staff Commissions & Retention Telemetry",
+          "paragraphs": [
+            "Owners track per-branch revenue, staff commission splits, and dormant-client win-back campaigns from one clean dashboard."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "community-web-design",
@@ -2245,7 +2770,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Non-profits and community associations struggle with scattered donor lists, manual tax receipt generation, disorganized WhatsApp groups, and lost volunteer engagement.",
     "aboutBody": [
       "SPANYX builds custom community and non-profit technology that drives real social impact. We engineer intuitive donation engines supporting recurring monthly gifts, multi-currency international contributions, and instant tax exemption receipt generation.",
-      "Our member portals provide safe spaces for community networking—featuring verified member directories, event registrations with QR check-in badges, and transparent public dashboards showing exactly how funds are deployed."
+      "Our member portals provide safe spaces for community networking—featuring verified member directories, event registrations with QR check-in badges, and transparent public dashboards showing exactly how funds are deployed.",
+      "Professional associations, alumni networks, NGOs, and paid member clubs need owned platforms free from social-media algorithm noise. SPANYX builds custom community portals with verified member directories, gated discussion spaces, and event ticketing.",
+      "We integrate recurring Razorpay/Stripe membership dues, automated 80G/donation receipts for Indian nonprofits, role-based moderation tools, and newsletter/email broadcasts so your community thrives in one place."
     ],
     "capabilitiesIntro": "Civic tools engineered for donor engagement, governance, and community growth.",
     "capabilities": [
@@ -2403,10 +2930,49 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "Can we showcase live project updates to show donors how their money was spent?",
         "answer": "Yes. We build transparent impact tracking dashboards where organizations post field photos, expenditure breakdowns, and beneficiary milestones linked directly to specific fundraising campaigns."
+      },
+      {
+        "question": "Can we manage recurring annual memberships, event tickets, and member directories together?",
+        "answer": "Yes. Members log into one portal to renew annual dues, RSVP or buy QR-coded event tickets, search the verified directory, and access members-only resources."
+      },
+      {
+        "question": "What moderation and privacy tools are included for member communities?",
+        "answer": "Admins get approval queues, content reporting, role-based channel permissions, and member-controlled visibility settings for contact details."
       }
     ],
     "ctaHeadline": "Ready to build custom software for your community or non-profit organization?",
-    "ctaSubtext": "Consult with our team to plan your donation engine, member directory, and community engagement platform."
+    "ctaSubtext": "Consult with our team to plan your donation engine, member directory, and community engagement platform.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "Community & Non-Profit Software Architecture — SPANYX",
+      "title": "Community & Membership Portals: Directories, Dues & Event Ticketing",
+      "intro": "Associations, alumni networks, and paid member communities deserve an owned digital home free from social-media noise, with integrated dues, events, and directories.",
+      "chapters": [
+        {
+          "heading": "1. Verified Member Directories & Gated Knowledge Hubs",
+          "paragraphs": [
+            "Instead of scattered WhatsApp groups where important resources get buried, SPANYX builds searchable member directories, topic-based discussion rooms, and members-only document libraries."
+          ]
+        },
+        {
+          "heading": "2. Recurring Dues, QR Event Tickets & 80G Donation Receipts",
+          "paragraphs": [
+            "Automate annual or monthly membership renewals via Razorpay and Stripe, issue QR-coded tickets for conferences and meetups, and—for Indian nonprofits—generate instant 80G tax-exemption receipts."
+          ],
+          "takeaways": [
+            "Automated membership renewals and expiry reminders reduce admin overhead.",
+            "Role-based moderation and privacy controls keep member data safe.",
+            "Integrated email broadcasts keep chapters and alumni engaged."
+          ]
+        },
+        {
+          "heading": "3. Built for Speed, Accessibility & Long-Term Ownership",
+          "paragraphs": [
+            "Your organization owns 100% of its member database and codebase without per-member SaaS tax as your community scales."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "hotels-restaurants",
@@ -2427,7 +2993,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Hotels surrender 18–25% of room revenue to online travel agencies (OTAs) while fine dining venues struggle with empty tables from telephone no-shows and disconnected POS systems.",
     "aboutBody": [
       "SPANYX builds specialized hospitality software that drives direct bookings. We engineer high-converting hotel reservation engines that showcase room amenities, seasonal package rates, and dining experiences with zero third-party commissions.",
-      "Our platforms sync two-way with major channel managers and Property Management Systems (PMS), preventing double bookings across OTAs while giving hotel managers integrated control over room rates, guest loyalty, and table reservations."
+      "Our platforms sync two-way with major channel managers and Property Management Systems (PMS), preventing double bookings across OTAs while giving hotel managers integrated control over room rates, guest loyalty, and table reservations.",
+      "Independent hotels, boutique resorts, and hospitality groups in India and the UAE lose substantial revenue to OTA commissions. SPANYX builds high-converting direct booking engines with real-time room inventory, promo codes, and instant UPI/card settlement.",
+      "We integrate Property Management Systems (PMS), OTA channel managers (MakeMyTrip, Booking.com, Agoda), table reservation widgets, and GST-compliant guest folios—delivering a seamless digital concierge experience."
     ],
     "capabilitiesIntro": "Hospitality engineering capabilities to automate reservations and guest operations.",
     "capabilities": [
@@ -2585,10 +3153,51 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "How do you encourage guests to book directly instead of using OTAs?",
         "answer": "We engineer direct booking incentives into the booking engine: free breakfast add-ons, flexible cancellation, early check-in perks, and direct-only loyalty discounts that convert travelers."
+      },
+      {
+        "question": "Can you build a direct hotel booking engine that eliminates OTA commissions on direct traffic?",
+        "answer": "Yes. Our direct booking engine supports date-range availability, dynamic weekend/seasonal pricing, add-on packages, and instant Razorpay/Stripe confirmation without per-booking OTA fees."
+      },
+      {
+        "question": "Does the platform handle Indian GST room-tariff slabs and corporate invoicing?",
+        "answer": "Yes. It automatically applies tariff-based GST slabs, captures guest GSTIN for corporate stays, and generates downloadable tax folios at checkout."
       }
     ],
     "ctaHeadline": "Ready to build custom hospitality software for your hotel or restaurant?",
-    "ctaSubtext": "Speak with our hospitality engineering specialists to plan your direct booking engine, channel manager sync, and guest management system."
+    "ctaSubtext": "Speak with our hospitality engineering specialists to plan your direct booking engine, channel manager sync, and guest management system.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "Hotels & Restaurants Software Architecture — SPANYX",
+      "title": "Hotel & Hospitality Software: Direct Booking Engines, PMS & OTA Channel Sync",
+      "intro": "Hotels, resorts, and boutique stays lose substantial margin to OTA commissions. A high-speed direct booking engine synced with your PMS puts profit back into your property.",
+      "chapters": [
+        {
+          "heading": "1. Direct Room Reservations That Convert Better Than OTAs",
+          "paragraphs": [
+            "Guests often discover a hotel on an OTA and then search its official website for better rates or packages. If your site is slow or confusing, they bounce back to the OTA.",
+            "SPANYX builds sub-second direct booking engines with live room availability, promo codes, breakfast/spa add-ons, and instant UPI/card confirmation."
+          ]
+        },
+        {
+          "heading": "2. Channel Manager Sync & GST Tariff Slab Automation",
+          "paragraphs": [
+            "Two-way synchronization with PMS and channel managers (MakeMyTrip, Booking.com, Agoda, Expedia) prevents overbookings across every channel.",
+            "For Indian hospitality properties, automated tariff-based GST slab calculation and corporate GSTIN folio generation save front-desk hours at checkout."
+          ],
+          "takeaways": [
+            "Commission-free direct bookings with instant Razorpay/Stripe settlement.",
+            "Real-time inventory sync across OTAs and front-desk PMS.",
+            "Automated Indian GST room-tariff slabs and corporate tax folios."
+          ]
+        },
+        {
+          "heading": "3. Integrated Restaurant Table Reservations & Concierge Portals",
+          "paragraphs": [
+            "Unite room bookings with in-house dining reservations, room-service QR menus, and post-stay feedback loops."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "jewelry-fashion",
@@ -2609,7 +3218,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Fine jewelry and luxury fashion houses struggle to sell high-ticket items online when static 2D photos fail to convey sparkle, metal weight, and intricate gemstone craftsmanship.",
     "aboutBody": [
       "At SPANYX, we build specialized digital luxury software that matches the prestige of your physical boutique. We engineer photorealistic 3D configurators allowing buyers to customize ring settings, metal alloys, and diamond carats in real time.",
-      "Our platforms integrate live bullion price feeds to recalculate precious metal retail prices automatically, authenticate certified gemstone grading reports (GIA, IGI), and provide high-net-worth clients with private video appointment shopping."
+      "Our platforms integrate live bullion price feeds to recalculate precious metal retail prices automatically, authenticate certified gemstone grading reports (GIA, IGI), and provide high-net-worth clients with private video appointment shopping.",
+      "Fine jewelry houses and luxury fashion labels across India and Dubai require digital storefronts that convey craftsmanship while automating complex pricing. SPANYX builds bespoke lookbook storefronts with live 22K/24K gold rate sync, making-charge calculators, and diamond/stone filters.",
+      "Our platforms support custom ring/bangle sizing, made-to-order lead times, PAN/KYC capture for high-value Indian orders, and insured courier tracking with ultra-sharp AVIF/WebP zoom galleries."
     ],
     "capabilitiesIntro": "Luxury engineering capabilities built for high-value jewelry and fashion houses.",
     "capabilities": [
@@ -2767,10 +3378,50 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "Can remote clients book virtual private shopping sessions with a gemologist?",
         "answer": "Yes. Clients can schedule dedicated virtual appointments where a specialist displays jewelry via high-definition video, controls shared 3D configurator models, and generates custom checkout links."
+      },
+      {
+        "question": "How does dynamic gold, diamond, and making-charge pricing work on your jewelry storefronts?",
+        "answer": "Admins update base metal rates once (or sync via bullion API), and the system automatically recalculates SKU prices across weights, purity (18K/22K/24K), making charges, and 3% GST."
+      },
+      {
+        "question": "Can you support custom sizing, video try-on/appointment booking, and PAN verification?",
+        "answer": "Yes. Buyers can select custom sizes, book virtual or in-store showroom consultations, and complete PAN verification seamlessly for high-value transactions."
       }
     ],
     "ctaHeadline": "Ready to build custom luxury software for your jewelry or fashion house?",
-    "ctaSubtext": "Consult with our luxury engineering team to plan your 3D configurator, live bullion rate engine, and high-security commerce platform."
+    "ctaSubtext": "Consult with our luxury engineering team to plan your 3D configurator, live bullion rate engine, and high-security commerce platform.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "Jewelry & Luxury Fashion Software Architecture — SPANYX",
+      "title": "Jewelry & Luxury Fashion E-Commerce: Live Bullion Pricing & Editorial Craft",
+      "intro": "Fine jewelry and luxury apparel require digital storefronts that convey tactile craftsmanship while automating dynamic gold/diamond pricing and high-value order security.",
+      "chapters": [
+        {
+          "heading": "1. Ultra-Sharp Zoom Galleries Without Slow Mobile Loads",
+          "paragraphs": [
+            "Buyers inspect prong settings, fabric weave, and stone clarity before purchasing. We deliver responsive AVIF/WebP macro galleries and 360-degree product views that load rapidly on mobile without layout shift."
+          ]
+        },
+        {
+          "heading": "2. Dynamic Gold Rate Sync, Making Charges & PAN Compliance",
+          "paragraphs": [
+            "Rather than manually editing hundreds of SKUs when bullion moves, our pricing engine recalculates 18K/22K/24K gold weight, making charges, diamond grades, and 3% GST automatically.",
+            "For high-value Indian jewelry orders, checkout supports PAN/KYC capture, virtual showroom video appointments, and insured logistics tracking."
+          ],
+          "takeaways": [
+            "Automated 18K/22K/24K bullion rate sync and making-charge calculators.",
+            "Custom ring/bangle sizing and made-to-order lead-time communication.",
+            "High-resolution AVIF/WebP lookbooks engineered for 95+ Lighthouse speed."
+          ]
+        },
+        {
+          "heading": "3. Bespoke Brand Storytelling for India & Dubai Showrooms",
+          "paragraphs": [
+            "Connect online discovery seamlessly with private showroom appointments across flagship boutiques."
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "news-blogs-publications",
@@ -2791,7 +3442,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Publishers suffer heavy revenue loss when sluggish WordPress sites crash under breaking news traffic, aggressive ad scripts destroy Core Web Vitals, and reader monetization is solely dependent on declining ad rates.",
     "aboutBody": [
       "SPANYX builds modern publishing platforms designed for editorial speed and audience monetization. We engineer headless CMS architectures that deliver sub-second article loading, instant AMP and RSS syndication, and flawless Google Discover optimization.",
-      "Our platforms integrate flexible reader subscription models—including metered paywalls, premium newsletters, and member-only audio articles—allowing media publications to build predictable, recurring subscription revenue."
+      "Our platforms integrate flexible reader subscription models—including metered paywalls, premium newsletters, and member-only audio articles—allowing media publications to build predictable, recurring subscription revenue.",
+      "Digital publishers, B2B trade journals, and regional newsrooms need blazing-fast Server-Side Rendering (SSR) to win Google News, Google Discover, and AI-search citations. SPANYX builds custom Next.js editorial platforms engineered for 95+ Lighthouse speed and high ad/subscription yield.",
+      "We implement `NewsArticle` and `Article` JSON-LD schema, multi-author editorial approval desks, metered paywalls with Razorpay/Stripe subscriptions, and edge-cached media delivery that handles viral traffic spikes effortlessly."
     ],
     "capabilitiesIntro": "Publishing engineering capabilities built for high-traffic media organizations.",
     "capabilities": [
@@ -2949,10 +3602,50 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "question": "Can readers listen to audio versions of published articles?",
         "answer": "Yes. We integrate automated neural text-to-speech pipelines that generate natural-sounding audio streams upon article publication, providing an embedded audio player for readers on the go."
+      },
+      {
+        "question": "How do your publishing platforms optimize for Google Discover and News indexing?",
+        "answer": "We ship server-rendered HTML, validated NewsArticle JSON-LD, high-res 1200px+ featured images with max-image-preview:large, clean canonical URLs, and dynamic XML news sitemaps."
+      },
+      {
+        "question": "Can we run metered paywalls, newsletters, and programmatic ads on the same platform?",
+        "answer": "Yes. Our editorial architecture supports subscriber-only articles, free-article metering, newsletter sign-ups, and layout-shift-free ad slots."
       }
     ],
     "ctaHeadline": "Ready to build custom digital publishing software for your media network?",
-    "ctaSubtext": "Speak with our senior media technology engineers to plan your publishing platform, metered paywall, and high-yield monetization architecture."
+    "ctaSubtext": "Speak with our senior media technology engineers to plan your publishing platform, metered paywall, and high-yield monetization architecture.",
+    "educationalGuide": {
+      "image": "/images/services/black-square.svg",
+      "imageAlt": "News, Blogs & Publications Software Architecture — SPANYX",
+      "title": "Digital Publishing & Media CMS: Google Discover, News Schema & Paywalls",
+      "intro": "Newsrooms, trade publications, and digital magazines win traffic through sub-second SSR page loads, structured NewsArticle schema, and resilient editorial workflows.",
+      "chapters": [
+        {
+          "heading": "1. Server-Side Rendering (SSR) for Google News & Discover",
+          "paragraphs": [
+            "Slow, ad-heavy CMS themes fail Core Web Vitals and lose Google Discover visibility. SPANYX builds Next.js publishing platforms with instant SSR HTML, reserved ad-slot dimensions (zero CLS), and dynamic XML news sitemaps."
+          ]
+        },
+        {
+          "heading": "2. Multi-Author Editorial Desks & Reader Monetization",
+          "paragraphs": [
+            "Reporters, sub-editors, and chief editors collaborate through clean draft-review-publish workflows with automatic `NewsArticle` JSON-LD, author schema, and canonical tags.",
+            "Publishers can combine programmatic ads with metered paywalls, Razorpay/Stripe digital subscriptions, and automated newsletter digests."
+          ],
+          "takeaways": [
+            "Validated NewsArticle JSON-LD and max-image-preview:large for Top Stories.",
+            "Zero-CLS ad slots and edge caching handle viral traffic spikes effortlessly.",
+            "Integrated metered paywalls and subscriber-only editorial tiers."
+          ]
+        },
+        {
+          "heading": "3. Fast Multilingual & Regional Edition Support",
+          "paragraphs": [
+            "Scale cleanly across English, Hindi, and regional editions with clean URL structures and shared media libraries."
+          ]
+        }
+      ]
+    }
   }
 ];
 

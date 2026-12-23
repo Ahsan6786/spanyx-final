@@ -1,11 +1,13 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BACKEND_URL = (process.env.BACKEND_URL || 'http://127.0.0.1:4000').replace(/\/+$/, '');
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+/** @type {(phase: string) => import('next').NextConfig} */
+const nextConfig = (phase) => ({
+  distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
@@ -127,6 +129,6 @@ const nextConfig = {
       },
     ];
   },
-};
+});
 
 export default nextConfig;

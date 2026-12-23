@@ -123,10 +123,10 @@ export default function CareersPageContent() {
           </h1>
 
           <p className="careers-hero-desc">
-            Join SPANYX to engineer mission-critical digital systems. We offer
-            dedicated internship tracks, fresher engineering pathways, and
-            full-time roles across software engineering, architecture, and
-            design.
+            Join SPANYX to engineer production Next.js, Node.js, PostgreSQL, and
+            AI agent systems. We offer remote software engineering internships
+            in India, fresher developer roles, and full-time positions across
+            full-stack engineering, cloud architecture, and UI/UX design.
           </p>
 
           {/* Search Box */}

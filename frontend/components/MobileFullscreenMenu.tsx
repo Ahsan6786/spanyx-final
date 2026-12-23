@@ -22,10 +22,12 @@ const MENU_ITEMS: MenuItem[] = [
   { label: 'WORK', href: '/#what-we-create' },
   { label: 'SERVICES', href: '/services' },
   { label: 'ABOUT', href: '/about' },
+  { label: 'EVENTS', href: '/events' },
   { label: 'TEAM', href: '/about#team' },
   { label: 'INDUSTRIES', href: '/industries' },
   { label: 'BLOG', href: '/blog' },
   { label: 'CAREERS', href: '/careers' },
+  { label: 'TERMS & CONDITIONS', href: '/terms-and-conditions' },
   { label: 'CONTACT', href: '#contact', isContact: true },
 ];
 

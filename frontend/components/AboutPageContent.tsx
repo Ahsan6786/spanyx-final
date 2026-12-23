@@ -39,7 +39,7 @@ export default function AboutPageContent() {
                 Custom Software Engineering Company in India
               </h1>
               <p className="about-hero-subtitle">
-                We engineer custom software, enterprise platforms, and digital systems built for stability, clarity, and real-world performance across India.
+                We engineer custom software, enterprise ERP platforms, multi-tenant SaaS products, and autonomous AI systems built for stability, clarity, and real-world performance across India, Dubai, and global markets.
               </p>
             </div>
           </div>
@@ -59,13 +59,13 @@ export default function AboutPageContent() {
               </div>
               <div className="about-story-body">
                 <p className="about-story-paragraph">
-                  Spanyx is an independent software engineering company in India. We partner with Indian and global enterprises, growing businesses, and academic institutions to build software that handles real operational complexity. Rather than relying on off-the-shelf templates or fragile integrations, we engineer custom systems designed around how our clients actually work.
+                  Spanyx is an independent custom software engineering company in India. We partner with Indian SMEs, UAE and Dubai enterprises, high-growth startups, and academic institutions to build software that handles real operational complexity. Rather than relying on rigid off-the-shelf templates or fragile no-code glue, we engineer bespoke systems designed around how your teams actually work.
                 </p>
                 <p className="about-story-paragraph">
-                  Our work spans enterprise management portals, institutional platforms, fintech dashboards, custom web applications, and automated AI workflows. We design every system with clear interfaces, maintainable architectures, and resilient backends that can scale predictably as your organization grows.
+                  Our engineering capabilities span custom ERP solutions with GST invoicing and Tally sync, multi-tenant SaaS platforms with Razorpay and Stripe billing, low-latency FinTech and trading dashboards, high-performance Next.js web applications, and agentic AI workflow automation powered by RAG and deterministic tool-calling guardrails.
                 </p>
                 <p className="about-story-paragraph">
-                  We approach every project with practical engineering discipline. From initial architecture and data modeling to deployment and post-launch maintenance, we write clean, well-tested code, communicate directly with our clients, and deliver dependable software without unnecessary overhead.
+                  We approach every engagement with disciplined full-stack execution—combining TypeScript, React, Node.js, PostgreSQL, and cloud-native infrastructure with role-based access control, DPDP-aligned data protection, and 100% client source-code and IP ownership.
                 </p>
               </div>
             </div>

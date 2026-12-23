@@ -25,108 +25,109 @@ const SERVICE_SEO_MAP: Record<
     keywords: string[];
   }
 > = {
-  'erp-solutions': {
-    title: 'Custom ERP Software Development India | SPANYX',
-    description:
-      'Custom ERP software development company in India automating operations, GST billing, inventory, and approvals for enterprises. Book a discovery call.',
-    serviceType: 'Enterprise Resource Planning Software Development',
-    keywords: [
-      'Custom ERP Software Development India',
-      'Enterprise Resource Planning India',
-      'Cloud ERP Solutions',
-      'Workflow Automation Systems',
-      'Custom CRM and ERP Architecture',
-    ],
-  },
-  'business-websites': {
-    title: 'Business Website Development India | SPANYX',
-    description:
-      'Business website development company in India engineering fast, high-conversion corporate sites built for clarity, SEO, and security. Start your project.',
-    serviceType: 'Corporate Web Design & Development',
-    keywords: [
-      'Business Website Development India',
-      'Corporate Website Design',
-      'Enterprise Web Development',
-      'B2B Website Engineering',
-      'High Performance Websites',
-    ],
-  },
   'ai-agents': {
-    title: 'Enterprise AI Agents & LLM Workflows | SPANYX',
+    title: 'AI Agent Development Company | Custom Agents | Spanyx',
     description:
-      'AI agent development company in India building autonomous LLM workflows, support copilots, and operational automation for businesses. Request a demo.',
-    serviceType: 'Artificial Intelligence & Autonomous Agent Engineering',
+      'Custom AI agents that read documents, update your CRM or ERP and route approvals, with human review and audit logs. Built for Asia, GCC, Middle East, Europe & global teams.',
+    serviceType: 'AI Agent Development',
     keywords: [
-      'AI Agent Development India',
-      'Enterprise LLM Development',
-      'Generative AI Integration',
-      'Custom AI Solutions India',
-      'AI Workflow Automation',
+      'AI agent development company',
+      'enterprise AI agent development',
+      'custom AI agents',
+      'AI workflow automation',
+      'agentic AI development',
+      'AI agents GCC Middle East Europe',
     ],
   },
   'saas-platforms': {
-    title: 'SaaS Platform Development India | SPANYX',
+    title: 'SaaS Development Company | Build Your Platform | Spanyx',
     description:
-      'SaaS platform development company in India engineering multi-tenant cloud apps, Razorpay/Stripe billing, and scalable dashboards. Launch with SPANYX.',
-    serviceType: 'SaaS Platform Design & Engineering',
+      'Custom SaaS development with multi-tenant architecture, Stripe and regional billing, admin dashboards and full code ownership for Asia, GCC, Europe & global teams.',
+    serviceType: 'SaaS Platform Development',
     keywords: [
-      'SaaS Platform Development India',
-      'Multi-Tenant SaaS Architecture',
-      'Subscription Software Engineering',
-      'Custom B2B SaaS Development',
-      'Cloud SaaS Product Design',
+      'SaaS development company',
+      'multi-tenant SaaS architecture',
+      'custom SaaS development',
+      'SaaS MVP development',
+      'B2B SaaS engineering',
+    ],
+  },
+  'erp-solutions': {
+    title: 'Custom ERP Software Development Company | Spanyx',
+    description:
+      'Custom cloud ERP for inventory, procurement, attendance, invoicing, VAT/tax readiness and approvals. Role-based access and full code ownership globally.',
+    serviceType: 'Custom ERP Software Development',
+    keywords: [
+      'custom ERP software development',
+      'ERP development company',
+      'cloud ERP software',
+      'multi-branch inventory ERP',
+      'enterprise ERP solutions GCC Europe Asia',
+    ],
+  },
+  'business-websites': {
+    title: 'Business Website Development Company | Spanyx',
+    description:
+      'Fast, custom Next.js corporate websites with clean SEO structure, mobile-first design and lead forms linked to email, WhatsApp or CRM across Asia, GCC, Europe & globally.',
+    serviceType: 'Business Website Development',
+    keywords: [
+      'business website development company',
+      'corporate web design agency',
+      'Next.js website development',
+      'website redesign services',
+      'B2B corporate websites GCC Middle East Europe',
     ],
   },
   'scroll-driven-animations': {
-    title: 'Scroll-Driven Web Animations | SPANYX',
+    title: 'Scroll Animation Website Design & Development | Spanyx',
     description:
-      'Scroll-driven animation development company in India crafting GPU-accelerated GSAP and WebGL2 interactive web experiences. Explore our live demo.',
-    serviceType: 'Interactive & Motion Frontend Engineering',
+      'GSAP ScrollTrigger and WebGL2 websites with smooth product storytelling, crawlable HTML, mobile tuning and reduced-motion support for global brand launches.',
+    serviceType: 'Scroll-Driven Animation Web Development',
     keywords: [
-      'Scroll-Driven Animations India',
-      'GSAP Web Development',
-      'Interactive Web Design',
-      'Creative Frontend Engineering',
-      'WebGL and Three.js Experiences',
+      'scroll animation website',
+      'scrollytelling website design',
+      'GSAP ScrollTrigger developer',
+      'interactive product launch website',
+      'WebGL website agency',
     ],
   },
   'brand-portfolio-websites': {
-    title: 'Brand & Portfolio Website Design | SPANYX',
+    title: 'Portfolio & Brand Website Design Company | Spanyx',
     description:
-      'Brand and portfolio website development company in India creating bespoke digital showcases and editorial storytelling sites. Discuss your brand vision.',
-    serviceType: 'Brand & Portfolio Website Development',
+      'Custom portfolio and brand websites for architects, studios, hospitality and founders across Asia, the GCC, the Middle East, Europe and global markets.',
+    serviceType: 'Brand & Portfolio Website Design',
     keywords: [
-      'Brand Portfolio Website India',
-      'Portfolio Website Development',
-      'Brand Identity Websites',
-      'Creative Showcase Development',
-      'High End Brand Portals',
+      'portfolio website design company',
+      'brand website design',
+      'architecture portfolio website',
+      'luxury hospitality website design',
+      'creative agency website',
     ],
   },
   'web-applications': {
-    title: 'Custom Web Application Development | SPANYX',
+    title: 'Web Application Development Company | Spanyx',
     description:
-      'Custom web application development company in India building client portals, booking systems, and high-concurrency cloud backends. Get an architecture plan.',
+      'Custom web applications, client portals and booking systems built with Next.js, Node.js and PostgreSQL. Secure logins, payments and full code ownership.',
     serviceType: 'Custom Web Application Development',
     keywords: [
-      'Custom Web Application Development India',
-      'Full-Stack Web Development',
-      'Cloud Software Architecture',
-      'Enterprise Web Portals',
-      'Next.js Web Applications',
+      'web application development company',
+      'custom web application development',
+      'client portal development',
+      'booking system development',
+      'Next.js web app agency',
     ],
   },
   'trading-fintech-platforms': {
-    title: 'FinTech & Trading Platform Engineering | SPANYX',
+    title: 'Trading Platform & FinTech Software Development | Spanyx',
     description:
-      'FinTech and trading platform development company in India building low-latency dashboards, UPI/payment rails, and secure financial tools. Talk to us.',
-    serviceType: 'FinTech & Trading Platform Engineering',
+      'Custom FinTech and trading software: dashboards, real-time charts, double-entry ledgers, audit logs and learning portals built for global financial teams.',
+    serviceType: 'FinTech & Trading Software Development',
     keywords: [
-      'FinTech Software Development India',
-      'Trading Platform Architecture',
-      'Financial Technology Solutions',
-      'Secure Banking Web Apps',
-      'Low Latency Financial Dashboards',
+      'trading platform development company',
+      'FinTech software development company',
+      'trading dashboard development',
+      'broker API integration',
+      'FinTech engineering GCC Middle East Europe',
     ],
   },
 };
@@ -150,7 +151,7 @@ export async function generateMetadata({
 
   const seoData = SERVICE_SEO_MAP[slug];
   const fullTitle =
-    seoData?.title || `${category.title} India | SPANYX`.slice(0, 60);
+    seoData?.title || `${category.title} | SPANYX`.slice(0, 60);
   const description = seoData?.description || category.heroIntro;
   const canonicalUrl = `${SITE_CONFIG.domain}/what-we-create/${slug}`;
 
@@ -159,7 +160,9 @@ export async function generateMetadata({
       absolute: fullTitle,
     },
     description,
-    keywords: seoData?.keywords,
+    ...(seoData?.keywords && seoData.keywords.length > 0
+      ? { keywords: seoData.keywords }
+      : {}),
     alternates: {
       canonical: canonicalUrl,
     },
@@ -201,7 +204,7 @@ export default async function WhatWeCreateCategoryPage({ params }: PageProps) {
 
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Home', url: '/' },
-    { name: 'Services', url: '/#what-we-create' },
+    { name: 'Services', url: '/services' },
     { name: category.title, url: canonicalUrl },
   ]);
 
