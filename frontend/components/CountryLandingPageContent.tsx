@@ -52,16 +52,22 @@ export default function CountryLandingPageContent({
           <section className="spx-city-video-hero" id="hero">
             <div className="spx-city-video-media" aria-hidden="true">
               <video
+                key={country.heroVideo}
                 className="spx-city-video-el"
+                src={country.heroVideo}
                 autoPlay
                 muted
                 loop
                 playsInline
                 preload="auto"
                 poster={country.heroPoster}
-              >
-                <source src={country.heroVideo} type="video/mp4" />
-              </video>
+                ref={(el) => {
+                  if (el) {
+                    el.muted = true;
+                    el.play().catch(() => {});
+                  }
+                }}
+              />
               <div className="spx-city-video-scrim" />
             </div>
 

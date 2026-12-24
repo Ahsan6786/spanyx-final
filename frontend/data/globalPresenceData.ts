@@ -287,6 +287,8 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
     h1: 'Software Development Company in the UK',
     heroDescription:
       'Spanyx delivers custom software development, AI-powered applications, SaaS platforms and enterprise technology solutions to businesses across the United Kingdom.',
+    heroVideo: '/videos/countries/london.mp4',
+    heroPoster: '/videos/countries/london.jpg',
     hubCardDescription:
       'GDPR-conscious custom software, AI automation, and B2B SaaS engineering for organizations across London, Manchester, and Birmingham.',
     introHeading: 'Dedicated Remote Software & AI Engineering for the UK Market',
@@ -790,6 +792,8 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
     h1: 'Software Development Company in Canada',
     heroDescription:
       'Spanyx provides custom software development, AI engineering, SaaS product development and scalable web applications for businesses across Canada.',
+    heroVideo: '/videos/countries/toronto.mp4',
+    heroPoster: '/videos/countries/toronto.jpg',
     hubCardDescription:
       'Scalable SaaS platforms, AI-powered applications, and enterprise software engineering for teams in Toronto, Vancouver, and Montreal.',
     introHeading: 'Remote Software & AI Engineering Partner for Canadian Businesses',
@@ -957,6 +961,8 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
     h1: 'Software Development Company in Australia',
     heroDescription:
       'Spanyx helps Australian businesses develop custom software, AI-powered applications, scalable SaaS platforms and modern digital products through flexible technology partnerships.',
+    heroVideo: '/videos/countries/sydney.mp4',
+    heroPoster: '/videos/countries/sydney.jpg',
     hubCardDescription:
       'Custom web applications, AI workflow automation, and SaaS product engineering for businesses in Sydney, Melbourne, and Brisbane.',
     introHeading: 'Same-Day Remote Software & AI Engineering for Australian Businesses',
