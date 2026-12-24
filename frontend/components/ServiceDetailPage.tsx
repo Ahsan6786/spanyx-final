@@ -12,6 +12,7 @@ import ContactOverlay, {
 } from '@/components/ContactOverlay';
 import DynamicIslandNav from '@/components/DynamicIslandNav';
 import Footer from '@/components/Footer';
+import RelatedBlogsSection from '@/components/RelatedBlogsSection';
 import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
 
 interface ServiceDetailPageProps {
@@ -19,15 +20,20 @@ interface ServiceDetailPageProps {
 }
 
 const SERVICE_COVER_VIDEOS: Record<string, string> = {
-  'ai-agents': '/videos/covers/ai-agent-dev.mp4',
+  'ai-agents': '/videos/covers/ai-copilot.mp4',
   'saas-platforms': '/videos/covers/sas-dev.mp4',
   'erp-solutions': '/videos/covers/erp.mp4',
   'business-websites': '/videos/covers/business.mp4',
   'scroll-driven-animations': '/videos/covers/video4.mp4',
   'brand-portfolio-websites': '/videos/covers/video5.mp4',
   'web-applications': '/videos/covers/mobile-add-dev.mp4',
-  'trading-fintech-platforms': '/videos/covers/blockchain-development-hero-video.mp4',
+  'trading-fintech-platforms': '/videos/covers/cyber-sec.mp4',
 };
+
+const VIDEOS_WITHOUT_MOBILE_VARIANT = new Set([
+  '/videos/covers/cyber-sec.mp4',
+  '/videos/covers/ai-copilot.mp4',
+]);
 
 export default function ServiceDetailPage({
   category,
@@ -213,9 +219,10 @@ export default function ServiceDetailPage({
   };
 
   const coverVideoSrc = SERVICE_COVER_VIDEOS[category.slug];
-  const coverVideoMobSrc = coverVideoSrc
-    ? coverVideoSrc.replace(/\.mp4$/i, '-mob.mp4')
-    : undefined;
+  const coverVideoMobSrc =
+    coverVideoSrc && !VIDEOS_WITHOUT_MOBILE_VARIANT.has(coverVideoSrc)
+      ? coverVideoSrc.replace(/\.mp4$/i, '-mob.mp4')
+      : undefined;
 
   return (
     <div className="sdp-page ind-has-top-banner">
@@ -321,12 +328,17 @@ export default function ServiceDetailPage({
           )}
 
           <div className="ind-cinematic-content sdp-cinematic-content">
+            <span className="ind-cinematic-eyebrow">{category.title}</span>
             <p className="ind-cinematic-title" id="sdp-banner-title">
-              {category.title}
+              {category.coverHeadline || category.title}
             </p>
-            {category.coverSummary && (
-              <p className="sdp-cinematic-subtitle">{category.coverSummary}</p>
-            )}
+            <button
+              type="button"
+              className="spx-banner-demo-btn"
+              onClick={(e) => handleOpenContact(e.currentTarget)}
+            >
+              Book a Free Demo
+            </button>
           </div>
         </section>
 
@@ -629,31 +641,78 @@ export default function ServiceDetailPage({
           </section>
         )}
 
-        {/* WHAT WE OFFER — CLEAN 3 CARDS SECTION */}
-        {category.capabilities && category.capabilities.length > 0 && (
+        {/* GROWTH-DRIVEN SOLUTIONS (Black Section with 8 Sharp White Cards) */}
+        {((category.growthSolutions && category.growthSolutions.length > 0) ||
+          (category.capabilities && category.capabilities.length > 0)) && (
           <section
-            className="sdp-section sdp-offer-clean-section"
+            id="service-capabilities"
+            className="growth-solutions-section"
             aria-labelledby="sdp-offer-title"
           >
             <div className="sdp-container">
-              <div className="sdp-offer-clean-header">
-                <h2 className="sdp-offer-clean-title" id="sdp-offer-title">
-                  {category.offerHeading || 'What We Offer'}
+              <div className="growth-solutions-header">
+                <h2 className="growth-solutions-heading" id="sdp-offer-title">
+                  Spanyx Growth-Driven Solutions
                 </h2>
-                {category.capabilitiesIntro && (
-                  <p className="sdp-offer-clean-subtitle">
-                    {category.capabilitiesIntro}
-                  </p>
-                )}
               </div>
 
-              <div className="sdp-offer-clean-grid">
-                {category.capabilities.map((item) => (
-                  <div key={item.title} className="sdp-offer-clean-card">
-                    <h3 className="sdp-offer-clean-card-title">{item.title}</h3>
-                    <p className="sdp-offer-clean-card-desc">{item.description}</p>
-                  </div>
-                ))}
+              <div className="growth-solutions-grid">
+                {category.growthSolutions && category.growthSolutions.length > 0
+                  ? category.growthSolutions.map((card, idx) => (
+                      <div key={idx} className="growth-solution-card">
+                        <h3 className="growth-solution-title">{card.title}</h3>
+                        <ul className="growth-solution-list">
+                          {card.items.map((item, itemIdx) => (
+                            <li key={itemIdx} className="growth-solution-item">
+                              <span className="growth-bullet" aria-hidden="true">
+                                •
+                              </span>
+                              <span className="growth-item-text">{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))
+                  : category.capabilities.map((item) => (
+                      <div key={item.title} className="growth-solution-card">
+                        <h3 className="growth-solution-title">{item.title}</h3>
+                        <ul className="growth-solution-list">
+                          <li className="growth-solution-item">
+                            <span className="growth-bullet" aria-hidden="true">
+                              •
+                            </span>
+                            <span className="growth-item-text">
+                              {item.description}
+                            </span>
+                          </li>
+                        </ul>
+                      </div>
+                    ))}
+              </div>
+
+              <div className="growth-solutions-cta-wrap">
+                <button
+                  type="button"
+                  className="growth-solutions-cta-btn"
+                  onClick={handleOpenContact}
+                >
+                  <span>Start a Conversation</span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 12L12 4M12 4H5.5M12 4V10.5"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
               </div>
             </div>
           </section>
@@ -787,52 +846,6 @@ export default function ServiceDetailPage({
                     </article>
                   ))}
                 </div>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* RECOMMENDED RESEARCH & ARTICLES (Above FAQs) */}
-        {category.recommendedArticles && category.recommendedArticles.length > 0 && (
-          <section
-            className="sdp-section sdp-reading-section"
-            aria-labelledby="sdp-reading-title"
-          >
-            <div className="sdp-container">
-              <div className="sdp-reading-header">
-                <h2 className="sdp-reading-title" id="sdp-reading-title">
-                  Latest Publications
-                </h2>
-                <p className="sdp-reading-subtitle">
-                  SPANYX research, engineering benchmarks, and practical guides on AI systems, search visibility, and modern software delivery.
-                </p>
-              </div>
-
-              <div className="sdp-reading-grid">
-                {category.recommendedArticles.map((article) => (
-                  <Link
-                    key={article.url}
-                    href={article.url}
-                    className={`sdp-reading-card${article.accent === 'purple' ? ' is-purple' : ''}`}
-                  >
-                    <div className="sdp-reading-cover-wrap">
-                      <img
-                        src={article.image}
-                        alt={article.title}
-                        width={640}
-                        height={400}
-                        loading="lazy"
-                        decoding="async"
-                        className="sdp-reading-cover"
-                      />
-                    </div>
-                    <span className="sdp-reading-source">{article.source}</span>
-                    <span className="sdp-reading-date">{article.publishedDate}</span>
-                    <h3 className="sdp-reading-card-title">{article.title}</h3>
-                    <p className="sdp-reading-card-desc">{article.summary}</p>
-                    <span className="sdp-reading-cta">Read Now</span>
-                  </Link>
-                ))}
               </div>
             </div>
           </section>
@@ -1031,6 +1044,8 @@ export default function ServiceDetailPage({
             </div>
           </div>
         </section>
+        {/* 3 RELEVANT BLOGS ABOVE CONTACT US FORM */}
+        <RelatedBlogsSection slug={category.slug} contextLabel={category.title} />
       </main>
 
       {/* FULL-WIDTH ATMOSPHERIC GRADIENT FOOTER (REFERENCE DESIGN) */}

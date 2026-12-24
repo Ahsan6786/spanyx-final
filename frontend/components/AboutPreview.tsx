@@ -6,39 +6,6 @@ interface AboutPreviewProps {
   onOpenContact?: (buttonEl: HTMLElement) => void;
 }
 
-const CLIENT_LOGOS = [
-  {
-    name: 'MIT-WPU',
-    png: '/images/clients/partner-logo-1.png',
-    webp: '/images/clients/partner-logo-1.webp',
-  },
-  {
-    name: 'LTC',
-    png: '/images/clients/ltc.png',
-    webp: '/images/clients/ltc.webp',
-  },
-  {
-    name: 'TradeMax',
-    png: '/images/clients/trademax.png',
-    webp: '/images/clients/trademax.webp',
-  },
-  {
-    name: 'Rural Immersion',
-    png: '/images/clients/rural-immersion.png',
-    webp: '/images/clients/rural-immersion.webp',
-  },
-  {
-    name: 'Revial',
-    webp: '/images/clients/revial.webp',
-  },
-  {
-    name: 'Client Partner',
-    png: '/images/clients/logoo.jpg',
-    webp: '/images/clients/logoo.webp',
-    contained: true,
-  },
-];
-
 const VALUES = [
   {
     title: 'Direct Collaboration',
@@ -93,75 +60,25 @@ export default function AboutPreview({ onOpenContact }: AboutPreviewProps) {
       <div className="about-preview-container">
         <div className="landing-section-header about-preview-header">
           <h2 id="about-preview-title" className="landing-section-title">
-            Why Choose SPANYX
+            Engineering Dependable Software Built for Enterprise Scale
           </h2>
+          <p className="landing-section-subtitle">
+            Partner directly with senior full-stack and AI engineers to turn complex operations into fast, secure, and scalable digital systems across Asia, the GCC, Europe, and global markets.
+          </p>
         </div>
       </div>
 
-      {/* 4 Core Value Pillars (Full actual size as in About Us page: max-width 1400px) */}
+      {/* 4 Core Value Pillars using /services Bento Card design */}
       <div className="about-values-container about-preview-values-container">
-        <div className="about-values-grid">
-          {VALUES.map((val, idx) => (
-            <div key={val.title} className="about-value-card">
-              <div className="about-value-card-top">
-                <div className="about-value-icon-box">{val.icon}</div>
-                <span className="about-value-index">{String(idx + 1).padStart(2, '0')}</span>
-              </div>
-              <div className="about-value-card-content">
-                <h3 className="about-value-card-title">{val.title}</h3>
-                <p className="about-value-card-statement">{val.statement}</p>
+        <div className="services-bento-grid about-values-bento-grid">
+          {VALUES.map((val) => (
+            <div key={val.title} className="services-bento-card">
+              <div className="services-bento-card-inner">
+                <h3 className="services-bento-card-title">{val.title}</h3>
+                <p className="services-bento-card-desc">{val.statement}</p>
               </div>
             </div>
           ))}
-        </div>
-      </div>
-
-      <div className="about-preview-container">
-
-        {/* Trusted Partners / Client Logos Marquee (Left to Right, MIT-WPU first) */}
-        <div className="about-preview-clients-wrap">
-          <div className="about-preview-clients-header">
-            <span className="about-preview-clients-title">Trusted by Leading Organizations &amp; Academic Institutions</span>
-          </div>
-          <div className="about-clients-marquee" aria-label="Our Clients">
-            <div className="about-clients-marquee-track">
-              {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((client, idx) => {
-                const isClone = idx >= CLIENT_LOGOS.length;
-                return (
-                  <div
-                    key={`${client.name}-${idx}`}
-                    className="about-client-logo-card about-clients-marquee-card"
-                    aria-hidden={isClone || undefined}
-                  >
-                    {client.webp && client.png ? (
-                      <picture>
-                        <source srcSet={client.webp} type="image/webp" />
-                        <img
-                          src={client.png}
-                          alt={isClone ? '' : client.name}
-                          className={['about-client-logo-img', client.contained && 'is-contained'].filter(Boolean).join(' ')}
-                          loading="lazy"
-                          decoding="async"
-                          width={240}
-                          height={80}
-                        />
-                      </picture>
-                    ) : (
-                      <img
-                        src={client.webp || client.png}
-                        alt={isClone ? '' : client.name}
-                        className={['about-client-logo-img', client.contained && 'is-contained'].filter(Boolean).join(' ')}
-                        loading="lazy"
-                        decoding="async"
-                        width={240}
-                        height={80}
-                      />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
         </div>
       </div>
     </section>

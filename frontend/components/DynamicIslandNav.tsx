@@ -1,21 +1,72 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { isHistoryPopRestoring } from '@/components/navigation/ScrollRestorationManager';
+import { AI_MEGA_MENU_ITEMS } from '@/data/aiServicesMenuData';
 
 interface DynamicIslandNavProps {
   onOpenContact?: (buttonEl: HTMLElement) => void;
 }
 
-type DropdownMenuKey = 'About' | 'Services' | 'Industries';
+type DropdownMenuKey = 'SpanyXAi' | 'About' | 'Services' | 'Industries' | 'AI Agents';
 
 const ABOUT_DROPDOWN_ITEMS = [
   { label: 'Events', href: '/events' },
   { label: 'Blogs', href: '/blog' },
   { label: 'Career', href: '/careers' },
   { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Contact Us', href: '/contact' },
+];
+
+interface MegaMenuConfig {
+  primaryLink: { label: string; href: string };
+  secondaryLink: { label: string; href: string };
+  ctaText: string;
+  ctaButtonLabel: string;
+  items: { label: string; href: string }[];
+  twoColumns?: boolean;
+  insight: {
+    image: string;
+    title: string;
+    href: string;
+  };
+}
+
+const RECOMMENDED_AI_BLOGS = [
+  {
+    title: 'Engineering an AI Agent Platform from Scratch: A Step-by-Step Guide',
+    href: '/blog/engineering-an-ai-agent-platform-from-scratch-a-step-by-step-guide',
+    image: '/images/blogs/banner_2x-13-1.webp',
+  },
+  {
+    title: 'Complete Engineering Guide to Agentic AI Companies and Startups in 2026',
+    href: '/blog/complete-engineering-guide-to-agentic-ai-companies-and-startups-in-2026',
+    image: '/images/blogs/banner_1x-22.webp',
+  },
+  {
+    title: 'Understanding a RAG Model: A Complete Beginner-to-Advanced Guide',
+    href: '/blog/understanding-a-rag-model-a-complete-beginner-to-advanced-guide',
+    image: '/images/blogs/banner_1x-50.webp',
+  },
+  {
+    title: 'Key Drivers Behind Modern Enterprises Need Custom Generative AI Solutions',
+    href: '/blog/key-drivers-behind-modern-enterprises-need-custom-generative-ai-solutions',
+    image: '/images/blogs/banner_1x-51.webp',
+  },
+  {
+    title: 'The Multi-Agent AI Revolution: Applications, Benefits, and Industry Trends',
+    href: '/blog/the-multi-agent-ai-revolution-applications-benefits-and-industry-trends-spanyx-engineering',
+    image: '/images/blogs/banner_1x-49.webp',
+  },
+  {
+    title: 'Virtual Health Assistants: How AI Chatbots Are Transforming Modern Healthcare',
+    href: '/blog/virtual-health-assistants-how-ai-chatbots-are-transforming-modern-healthcare-spanyx-engine',
+    image: '/images/blogs/banner_1x-48.webp',
+  },
 ];
 
 const SERVICES_DROPDOWN_ITEMS = [
@@ -50,8 +101,8 @@ const INDUSTRIES_DROPDOWN_ITEMS = [
 
 const DEFAULT_NAV_ITEMS = [
   { label: 'Home', href: '/' },
+  { label: 'SpanyXAi', href: '/what-we-create/ai-agents' },
   { label: 'About', href: '/about' },
-  { label: 'Team', href: '/about#team' },
   { label: 'Services', href: '/services' },
   { label: 'Industries', href: '/industries' },
   { label: 'XSearch', href: '/xsearch' },
@@ -82,8 +133,11 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
   const feMapRef = useRef<SVGFEImageElement>(null);
   const feDispRef = useRef<SVGFEDisplacementMapElement>(null);
 
-  // Check if current page is within what-we-create/
-  const isWhatWeCreate = Boolean(pathname?.startsWith('/what-we-create'));
+  // Check if current page is within what-we-create/ (excluding SpanyXAi pages)
+  const isWhatWeCreate = Boolean(
+    pathname?.startsWith('/what-we-create') &&
+      !pathname?.startsWith('/what-we-create/ai-agents')
+  );
   const isLandingPage = pathname === '/';
   const navItems = isWhatWeCreate ? WHAT_WE_CREATE_NAV_ITEMS : DEFAULT_NAV_ITEMS;
 
@@ -92,31 +146,110 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
   const [isIntroOpen, setIsIntroOpen] = useState(false);
   const [isUserOpen, setIsUserOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<DropdownMenuKey | null>(null);
-  const [dropdownLeft, setDropdownLeft] = useState<number | null>(null);
+  const [renderedDropdown, setRenderedDropdown] = useState<DropdownMenuKey | null>(null);
+  const [showAiBlogs, setShowAiBlogs] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const dropdownCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hasUserInteracted = useRef(false);
 
-  const openDropdownMenu = (key: DropdownMenuKey, anchorEl?: HTMLElement | null) => {
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (activeDropdown) {
+      setRenderedDropdown(activeDropdown);
+    }
+  }, [activeDropdown]);
+
+  const openDropdownMenu = (key: DropdownMenuKey) => {
     if (dropdownCloseTimerRef.current) {
       clearTimeout(dropdownCloseTimerRef.current);
       dropdownCloseTimerRef.current = null;
     }
-    if (anchorEl && islandRef.current) {
-      const anchorRect = anchorEl.getBoundingClientRect();
-      const wrapRect = islandRef.current.parentElement?.getBoundingClientRect();
-      if (wrapRect) {
-        const rawCenter = anchorRect.left - wrapRect.left + anchorRect.width / 2;
-        setDropdownLeft(rawCenter);
-      }
-    }
-    setActiveDropdown(key);
+    setActiveDropdown((prev) => {
+      if (prev !== key) setShowAiBlogs(false);
+      return key;
+    });
   };
 
-  const scheduleCloseDropdown = () => {
+  const cancelCloseDropdown = () => {
+    if (dropdownCloseTimerRef.current) {
+      clearTimeout(dropdownCloseTimerRef.current);
+      dropdownCloseTimerRef.current = null;
+    }
+  };
+
+  const megaMenus: Record<DropdownMenuKey, MegaMenuConfig> = {
+    SpanyXAi: {
+      primaryLink: { label: 'Explore AI Tech Solutions', href: '/what-we-create/ai-agents' },
+      secondaryLink: { label: 'AI Knowledge Hub', href: '/blog' },
+      ctaText: "See what's possible when AI empowers your enterprise.",
+      ctaButtonLabel: "Let's Discuss AI",
+      items: AI_MEGA_MENU_ITEMS.map((i) => ({ label: i.title, href: i.href })),
+      insight: {
+        image: '/images/blogs/banner_2x-13-1.webp',
+        title: 'Engineering an AI Agent Platform from Scratch: A Step-by-Step Guide',
+        href: '/blog/engineering-an-ai-agent-platform-from-scratch-a-step-by-step-guide',
+      },
+    },
+    'AI Agents': {
+      primaryLink: { label: 'Explore AI Tech Solutions', href: '/what-we-create/ai-agents' },
+      secondaryLink: { label: 'AI Knowledge Hub', href: '/blog' },
+      ctaText: "See what's possible when AI empowers your enterprise.",
+      ctaButtonLabel: "Let's Discuss AI",
+      items: AI_MEGA_MENU_ITEMS.map((i) => ({ label: i.title, href: i.href })),
+      insight: {
+        image: '/images/blogs/banner_2x-13-1.webp',
+        title: 'Engineering an AI Agent Platform from Scratch: A Step-by-Step Guide',
+        href: '/blog/engineering-an-ai-agent-platform-from-scratch-a-step-by-step-guide',
+      },
+    },
+    About: {
+      primaryLink: { label: 'About SPANYX', href: '/about' },
+      secondaryLink: { label: 'Leadership & Team', href: '/about#team' },
+      ctaText: 'Discover how SPANYX engineers dependable software and AI systems.',
+      ctaButtonLabel: 'Talk to Our Team',
+      items: ABOUT_DROPDOWN_ITEMS,
+      insight: {
+        image: '/images/blogs/banner_2x-19-1.webp',
+        title: 'LLM SEO: How to Boost Your AI Citation and Visibility (Complete Guide)',
+        href: '/blog/llm-seo-how-to-boost-your-ai-citation-and-visibility-spanyx-engineering-architecture-guide',
+      },
+    },
+    Services: {
+      primaryLink: { label: 'Explore All Services', href: '/services' },
+      secondaryLink: { label: 'AI Knowledge Hub', href: '/blog' },
+      ctaText: "See what's possible when custom software powers your business.",
+      ctaButtonLabel: "Let's Discuss Your Project",
+      items: SERVICES_DROPDOWN_ITEMS,
+      insight: {
+        image: '/images/blogs/banner_1x-51.webp',
+        title: 'ERP Development Services: Intelligent, Scalable & AI-Enabled Systems',
+        href: '/blog/erp-development-services-building-intelligent-scalable-and-ai-enabled-enterprise-solutions',
+      },
+    },
+    Industries: {
+      primaryLink: { label: 'Explore All 16 Industries', href: '/industries' },
+      secondaryLink: { label: 'Our Services', href: '/services' },
+      ctaText: 'Looking for software engineered around your industry workflows?',
+      ctaButtonLabel: 'Book a Free Demo',
+      items: INDUSTRIES_DROPDOWN_ITEMS,
+      twoColumns: true,
+      insight: {
+        image: '/images/blogs/banner_1x-21-1.webp',
+        title: 'Healthcare App Development: Secure & Scalable Digital Health Systems',
+        href: '/blog/healthcare-app-development-building-secure-connected-and-scalable-digital-health-solutions',
+      },
+    },
+  };
+
+  const scheduleCloseDropdown = (delayMs = 380) => {
     if (dropdownCloseTimerRef.current) clearTimeout(dropdownCloseTimerRef.current);
     dropdownCloseTimerRef.current = setTimeout(() => {
       setActiveDropdown(null);
-    }, 140);
+      setShowAiBlogs(false);
+    }, delayMs);
   };
 
   useEffect(() => {
@@ -498,6 +631,8 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
     'island',
     isWelcome && 'is-welcome',
     (isIntroOpen || isUserOpen || activeDropdown !== null) && 'open',
+    activeDropdown !== null && 'has-mega',
+    activeDropdown && megaMenus[activeDropdown]?.twoColumns && 'is-wide-mega',
     isIntroOpen && 'is-intro-open',
   ].filter(Boolean).join(' ');
 
@@ -511,215 +646,345 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
     isWelcome && 'is-welcome-visible',
   ].filter(Boolean).join(' ');
 
-  return (
-    <div className={islandWrapClass}>
-      <svg
-        width="0"
-        height="0"
-        style={{ position: 'absolute', pointerEvents: 'none' }}
-        aria-hidden="true"
-      >
-        <filter
-          id="islandLgRefr"
-          x="0"
-          y="0"
-          width="100%"
-          height="100%"
-          colorInterpolationFilters="sRGB"
+  const islandContent = (
+    <>
+      {isMounted && (
+        <div
+          className={`island-mega-backdrop${activeDropdown ? ' is-visible' : ''}`}
+          aria-hidden="true"
+        />
+      )}
+      <div className={islandWrapClass}>
+        <svg
+          width="0"
+          height="0"
+          style={{ position: 'absolute', pointerEvents: 'none' }}
+          aria-hidden="true"
         >
-          <feImage
-            ref={feMapRef}
-            id="islandLgMap"
+          <filter
+            id="islandLgRefr"
             x="0"
             y="0"
-            width="100"
-            height="100"
-            result="m"
-          />
-          <feDisplacementMap
-            ref={feDispRef}
-            id="islandLgDisp"
-            in="SourceGraphic"
-            in2="m"
-            scale="58"
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-        </filter>
-      </svg>
+            width="100%"
+            height="100%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feImage
+              ref={feMapRef}
+              id="islandLgMap"
+              x="0"
+              y="0"
+              width="100"
+              height="100"
+              result="m"
+            />
+            <feDisplacementMap
+              ref={feDispRef}
+              id="islandLgDisp"
+              in="SourceGraphic"
+              in2="m"
+              scale="58"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </svg>
 
-      <div
-        className={islandClass}
-        id="island"
-        ref={islandRef}
-        onMouseEnter={() => {
-          hasUserInteracted.current = true;
-          if (isWelcome) setIsWelcome(false);
-          if (isIntroOpen) setIsIntroOpen(false);
-        }}
-        onMouseLeave={() => {
-          scheduleCloseDropdown();
-        }}
-      >
-        <div className="face" aria-hidden="true">
-          <span className={labelClass}>{collapsedLabel}</span>
-          <span className={welcomeLabelClass}>WELCOME TO SPANYX</span>
-        </div>
-
-        <div className="content">
-          <div className="stage">
-            <nav
-              className="track"
-              id="track"
-              aria-label={
-                isWhatWeCreate
-                  ? 'Services Navigation'
-                  : 'Main Navigation'
-              }
-            >
-              {navItems.map((item) => {
-                const dropdownKey: DropdownMenuKey | null =
-                  !isWhatWeCreate &&
-                  (item.label === 'About' ||
-                    item.label === 'Services' ||
-                    item.label === 'Industries')
-                    ? item.label
-                    : null;
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onMouseEnter={(e) => {
-                      if (dropdownKey) {
-                        openDropdownMenu(dropdownKey, e.currentTarget);
-                      } else {
-                        setActiveDropdown(null);
-                      }
-                    }}
-                    onFocus={(e) => {
-                      if (dropdownKey) openDropdownMenu(dropdownKey, e.currentTarget);
-                    }}
-                    onClick={(e) => {
-                      setIsUserOpen(false);
-                      setIsIntroOpen(false);
-                      setActiveDropdown(null);
-                      if (item.href === '/' && pathname === '/') {
-                        e.preventDefault();
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }
-                    }}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div
-              className="lens"
-              id="lens"
-              ref={lensRef}
-              aria-hidden="true"
-            >
-              <div className="refr" id="refr" ref={refrRef}>
-                <div
-                  className="clone"
-                  id="clone"
-                  ref={cloneRef}
-                />
-              </div>
-              <i className="gloss" />
-            </div>
+        <div
+          className={islandClass}
+          id="island"
+          ref={islandRef}
+          onMouseEnter={() => {
+            hasUserInteracted.current = true;
+            if (isWelcome) setIsWelcome(false);
+            if (isIntroOpen) setIsIntroOpen(false);
+            if (dropdownCloseTimerRef.current) {
+              clearTimeout(dropdownCloseTimerRef.current);
+              dropdownCloseTimerRef.current = null;
+            }
+          }}
+          onMouseLeave={() => {
+            scheduleCloseDropdown();
+          }}
+        >
+          <div className="face" aria-hidden="true">
+            <span className={labelClass}>{collapsedLabel}</span>
+            <span className={welcomeLabelClass}>WELCOME TO SPANYX</span>
           </div>
 
-          <button
-            className="cta"
-            type="button"
-            onClick={handleContactClick}
-            title="Open Contact Dialog"
+          <div className="content">
+            <div className="stage">
+              <nav
+                className="track"
+                id="track"
+                aria-label={
+                  isWhatWeCreate
+                    ? 'Services Navigation'
+                    : 'Main Navigation'
+                }
+              >
+                {navItems.map((item) => {
+                  const dropdownKey: DropdownMenuKey | null =
+                    !isWhatWeCreate &&
+                    (item.label === 'SpanyXAi' ||
+                      item.label === 'About' ||
+                      item.label === 'Services' ||
+                      item.label === 'Industries')
+                      ? item.label
+                      : isWhatWeCreate && item.label === 'AI Agents'
+                        ? 'AI Agents'
+                        : null;
+                  return (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onMouseEnter={() => {
+                        if (dropdownKey) {
+                          openDropdownMenu(dropdownKey);
+                        } else {
+                          scheduleCloseDropdown(160);
+                        }
+                      }}
+                      onFocus={() => {
+                        if (dropdownKey) openDropdownMenu(dropdownKey);
+                      }}
+                      onClick={(e) => {
+                        setIsUserOpen(false);
+                        setIsIntroOpen(false);
+                        setActiveDropdown(null);
+                        if (item.href === '/' && pathname === '/') {
+                          e.preventDefault();
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
+                      }}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+
+              <div
+                className="lens"
+                id="lens"
+                ref={lensRef}
+                aria-hidden="true"
+              >
+                <div className="refr" id="refr" ref={refrRef}>
+                  <div
+                    className="clone"
+                    id="clone"
+                    ref={cloneRef}
+                  />
+                </div>
+                <i className="gloss" />
+              </div>
+            </div>
+
+            <button
+              className="cta"
+              type="button"
+              onClick={handleContactClick}
+              title="Open Contact Dialog"
+            >
+              Contact
+            </button>
+          </div>
+
+          {/* Expanded Dynamic Island Drawer (Inside the same black island) */}
+          <div
+            className="island-mega-drawer"
+            role="menu"
+            aria-label={renderedDropdown ? `${renderedDropdown} Menu` : undefined}
+            aria-hidden={!activeDropdown}
+            onMouseEnter={cancelCloseDropdown}
           >
-            Contact
-          </button>
+            {renderedDropdown && megaMenus[renderedDropdown] && (
+              <div className="island-ai-mega-grid">
+                {/* Left Column: Explore Links + Dark CTA Box */}
+                <div className="island-ai-col-left">
+                  <div className="island-ai-top-links">
+                    <Link
+                      href={megaMenus[renderedDropdown].primaryLink.href}
+                      role="menuitem"
+                      className={`island-ai-primary-link${
+                        showAiBlogs &&
+                        megaMenus[renderedDropdown].secondaryLink.label === 'AI Knowledge Hub'
+                          ? ' is-muted'
+                          : ''
+                      }`}
+                      onMouseEnter={() => setShowAiBlogs(false)}
+                      onFocus={() => setShowAiBlogs(false)}
+                      onClick={() => {
+                        setActiveDropdown(null);
+                        setShowAiBlogs(false);
+                      }}
+                    >
+                      <span>{megaMenus[renderedDropdown].primaryLink.label}</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                    <Link
+                      href={megaMenus[renderedDropdown].secondaryLink.href}
+                      role="menuitem"
+                      className={`island-ai-secondary-link${
+                        showAiBlogs &&
+                        megaMenus[renderedDropdown].secondaryLink.label === 'AI Knowledge Hub'
+                          ? ' is-active'
+                          : ''
+                      }`}
+                      onMouseEnter={() => {
+                        if (megaMenus[renderedDropdown].secondaryLink.label === 'AI Knowledge Hub') {
+                          setShowAiBlogs(true);
+                        }
+                      }}
+                      onFocus={() => {
+                        if (megaMenus[renderedDropdown].secondaryLink.label === 'AI Knowledge Hub') {
+                          setShowAiBlogs(true);
+                        }
+                      }}
+                      onClick={() => {
+                        setActiveDropdown(null);
+                        setShowAiBlogs(false);
+                      }}
+                    >
+                      <span>{megaMenus[renderedDropdown].secondaryLink.label}</span>
+                      {megaMenus[renderedDropdown].secondaryLink.label === 'AI Knowledge Hub' && (
+                        <span aria-hidden="true">→</span>
+                      )}
+                    </Link>
+                  </div>
+
+                  <div className="island-ai-cta-box">
+                    <p className="island-ai-cta-text">
+                      {megaMenus[renderedDropdown].ctaText}
+                    </p>
+                    <button
+                      type="button"
+                      className="island-ai-cta-btn"
+                      onClick={(e) => {
+                        setActiveDropdown(null);
+                        setShowAiBlogs(false);
+                        setIsUserOpen(false);
+                        onOpenContact?.(e.currentTarget);
+                      }}
+                    >
+                      {megaMenus[renderedDropdown].ctaButtonLabel}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Middle Column: Category Links or Recommended AI Blogs */}
+                {showAiBlogs &&
+                megaMenus[renderedDropdown].secondaryLink.label === 'AI Knowledge Hub' ? (
+                  <div className="island-ai-col-mid is-blogs">
+                    <div className="island-ai-blogs-header">
+                      <span className="island-ai-blogs-heading">RECOMMENDED AI BLOGS</span>
+                      <Link
+                        href="/blog"
+                        className="island-ai-blogs-viewall"
+                        onClick={() => {
+                          setActiveDropdown(null);
+                          setShowAiBlogs(false);
+                          setIsUserOpen(false);
+                          setIsIntroOpen(false);
+                        }}
+                      >
+                        <span>View All AI Blogs</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                    <div className="island-ai-blogs-list">
+                      {RECOMMENDED_AI_BLOGS.map((blog) => (
+                        <Link
+                          key={blog.href}
+                          href={blog.href}
+                          role="menuitem"
+                          className="island-ai-blog-row"
+                          onClick={() => {
+                            setActiveDropdown(null);
+                            setShowAiBlogs(false);
+                            setIsUserOpen(false);
+                            setIsIntroOpen(false);
+                          }}
+                        >
+                          <img
+                            src={blog.image}
+                            alt={blog.title}
+                            className="island-ai-blog-thumb"
+                            width={88}
+                            height={52}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <span className="island-ai-blog-title">{blog.title}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    className={`island-ai-col-mid${
+                      megaMenus[renderedDropdown].twoColumns ? ' is-2col' : ''
+                    }`}
+                  >
+                    {megaMenus[renderedDropdown].items.map((sub) => (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        role="menuitem"
+                        className={`island-ai-service-link${
+                          pathname === sub.href ? ' is-active' : ''
+                        }`}
+                        onClick={() => {
+                          setActiveDropdown(null);
+                          setShowAiBlogs(false);
+                          setIsUserOpen(false);
+                          setIsIntroOpen(false);
+                        }}
+                      >
+                        {sub.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+
+                {/* Right Column: Featured Insight */}
+                <div className="island-ai-col-right">
+                  <p className="island-ai-insight-label">Featured Insight</p>
+                  <Link
+                    href={megaMenus[renderedDropdown].insight.href}
+                    className="island-ai-insight-card"
+                    onClick={() => setActiveDropdown(null)}
+                  >
+                    <div className="island-ai-insight-img-wrap">
+                      <img
+                        src={megaMenus[renderedDropdown].insight.image}
+                        alt={megaMenus[renderedDropdown].insight.title}
+                        width={400}
+                        height={225}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <p className="island-ai-insight-title">
+                      {megaMenus[renderedDropdown].insight.title}
+                    </p>
+                    <span className="island-ai-insight-link">
+                      Read Full Article →
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
-
-      {/* Whitish Hover Dropdown Card for About, Services & Industries */}
-      {!isWhatWeCreate && activeDropdown && (
-        <div
-          className={`island-about-dropdown${
-            activeDropdown === 'Services'
-              ? ' is-services-grid'
-              : activeDropdown === 'Industries'
-                ? ' is-industries-grid'
-                : ''
-          }`}
-          style={
-            dropdownLeft !== null && activeDropdown === 'About'
-              ? { left: `${dropdownLeft}px` }
-              : undefined
-          }
-          onMouseEnter={() => openDropdownMenu(activeDropdown)}
-          onMouseLeave={scheduleCloseDropdown}
-          role="menu"
-          aria-label={`${activeDropdown} Links`}
-        >
-          <div className="island-dropdown-items">
-            {(activeDropdown === 'About'
-              ? ABOUT_DROPDOWN_ITEMS
-              : activeDropdown === 'Services'
-                ? SERVICES_DROPDOWN_ITEMS
-                : INDUSTRIES_DROPDOWN_ITEMS
-            ).map((sub) => (
-              <Link
-                key={sub.href}
-                href={sub.href}
-                role="menuitem"
-                className={`island-about-dropdown-link${
-                  pathname === sub.href ? ' is-active' : ''
-                }`}
-                onClick={() => {
-                  setActiveDropdown(null);
-                  setIsUserOpen(false);
-                  setIsIntroOpen(false);
-                }}
-              >
-                <span>{sub.label}</span>
-                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path
-                    d="M4 12L12 4M12 4H5.5M12 4V10.5"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
-            ))}
-          </div>
-
-          {activeDropdown !== 'About' && (
-            <div className="island-dropdown-footer">
-              <Link
-                href={activeDropdown === 'Services' ? '/services' : '/industries'}
-                role="menuitem"
-                className="island-dropdown-footer-link"
-                onClick={() => {
-                  setActiveDropdown(null);
-                  setIsUserOpen(false);
-                  setIsIntroOpen(false);
-                }}
-              >
-                <span>
-                  {activeDropdown === 'Services'
-                    ? 'Explore All Services'
-                    : 'Explore All 16 Industries'}
-                </span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
+    </>
   );
+
+  if (isMounted && typeof document !== 'undefined') {
+    return createPortal(islandContent, document.body);
+  }
+
+  return islandContent;
 }

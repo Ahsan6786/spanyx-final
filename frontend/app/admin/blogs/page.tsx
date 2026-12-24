@@ -4,35 +4,47 @@ import React, { useState, useEffect, useMemo } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { fetchAdminJsonWithCache, getCachedAdminJson } from '@/lib/adminSwrCache';
 
 export default function AdminBlogManagementPage() {
   const router = useRouter();
-  const [blogs, setBlogs] = useState<any[]>([]);
-  const [stats, setStats] = useState<any>({
-    total_posts: 0,
-    published_posts: 0,
-    draft_posts: 0,
-    total_views: 0,
-  });
+  const initialBlogsCache = getCachedAdminJson('/api/admin/blogs');
+  const [blogs, setBlogs] = useState<any[]>(() => initialBlogsCache?.blogs || []);
+  const [stats, setStats] = useState<any>(
+    () =>
+      initialBlogsCache?.stats || {
+        total_posts: 0,
+        published_posts: 0,
+        draft_posts: 0,
+        total_views: 0,
+      }
+  );
   const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'draft'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(() => !initialBlogsCache);
   const [previewBlog, setPreviewBlog] = useState<any>(null);
 
   const fetchBlogs = async () => {
-    setIsLoading(true);
-    try {
-      const q = new URLSearchParams();
-      if (statusFilter !== 'all') q.set('status', statusFilter);
-      if (searchQuery.trim()) q.set('search', searchQuery.trim());
+    const q = new URLSearchParams();
+    if (statusFilter !== 'all') q.set('status', statusFilter);
+    if (searchQuery.trim()) q.set('search', searchQuery.trim());
+    const qs = q.toString();
+    const url = `/api/admin/blogs${qs ? `?${qs}` : ''}`;
 
-      const res = await fetch(`/api/admin/blogs?${q.toString()}`);
-      if (res.ok) {
-        const json = await res.json();
-        if (json.success) {
-          setBlogs(json.blogs || []);
-          if (json.stats) setStats(json.stats);
-        }
+    const cached = getCachedAdminJson(url);
+    if (cached?.success) {
+      setBlogs(cached.blogs || []);
+      if (cached.stats) setStats(cached.stats);
+      setIsLoading(false);
+    } else {
+      setIsLoading(true);
+    }
+
+    try {
+      const json = await fetchAdminJsonWithCache(url);
+      if (json?.success) {
+        setBlogs(json.blogs || []);
+        if (json.stats) setStats(json.stats);
       }
     } catch (err) {
       console.error('Failed to load blogs:', err);

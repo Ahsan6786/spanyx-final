@@ -4,6 +4,15 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAdminContext } from './AdminContext';
+import { prefetchAdminJson } from '@/lib/adminSwrCache';
+
+const ADMIN_ROUTE_API_MAP: Record<string, string> = {
+  '/admin/dashboard': '/api/admin/dashboard?range=30d',
+  '/admin/analytics': '/api/admin/dashboard?range=30d',
+  '/admin/leads': '/api/admin/leads?page=1&pageSize=20',
+  '/admin/blogs': '/api/admin/blogs',
+  '/admin/visitors': '/api/admin/visitors?page=1&pageSize=20',
+};
 
 interface AdminShellProps {
   children: React.ReactNode;
@@ -33,17 +42,37 @@ export default function AdminShell({ children }: AdminShellProps) {
     localStorage.setItem('spx_admin_theme', nextTheme);
   };
 
-  // Background non-blocking session check (hydration-safe)
+  // Background non-blocking session check with 2-minute sessionStorage verification cache
   useEffect(() => {
     let isCancelled = false;
-    if (sessionStorage.getItem('spx_admin_authed') === 'true') {
+    const isAuthed = sessionStorage.getItem('spx_admin_authed') === 'true';
+    const verifiedAt = Number(sessionStorage.getItem('spx_admin_authed_at') || '0');
+    const isFresh = isAuthed && Date.now() - verifiedAt < 120_000;
+
+    if (isAuthed) {
       setIsLoading(false);
+    }
+
+    if (isFresh) {
+      // Prewarm core admin routes/APIs on idle without re-checking auth
+      const t = setTimeout(() => {
+        ['/admin/dashboard', '/admin/leads', '/admin/blogs', '/admin/analytics'].forEach((href) => {
+          router.prefetch(href);
+          const apiUrl = ADMIN_ROUTE_API_MAP[href];
+          if (apiUrl) prefetchAdminJson(apiUrl);
+        });
+      }, 250);
+      return () => {
+        isCancelled = true;
+        clearTimeout(t);
+      };
     }
 
     fetch('/api/admin/auth/me')
       .then((res) => {
         if (!res.ok) {
           sessionStorage.removeItem('spx_admin_authed');
+          sessionStorage.removeItem('spx_admin_authed_at');
           router.push('/admin/login');
           return null;
         }
@@ -53,15 +82,18 @@ export default function AdminShell({ children }: AdminShellProps) {
         if (isCancelled) return;
         if (data && data.authenticated) {
           sessionStorage.setItem('spx_admin_authed', 'true');
+          sessionStorage.setItem('spx_admin_authed_at', String(Date.now()));
           setIsLoading(false);
         } else {
           sessionStorage.removeItem('spx_admin_authed');
+          sessionStorage.removeItem('spx_admin_authed_at');
           router.push('/admin/login');
         }
       })
       .catch(() => {
         if (!isCancelled) {
           sessionStorage.removeItem('spx_admin_authed');
+          sessionStorage.removeItem('spx_admin_authed_at');
           router.push('/admin/login');
         }
       });
@@ -250,6 +282,11 @@ export default function AdminShell({ children }: AdminShellProps) {
                         <Link
                           href={item.href}
                           prefetch={true}
+                          onMouseEnter={() => {
+                            router.prefetch(item.href);
+                            const apiUrl = ADMIN_ROUTE_API_MAP[item.href];
+                            if (apiUrl) prefetchAdminJson(apiUrl);
+                          }}
                           onClick={() => setIsMobileMenuOpen(false)}
                         >
                           <svg className="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

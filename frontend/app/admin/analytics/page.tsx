@@ -3,21 +3,27 @@
 import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { AreaTimelineChart, HorizontalBarChart } from '@/components/admin/Charts';
+import { fetchAdminJsonWithCache, getCachedAdminJson } from '@/lib/adminSwrCache';
 
 export default function UnifiedAnalyticsPage() {
   const [range, setRange] = useState('30d');
-  const [data, setData] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [data, setData] = useState<any>(() => getCachedAdminJson('/api/admin/dashboard?range=30d')?.data || null);
+  const [isLoading, setIsLoading] = useState(() => !getCachedAdminJson('/api/admin/dashboard?range=30d'));
 
   const fetchAnalytics = async (selectedRange: string) => {
-    setIsLoading(true);
+    const url = `/api/admin/dashboard?range=${selectedRange}`;
+    const cached = getCachedAdminJson(url);
+    if (cached?.success) {
+      setData(cached.data);
+      setIsLoading(false);
+    } else {
+      setIsLoading(true);
+    }
+
     try {
-      const res = await fetch(`/api/admin/dashboard?range=${selectedRange}`);
-      if (res.ok) {
-        const json = await res.json();
-        if (json.success) {
-          setData(json.data);
-        }
+      const json = await fetchAdminJsonWithCache(url);
+      if (json?.success) {
+        setData(json.data);
       }
     } catch (err) {
       console.error('Failed to load analytics:', err);

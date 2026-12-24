@@ -18,12 +18,12 @@ export default function IndustriesPageContent() {
   };
 
   return (
-    <div className="industries-page apple-page-root">
-      {/* 1. TOP HEADER WITH EXACT LIQUID GLASS SLIDE NAVBAR (NO LOGO, BACK BUTTON IN FRONT OF CONTACT US) */}
+    <div className="industries-page apple-page-root ind-has-top-banner">
+      {/* 1. TOP HEADER WITH EXACT LIQUID GLASS SLIDE NAVBAR */}
       <div className="about-header-wrapper">
         <Header
           onOpenContact={handleOpenContact}
-          alwaysOpen={true}
+          alwaysOpen={false}
           showBackButton={true}
           showLogo={false}
           backHref="/"
@@ -31,105 +31,73 @@ export default function IndustriesPageContent() {
       </div>
 
       <main id="main-content" className="industries-main">
-        {/* ============================================================
-            HERO SECTION (Clean, Minimal, Consistent with Spanyx Theme)
-            ============================================================ */}
-        <section className="industries-hero-section">
-          <div className="industries-container">
-            <div className="industries-hero-header">
-              <h1 className="industries-hero-title">Industries We Serve</h1>
-              <p className="industries-hero-subtitle">
-                We build custom software, compliance-ready portals, and AI-enabled digital platforms for 16 specialized industries across India, Dubai, and global markets—from real estate and healthcare to FinTech, EdTech, B2B, and e-commerce.
-              </p>
-            </div>
+        {/* 0. FULL-WIDTH 70VH TOP COVER VIDEO (video4.mp4) */}
+        <section className="ind-cinematic-hero" aria-labelledby="industries-hero-title">
+          <div className="ind-cinematic-media" aria-hidden="true">
+            <video
+              className="ind-cinematic-video"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster="/images/services/scroll-poster.png"
+            >
+              <source
+                media="(max-width: 767px)"
+                src="/videos/covers/video4-mob.mp4"
+                type="video/mp4"
+              />
+              <source src="/videos/covers/video4.mp4" type="video/mp4" />
+            </video>
+            <div className="ind-cinematic-scrim" />
+          </div>
+
+          <div className="ind-cinematic-content sdp-cinematic-content">
+            <span className="ind-cinematic-eyebrow">Industries We Serve</span>
+            <h1 className="ind-cinematic-title" id="industries-hero-title">
+              Industry-Specific Software Built to Lead Your Sector
+            </h1>
+            <button
+              type="button"
+              className="spx-banner-demo-btn"
+              onClick={(e) => handleOpenContact(e.currentTarget)}
+            >
+              Book a Free Demo
+            </button>
           </div>
         </section>
 
         {/* ============================================================
-            16 INDUSTRIES GRID (Simple, Borderless Cards Matching Reference)
+            16 INDUSTRIES BENTO GRID (Matches OUR SERVICES Architectural Cards)
             ============================================================ */}
-        <section className="industries-grid-section" aria-label="Industries Grid">
-          <div className="industries-container">
-            <div className="industries-grid">
+        <section className="services-bento-main industries-bento-main" aria-label="Industries Directory">
+          <div className="services-container">
+            <div className="services-bento-header">
+              <h2 className="services-bento-heading">
+                INDUSTRIES WE SERVE
+              </h2>
+              <p className="services-bento-intro">
+                We architect mission-critical custom software, compliance-ready enterprise portals, and autonomous AI platforms for 16 specialized industries across Asia, the GCC, the Middle East, Europe, and global markets—leading digital transformation across real estate PropTech, healthcare &amp; clinical systems, FinTech, EdTech, B2B supply chains, and high-growth e-commerce.
+              </p>
+            </div>
+
+            <div className="services-bento-grid industries-bento-grid">
               {INDUSTRIES_SUMMARY.map((industry) => (
                 <Link
                   key={industry.id}
                   href={`/industries/${industry.id}`}
-                  className="industry-card industry-book-slot"
+                  className="services-bento-card"
                   id={industry.id}
                   data-industry-slug={industry.id}
-                  title={`View ${industry.name}`}
+                  title={`Explore ${industry.name}`}
                   onMouseEnter={() => prewarmIndustryImage(industry.id)}
                   onTouchStart={() => prewarmIndustryImage(industry.id)}
                   onFocus={() => prewarmIndustryImage(industry.id)}
                 >
-                  <div className="industry-book">
-                    <div className="industry-book-flip">
-                      <div className="industry-book-flip-inner">
-                        <div className="industry-book-front">
-                          <div className="industry-card-icon-wrap">
-                            <img
-                              src={industry.iconSrc}
-                              alt={industry.name}
-                              className="industry-card-icon"
-                              loading="lazy"
-                              decoding="async"
-                              width={80}
-                              height={80}
-                            />
-                          </div>
-
-                          <h2 className="industry-card-title">
-                            <span>{industry.name}</span>
-                            <span className="industry-card-arrow" aria-hidden="true">
-                              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                                <path
-                                  d="M4 12L12 4M12 4H5.5M12 4V10.5"
-                                  stroke="currentColor"
-                                  strokeWidth="1.9"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                />
-                              </svg>
-                            </span>
-                          </h2>
-                        </div>
-
-                        <div className="industry-book-back" aria-hidden="true">
-                          <img
-                            src={industry.heroMobileWebp}
-                            alt=""
-                            width={600}
-                            height={750}
-                            className="industry-book-back-img"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                          <div className="industry-book-back-overlay">
-                            <span className="industry-book-back-title">{industry.name}</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="industry-book-inside">
-                      <div className="industry-book-inside-inner">
-                        <span className="industry-book-inside-title">{industry.name}</span>
-                        <p className="industry-book-inside-text">{industry.subtitle}</p>
-                        <span className="industry-book-inside-btn">
-                          <span>Explore</span>
-                          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                            <path
-                              d="M4 12L12 4M12 4H5.5M12 4V10.5"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </span>
-                      </div>
-                    </div>
+                  <div className="services-bento-card-inner">
+                    <h2 className="services-bento-card-title">{industry.name}</h2>
+                    <p className="services-bento-card-desc">{industry.subtitle}</p>
                   </div>
                 </Link>
               ))}

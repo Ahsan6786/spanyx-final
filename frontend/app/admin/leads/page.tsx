@@ -3,13 +3,20 @@
 import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import Link from 'next/link';
+import { fetchAdminJsonWithCache, getCachedAdminJson } from '@/lib/adminSwrCache';
 
 export default function LeadsManagementPage() {
-  const [leads, setLeads] = useState<any[]>([]);
+  const initialLeadsCache = getCachedAdminJson('/api/admin/leads?page=1&pageSize=20');
+  const [leads, setLeads] = useState<any[]>(() => initialLeadsCache?.leads || []);
   const [statusFilter, setStatusFilter] = useState('All');
   const [search, setSearch] = useState('');
-  const [pagination, setPagination] = useState({ page: 1, pageSize: 20, total: 0, totalPages: 1 });
-  const [isLoading, setIsLoading] = useState(true);
+  const [pagination, setPagination] = useState<{
+    page: number;
+    pageSize: number;
+    total: number;
+    totalPages: number;
+  }>(() => initialLeadsCache?.pagination || { page: 1, pageSize: 20, total: 0, totalPages: 1 });
+  const [isLoading, setIsLoading] = useState(() => !initialLeadsCache);
 
   // Lead Detail Drawer
   const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
@@ -18,15 +25,23 @@ export default function LeadsManagementPage() {
   const [isAiRegenerating, setIsAiRegenerating] = useState(false);
 
   const loadLeads = async (page: number, status: string, searchTerm: string) => {
-    setIsLoading(true);
-    try {
-      const q = new URLSearchParams({ page: String(page), pageSize: '20' });
-      if (status !== 'All') q.append('status', status);
-      if (searchTerm) q.append('search', searchTerm);
+    const q = new URLSearchParams({ page: String(page), pageSize: '20' });
+    if (status !== 'All') q.append('status', status);
+    if (searchTerm) q.append('search', searchTerm);
+    const url = `/api/admin/leads?${q.toString()}`;
 
-      const res = await fetch(`/api/admin/leads?${q.toString()}`);
-      if (res.ok) {
-        const json = await res.json();
+    const cached = getCachedAdminJson(url);
+    if (cached) {
+      setLeads(cached.leads || []);
+      setPagination(cached.pagination || { page: 1, pageSize: 20, total: 0, totalPages: 1 });
+      setIsLoading(false);
+    } else {
+      setIsLoading(true);
+    }
+
+    try {
+      const json = await fetchAdminJsonWithCache(url);
+      if (json) {
         setLeads(json.leads || []);
         setPagination(json.pagination || { page: 1, pageSize: 20, total: 0, totalPages: 1 });
       }

@@ -218,9 +218,12 @@ export function getVisitorsList(page: number = 1, pageSize: number = 15, search?
       v.device_category,
       v.browser,
       v.os,
+      v.screen_resolution,
+      v.language,
       COALESCE(v.country, 'Unknown') as country,
-      COALESCE(v.region, 'Unknown') as region,
+      COALESCE(v.region, '') as region,
       (SELECT traffic_source FROM analytics_sessions WHERE visitor_id = v.visitor_id ORDER BY started_at DESC LIMIT 1) as last_source,
+      (SELECT page_url FROM analytics_pageviews WHERE visitor_id = v.visitor_id ORDER BY entered_at DESC LIMIT 1) as last_page,
       (SELECT COUNT(*) FROM analytics_pageviews WHERE visitor_id = v.visitor_id) as total_pages,
       (SELECT SUM(duration_seconds) FROM analytics_sessions WHERE visitor_id = v.visitor_id) as total_duration,
       (SELECT consent_status FROM consent_records WHERE visitor_id = v.visitor_id ORDER BY created_at DESC LIMIT 1) as consent_status
@@ -249,8 +252,18 @@ export function getVisitorsList(page: number = 1, pageSize: number = 15, search?
   }
   const total = (db.prepare(countQuery).get(...countParams) as any)?.total || 0;
 
+  const fiveMinsAgo = new Date(Date.now() - 5 * 60_000).toISOString();
+  const liveCount = (db.prepare(`SELECT COUNT(*) as c FROM analytics_visitors WHERE last_visit_at >= ?`).get(fiveMinsAgo) as any)?.c || 0;
+  const byCountry = db.prepare(`SELECT COALESCE(country, 'Unknown') as label, COUNT(*) as count FROM analytics_visitors GROUP BY COALESCE(country, 'Unknown') ORDER BY count DESC LIMIT 6`).all();
+  const byDevice = db.prepare(`SELECT COALESCE(device_category, 'Desktop') as label, COUNT(*) as count FROM analytics_visitors GROUP BY COALESCE(device_category, 'Desktop') ORDER BY count DESC`).all();
+
   return {
     visitors,
+    summary: {
+      liveCount,
+      byCountry,
+      byDevice,
+    },
     pagination: {
       page,
       pageSize,
@@ -668,6 +681,7 @@ export function getAllBlogs(options?: {
   search?: string;
   limit?: number;
   offset?: number;
+  includeContent?: boolean;
 }): { blogs: BlogItem[]; total: number } {
   const db = getDb();
   const conditions: string[] = ['1=1'];
@@ -695,8 +709,13 @@ export function getAllBlogs(options?: {
   const limit = options?.limit || 50;
   const offset = options?.offset || 0;
 
+  const selectCols =
+    options?.includeContent === false
+      ? `id, title, slug, excerpt, '' AS content, featured_image, author_name, author_role, author_avatar, category, tags, status, is_featured, views_count, read_time_minutes, published_at, created_at, updated_at`
+      : '*';
+
   const blogs = db.prepare(`
-    SELECT * FROM blogs
+    SELECT ${selectCols} FROM blogs
     WHERE ${whereClause}
     ORDER BY
       CASE WHEN status = 'published' AND published_at IS NOT NULL THEN published_at ELSE created_at END DESC

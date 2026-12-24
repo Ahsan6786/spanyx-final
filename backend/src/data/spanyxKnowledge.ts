@@ -56,6 +56,76 @@ export const SPANYX_CANONICAL_ROUTES: SpanyxCatalogRoute[] = [
     mediaType: 'image',
     mediaUrl: '/images/hero/short-clean.webp',
   },
+  {
+    url: '/blog',
+    title: 'SPANYX Engineering Blog & AI Insights',
+    category: 'Company',
+    summary:
+      'In-depth technical articles on AI agents, Enterprise RAG, private VPC LLM deployment, MLOps, GEO, and custom ERP architecture.',
+    mediaType: 'image',
+    mediaUrl: '/images/hero/long1.webp',
+  },
+  {
+    url: '/events',
+    title: 'Events & Conferences',
+    category: 'Company',
+    summary:
+      'SPANYX engineering showcases, technology events, and industry conferences.',
+    mediaType: 'image',
+    mediaUrl: '/images/hero/short-clean.webp',
+  },
+
+  // SpanyXAi Dedicated AI Engineering Suite
+  {
+    url: '/what-we-create/ai-agents/ai-services-solutions',
+    title: 'SpanyXAi — AI Services & Solutions',
+    category: 'Service',
+    summary:
+      'End-to-end enterprise AI architecture, cloud VPC deployments (AWS, Azure, GCP), MLOps evaluation harnesses, and workflow automation.',
+    mediaType: 'video',
+    mediaUrl: '/videos/covers/software.mp4',
+    posterUrl: '/images/services/ai-poster.webp',
+  },
+  {
+    url: '/what-we-create/ai-agents/ai-development',
+    title: 'SpanyXAi — AI Development',
+    category: 'Service',
+    summary:
+      'Custom AI software engineering, enterprise copilots, computer vision OCR, predictive analytics, and production MLOps pipelines.',
+    mediaType: 'video',
+    mediaUrl: '/videos/covers/ai-dev-video-new.mp4',
+    posterUrl: '/images/services/ai-poster.webp',
+  },
+  {
+    url: '/what-we-create/ai-agents/ai-chatbot-development',
+    title: 'SpanyXAi — AI Chatbot Development',
+    category: 'Service',
+    summary:
+      'Grounded RAG chatbots, WhatsApp Business & CRM/ERP integrations, Whisper voice assistants, and omnichannel lead qualification.',
+    mediaType: 'video',
+    mediaUrl: '/videos/covers/ai-assisant.mp4',
+    posterUrl: '/images/services/ai-poster.webp',
+  },
+  {
+    url: '/what-we-create/ai-agents/generative-ai-development',
+    title: 'SpanyXAi — Generative AI Development',
+    category: 'Service',
+    summary:
+      'Enterprise RAG pipelines, custom LoRA/QLoRA fine-tuning, model distillation, document drafting, and NL-to-SQL copilots.',
+    mediaType: 'video',
+    mediaUrl: '/videos/covers/ai-video.mp4',
+    posterUrl: '/images/services/ai-poster.webp',
+  },
+  {
+    url: '/what-we-create/ai-agents/agentic-ai',
+    title: 'SpanyXAi — Agentic AI',
+    category: 'Service',
+    summary:
+      'Bounded autonomous multi-agent systems using LangGraph, CrewAI, AutoGen, MCP tool calling, HITL approvals, and audit logging.',
+    mediaType: 'video',
+    mediaUrl: '/videos/covers/ai-rpa.mp4',
+    posterUrl: '/images/services/ai-poster.webp',
+  },
 
   // 8 Core "What We Create" Service Detail Pages
   {
@@ -321,22 +391,24 @@ export const SPANYX_KNOWLEDGE_DOCUMENT = `
 - **Website**: https://spanyx.in
 - **Contact Email**: spanyx.ai@gmail.com
 - **Response Time**: Within 24 hours
-- **Location & Operations**: Independent software engineering company based in India, operating Remote & Worldwide.
-- **What SPANYX Does**: SPANYX engineers custom software, web platforms, mobile applications (Android & iOS), SaaS products, enterprise ERP management systems, trading/fintech platforms, interactive websites, and autonomous AI agent workflows for enterprises, growing businesses, startups, and academic institutions.
+- **Location & Markets Served**: Independent software engineering company based in India, serving clients across **India, Dubai / UAE, the GCC, the Middle East, Europe, and global remote markets**.
+- **What SPANYX Does**: SPANYX engineers custom AI agents, SpanyXAi enterprise AI platforms, multi-tenant SaaS products, enterprise cloud ERP systems, corporate & editorial websites, mobile apps (Android & iOS), and FinTech/trading software.
 - **Core Delivery Commitments**:
   1. **Full Lifecycle Delivery**: From initial system architecture, data modeling, and UI/UX design to full-stack development, deployment, and long-term post-launch support.
-  2. **100% Code & IP Ownership**: Clients own their custom software without off-the-shelf template bloat or vendor lock-in.
+  2. **100% Code & IP Ownership**: Clients own their custom software, prompts, vector indexes, and fine-tuned weights without off-the-shelf template bloat or vendor lock-in.
   3. **Custom Modular Architecture**: Maintainable, clean code designed specifically around how each client's organization actually operates.
-  4. **Direct Engineer Collaboration**: Transparent milestones and direct communication with the engineers building the system—no unnecessary middlemen.
+  4. **Direct Senior Engineer Collaboration**: Transparent sprint milestones and direct communication with the senior engineers building the system—zero agency handoffs.
 - **4 Core Values**:
-  - *01 Direct Collaboration*: Working closely with client teams with clear milestones and transparent communication from day one.
-  - *02 Operational Clarity*: Turning complex operational requirements and fragmented spreadsheets into intuitive interfaces and dependable workflows.
-  - *03 Seamless Integration*: Connecting reliably with existing tools, databases, CRMs, ERPs, and third-party APIs without disrupting daily work.
-  - *04 Disciplined Engineering*: Clean, well-tested code backed by resilient architecture, security, and high availability.
+  - *01 Direct Collaboration*: Work directly with senior full-stack and AI engineers across India and the UAE with clear sprint milestones and transparent architecture decisions.
+  - *02 Operational Clarity*: Transform fragmented spreadsheets, manual approvals, and disconnected legacy tools into unified ERP dashboards, client portals, and dependable digital workflows.
+  - *03 Seamless Integration*: Connect reliably with existing CRMs, Tally/SAP accounting, Razorpay/UPI/Stripe payment gateways, REST/GraphQL APIs, and cloud databases.
+  - *04 Disciplined Engineering*: Clean TypeScript, Next.js, Node.js, Python, and PostgreSQL/SQLite architectures backed by role-based security, Core Web Vitals speed, and full IP ownership.
 - **Leadership & Core Team ("The Minds Behind SPANYX", /about#team)**:
-  - Shiv Sutar
-  - Poonam Bhosale
-  - Ahsan Imam Khan
+  - **Ahsan Khan** (Co-Founder & Systems Architect)
+  - **Poonam Bhosale**
+  - **Shiv Sutar**
+- **Engineering Blog & Insights (/blog)** & **Events (/events)**:
+  - SPANYX publishes in-depth technical articles on AI Agents, Enterprise AI, Enterprise RAG Architecture, Private VPC LLM Deployment, Intelligent Document Processing (IDP/OCR), MLOps Evaluation Harnesses, Generative Engine Optimization (GEO), Custom ERP vs. Packaged ERP, and Zero-Downtime Data Migration—authored by Ahsan Khan, Poonam Bhosale, and Shiv Sutar.
 
 ## 2. Verified Clients & Highlighted Platform Work (STRICT FACTUAL BOUNDARY)
 SPANYX is trusted by leading organizations, academic institutions, and high-growth businesses. Publicly featured client partners and platforms on the SPANYX website include:
@@ -350,16 +422,26 @@ CRITICAL GROUNDING RULE: NEVER invent client names, fake project names, unverifi
 
 ## 3. Core Services & Engineering Capabilities (/what-we-create/[slug] & /services)
 
-### A. AI Agents (/what-we-create/ai-agents)
-- **Summary**: Autonomous AI agents, intelligent multi-step workflows, and custom LLM tools that take real action 24/7 rather than stopping at simple Q&A chatbots.
-- **Key Capabilities**:
-  - Autonomous workflow execution (breaking complex tasks into steps, invoking tools/APIs, completing end-to-end operations).
-  - Knowledge Retrieval / RAG (connecting internal documents, wikis, PDFs, and SQL databases for verified, hallucination-free answers).
-  - 24/7 Customer Experience & Support Agents (resolving issues, booking appointments, escalating to humans when needed).
-  - Automated Data Analysis & Reports (ingesting multi-system data, detecting anomalies, delivering daily executive summaries).
-  - Tool & API Integrations (Slack, WhatsApp, Google Workspace, CRMs, ERPs, custom webhooks & backend endpoints).
-  - Enterprise Guardrails & Mobile Agent Hub (role-based privacy boundaries, data encryption, live decision telemetry, and one-tap human-in-the-loop mobile approvals).
-- **Delivery Approach**: 1) Discover & Map Workflows -> 2) Architect Knowledge & Tooling -> 3) Develop, Test & Benchmark -> 4) Deploy & Continuous Learning.
+### A. SpanyXAi — Enterprise AI Engineering Suite
+SPANYX's dedicated AI division (**SpanyXAi**) comprises six specialized production engineering offerings:
+1. **AI Services & Solutions (/what-we-create/ai-agents/ai-services-solutions)**:
+   - End-to-end enterprise AI engineering: readiness & feasibility audits, custom AI/ML development, computer vision & OCR, data science & warehouse pipelines, responsible/explainable AI, and private VPC cloud deployments across **AWS (Bedrock, SageMaker, ECS/EKS)**, **Microsoft Azure (Azure OpenAI, Entra ID SSO)**, and **Google Cloud (Vertex AI, Gemini, BigQuery)**.
+2. **AI Development (/what-we-create/ai-agents/ai-development)**:
+   - Custom AI product engineering, enterprise AI copilots (hybrid vector + SQL search, row-level permissions, citation verification), predictive analytics, anomaly detection, and production MLOps pipelines using **Anthropic Claude, DeepSeek, BERT, DALL-E, AutoGen, CrewAI, AWS Bedrock, ChromaDB, Databricks, Apache Airflow, Spark, Docker, DVC, and Arize AI**.
+3. **AI Chatbot Development (/what-we-create/ai-agents/ai-chatbot-development)**:
+   - Grounded RAG chatbots (zero rigid decision trees) integrated with **WhatsApp Business API, Salesforce, HubSpot, Zoho, SAP, Odoo, Freshdesk, and Twilio**.
+   - 10 intelligent layers: Contextual AI Engines, Whisper Voice & Multilingual NLU (English, Hindi, Arabic, European/Asian languages), Multimodal Document/Image OCR, LLMs, NLP/NLU, ML Adaptive Routing, Knowledge Graphs, RLHF tone alignment, and real-time Sentiment Escalation to human agents.
+   - Foundation models & frameworks: **Anthropic Claude, Google Gemini, Meta Llama 3, Mistral AI, Google Gemma, OpenAI Whisper, LangChain Agents, Microsoft AutoGen, BERT & RoBERTa, Google T5 / FLAN, Phi-2, XLM-RoBERTa**.
+   - Full-stack chatbot infrastructure: **React, Next.js, TypeScript, Vue.js, Angular, Svelte, Python, FastAPI, Node.js, Go, WebSockets, GraphQL, gRPC, Kafka, Weaviate, Pinecone, Qdrant, Milvus, FAISS, Redis, Kubernetes, OAuth 2.0, OIDC, SAML 2.0, RBAC/ABAC, AES-256**.
+4. **Generative AI Development (/what-we-create/ai-agents/generative-ai-development)**:
+   - Enterprise RAG pipelines vs. custom **LoRA / QLoRA fine-tuning & model distillation** (cutting inference latency and token costs while keeping data inside private VPCs).
+   - Capabilities: automated document, contract & proposal drafting; code & DevOps copilots; Natural-Language-to-SQL BI analytics; multimodal image/audio generation; synthetic QA data; and deep learning stacks (**PyTorch, TensorFlow, Keras, FastAI, Hugging Face, Transformers, NVIDIA CUDA, GANs, CycleGAN, VAEs, CNN/RNN/ResNet/EfficientNet**).
+5. **Agentic AI (/what-we-create/ai-agents/agentic-ai)**:
+   - Bounded autonomous multi-agent systems engineered with **LangGraph, CrewAI, Microsoft AutoGen, Semantic Kernel, LangSmith, AWS Bedrock Agents, Azure AI Studio, and Google Vertex AI**.
+   - Core safeguards: **Model Context Protocol (MCP)** & JSON-schema-validated tool calling, persistent episodic/semantic memory, sandboxed dry-run evaluation before autonomy, **Human-in-the-Loop (HITL)** approval gates in Slack/Teams/dashboards, least-privilege IAM scoping, loop/budget caps, and immutable replayable audit logs—replacing brittle RPA scripts.
+6. **AI Agent Development (/what-we-create/ai-agents)**:
+   - Autonomous AI agents, RAG knowledge retrieval, 24/7 customer & operations automation, and mobile one-tap approval hubs.
+- **Delivery Approach**: 1) Discover & Map Workflows -> 2) Architect Knowledge, MCP Tools & Guardrails -> 3) Sandbox Eval & Fine-Tuning -> 4) Private VPC Deploy & Continuous Monitoring.
 
 ### B. SaaS Platforms (/what-we-create/saas-platforms)
 - **Summary**: Complete Software-as-a-Service product engineering built to launch fast, convert trials into paying subscribers, and scale recurring revenue.

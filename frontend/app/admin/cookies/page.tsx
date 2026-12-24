@@ -98,6 +98,41 @@ export default function CookieManagementAdminPage() {
         </div>
       </div>
 
+      {/* Cookie Capabilities & Business Benefits */}
+      <div className="admin-card">
+        <div className="admin-card-header">
+          <div>
+            <h3 className="admin-card-title">What SPANYX Can Do With First-Party Cookies (Actionable Benefits)</h3>
+            <p className="admin-card-desc">Every cookie capability already wired into your platform and how your team benefits</p>
+          </div>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 16 }}>
+          {[
+            {
+              title: '1. Lead Journey & Revenue Attribution (Analytics + Marketing)',
+              body: 'Links spx_vid and spx_sid cookies directly to Contact Us and XSearch lead submissions—showing which blog post, service page, or UTM campaign brought each client before they booked a demo.',
+            },
+            {
+              title: '2. Country, Device & Live Page Watching (Analytics)',
+              body: 'Tracks real-time country/region, Desktop vs. Mobile/OS breakdown, time spent per page, and active visitors in /admin/visitors so you can see exactly which SpanyXAi or industry pages attract buyers.',
+            },
+            {
+              title: '3. Returning Visitor & XSearch Continuity (Functional)',
+              body: 'Recognizes repeat visitors across sessions, remembers their consent preferences, and connects multi-visit research behavior without intrusive third-party ad trackers.',
+            },
+            {
+              title: '4. DPDP / GDPR Audit Readiness & Opt-Out Governance (Strictly Necessary)',
+              body: 'Stores timestamped consent proofs (consent_id, policy_version) and enforces analytics opt-out automatically in /api/analytics/collect whenever a user declines optional cookies.',
+            },
+          ].map((item) => (
+            <div key={item.title} style={{ padding: '16px', background: '#f8fafc', borderRadius: 10, border: '1px solid #e2e8f0' }}>
+              <div style={{ fontSize: 13.5, fontWeight: 700, color: '#060e24', marginBottom: 6 }}>{item.title}</div>
+              <div style={{ fontSize: 12.5, lineHeight: 1.6, color: '#475569' }}>{item.body}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Consent Audit Records Table */}
       <div className="admin-card">
         <div className="admin-card-header">

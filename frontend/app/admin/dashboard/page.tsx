@@ -3,23 +3,28 @@
 import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import Link from 'next/link';
+import { fetchAdminJsonWithCache, getCachedAdminJson } from '@/lib/adminSwrCache';
 
 export default function AdminDashboardPage() {
   const [range, setRange] = useState('30d');
-  const [data, setData] = useState<any>(null);
-  const [aiSummary, setAiSummary] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [data, setData] = useState<any>(() => getCachedAdminJson('/api/admin/dashboard?range=30d')?.data || null);
+  const [aiSummary, setAiSummary] = useState<any>(() => getCachedAdminJson('/api/admin/ai/summary')?.data || null);
+  const [isLoading, setIsLoading] = useState(() => !getCachedAdminJson('/api/admin/dashboard?range=30d'));
   const [isAiLoading, setIsAiLoading] = useState(false);
 
   const fetchDashboardData = async (selectedRange: string) => {
-    setIsLoading(true);
+    const url = `/api/admin/dashboard?range=${selectedRange}`;
+    const cached = getCachedAdminJson(url);
+    if (cached?.success) {
+      setData(cached.data);
+      setIsLoading(false);
+    } else {
+      setIsLoading(true);
+    }
     try {
-      const res = await fetch(`/api/admin/dashboard?range=${selectedRange}`);
-      if (res.ok) {
-        const json = await res.json();
-        if (json.success) {
-          setData(json.data);
-        }
+      const json = await fetchAdminJsonWithCache(url);
+      if (json?.success) {
+        setData(json.data);
       }
     } catch (err) {
       console.error('Failed to load dashboard data:', err);
@@ -29,16 +34,22 @@ export default function AdminDashboardPage() {
   };
 
   const fetchAiSummary = async (force = false) => {
+    const url = `/api/admin/ai/summary${force ? '?force=true' : ''}`;
+    if (!force) {
+      const cached = getCachedAdminJson(url);
+      if (cached?.success) {
+        setAiSummary(cached.data);
+        return;
+      }
+    }
     setIsAiLoading(true);
     try {
-      const res = await fetch(`/api/admin/ai/summary${force ? '?force=true' : ''}`, {
-        method: force ? 'POST' : 'GET',
+      const json = await fetchAdminJsonWithCache(url, {
+        force,
+        init: { method: force ? 'POST' : 'GET' },
       });
-      if (res.ok) {
-        const json = await res.json();
-        if (json.success) {
-          setAiSummary(json.data);
-        }
+      if (json?.success) {
+        setAiSummary(json.data);
       }
     } catch (err) {
       console.error('Failed to fetch AI summary:', err);

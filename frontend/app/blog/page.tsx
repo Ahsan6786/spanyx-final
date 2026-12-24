@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const { blogs } = await fetchPublishedBlogs(100);
+  const { blogs } = await fetchPublishedBlogs(200);
 
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Home', url: '/' },

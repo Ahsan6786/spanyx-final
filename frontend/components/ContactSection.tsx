@@ -1,18 +1,17 @@
 'use client';
 
 import React, { useState } from 'react';
+import { COUNTRY_DIAL_CODES } from '@/data/countryDialCodes';
 
-const SERVICES = [
-  'Website Development',
-  'Web Application',
-  'Mobile App Development',
-  'ERP & Management System',
-  'UI/UX Design',
-  'Custom Software',
-  'Other',
+const WHAT_HAPPENS_NEXT = [
+  'A focused conversation about your business goals, systems, and priorities',
+  'A closer look at what’s slowing your product, operations, or growth down',
+  'An initial view of how SPANYX’s AI, SaaS, ERP, and full-stack teams can help',
+  'Clear next steps and senior engineers aligned for your follow-up',
 ];
 
 export default function ContactSection() {
+  const [countryDial, setCountryDial] = useState('+91');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -23,21 +22,23 @@ export default function ContactSection() {
     const form = e.currentTarget;
     const formData = new FormData(form);
 
-    const name = String(formData.get('name') || '').trim();
+    const firstName = String(formData.get('firstName') || '').trim();
+    const lastName = String(formData.get('lastName') || '').trim();
     const email = String(formData.get('email') || '').trim();
-    const phone = String(formData.get('phone') || '').trim();
-    const service = String(formData.get('service') || '').trim();
+    const rawPhone = String(formData.get('phone') || '').trim();
     const message = String(formData.get('message') || '').trim();
 
-    if (!name || !email) {
-      setErrorMessage('Please enter your name and email address.');
+    if (!firstName || !lastName || !email || !rawPhone) {
+      setErrorMessage('Please enter your first name, last name, email, and contact number.');
       return;
     }
+
+    const name = `${firstName} ${lastName}`.trim();
+    const phone = `${countryDial} ${rawPhone}`.trim();
 
     setIsSubmitting(true);
 
     try {
-      // Collect visitor analytics IDs if present
       let visitorId: string | null = null;
       let sessionId: string | null = null;
       try {
@@ -51,7 +52,8 @@ export default function ContactSection() {
         if (sCookie) sessionId = sCookie.split('=')[1];
       } catch {}
 
-      const sourcePage = typeof window !== 'undefined' ? (window.location.pathname + window.location.search) : '/';
+      const sourcePage =
+        typeof window !== 'undefined' ? window.location.pathname + window.location.search : '/';
 
       const res = await fetch('/api/leads', {
         method: 'POST',
@@ -60,7 +62,7 @@ export default function ContactSection() {
           name,
           email,
           phone,
-          interested_service: service,
+          interested_service: 'Project Demo / Consultation',
           message,
           visitor_id: visitorId,
           session_id: sessionId,
@@ -72,6 +74,7 @@ export default function ContactSection() {
       if (res.ok && data.success) {
         setSubmitSuccess(true);
         form.reset();
+        setCountryDial('+91');
         setTimeout(() => {
           setSubmitSuccess(false);
         }, 5000);
@@ -88,178 +91,145 @@ export default function ContactSection() {
   return (
     <section className="spx-contact-section" id="contact" aria-labelledby="contact-heading">
       <div className="spx-contact-container">
-        {/* Centered Big Bold Section Heading */}
-        <div className="landing-section-header spx-contact-header">
-          <h2 id="contact-heading" className="landing-section-title">
-            Contact Us
-          </h2>
-          <p className="landing-section-lead">
-            Have a project in mind? Send us a message and we will get back to you within 24 hours.
-          </p>
-        </div>
+        <div className="spx-contact-panels-grid">
+          {/* Left White Sharp Card */}
+          <div className="spx-contact-panel-left">
+            <h2 id="contact-heading" className="spx-contact-panel-title">
+              Ready to Take Your Business to the Next Level?
+            </h2>
+            <p className="spx-contact-panel-sub">
+              Tell us about your business, current technology stack, or operational bottlenecks. On the first call, we’ll explore how SPANYX can help and recommend the right technical next step.
+            </p>
 
-        {/* Contact Layout: Form Card + Quick Info */}
-        <div className="spx-contact-card">
-          <div className="spx-contact-card-grid">
-            {/* Left Info Column */}
-            <div className="spx-contact-info-col">
-              <h3 className="spx-contact-info-title">Let’s talk about your project</h3>
-              <p className="spx-contact-info-sub">
-                Whether you need a new website, a custom web app, or an enterprise management system, we are here to help.
+            <div className="spx-contact-next-block">
+              <span className="spx-contact-next-label">WHAT HAPPENS NEXT</span>
+              <ul className="spx-contact-next-list">
+                {WHAT_HAPPENS_NEXT.map((item) => (
+                  <li key={item} className="spx-contact-next-item">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Right White Sharp Form Card */}
+          <div className="spx-contact-panel-right">
+            <div className="spx-contact-form-head">
+              <h3 className="spx-contact-form-heading">CONTACT US</h3>
+              <p className="spx-contact-form-sub">
+                Share your goals and our senior engineering specialists will map the right technical next step.
               </p>
-
-              <div className="spx-contact-details-list">
-                <div className="spx-contact-detail-item">
-                  <div className="spx-contact-detail-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                      <polyline points="22,6 12,13 2,6" />
-                    </svg>
-                  </div>
-                  <div>
-                    <span className="spx-contact-detail-label">Email Us</span>
-                    <a href="mailto:spanyx.ai@gmail.com" className="spx-contact-detail-val">
-                      spanyx.ai@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="spx-contact-detail-item">
-                  <div className="spx-contact-detail-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="12" r="10" />
-                      <polyline points="12 6 12 12 16 14" />
-                    </svg>
-                  </div>
-                  <div>
-                    <span className="spx-contact-detail-label">Response Time</span>
-                    <span className="spx-contact-detail-val">Within 24 hours</span>
-                  </div>
-                </div>
-
-                <div className="spx-contact-detail-item">
-                  <div className="spx-contact-detail-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="12" r="10" />
-                      <line x1="2" y1="12" x2="22" y2="12" />
-                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <span className="spx-contact-detail-label">Availability</span>
-                    <span className="spx-contact-detail-val">Remote &amp; Worldwide</span>
-                  </div>
-                </div>
-              </div>
             </div>
 
-            {/* Right Form Column */}
-            <div className="spx-contact-form-col">
-              <form className="spx-contact-form" onSubmit={handleSubmit} noValidate>
-                <div className="spx-contact-form-row">
-                  <div className="spx-contact-field">
-                    <label htmlFor="contact-name">Your Name *</label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      name="name"
-                      required
-                      autoComplete="name"
-                      placeholder="e.g. Rahul Sharma"
-                    />
-                  </div>
-
-                  <div className="spx-contact-field">
-                    <label htmlFor="contact-email">Email Address *</label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      name="email"
-                      required
-                      autoComplete="email"
-                      placeholder="rahul@company.com"
-                    />
-                  </div>
+            <form className="spx-contact-form" onSubmit={handleSubmit} noValidate>
+              <div className="spx-contact-form-row">
+                <div className="spx-contact-field">
+                  <label htmlFor="contact-first-name">
+                    FIRST NAME <span className="spx-req">*</span>
+                  </label>
+                  <input
+                    id="contact-first-name"
+                    type="text"
+                    name="firstName"
+                    required
+                    autoComplete="given-name"
+                    placeholder="Enter First Name"
+                  />
                 </div>
 
-                <div className="spx-contact-form-row">
-                  <div className="spx-contact-field">
-                    <label htmlFor="contact-phone">Phone Number</label>
+                <div className="spx-contact-field">
+                  <label htmlFor="contact-last-name">
+                    LAST NAME <span className="spx-req">*</span>
+                  </label>
+                  <input
+                    id="contact-last-name"
+                    type="text"
+                    name="lastName"
+                    required
+                    autoComplete="family-name"
+                    placeholder="Enter Last Name"
+                  />
+                </div>
+              </div>
+
+              <div className="spx-contact-form-row">
+                <div className="spx-contact-field">
+                  <label htmlFor="contact-email">
+                    WORK EMAIL ID <span className="spx-req">*</span>
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    required
+                    autoComplete="email"
+                    placeholder="Enter Email ID"
+                  />
+                </div>
+
+                <div className="spx-contact-field">
+                  <label htmlFor="contact-phone">
+                    CONTACT NUMBER <span className="spx-req">*</span>
+                  </label>
+                  <div className="spx-contact-phone-wrap">
+                    <select
+                      aria-label="Country Dial Code"
+                      className="spx-contact-country-select"
+                      value={countryDial}
+                      onChange={(e) => setCountryDial(e.target.value)}
+                    >
+                      {COUNTRY_DIAL_CODES.map((c) => (
+                        <option key={`${c.code}-${c.dial}`} value={c.dial}>
+                          {c.flag} {c.dial} ({c.name})
+                        </option>
+                      ))}
+                    </select>
                     <input
                       id="contact-phone"
                       type="tel"
                       name="phone"
-                      autoComplete="tel"
-                      placeholder="+91 98765 43210"
+                      required
+                      autoComplete="tel-national"
+                      placeholder="123 456 789"
                     />
                   </div>
-
-                  <div className="spx-contact-field">
-                    <label htmlFor="contact-service">Service Interested In</label>
-                    <select id="contact-service" name="service" defaultValue="">
-                      <option value="" disabled>
-                        Select a service...
-                      </option>
-                      {SERVICES.map((s) => (
-                        <option key={s} value={s}>
-                          {s}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
                 </div>
+              </div>
 
-                <div className="spx-contact-field">
-                  <label htmlFor="contact-message">How can we help? *</label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    required
-                    rows={4}
-                    placeholder="Tell us about what you want to build, your goals, or your timeline..."
-                  />
+              <div className="spx-contact-field">
+                <label htmlFor="contact-message">COMMENTS</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={4}
+                  placeholder="Enter your message"
+                />
+              </div>
+
+              {errorMessage && (
+                <div className="spx-contact-error" role="alert">
+                  {errorMessage}
                 </div>
+              )}
 
-                {errorMessage && (
-                  <div className="spx-contact-error" role="alert">
-                    {errorMessage}
-                  </div>
-                )}
+              {submitSuccess && (
+                <div className="spx-contact-success" role="status">
+                  Thank you! Our engineering team will reach out within 24 hours.
+                </div>
+              )}
 
-                {submitSuccess && (
-                  <div className="spx-contact-success" role="status">
-                    ✓ Thank you! We received your message and will get back to you shortly.
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  className="spx-contact-submit-btn"
-                  disabled={isSubmitting}
-                >
-                  <span>{isSubmitting ? 'Sending Message...' : 'Send Message'}</span>
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M4 12L12 4M12 4H5.5M12 4V10.5"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </button>
-              </form>
-            </div>
+              <button
+                type="submit"
+                className="spx-contact-submit-btn"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'BOOKING DEMO...' : 'BOOK A DEMO'}
+              </button>
+            </form>
           </div>
         </div>
       </div>
     </section>
   );
 }
-

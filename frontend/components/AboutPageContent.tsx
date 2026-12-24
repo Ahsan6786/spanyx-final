@@ -7,21 +7,28 @@ import ContactOverlay, {
   ContactOverlayHandle,
 } from '@/components/ContactOverlay';
 import TeamSection from '@/components/TeamSection';
+import ContactSection from '@/components/ContactSection';
 
 export default function AboutPageContent() {
   const contactOverlayRef = useRef<ContactOverlayHandle>(null);
 
-  const handleOpenContact = (buttonEl: HTMLElement) => {
-    contactOverlayRef.current?.openFrom(buttonEl);
+  const handleOpenContact = (buttonEl?: HTMLElement) => {
+    if (buttonEl) {
+      contactOverlayRef.current?.openFrom(buttonEl);
+    } else {
+      const fallbackBtn = (document.getElementById('navContactBtn') ||
+        document.querySelector('.btn-contact-nav')) as HTMLElement | null;
+      contactOverlayRef.current?.openFrom(fallbackBtn || document.body);
+    }
   };
 
   return (
-    <div className="about-page apple-page-root">
-      {/* 1. TOP HEADER WITH EXACT LIQUID GLASS SLIDE NAVBAR (ALWAYS OPEN, NO LOGO, CENTERED BACK BUTTON) */}
+    <div className="about-page apple-page-root ind-has-top-banner">
+      {/* 1. TOP HEADER WITH LIQUID GLASS NAVIGATION */}
       <div className="about-header-wrapper">
         <Header
-          onOpenContact={handleOpenContact}
-          alwaysOpen={true}
+          onOpenContact={(buttonEl) => handleOpenContact(buttonEl)}
+          alwaysOpen={false}
           showBackButton={true}
           showLogo={false}
           backHref="/"
@@ -30,42 +37,102 @@ export default function AboutPageContent() {
 
       <main id="main-content" className="about-main">
         {/* ============================================================
-            SECTION 1: HERO SECTION
+            SECTION 1: 70VH COVER VIDEO HERO
             ============================================================ */}
-        <section className="about-hero-section">
+        <section className="ind-cinematic-hero" aria-labelledby="about-hero-title">
+          <div className="ind-cinematic-media" aria-hidden="true">
+            <video
+              className="ind-cinematic-video"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster="/images/hero/long1.webp"
+            >
+              <source
+                media="(max-width: 767px)"
+                src="/videos/covers/business-mob.mp4"
+                type="video/mp4"
+              />
+              <source src="/videos/covers/business.mp4" type="video/mp4" />
+            </video>
+            <div className="ind-cinematic-scrim" />
+          </div>
+
+          <div className="ind-cinematic-content sdp-cinematic-content">
+            <span className="ind-cinematic-eyebrow">About SPANYX</span>
+            <h1 className="ind-cinematic-title" id="about-hero-title">
+              Custom Software Engineering Company
+            </h1>
+            <button
+              type="button"
+              className="spx-banner-demo-btn"
+              onClick={(e) => handleOpenContact(e.currentTarget)}
+            >
+              Book a Free Demo
+            </button>
+          </div>
+        </section>
+
+        {/* ============================================================
+            SECTION 2: FOUNDERS & LEADERSHIP TEAM
+            ============================================================ */}
+        <TeamSection
+          id="team"
+          title="The Minds Behind SPANYX"
+          subtitle="The founders, engineers, and strategists crafting dependable digital platforms."
+          showEyebrow={false}
+        />
+
+        {/* ============================================================
+            SECTION 3: WHO WE ARE (Clean Bordered Card Matching Reference)
+            ============================================================ */}
+        <section className="about-who-section" aria-labelledby="about-who-title">
           <div className="about-container">
-            <div className="about-hero-header">
-              <h1 className="about-hero-title">
-                Custom Software Engineering Company in India
-              </h1>
-              <p className="about-hero-subtitle">
-                We engineer custom software, enterprise ERP platforms, multi-tenant SaaS products, and autonomous AI systems built for stability, clarity, and real-world performance across India, Dubai, and global markets.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ============================================================
-            SECTION 2: MAKING SOFTWARE BETTER FOR EVERYONE
-            Clean Editorial Layout (matching what-we-create/erp-solutions)
-            ============================================================ */}
-        <section className="about-story-section" aria-labelledby="about-story-title">
-          <div className="about-container about-story-container">
-            <div className="about-story-editorial">
-              <div className="about-story-heading-wrap">
-                <h2 id="about-story-title" className="about-story-title">
-                  Engineering dependable software for real operational needs
+            <div className="about-who-card">
+              <div className="about-who-copy">
+                <h2 id="about-who-title" className="about-who-title">
+                  WHO WE ARE
                 </h2>
+                <p className="about-who-paragraph">
+                  Spanyx is an independent custom software engineering company partnering with growth-stage startups, mid-market enterprises, and academic institutions across Asia, the GCC, the Middle East, Europe, and global markets.
+                </p>
+                <p className="about-who-paragraph">
+                  Our work spans custom cloud ERP systems, multi-tenant SaaS platforms, low-latency FinTech and trading dashboards, high-performance Next.js web applications, and autonomous AI agent workflows engineered for real operational reliability and 100% client IP ownership.
+                </p>
               </div>
-              <div className="about-story-body">
-                <p className="about-story-paragraph">
-                  Spanyx is an independent custom software engineering company in India. We partner with Indian SMEs, UAE and Dubai enterprises, high-growth startups, and academic institutions to build software that handles real operational complexity. Rather than relying on rigid off-the-shelf templates or fragile no-code glue, we engineer bespoke systems designed around how your teams actually work.
+
+              <div className="about-who-media">
+                <img
+                  src="/logos/spanyx-logo-good.png"
+                  alt="SPANYX"
+                  className="about-who-logo-img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            SECTION 4: VISION & MISSION (Two Clean White Bordered Cards)
+            ============================================================ */}
+        <section className="about-vm-section" aria-label="Vision and Mission">
+          <div className="about-container">
+            <div className="about-vm-grid">
+              <div className="about-vm-card">
+                <h2 className="about-vm-card-title">OUR VISION</h2>
+                <p className="about-vm-card-text">
+                  To be the most trusted software engineering partner for ambitious organizations worldwide—turning fragmented workflows and complex operational bottlenecks into resilient, high-speed digital platforms.
                 </p>
-                <p className="about-story-paragraph">
-                  Our engineering capabilities span custom ERP solutions with GST invoicing and Tally sync, multi-tenant SaaS platforms with Razorpay and Stripe billing, low-latency FinTech and trading dashboards, high-performance Next.js web applications, and agentic AI workflow automation powered by RAG and deterministic tool-calling guardrails.
-                </p>
-                <p className="about-story-paragraph">
-                  We approach every engagement with disciplined full-stack execution—combining TypeScript, React, Node.js, PostgreSQL, and cloud-native infrastructure with role-based access control, DPDP-aligned data protection, and 100% client source-code and IP ownership.
+              </div>
+
+              <div className="about-vm-card">
+                <h2 className="about-vm-card-title">OUR MISSION</h2>
+                <p className="about-vm-card-text">
+                  To design and build custom ERP, SaaS, FinTech, and autonomous AI systems with transparent milestones, direct senior engineer collaboration, rigorous security, and 100% client source-code ownership.
                 </p>
               </div>
             </div>
@@ -73,22 +140,16 @@ export default function AboutPageContent() {
         </section>
 
         {/* ============================================================
-            SECTION 3: THE MINDS BEHIND SPANYX
-            ============================================================ */}
-        <TeamSection id="team" />
-
-        {/* ============================================================
-            SECTION 4: OUR CLIENTS
+            SECTION 5: OUR CLIENTS
             ============================================================ */}
         <section className="about-clients-section" aria-labelledby="about-clients-title">
           <div className="about-container about-clients-container">
-            {/* Section Header */}
             <div className="about-clients-header">
               <h2 id="about-clients-title" className="about-clients-title">
                 Our Clients
               </h2>
               <p className="about-clients-subtitle">
-                Trusted by leading organizations, academic institutions, and high-growth businesses to engineer dependable software solutions.
+                Partnering with enterprises, academic institutions, and high-growth businesses to engineer dependable software solutions.
               </p>
             </div>
 
@@ -208,134 +269,9 @@ export default function AboutPageContent() {
         </section>
 
         {/* ============================================================
-            SECTION 4: OUR CORE VALUES (4 PILLARS)
-            Using carddd.png Dark Frosted Glass Cards
+            SECTION 6: CONTACT CARD
             ============================================================ */}
-        <section className="about-values-section" aria-labelledby="about-values-title">
-          <div className="about-container about-values-container">
-            <div className="about-values-header">
-              <h2 id="about-values-title" className="about-values-title">Our core values</h2>
-              <p className="about-values-subtitle">
-                The engineering principles and collaborative standards that guide how we build software and partner with clients.
-              </p>
-            </div>
-
-            <div className="about-values-grid">
-              {/* Card 1: Direct Collaboration */}
-              <div className="about-value-card">
-                <div className="about-value-card-top">
-                  <div className="about-value-icon-box">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                      <circle cx="9" cy="7" r="4" />
-                      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                    </svg>
-                  </div>
-                  <span className="about-value-index">01</span>
-                </div>
-                <div className="about-value-card-content">
-                  <h3 className="about-value-card-title">Direct Collaboration</h3>
-                  <p className="about-value-card-statement">
-                    We work closely with your team throughout development, maintaining clear milestones and transparent communication from day one.
-                  </p>
-                </div>
-              </div>
-
-              {/* Card 2: Operational Clarity */}
-              <div className="about-value-card">
-                <div className="about-value-card-top">
-                  <div className="about-value-icon-box">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <line x1="18" y1="20" x2="18" y2="10" />
-                      <line x1="12" y1="20" x2="12" y2="4" />
-                      <line x1="6" y1="20" x2="6" y2="14" />
-                    </svg>
-                  </div>
-                  <span className="about-value-index">02</span>
-                </div>
-                <div className="about-value-card-content">
-                  <h3 className="about-value-card-title">Operational Clarity</h3>
-                  <p className="about-value-card-statement">
-                    We turn complex operational requirements and fragmented data into intuitive interfaces and dependable digital workflows.
-                  </p>
-                </div>
-              </div>
-
-              {/* Card 3: Seamless Integration */}
-              <div className="about-value-card">
-                <div className="about-value-card-top">
-                  <div className="about-value-icon-box">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                      <polyline points="2 17 12 22 22 17" />
-                      <polyline points="2 12 12 17 22 12" />
-                    </svg>
-                  </div>
-                  <span className="about-value-index">03</span>
-                </div>
-                <div className="about-value-card-content">
-                  <h3 className="about-value-card-title">Seamless Integration</h3>
-                  <p className="about-value-card-statement">
-                    We build software that connects reliably with your existing tools, databases, and third-party APIs without workflow disruption.
-                  </p>
-                </div>
-              </div>
-
-              {/* Card 4: Disciplined Engineering */}
-              <div className="about-value-card">
-                <div className="about-value-card-top">
-                  <div className="about-value-icon-box">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                      <line x1="3" y1="9" x2="21" y2="9" />
-                      <line x1="9" y1="21" x2="9" y2="9" />
-                    </svg>
-                  </div>
-                  <span className="about-value-index">04</span>
-                </div>
-                <div className="about-value-card-content">
-                  <h3 className="about-value-card-title">Disciplined Engineering</h3>
-                  <p className="about-value-card-statement">
-                    We write clean, well-tested code backed by resilient architecture, ensuring long-term maintainability, security, and uptime.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <ContactSection />
       </main>
 
       {/* Atmospheric Footer & Contact Overlay */}

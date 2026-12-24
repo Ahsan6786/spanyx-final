@@ -52,17 +52,12 @@ export default function Header({
         <div className={brandGroupClass}>
           {shouldShowLogo && (
             <Link href="/" className="brand-link" aria-label="Spanyx Homepage">
-              <picture>
-                <source srcSet="/logos/logo.webp" type="image/webp" />
-                <img
-                  src="/logos/logo.png"
-                  alt="Spanyx - Building Smarter Solutions"
-                  className="brand-logo"
-                  width={2171}
-                  height={724}
-                  loading="eager"
-                />
-              </picture>
+              <img
+                src="/logos/spanyx-final-logo-done.png"
+                alt="Spanyx - Building Smarter Solutions"
+                className="brand-logo"
+                loading="eager"
+              />
             </Link>
           )}
           {showBackButton && (

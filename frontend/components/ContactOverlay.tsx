@@ -364,8 +364,9 @@ const ContactOverlay = forwardRef<ContactOverlayHandle, ContactOverlayProps>(
           </svg>
         </button>
 
-        {/* Cream-White Morphing Top Pill (Desktop only, matches homepage Dynamic Island spring) */}
-        <div className="contact-cream-pill-wrap">
+        {/* Cream-White Morphing Top Pill (Overlay only; standalone /contact uses DynamicIslandNav) */}
+        {!standalone && (
+          <div className="contact-cream-pill-wrap">
           <div
             className={`contact-cream-pill is-${pillState}`}
             onMouseEnter={() => {
@@ -423,6 +424,7 @@ const ContactOverlay = forwardRef<ContactOverlayHandle, ContactOverlayProps>(
             </nav>
           </div>
         </div>
+        )}
 
         <div className="contact-inner">
           {/* Left Column: Heading, Description & Concise Value Statement */}

@@ -2,6 +2,63 @@ import { NextRequest, NextResponse } from '../../../http/nextCompat.ts';
 import { getDb } from '../../../db/index.ts';
 import crypto from 'node:crypto';
 
+function resolveGeoFromRequest(req: NextRequest, deviceInfo: any): { country: string; region: string | null } {
+  const headerCountry =
+    req.headers.get('cf-ipcountry') ||
+    req.headers.get('x-vercel-ip-country') ||
+    req.headers.get('x-country-code') ||
+    '';
+  const headerRegion =
+    req.headers.get('x-vercel-ip-city') ||
+    req.headers.get('x-vercel-ip-country-region') ||
+    deviceInfo?.region ||
+    null;
+
+  const codeMap: Record<string, string> = {
+    IN: 'India',
+    AE: 'United Arab Emirates',
+    US: 'United States',
+    GB: 'United Kingdom',
+    SA: 'Saudi Arabia',
+    QA: 'Qatar',
+    KW: 'Kuwait',
+    OM: 'Oman',
+    BH: 'Bahrain',
+    SG: 'Singapore',
+    DE: 'Germany',
+    FR: 'France',
+    CA: 'Canada',
+    AU: 'Australia',
+    NL: 'Netherlands',
+    PK: 'Pakistan',
+    BD: 'Bangladesh',
+  };
+
+  if (headerCountry && headerCountry !== 'XX') {
+    const upper = headerCountry.trim().toUpperCase();
+    return { country: codeMap[upper] || upper, region: headerRegion };
+  }
+
+  if (deviceInfo?.country && deviceInfo.country !== 'Unknown') {
+    return { country: deviceInfo.country, region: headerRegion };
+  }
+
+  const tz = String(deviceInfo?.timezone || '');
+  if (tz.startsWith('Asia/Kolkata') || tz.startsWith('Asia/Calcutta')) return { country: 'India', region: headerRegion };
+  if (tz.startsWith('Asia/Dubai') || tz.startsWith('Asia/Abu_Dhabi')) return { country: 'United Arab Emirates', region: headerRegion || 'Dubai' };
+  if (tz.startsWith('Asia/Riyadh')) return { country: 'Saudi Arabia', region: headerRegion };
+  if (tz.startsWith('Asia/Qatar')) return { country: 'Qatar', region: headerRegion };
+  if (tz.startsWith('Asia/Singapore')) return { country: 'Singapore', region: headerRegion };
+  if (tz.startsWith('Europe/London')) return { country: 'United Kingdom', region: headerRegion };
+  if (tz.startsWith('Europe/Berlin')) return { country: 'Germany', region: headerRegion };
+  if (tz.startsWith('Europe/Paris')) return { country: 'France', region: headerRegion };
+  if (tz.startsWith('America/Toronto') || tz.startsWith('America/Vancouver')) return { country: 'Canada', region: headerRegion };
+  if (tz.startsWith('America/')) return { country: 'United States', region: headerRegion };
+  if (tz.startsWith('Australia/')) return { country: 'Australia', region: headerRegion };
+
+  return { country: 'India', region: headerRegion };
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -41,15 +98,19 @@ export async function POST(req: NextRequest) {
     }
 
     const now = new Date().toISOString();
+    const resolvedGeo = resolveGeoFromRequest(req, device_info);
 
     // 2. Upsert Visitor
     const existingVisitor = db.prepare(`SELECT * FROM analytics_visitors WHERE visitor_id = ?`).get(visitor_id) as any;
     if (existingVisitor) {
       db.prepare(`
         UPDATE analytics_visitors
-        SET last_visit_at = ?, updated_at = ?
+        SET last_visit_at = ?,
+            updated_at = ?,
+            country = COALESCE(NULLIF(country, 'Unknown'), ?),
+            region = COALESCE(region, ?)
         WHERE visitor_id = ?
-      `).run(now, now, visitor_id);
+      `).run(now, now, resolvedGeo.country, resolvedGeo.region, visitor_id);
     } else {
       db.prepare(`
         INSERT INTO analytics_visitors (
@@ -69,8 +130,8 @@ export async function POST(req: NextRequest) {
         device_info?.os || 'Unknown',
         device_info?.screenResolution || null,
         device_info?.language || 'en',
-        device_info?.country || 'India',
-        device_info?.region || null,
+        resolvedGeo.country,
+        resolvedGeo.region,
         now,
         now
       );

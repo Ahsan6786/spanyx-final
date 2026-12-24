@@ -7,6 +7,7 @@ import { IndustryDetail } from '@/data/industriesData';
 import ContactOverlay, {
   ContactOverlayHandle,
 } from '@/components/ContactOverlay';
+import RelatedBlogsSection from '@/components/RelatedBlogsSection';
 import DynamicIslandNav from '@/components/DynamicIslandNav';
 import Footer from '@/components/Footer';
 import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
@@ -279,6 +280,13 @@ export default function IndustryDetailPage({
             <h1 className="ind-cinematic-title" id="ind-banner-title">
               {displayName}
             </h1>
+            <button
+              type="button"
+              className="spx-banner-demo-btn"
+              onClick={handleOpenContact}
+            >
+              Book a Free Demo
+            </button>
           </div>
         </section>
 
@@ -635,6 +643,8 @@ export default function IndustryDetailPage({
           </section>
         )}
 
+        {/* 3 RELEVANT BLOGS ABOVE CONTACT US FORM */}
+        <RelatedBlogsSection slug={industry.slug} contextLabel={industry.name} />
         </main>
 
       {/* Atmospheric Footer & Contact Overlay */}

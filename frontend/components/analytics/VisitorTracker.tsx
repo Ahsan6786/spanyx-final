@@ -60,7 +60,7 @@ function detectDeviceInfo() {
     os,
     screenResolution: `${window.screen.width}x${window.screen.height}`,
     language: navigator.language || 'en',
-    country: 'India', // Default context
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
   };
 }
 

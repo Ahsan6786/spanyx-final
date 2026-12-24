@@ -16,7 +16,14 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(url.searchParams.get('limit') || '50', 10);
     const offset = parseInt(url.searchParams.get('offset') || '0', 10);
 
-    const { blogs, total } = getAllBlogs({ status, category, search, limit, offset });
+    const { blogs, total } = getAllBlogs({
+      status,
+      category,
+      search,
+      limit,
+      offset,
+      includeContent: false,
+    });
     const stats = getBlogStats();
 
     return NextResponse.json({

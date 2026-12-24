@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactOverlay, { ContactOverlayHandle } from '@/components/ContactOverlay';
-import BlogMetaRow from '@/components/blog/BlogMetaRow';
 import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
 
 interface BlogItem {
@@ -32,12 +31,61 @@ interface BlogDetailContentProps {
   blog: BlogItem;
 }
 
+interface TocItem {
+  id: string;
+  text: string;
+  level: 2 | 3;
+}
+
+const AUTHOR_AVATARS: Record<string, string> = {
+  'ahsan khan': '/images/team/ahsan-imam-khan.webp',
+  'ahsan imam khan': '/images/team/ahsan-imam-khan.webp',
+  'poonam bhosale': '/images/team/poonam-bhosale.webp',
+  'shiv sutar': '/images/team/shiv-sutar.webp',
+};
+
+function getAuthorAvatar(name: string, fallback?: string | null): string {
+  const mapped = AUTHOR_AVATARS[name.trim().toLowerCase()];
+  if (mapped) return mapped;
+  if (fallback && fallback.startsWith('/images/team/')) return fallback;
+  return '/images/team/ahsan-imam-khan.webp';
+}
+
+function formatDateShort(dateStr: string | null): string {
+  if (!dateStr) return '';
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
+function slugifyHeading(text: string, used: Set<string>, fallbackIdx: number): string {
+  const base =
+    text
+      .toLowerCase()
+      .replace(/<[^>]+>/g, '')
+      .replace(/&[a-z0-9#]+;/gi, '')
+      .replace(/[^a-z0-9\s-]/g, '')
+      .trim()
+      .replace(/\s+/g, '-') || `section-${fallbackIdx}`;
+  let slug = base;
+  let counter = 2;
+  while (used.has(slug)) {
+    slug = `${base}-${counter++}`;
+  }
+  used.add(slug);
+  return slug;
+}
+
 export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
   const router = useRouter();
   const contactOverlayRef = useRef<ContactOverlayHandle>(null);
   const [copied, setCopied] = useState(false);
 
-  // Right-sidebar Contact Us form state
+  // Right-sidebar Discuss Your Project form state
   const [leadName, setLeadName] = useState('');
   const [leadEmail, setLeadEmail] = useState('');
   const [leadPhone, setLeadPhone] = useState('');
@@ -59,26 +107,48 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
     }
   };
 
-  const tagsList = blog.tags
-    ? blog.tags
-        .split(',')
-        .map((t) => t.trim())
-        .filter(Boolean)
-    : [];
-
-  const blocks = useMemo(
-    () =>
-      blog.content
-        .split(/\n\s*\n/)
-        .map((b) => b.trim())
-        .filter(Boolean),
+  const isHtmlContent = useMemo(
+    () => /<(h2|h3|p|table|ul|ol)\b/i.test(blog.content),
     [blog.content]
   );
 
-  const { tocItems, headingIdMap } = useMemo(() => {
-    const items: { id: string; text: string; level: 2 | 3 }[] = [];
-    const idMap = new Map<number, string>();
+  // Parse HTML headings & inject IDs, or parse Markdown blocks
+  const { processedHtml, tocItems, mdBlocks, headingIdMap } = useMemo(() => {
     const usedIds = new Set<string>();
+    const items: TocItem[] = [];
+
+    if (isHtmlContent) {
+      let idx = 0;
+      const htmlWithIds = blog.content.replace(
+        /<(h2|h3)([^>]*)>([\s\S]*?)<\/\1>/gi,
+        (_match, tag: string, attrs: string, inner: string) => {
+          idx += 1;
+          const plain = inner.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+          const level = tag.toLowerCase() === 'h2' ? 2 : 3;
+          const existingIdMatch = attrs.match(/\bid=["']([^"']+)["']/i);
+          const id = existingIdMatch
+            ? existingIdMatch[1]
+            : slugifyHeading(plain, usedIds, idx);
+          if (level === 2 && plain) {
+            items.push({ id, text: plain, level: 2 });
+          }
+          const cleanAttrs = attrs.replace(/\s*id=["'][^"']*["']/gi, '');
+          return `<${tag}${cleanAttrs} id="${id}">${inner}</${tag}>`;
+        }
+      );
+      return {
+        processedHtml: htmlWithIds,
+        tocItems: items,
+        mdBlocks: [] as string[],
+        headingIdMap: new Map<number, string>(),
+      };
+    }
+
+    const blocks = blog.content
+      .split(/\n\s*\n/)
+      .map((b) => b.trim())
+      .filter(Boolean);
+    const idMap = new Map<number, string>();
 
     blocks.forEach((block, idx) => {
       let level: 2 | 3 | null = null;
@@ -91,25 +161,20 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
         text = block.slice(4).trim();
       }
       if (!level || !text) return;
-
-      const baseSlug =
-        text
-          .toLowerCase()
-          .replace(/[^a-z0-9\s-]/g, '')
-          .trim()
-          .replace(/\s+/g, '-') || `section-${idx}`;
-      let slug = baseSlug;
-      let counter = 2;
-      while (usedIds.has(slug)) {
-        slug = `${baseSlug}-${counter++}`;
+      const slug = slugifyHeading(text, usedIds, idx);
+      if (level === 2) {
+        items.push({ id: slug, text, level: 2 });
       }
-      usedIds.add(slug);
-      items.push({ id: slug, text, level });
       idMap.set(idx, slug);
     });
 
-    return { tocItems: items, headingIdMap: idMap };
-  }, [blocks]);
+    return {
+      processedHtml: '',
+      tocItems: items,
+      mdBlocks: blocks,
+      headingIdMap: idMap,
+    };
+  }, [blog.content, isHtmlContent]);
 
   const [activeTocId, setActiveTocId] = useState<string | null>(
     () => tocItems[0]?.id ?? null
@@ -199,7 +264,7 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
     }
   };
 
-  const renderBlock = (block: string, idx: number) => {
+  const renderMarkdownBlock = (block: string, idx: number) => {
     const headingId = headingIdMap.get(idx);
     if (block.startsWith('### ')) {
       return (
@@ -268,11 +333,11 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
   };
 
   return (
-    <div className="spx-blog-page apple-page-root">
+    <div className="spx-blog-page apple-page-root ind-has-top-banner">
       <div className="about-header-wrapper">
         <Header
           onOpenContact={handleOpenContact}
-          alwaysOpen={true}
+          alwaysOpen={false}
           showBackButton={true}
           showLogo={false}
           backHref="/blog"
@@ -280,177 +345,139 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
       </div>
 
       <main id="main-content" className="spx-blog-detail-main">
-        <div className="spx-blog-3col">
-          {/* Left Sticky Table of Contents */}
-          <aside className="spx-blog-toc-col" aria-label="Table of contents">
-            {tocItems.length > 0 && (
-              <nav className="spx-blog-toc-card">
-                <p className="spx-blog-toc-title">On This Page</p>
-                <ul className="spx-blog-toc-list">
-                  {tocItems.map((item) => (
-                    <li
-                      key={item.id}
-                      className={item.level === 3 ? 'is-sub' : undefined}
-                    >
-                      <a
-                        href={`#${item.id}`}
-                        className={`spx-blog-toc-link${
-                          activeTocId === item.id ? ' is-active' : ''
-                        }`}
-                        onClick={(e) => handleTocClick(e, item.id)}
-                      >
-                        {item.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            )}
-          </aside>
-
-          {/* Center Article Content */}
-          <div className="spx-blog-detail-container">
-          {/* Editorial Header */}
-          <header className="spx-blog-detail-header">
-            <BlogMetaRow
-              category={blog.category}
-              readTimeMinutes={blog.read_time_minutes}
-              publishedAt={blog.published_at || blog.created_at}
+        {/* 70% Height Full-Width Cover Image Hero (Domain/Category Label Only) */}
+        <section className="ind-cinematic-hero spx-blog-detail-cover-hero" aria-label={blog.category}>
+          <div className="ind-cinematic-media" aria-hidden="true">
+            <img
+              src={blog.featured_image || '/images/blogs/banner_2x-3-1.webp'}
+              alt=""
+              className="ind-cinematic-video"
+              fetchPriority="high"
+              decoding="async"
             />
+            <div className="ind-cinematic-scrim" />
+          </div>
 
-            <h1 className="spx-blog-detail-title">{blog.title}</h1>
+          <div className="ind-cinematic-content sdp-cinematic-content">
+            <span className="ind-cinematic-eyebrow spx-blog-hero-domain">{blog.category}</span>
+          </div>
+        </section>
 
-            {blog.excerpt && (
-              <p className="spx-blog-detail-excerpt">{blog.excerpt}</p>
-            )}
+        {/* Full-Width Article Heading & Author Bar Below Cover */}
+        <header className="spx-blog-clean-header">
+          <div className="spx-blog-clean-header-inner">
+            <h1 id="blog-detail-title" className="spx-blog-clean-title">
+              {blog.title}
+            </h1>
 
-            <div className="spx-blog-detail-byline">
-              <div className="spx-blog-byline-author">
-                <span className="spx-blog-author-name">{blog.author_name}</span>
-                <span className="spx-blog-author-role">
-                  {blog.author_role || 'SPANYX Engineering'}
-                </span>
+            <div className="spx-blog-clean-meta-bar">
+              <div className="spx-blog-clean-author">
+                <img
+                  src={getAuthorAvatar(blog.author_name, blog.author_avatar)}
+                  alt={blog.author_name}
+                  width={40}
+                  height={40}
+                  className="spx-blog-author-avatar"
+                />
+                <div>
+                  <span className="spx-blog-author-name">{blog.author_name}</span>
+                </div>
               </div>
 
-              <div className="spx-blog-share-row">
+              <div className="spx-blog-clean-meta-right">
+                <span>
+                  Updated: {formatDateShort(blog.published_at || blog.created_at)}
+                </span>
+                <span aria-hidden="true">•</span>
+                <span>{blog.read_time_minutes || 5} min read</span>
                 <button
                   type="button"
                   onClick={handleCopyLink}
                   className={`spx-blog-share-btn ${copied ? 'is-copied' : ''}`}
                 >
-                  {copied ? 'Copied' : 'Copy link'}
+                  {copied ? 'Copied' : 'Share'}
                 </button>
-
-                <a
-                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(blog.title)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="spx-blog-share-btn"
-                >
-                  Share on X
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/sharing/share-offsite/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="spx-blog-share-btn"
-                >
-                  LinkedIn
-                </a>
               </div>
             </div>
-          </header>
+          </div>
+        </header>
 
-          {blog.featured_image && (
-            <div className="spx-blog-detail-cover">
-              <img
-                src={blog.featured_image}
-                alt={blog.title}
-                width={1200}
-                height={675}
-                fetchPriority="high"
-                decoding="async"
-              />
-            </div>
-          )}
-
-          <article className="spx-blog-article-body">
-            {blocks.length > 0 ? (
-              blocks.map((block, idx) => renderBlock(block, idx))
-            ) : (
-              <p className="spx-blog-paragraph">{blog.content}</p>
+        {/* 3-Column Spacious Reading Layout: Left TOC + Center Article + Right Discuss Your Project */}
+        <div className="spx-blog-3col-clean">
+          {/* Left Sticky Table of Contents */}
+          <aside className="spx-blog-toc-col" aria-label="Table of contents">
+            {tocItems.length > 0 && (
+              <nav className="spx-blog-toc-card">
+                <p className="spx-blog-toc-title">CONTENT</p>
+                <ul className="spx-blog-toc-list">
+                  {tocItems.map((item) => {
+                    const isActive = activeTocId === item.id;
+                    return (
+                      <li key={item.id}>
+                        <a
+                          href={`#${item.id}`}
+                          className={`spx-blog-toc-link${isActive ? ' is-active' : ''}`}
+                          onClick={(e) => handleTocClick(e, item.id)}
+                        >
+                          <span>{item.text}</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
             )}
-          </article>
+          </aside>
 
-          {tagsList.length > 0 && (
-            <div className="spx-blog-tags-row">
-              <span className="spx-blog-tags-label">Topics</span>
-              {tagsList.map((tag, idx) => (
-                <span key={idx} className="spx-blog-tag">
-                  {tag}
-                </span>
-              ))}
+          {/* Center Spacious Article Column */}
+          <div className="spx-blog-center-col">
+            {isHtmlContent ? (
+              <article
+                className="spx-blog-article-body spx-blog-article-spacious"
+                dangerouslySetInnerHTML={{ __html: processedHtml }}
+              />
+            ) : (
+              <article className="spx-blog-article-body spx-blog-article-spacious">
+                {mdBlocks.length > 0 ? (
+                  mdBlocks.map((block, idx) => renderMarkdownBlock(block, idx))
+                ) : (
+                  <p className="spx-blog-paragraph">{blog.content}</p>
+                )}
+              </article>
+            )}
+
+            <div className="spx-blog-back-row">
+              <Link
+                href="/blog"
+                className="spx-blog-back-link"
+                onClick={(e) => handleSmartBackNavigation(e, router, '/blog')}
+              >
+                &larr; Back to all articles
+              </Link>
             </div>
-          )}
-
-          {/* Clean Editorial Bottom Action */}
-          <div className="spx-blog-detail-cta">
-            <div>
-              <h2 className="spx-blog-cta-title">Have a project in mind?</h2>
-              <p className="spx-blog-cta-desc">
-                Talk directly with our engineering team about custom software, SaaS, ERP, or AI systems.
-              </p>
-            </div>
-            <button
-              type="button"
-              className="spx-blog-cta-btn"
-              onClick={(e) => handleOpenContact(e.currentTarget)}
-            >
-              Start a Conversation &rarr;
-            </button>
           </div>
 
-          <div className="spx-blog-back-row">
-            <Link
-              href="/blog"
-              className="spx-blog-back-link"
-              onClick={(e) => handleSmartBackNavigation(e, router, '/blog')}
-            >
-              &larr; Back to all articles
-            </Link>
-          </div>
-          </div>
-
-          {/* Right Sticky Contact Us Form */}
-          <aside className="spx-blog-contact-col" aria-label="Contact SPANYX">
-            <div className="spx-blog-contact-card">
-              <h2 className="spx-blog-contact-title">Discuss Your Project</h2>
-              <p className="spx-blog-contact-subtitle">
-                Speak directly with SPANYX engineers about your timeline, architecture, and goals.
-              </p>
+          {/* Right Sticky Discuss Your Project Card */}
+          <aside className="spx-blog-lead-col" aria-label="Discuss Your Project">
+            <div className="spx-blog-dark-lead-card">
+              <h2 className="spx-blog-dark-lead-title">Discuss Your Project</h2>
 
               {leadSuccess ? (
-                <div className="spx-blog-contact-success" role="status">
-                  <p className="spx-blog-contact-success-title">
-                    Enquiry received
-                  </p>
-                  <p className="spx-blog-contact-success-desc">
-                    Thank you. Our engineering team will reply within 24 hours.
+                <div className="spx-blog-lead-success" role="status">
+                  <p className="spx-blog-lead-success-title">Enquiry received</p>
+                  <p className="spx-blog-lead-success-desc">
+                    Our engineering team will respond within 24 hours.
                   </p>
                   <button
                     type="button"
-                    className="spx-blog-contact-reset"
+                    className="spx-blog-lead-reset"
                     onClick={() => setLeadSuccess(false)}
                   >
                     Send another message
                   </button>
                 </div>
               ) : (
-                <form
-                  className="spx-blog-contact-form"
-                  onSubmit={handleLeadSubmit}
-                >
+                <form className="spx-blog-dark-form" onSubmit={handleLeadSubmit} noValidate>
                   <input
                     type="text"
                     name="_spx_hp"
@@ -459,62 +486,60 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
                     tabIndex={-1}
                     autoComplete="off"
                     aria-hidden="true"
-                    style={{ position: 'absolute', left: '-9999px', opacity: 0 }}
+                    style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, width: 0 }}
                   />
-                  <div className="spx-blog-form-field">
-                    <label htmlFor="blog-lead-name">Full Name *</label>
+
+                  <input
+                    type="text"
+                    required
+                    placeholder="Full Name"
+                    value={leadName}
+                    onChange={(e) => setLeadName(e.target.value)}
+                    className="spx-blog-dark-input"
+                  />
+
+                  <div className="spx-blog-dark-row-2">
                     <input
-                      id="blog-lead-name"
-                      type="text"
-                      required
-                      placeholder="Your name"
-                      value={leadName}
-                      onChange={(e) => setLeadName(e.target.value)}
-                    />
-                  </div>
-                  <div className="spx-blog-form-field">
-                    <label htmlFor="blog-lead-email">Work Email *</label>
-                    <input
-                      id="blog-lead-email"
                       type="email"
                       required
-                      placeholder="you@company.com"
+                      placeholder="Email Address *"
                       value={leadEmail}
                       onChange={(e) => setLeadEmail(e.target.value)}
+                      className="spx-blog-dark-input"
                     />
-                  </div>
-                  <div className="spx-blog-form-field">
-                    <label htmlFor="blog-lead-phone">Phone / WhatsApp</label>
                     <input
-                      id="blog-lead-phone"
                       type="tel"
-                      placeholder="+971 / +44 / +1 ..."
+                      placeholder="Phone Number"
                       value={leadPhone}
                       onChange={(e) => setLeadPhone(e.target.value)}
+                      className="spx-blog-dark-input"
                     />
                   </div>
-                  <div className="spx-blog-form-field">
-                    <label htmlFor="blog-lead-message">Project Details *</label>
-                    <textarea
-                      id="blog-lead-message"
-                      rows={3}
-                      required
-                      placeholder="Tell us what you are building..."
-                      value={leadMessage}
-                      onChange={(e) => setLeadMessage(e.target.value)}
-                    />
-                  </div>
+
+                  <textarea
+                    rows={3}
+                    placeholder="Your Message"
+                    value={leadMessage}
+                    onChange={(e) => setLeadMessage(e.target.value)}
+                    className="spx-blog-dark-input spx-blog-dark-textarea"
+                  />
+
                   {leadError && (
-                    <p className="spx-blog-contact-error" role="alert">
+                    <p className="spx-blog-lead-error" role="alert">
                       {leadError}
                     </p>
                   )}
+
+                  <p className="spx-blog-dark-trust">
+                    Fast response, fully <strong>NDA-protected</strong>.
+                  </p>
+
                   <button
                     type="submit"
-                    className="spx-blog-contact-submit"
                     disabled={leadSubmitting}
+                    className="spx-blog-dark-submit"
                   >
-                    {leadSubmitting ? 'Sending...' : 'Send Message →'}
+                    {leadSubmitting ? 'Sending...' : 'Consult Our Experts'}
                   </button>
                 </form>
               )}

@@ -1,0 +1,19 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_12508_29270)">
+<path d="M6.42869 22.7139H1.74512" stroke="black" stroke-width="2.57143" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34.2549 22.7139H29.5713" stroke="black" stroke-width="2.57143" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.42869 13.2861H1.74512" stroke="black" stroke-width="2.57143" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34.2549 13.2861H29.5713" stroke="black" stroke-width="2.57143" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.2861 6.42869V1.74512" stroke="black" stroke-width="2.57143" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.2861 34.2549V29.5713" stroke="black" stroke-width="2.57143" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.7139 6.42869V1.74512" stroke="black" stroke-width="2.57143" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.7139 34.2549V29.5713" stroke="black" stroke-width="2.57143" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.0001 6.42871H9.00014C7.57999 6.42871 6.42871 7.57999 6.42871 9.00014V27.0001C6.42871 28.4203 7.57999 29.5716 9.00014 29.5716H27.0001C28.4203 29.5716 29.5716 28.4203 29.5716 27.0001V9.00014C29.5716 7.57999 28.4203 6.42871 27.0001 6.42871Z" stroke="black" stroke-width="2.57143" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.0005 18.6448C11.2772 18.519 11.2771 17.4805 12.0005 17.3547C14.6212 16.8988 16.7055 14.9027 17.2744 12.3042L17.318 12.105C17.4745 11.3901 18.4924 11.3856 18.6552 12.0992L18.7081 12.3313C19.298 14.9175 21.3829 16.8967 23.9963 17.3514C24.7234 17.4779 24.7234 18.5216 23.9963 18.6481C21.3829 19.1027 19.298 21.082 18.7081 23.6682L18.6552 23.9003C18.4924 24.6139 17.4745 24.6094 17.318 23.8945L17.2744 23.6953C16.7055 21.0968 14.6212 19.1007 12.0005 18.6448Z" stroke="#1163FB" stroke-width="2.57143" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_12508_29270">
+<rect width="36" height="36" fill="white"/>
+</clipPath>
+</defs>
+</svg>

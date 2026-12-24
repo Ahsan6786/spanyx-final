@@ -27,6 +27,7 @@ interface TeamSectionProps {
   className?: string;
   title?: string;
   subtitle?: string;
+  showEyebrow?: boolean;
 }
 
 export default function TeamSection({
@@ -34,17 +35,21 @@ export default function TeamSection({
   className = '',
   title = 'The Minds Behind SPANYX',
   subtitle = 'The engineers, designers, and strategists crafting dependable digital experiences.',
+  showEyebrow = true,
 }: TeamSectionProps) {
   return (
     <section className={`about-team-section ${className}`} id={id} aria-labelledby={`${id}-title`}>
       <div className="about-team-container">
         {/* Section Header */}
         <div className="landing-section-header about-team-header">
-          <h2 id={`${id}-title`} className="landing-section-title about-team-title">
+          {showEyebrow && (
+            <span className="landing-section-eyebrow">Leadership &amp; Engineering</span>
+          )}
+          <h2 id={`${id}-title`} className="landing-section-title">
             {title}
           </h2>
           {subtitle && (
-            <p className="landing-section-lead about-team-subtitle">
+            <p className="landing-section-subtitle">
               {subtitle}
             </p>
           )}

@@ -1,11 +1,10 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactOverlay, { ContactOverlayHandle } from '@/components/ContactOverlay';
-import BlogMetaRow from '@/components/blog/BlogMetaRow';
 
 export interface BlogItem {
   id: string;
@@ -26,6 +25,38 @@ export interface BlogItem {
   created_at: string;
 }
 
+const BLOG_TOPICS = [
+  'All Topics',
+  'AI Agents',
+  'Enterprise AI',
+  'Web3 & Blockchain',
+  'AI & Automation',
+  'ERP Development',
+  'FinTech',
+  'Healthcare',
+  'Supply Chain',
+  'Real Estate',
+  'Education',
+  'Travel',
+  'Gaming',
+  'Energy & Utilities',
+  'Telecom & Media',
+  'Engineering',
+  'Data Studies',
+  'Content Marketing',
+];
+
+function formatDateLong(dateStr: string | null): string {
+  if (!dateStr) return '';
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
 export default function BlogPageContent({
   initialBlogs = [],
 }: {
@@ -34,7 +65,7 @@ export default function BlogPageContent({
   const contactOverlayRef = useRef<ContactOverlayHandle>(null);
 
   const [blogs, setBlogs] = useState<BlogItem[]>(initialBlogs);
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedTopic, setSelectedTopic] = useState('All Topics');
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(initialBlogs.length === 0);
 
@@ -43,11 +74,11 @@ export default function BlogPageContent({
   };
 
   useEffect(() => {
-    fetch('/api/blogs')
+    fetch('/api/blogs?limit=200')
       .then((res) => res.json())
       .then((json) => {
-        if (json.success) {
-          setBlogs(json.blogs || []);
+        if (json.success && Array.isArray(json.blogs)) {
+          setBlogs(json.blogs);
         }
       })
       .catch((err) => {
@@ -58,29 +89,45 @@ export default function BlogPageContent({
       });
   }, []);
 
-  const categories = ['All', 'Engineering', 'Architecture', 'AI & Cloud', 'Case Studies'];
+  const availableTopics = useMemo(() => {
+    const present = new Set(blogs.map((b) => b.category.toLowerCase()));
+    return BLOG_TOPICS.filter(
+      (topic) =>
+        topic === 'All Topics' ||
+        present.has(topic.toLowerCase()) ||
+        blogs.some(
+          (b) =>
+            b.category.toLowerCase().includes(topic.toLowerCase()) ||
+            (b.tags && b.tags.toLowerCase().includes(topic.toLowerCase()))
+        )
+    );
+  }, [blogs]);
 
-  const filteredBlogs = blogs.filter((b) => {
-    const matchCategory =
-      selectedCategory === 'All' ||
-      b.category.toLowerCase().includes(selectedCategory.toLowerCase());
-    const matchSearch =
-      !searchQuery.trim() ||
-      b.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (b.excerpt && b.excerpt.toLowerCase().includes(searchQuery.toLowerCase())) ||
-      (b.tags && b.tags.toLowerCase().includes(searchQuery.toLowerCase()));
-    return matchCategory && matchSearch;
-  });
+  const filteredBlogs = useMemo(() => {
+    return blogs.filter((b) => {
+      const matchTopic =
+        selectedTopic === 'All Topics' ||
+        b.category.toLowerCase() === selectedTopic.toLowerCase() ||
+        b.category.toLowerCase().includes(selectedTopic.toLowerCase()) ||
+        (b.tags && b.tags.toLowerCase().includes(selectedTopic.toLowerCase()));
 
-  const featuredBlog = filteredBlogs.length > 0 ? filteredBlogs[0] : null;
-  const standardBlogs = filteredBlogs.length > 1 ? filteredBlogs.slice(1) : [];
+      const q = searchQuery.trim().toLowerCase();
+      const matchSearch =
+        !q ||
+        b.title.toLowerCase().includes(q) ||
+        (b.excerpt && b.excerpt.toLowerCase().includes(q)) ||
+        (b.tags && b.tags.toLowerCase().includes(q));
+
+      return matchTopic && matchSearch;
+    });
+  }, [blogs, selectedTopic, searchQuery]);
 
   return (
-    <div className="spx-blog-page apple-page-root">
+    <div className="spx-blog-page apple-page-root ind-has-top-banner">
       <div className="about-header-wrapper">
         <Header
           onOpenContact={handleOpenContact}
-          alwaysOpen={true}
+          alwaysOpen={false}
           showBackButton={true}
           showLogo={false}
           backHref="/"
@@ -88,181 +135,120 @@ export default function BlogPageContent({
       </div>
 
       <main id="main-content" className="spx-blog-main">
-        {/* Hero Header (Matching /about and /services) */}
-        <section className="spx-blog-hero">
-          <div className="spx-blog-container">
-            <h1 className="spx-blog-hero-title">
-              Blogs
+        {/* 1. COVER BANNER (Matches Reference Screenshot) */}
+        <section className="ind-cinematic-hero spx-blog-cover-hero" aria-labelledby="blog-hero-title">
+          <div className="ind-cinematic-media" aria-hidden="true">
+            <video
+              className="ind-cinematic-video"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster="/images/hero/long1.webp"
+            >
+              <source
+                media="(max-width: 767px)"
+                src="/videos/covers/business-mob.mp4"
+                type="video/mp4"
+              />
+              <source src="/videos/covers/business.mp4" type="video/mp4" />
+            </video>
+            <div className="ind-cinematic-scrim" />
+          </div>
+
+          <div className="ind-cinematic-content sdp-cinematic-content">
+            <h1 className="ind-cinematic-title spx-blog-cover-title" id="blog-hero-title">
+              INSIGHTS &amp; BLOG
             </h1>
-            <p className="spx-blog-hero-subtitle">
-              Engineering notes and system guides from SPANYX.
-            </p>
           </div>
         </section>
 
-        <section className="spx-blog-content-section">
-          <div className="spx-blog-container">
-            {isLoading && (
-              <div className="spx-blog-state-box" style={{ minHeight: '75vh' }}>
-                <p className="spx-blog-state-text">Loading articles...</p>
+        {/* 2. LEFT SIDEBAR (BLOG TOPICS) + RIGHT 3-COLUMN GRID */}
+        <section className="spx-blog-editorial-section">
+          <div className="spx-blog-editorial-container">
+            <aside className="spx-blog-sidebar" aria-label="Blog Topics">
+              <h2 className="spx-blog-sidebar-title">BLOG TOPICS</h2>
+              <input
+                type="search"
+                placeholder="Search articles..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="spx-blog-sidebar-search"
+                aria-label="Search blog articles"
+              />
+              <nav className="spx-blog-topic-list" aria-label="Filter by topic">
+                {availableTopics.map((topic) => {
+                  const isActive = selectedTopic === topic;
+                  return (
+                    <button
+                      key={topic}
+                      type="button"
+                      className={`spx-blog-topic-btn${isActive ? ' is-active' : ''}`}
+                      onClick={() => setSelectedTopic(topic)}
+                    >
+                      {topic}
+                    </button>
+                  );
+                })}
+              </nav>
+            </aside>
+
+            <div className="spx-blog-feed">
+              <div className="spx-blog-feed-header">
+                <h2 className="spx-blog-feed-heading">
+                  STAY UPDATED WITH SPANYX&rsquo;S LATEST POST
+                </h2>
               </div>
-            )}
 
-            {!isLoading && blogs.length === 0 && (
-              <div className="spx-blog-empty">
-                <h2 className="spx-blog-empty-title">Articles releasing soon</h2>
-                <p className="spx-blog-empty-desc">
-                  Our engineering write-ups and technical guides will be published here.
-                </p>
-              </div>
-            )}
-
-            {!isLoading && blogs.length > 0 && (
-              <>
-                <div className="spx-blog-toolbar">
-                  <div className="spx-blog-tabs" role="tablist" aria-label="Filter blog categories">
-                    {categories.map((cat) => (
-                      <button
-                        key={cat}
-                        type="button"
-                        role="tab"
-                        aria-selected={selectedCategory === cat}
-                        className={`spx-blog-tab ${selectedCategory === cat ? 'is-active' : ''}`}
-                        onClick={() => setSelectedCategory(cat)}
-                      >
-                        {cat}
-                      </button>
-                    ))}
-                  </div>
-
-                  <input
-                    type="search"
-                    placeholder="Search articles..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="spx-blog-search"
-                    aria-label="Search blog articles"
-                  />
+              {isLoading && (
+                <div className="spx-blog-state-box">
+                  <p className="spx-blog-state-text">Loading articles...</p>
                 </div>
+              )}
 
-                {filteredBlogs.length === 0 ? (
-                  <div className="spx-blog-empty">
-                    <h2 className="spx-blog-empty-title">No matching articles</h2>
-                    <p className="spx-blog-empty-desc">
-                      Try clearing your search or selecting another category.
-                    </p>
-                  </div>
-                ) : (
-                  <>
-                    {featuredBlog && (
-                      <article
-                        className={`spx-blog-featured ${featuredBlog.featured_image ? 'has-image' : ''}`}
+              {!isLoading && filteredBlogs.length === 0 && (
+                <div className="spx-blog-empty">
+                  <h3 className="spx-blog-empty-title">No matching articles</h3>
+                  <p className="spx-blog-empty-desc">
+                    Try clearing your search or selecting another topic.
+                  </p>
+                </div>
+              )}
+
+              {!isLoading && filteredBlogs.length > 0 && (
+                <div className="spx-blog-intel-grid">
+                  {filteredBlogs.map((b) => (
+                    <article key={b.id} className="spx-blog-intel-card">
+                      <Link
+                        href={`/blog/${b.slug}`}
+                        className="spx-blog-intel-media"
                       >
-                        <div className="spx-blog-featured-body">
-                          <BlogMetaRow
-                            category={featuredBlog.category}
-                            readTimeMinutes={featuredBlog.read_time_minutes}
-                            publishedAt={featuredBlog.published_at || featuredBlog.created_at}
-                          />
+                        <img
+                          src={b.featured_image || '/images/blogs/banner_2x-3-1.webp'}
+                          alt={b.title}
+                          width={640}
+                          height={400}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </Link>
 
-                          <h2 className="spx-blog-featured-title">
-                            <Link href={`/blog/${featuredBlog.slug}`}>
-                              {featuredBlog.title}
-                            </Link>
-                          </h2>
-
-                          {featuredBlog.excerpt && (
-                            <p className="spx-blog-featured-excerpt">
-                              {featuredBlog.excerpt}
-                            </p>
-                          )}
-
-                          <div className="spx-blog-card-footer">
-                            <span className="spx-blog-author">
-                              {featuredBlog.author_name}
-                              {featuredBlog.author_role ? ` — ${featuredBlog.author_role}` : ''}
-                            </span>
-
-                            <Link
-                              href={`/blog/${featuredBlog.slug}`}
-                              className="spx-blog-read-link"
-                            >
-                              Read article &rarr;
-                            </Link>
-                          </div>
+                      <div className="spx-blog-intel-body">
+                        <span className="spx-blog-intel-cat">{b.category}</span>
+                        <h3 className="spx-blog-intel-title">
+                          <Link href={`/blog/${b.slug}`}>{b.title}</Link>
+                        </h3>
+                        <div className="spx-blog-intel-meta">
+                          <span>{formatDateLong(b.published_at || b.created_at)}</span>
+                          <span>{b.read_time_minutes || 5} min read</span>
                         </div>
-
-                        {featuredBlog.featured_image && (
-                          <Link
-                            href={`/blog/${featuredBlog.slug}`}
-                            className="spx-blog-featured-media"
-                          >
-                            <img
-                              src={featuredBlog.featured_image}
-                              alt={featuredBlog.title}
-                              width={960}
-                              height={540}
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          </Link>
-                        )}
-                      </article>
-                    )}
-
-                    {standardBlogs.length > 0 && (
-                      <div className="spx-blog-grid">
-                        {standardBlogs.map((b) => (
-                          <article key={b.id} className="spx-blog-card">
-                            {b.featured_image && (
-                              <Link
-                                href={`/blog/${b.slug}`}
-                                className="spx-blog-card-media"
-                              >
-                                <img
-                                  src={b.featured_image}
-                                  alt={b.title}
-                                  width={640}
-                                  height={360}
-                                  loading="lazy"
-                                  decoding="async"
-                                />
-                              </Link>
-                            )}
-
-                            <div className="spx-blog-card-body">
-                              <BlogMetaRow
-                                category={b.category}
-                                readTimeMinutes={b.read_time_minutes}
-                                publishedAt={b.published_at || b.created_at}
-                              />
-
-                              <h3 className="spx-blog-card-title">
-                                <Link href={`/blog/${b.slug}`}>{b.title}</Link>
-                              </h3>
-
-                              {b.excerpt && (
-                                <p className="spx-blog-card-excerpt">{b.excerpt}</p>
-                              )}
-
-                              <div className="spx-blog-card-footer">
-                                <span className="spx-blog-author">{b.author_name}</span>
-                                <Link
-                                  href={`/blog/${b.slug}`}
-                                  className="spx-blog-read-link"
-                                >
-                                  Read &rarr;
-                                </Link>
-                              </div>
-                            </div>
-                          </article>
-                        ))}
                       </div>
-                    )}
-                  </>
-                )}
-              </>
-            )}
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </section>
       </main>

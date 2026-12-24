@@ -6,7 +6,7 @@ export async function GET(req: NextRequest) {
     const url = new URL(req.url);
     const category = url.searchParams.get('category') || undefined;
     const search = url.searchParams.get('search') || undefined;
-    const limit = parseInt(url.searchParams.get('limit') || '20', 10);
+    const limit = parseInt(url.searchParams.get('limit') || '200', 10);
     const offset = parseInt(url.searchParams.get('offset') || '0', 10);
 
     const { blogs, total } = getPublishedBlogs({ category, search, limit, offset });

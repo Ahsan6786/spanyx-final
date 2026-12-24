@@ -11,11 +11,45 @@ interface IndustriesPreviewProps {
 
 const PAGE_SIZE = 4;
 
+const CLIENT_LOGOS = [
+  {
+    name: 'MIT-WPU',
+    png: '/images/clients/partner-logo-1.png',
+    webp: '/images/clients/partner-logo-1.webp',
+  },
+  {
+    name: 'LTC',
+    png: '/images/clients/ltc.png',
+    webp: '/images/clients/ltc.webp',
+  },
+  {
+    name: 'TradeMax',
+    png: '/images/clients/trademax.png',
+    webp: '/images/clients/trademax.webp',
+  },
+  {
+    name: 'Rural Immersion',
+    png: '/images/clients/rural-immersion.png',
+    webp: '/images/clients/rural-immersion.webp',
+  },
+  {
+    name: 'Revial',
+    webp: '/images/clients/revial.webp',
+    isRevial: true,
+  },
+  {
+    name: 'Client Partner',
+    png: '/images/clients/logoo.jpg',
+    webp: '/images/clients/logoo.webp',
+    contained: true,
+  },
+];
+
 function pad2(n: number): string {
   return String(n).padStart(2, '0');
 }
 
-export default function IndustriesPreview(_props: IndustriesPreviewProps) {
+export default function IndustriesPreview({ onOpenContact }: IndustriesPreviewProps) {
   const [page, setPage] = useState(0);
   const total = INDUSTRIES_SUMMARY.length;
   const totalPages = Math.ceil(total / PAGE_SIZE);
@@ -39,21 +73,16 @@ export default function IndustriesPreview(_props: IndustriesPreviewProps) {
       aria-labelledby="industries-preview-title"
     >
       <div className="ind-showcase-container">
-        {/* Centered Big Bold Section Header (Matches About Us) */}
+        {/* Editorial Left-Aligned Section Header */}
         <div className="landing-section-header industries-preview-header">
           <h2 id="industries-preview-title" className="landing-section-title">
-            Industries We Work With
+            Empowering 16+ Global Industries With Custom Digital Platforms
           </h2>
-          <p className="industries-preview-subtitle">
-            Custom software, industry portals, and AI-enabled web platforms engineered for 16 sectors across India, the UAE, and global markets.
-          </p>
         </div>
 
-        {/* Top Bar: Subtle Label on Left, Counter + Prev/Next Controls on Right */}
+        {/* Top Bar: Prev/Next Controls on Right */}
         <div className="ind-showcase-topbar">
-          <span className="ind-showcase-label">
-            All Industries
-          </span>
+          <span className="ind-showcase-label" aria-hidden="true" />
 
           <div className="ind-showcase-controls">
             <button
@@ -195,6 +224,81 @@ export default function IndustriesPreview(_props: IndustriesPreviewProps) {
               />
             </svg>
           </Link>
+        </div>
+      </div>
+
+      {/* Black 2-Column Client Logos Band Below Explore All Industries */}
+      <div className="spx-home-clients-band" aria-label="Trusted Organizations and Clients">
+        <div className="spx-home-clients-container">
+          <div className="spx-home-clients-left">
+            <h2 className="spx-home-clients-heading">
+              Trusted by Leading Organizations &amp; Academic Institutions
+            </h2>
+            <p className="spx-home-clients-sub">
+              Delivering mission-critical software, enterprise portals, and AI systems for universities, retail leaders, and high-growth ventures.
+            </p>
+            <button
+              type="button"
+              className="spx-home-clients-btn"
+              onClick={(e) => onOpenContact?.(e.currentTarget)}
+            >
+              <span>Book a Free Demo</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div className="spx-home-clients-grid" aria-label="Our Clients">
+            {CLIENT_LOGOS.map((client) => (
+              <div key={client.name} className="spx-home-client-tile">
+                <div className="spx-home-client-logo-pill">
+                  {client.webp && client.png ? (
+                    <picture>
+                      <source srcSet={client.webp} type="image/webp" />
+                      <img
+                        src={client.png}
+                        alt={client.name}
+                        className={[
+                          'spx-home-client-img',
+                          client.contained && 'is-contained',
+                          client.isRevial && 'is-revial',
+                        ]
+                          .filter(Boolean)
+                          .join(' ')}
+                        loading="lazy"
+                        decoding="async"
+                        width={200}
+                        height={64}
+                      />
+                    </picture>
+                  ) : (
+                    <img
+                      src={client.webp || client.png}
+                      alt={client.name}
+                      className={[
+                        'spx-home-client-img',
+                        client.contained && 'is-contained',
+                        client.isRevial && 'is-revial',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                      loading="lazy"
+                      decoding="async"
+                      width={200}
+                      height={64}
+                    />
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

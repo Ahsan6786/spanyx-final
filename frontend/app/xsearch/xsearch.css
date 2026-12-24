@@ -276,7 +276,8 @@
 .xs-textarea {
   flex: 1;
   border: 0;
-  outline: none;
+  outline: none !important;
+  box-shadow: none !important;
   resize: none;
   background: transparent;
   color: #060e24;
@@ -288,6 +289,12 @@
   max-height: 160px;
   overflow-y: auto;
   display: block;
+}
+
+.xs-textarea:focus,
+.xs-textarea:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .xs-textarea::placeholder {

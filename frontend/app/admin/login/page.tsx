@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 export default function AdminLoginPage() {
@@ -157,6 +158,27 @@ export default function AdminLoginPage() {
           >
             {isLoading ? 'Authenticating...' : 'Sign In to Dashboard'}
           </button>
+
+          <Link
+            href="/"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 6,
+              background: 'transparent',
+              color: '#e4e4e7',
+              border: '1px solid #3f3f46',
+              padding: '11px 18px',
+              borderRadius: 8,
+              fontSize: 13.5,
+              fontWeight: 600,
+              textDecoration: 'none',
+              transition: 'border-color 0.2s ease, background 0.2s ease',
+            }}
+          >
+            ← Return to Home
+          </Link>
         </form>
 
         <div style={{ marginTop: 24, textAlign: 'center', fontSize: 12, color: '#94a3b8' }}>

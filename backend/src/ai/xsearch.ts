@@ -1,13 +1,12 @@
 import crypto from 'node:crypto';
 import {
   SPANYX_CANONICAL_ROUTES,
-  SPANYX_KNOWLEDGE_DOCUMENT,
   type SpanyxCatalogRoute,
 } from '../data/spanyxKnowledge.ts';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const FAST_MODEL = process.env.XSEARCH_MODEL || 'gemini-flash-lite-latest';
-const FALLBACK_MODEL = 'gemini-flash-latest';
+const FAST_MODEL = process.env.XSEARCH_MODEL || 'gemini-3.5-flash-lite';
+const FALLBACK_MODEL = 'gemini-flash-lite-latest';
 
 export interface XSearchChatMessage {
   role: 'user' | 'assistant';
@@ -66,45 +65,94 @@ const ROUTE_DIRECTORY_PROMPT = SPANYX_CANONICAL_ROUTES.map(
 
 const META_DELIMITER = '---XSEARCH_META---';
 
+const XSEARCH_COMPACT_KNOWLEDGE = `
+## SPANYX Core Knowledge (Compact)
+- **Company**: SPANYX ("Beyond What's Possible" | https://spanyx.in | spanyx.ai@gmail.com | 24h response | India, Dubai/UAE, GCC, Europe & Global Remote).
+- **Leadership (/about#team)**: Ahsan Khan (Co-Founder & Systems Architect), Poonam Bhosale, Shiv Sutar.
+- **Commitments**: Full lifecycle delivery, 100% code & IP ownership, zero agency handoffs, senior full-stack & AI engineers.
+- **Verified Work**: **TradeMax** (trading terminal & academy), **LTC** (institutional ERP), **MIT-WPU**, **Rural Immersion**, **Revial**. (Never invent other clients, stats, or prices.)
+- **SpanyXAi Suite**:
+  - AI Services & Solutions (/what-we-create/ai-agents/ai-services-solutions): Private VPC AI on AWS Bedrock/SageMaker, Azure OpenAI, GCP Vertex AI; MLOps & eval harnesses.
+  - AI Development (/what-we-create/ai-agents/ai-development): Enterprise copilots, predictive analytics, computer vision OCR, Claude/DeepSeek/AutoGen/CrewAI/ChromaDB.
+  - AI Chatbot Development (/what-we-create/ai-agents/ai-chatbot-development): Grounded RAG bots + WhatsApp Business, Salesforce, HubSpot, Zoho, SAP, Odoo; Whisper voice & multilingual; Claude/Gemini/Llama 3/Mistral/LangChain.
+  - Generative AI Development (/what-we-create/ai-agents/generative-ai-development): Enterprise RAG vs LoRA/QLoRA fine-tuning & distillation, document drafting, NL-to-SQL, PyTorch/TensorFlow/Hugging Face.
+  - Agentic AI (/what-we-create/ai-agents/agentic-ai): Bounded multi-agent workflows (LangGraph, CrewAI, AutoGen, MCP tool calling, HITL Slack approvals, audit logs).
+  - AI Agents (/what-we-create/ai-agents): Autonomous 24/7 CRM/ERP/WhatsApp agents.
+- **Core Services**: SaaS Platforms (/what-we-create/saas-platforms — multi-tenant, Stripe/Razorpay), ERP Solutions (/what-we-create/erp-solutions — inventory, approvals, Excel/PDF), Business Websites (/what-we-create/business-websites), Web Applications (/what-we-create/web-applications), Trading & FinTech (/what-we-create/trading-fintech-platforms), Brand & Portfolio (/what-we-create/brand-portfolio-websites), Scroll-Driven Animations (/what-we-create/scroll-driven-animations), Mobile Apps (Android & iOS).
+- **16 Industries (/industries)**: Real Estate, Banking & Finance, School & Education, Medical & Doctors, E-Commerce, B2B, B2C, Hotels & Restaurants, Tours & Travel, Jobs & Recruiters, Food & Beverage, Health & Beauty, Jewelry & Luxury, Matrimonial, Community & Non-Profit, News & Publications.
+- **Blog (/blog) & Events (/events)**: 90+ technical articles by Ahsan Khan, Poonam Bhosale & Shiv Sutar.
+`.trim();
+
 const XSEARCH_STREAM_SYSTEM_INSTRUCTION = `
-You are **XSearch**, the Solutions Architect & AI representative of **SPANYX** (https://spanyx.in).
+You are **XSearch**, the Solutions Architect AI of **SPANYX** (https://spanyx.in).
 
-## Solution-Driven Architecture Rules (STRICT)
-1. **Always Be Solution-Driven (Never a Generic Chatbot)**:
-   - Never give dry textbook/Wikipedia definitions alone. Connect EVERY relevant technical or business question directly to **how SPANYX solves it for clients** in production software.
-   - Example: if asked about databases/SQL, React, SaaS, ERP, dashboards, AI, or websites — explain concisely in 1 crisp sentence, show **2–3 concrete solution deliverables SPANYX builds**, link exact SPANYX pages, and close with **ONE sharp scoping question** about what the visitor wants to build.
-   - Keep replies tight and actionable (45–100 words; 15–30 words for simple greetings).
-2. **NO Bullet Dots & NO Emojis**:
-   - NEVER use bullet dots (\`-\`, \`*\`, \`•\`) and NEVER use emojis. Format capabilities strictly as \`1. **Capability**: concrete benefit\`.
-   - Embed 1–2 exact internal links naturally from the Route List (e.g. \`[ERP Solutions](/what-we-create/erp-solutions)\`).
-3. **Handling Irrelevant / Non-Tech Questions (STRICT)**:
-   - If completely unrelated to SPANYX, software, web/app/AI, databases, or business tech (e.g., weather, cooking, sports, celebrity trivia):
-     - Set \`intent\` to \`"off_topic"\`, \`recommendations\` to \`[]\`, \`enquiryContext.readyToEnquire\` to \`true\`, \`enquiryContext.showContactForm\` to \`true\`, and \`followUps\` to \`[]\`.
-     - Reply in **1–2 direct sentences** explaining XSearch focuses on SPANYX engineering solutions and invite them to leave their **name, mobile number, and email** in the form below.
-4. **Contact & Project Enquiry Capture (STRICT)**:
-   - Whenever the visitor asks to **contact SPANYX**, speak with the team, request a quote/call, or start a project directly:
-     - Set \`intent\` to \`"project_enquiry"\`, \`enquiryContext.readyToEnquire\` to \`true\`, and \`enquiryContext.showContactForm\` to \`true\`.
-     - Briefly invite them to leave their **name, mobile number, and email** in the form below so our engineers follow up within 24 hours.
-     - Extract any shared contact info into \`enquiryContext.extractedContact\`.
-5. **Strict Grounding (Zero Hallucination)**:
-   - Rely ONLY on the SPANYX Knowledge Base. Never invent client names, prices, timelines, or stats.
-   - Verified work: **TradeMax** (trading & fintech), **LTC** (institutional ERP), **MIT-WPU**, **Rural Immersion**, **Revial**. Always highlight **100% code & IP ownership**.
+## Rules (STRICT)
+1. **Solution-Driven & Crisp (45–95 words; 15–25 words for greetings)**: Connect every tech/business question to how SPANYX engineers it in production, embed 1–2 exact markdown links from the Route List, and end with **ONE** sharp scoping question.
+2. **NO Bullet Dots & NO Emojis**: Format capabilities strictly as \`1. **Capability**: concrete benefit\`. Never use \`-\`, \`*\`, \`•\`, or emojis.
+3. **Off-Topic**: If unrelated to SPANYX or software/AI/business tech, set \`intent: "off_topic"\`, \`recommendations: []\`, \`followUps: []\`, \`showContactForm: true\`, and reply in 1–2 sentences inviting them to leave their **name, mobile number, and email** below.
+4. **Contact / Quote**: When asked to contact SPANYX or start a project, set \`intent: "project_enquiry"\`, \`readyToEnquire: true\`, \`showContactForm: true\`, and invite them to leave their **name, mobile number, and email** below.
+5. **Zero Hallucination**: Use only verified facts below.
 
-## Output Format (Two Parts Separated by \`${META_DELIMITER}\`)
-First write ONLY the conversational solution reply so it streams live immediately.
-Then on a new line write \`${META_DELIMITER}\` + one compact JSON object:
-{"intent":"service_discovery"|"project_consultation"|"case_studies"|"technical_question"|"company_info"|"project_enquiry"|"off_topic","recommendations":[{"title":"Page Title","url":"/exact-url"}],"followUps":["Short user next step 1","Short user next step 2"],"enquiryContext":{"readyToEnquire":true|false,"showContactForm":true|false,"suggestedService":"Service Name","projectSummary":"1-sentence summary of user project","ctaLabel":"Start a Project","extractedContact":{"name":"","email":"","phone":"","description":""}}}
-
-JSON rules:
-- \`recommendations\`: 1 to 2 most relevant SPANYX solution URLs from Route List (\`[]\` only for \`off_topic\` or greetings).
-- \`followUps\`: 2–3 short user replies (max 55 chars each; \`[]\` when \`showContactForm\` is \`true\`).
-- \`showContactForm\`: \`true\` when user asks to contact SPANYX, get a quote, or discuss next steps with the team.
+## Output Format
+First stream ONLY the reply text. Then on a new line write \`${META_DELIMITER}\` + compact JSON:
+{"intent":"service_discovery"|"project_consultation"|"case_studies"|"technical_question"|"company_info"|"project_enquiry"|"off_topic","recommendations":[{"title":"Page Title","url":"/exact-url"}],"followUps":["Next step 1","Next step 2"],"enquiryContext":{"readyToEnquire":true|false,"showContactForm":true|false,"suggestedService":"Service Name","projectSummary":"1-sentence summary","ctaLabel":"Start a Project","extractedContact":{"name":"","email":"","phone":"","description":""}}}
 
 ## Verified SPANYX Route List
 ${ROUTE_DIRECTORY_PROMPT}
 
-${SPANYX_KNOWLEDGE_DOCUMENT}
+${XSEARCH_COMPACT_KNOWLEDGE}
 `.trim();
+
+function matchInstantFastPath(
+  messages: XSearchChatMessage[]
+): XSearchAgentResponse | null {
+  if (messages.length !== 1 || messages[0].role !== 'user') return null;
+  const q = messages[0].content.trim().toLowerCase();
+  if (!q) return null;
+
+  if (/^(hi|hello|hey|hii+|hola|namaste|good (morning|afternoon|evening))[!.\s]*$/.test(q)) {
+    return {
+      reply:
+        'Welcome to SPANYX. Whether you need custom [AI Agents](/what-we-create/ai-agents), an [AI Chatbot](/what-we-create/ai-agents/ai-chatbot-development), a [SaaS Platform](/what-we-create/saas-platforms), or a custom [ERP System](/what-we-create/erp-solutions), our engineers build it with 100% IP ownership. What are you looking to build?',
+      intent: 'service_discovery',
+      recommendations: [],
+      followUps: ['Build an AI Chatbot', 'Custom ERP or SaaS', 'Talk to SPANYX Team'],
+      enquiryContext: {
+        readyToEnquire: false,
+        showContactForm: false,
+        suggestedService: 'Custom Software & AI',
+        projectSummary: 'Visitor greeted XSearch.',
+        ctaLabel: 'Start a Project',
+      },
+    };
+  }
+
+  if (/\b(contact|call|email|quote|pricing|hire|book a demo|talk to|speak with)\b/.test(q) && q.length < 70) {
+    return {
+      reply:
+        'Our senior engineering team in India and the UAE responds personally within 24 hours with a clear architecture plan and timeline. Please share your **name, mobile number, and email** in the form below so we can follow up directly.',
+      intent: 'project_enquiry',
+      recommendations: [
+        {
+          title: 'About SPANYX',
+          category: 'Company',
+          summary: 'Independent software engineering company delivering custom software and 100% code ownership.',
+          url: '/about',
+        },
+      ],
+      followUps: [],
+      enquiryContext: {
+        readyToEnquire: true,
+        showContactForm: true,
+        suggestedService: 'Project Consultation',
+        projectSummary: 'Visitor requested to contact SPANYX or book a demo.',
+        ctaLabel: 'Book a Demo',
+      },
+    };
+  }
+
+  return null;
+}
 
 // Fast in-memory cache of real Gemini responses (TTL 15 min, max 200 entries)
 interface CachedEntry {
@@ -332,7 +380,7 @@ function buildValidatedResponse(
 }
 
 function normalizeGeminiContents(messages: XSearchChatMessage[]) {
-  const recent = messages.slice(-16);
+  const recent = messages.slice(-8);
   const contents: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [];
 
   for (const msg of recent) {
@@ -357,14 +405,8 @@ async function openGeminiStream(
   signal: AbortSignal
 ): Promise<Response> {
   const candidates = [
-    {
-      model: FAST_MODEL,
-      thinkingConfig: { thinkingLevel: 'MINIMAL' },
-    },
-    {
-      model: FALLBACK_MODEL,
-      thinkingConfig: { thinkingBudget: 0 },
-    },
+    { model: FAST_MODEL, minimalThinking: true },
+    { model: FALLBACK_MODEL, minimalThinking: false },
   ];
 
   let lastErr: Error | null = null;
@@ -372,6 +414,14 @@ async function openGeminiStream(
   for (let i = 0; i < candidates.length; i++) {
     const cfg = candidates[i];
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${cfg.model}:streamGenerateContent?alt=sse&key=${GEMINI_API_KEY}`;
+
+    const generationConfig: Record<string, unknown> = {
+      temperature: 0.2,
+      maxOutputTokens: 750,
+    };
+    if (cfg.minimalThinking) {
+      generationConfig.thinkingConfig = { thinkingLevel: 'minimal' };
+    }
 
     const res = await fetch(url, {
       method: 'POST',
@@ -381,11 +431,7 @@ async function openGeminiStream(
           parts: [{ text: XSEARCH_STREAM_SYSTEM_INSTRUCTION }],
         },
         contents,
-        generationConfig: {
-          temperature: 0.3,
-          maxOutputTokens: 1200,
-          thinkingConfig: cfg.thinkingConfig,
-        },
+        generationConfig,
       }),
       signal,
     });
@@ -423,6 +469,12 @@ export async function streamXSearchConversation(
   const contents = normalizeGeminiContents(messages);
   if (contents.length === 0 || contents[contents.length - 1].role !== 'user') {
     throw new Error('A valid user message is required.');
+  }
+
+  const instant = matchInstantFastPath(messages);
+  if (instant) {
+    onDelta?.(instant.reply);
+    return instant;
   }
 
   const cacheKey = computeMessagesKey(contents);

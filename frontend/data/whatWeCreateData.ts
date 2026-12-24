@@ -3,6 +3,11 @@ export interface ServiceCapability {
   description: string;
 }
 
+export interface ServiceGrowthCard {
+  title: string;
+  items: string[];
+}
+
 export interface ServiceApproachStep {
   title: string;
   description: string;
@@ -74,6 +79,7 @@ export interface ShowcaseCategoryDetail {
   ogImage?: string;
   video?: string;
   mobileVideo?: string;
+  coverHeadline?: string;
   coverSummary?: string;
   heroTitle?: string;
   heroImageAlt?: string;
@@ -88,6 +94,7 @@ export interface ShowcaseCategoryDetail {
   offerHeading?: string;
   capabilitiesIntro: string;
   capabilities: ServiceCapability[];
+  growthSolutions?: ServiceGrowthCard[];
   workflowSectionTitle?: string;
   workflowSectionIntro?: string;
   workflowItems?: ServiceWorkflowItem[];
@@ -114,6 +121,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     "mobileImage": "/images/services/ai-poster-mob.webp",
     "video": "/videos/ai.mp4",
     "mobileVideo": "/videos/ai-mob.mp4",
+    "coverHeadline": "Custom AI Agents Built to Lead Enterprise Automation",
     "coverSummary": "We develop custom AI agents and autonomous workflows that connect directly to your CRM, ERP, email, and internal tools. Every system is engineered with strict role-based permissions, human-in-the-loop approvals, and auditable execution logs across Asia, the GCC, Europe, and global teams.",
     "heroTitle": "AI Agent Development Company",
     "heroImageAlt": "Enterprise AI Agent Development by Spanyx",
@@ -159,6 +167,96 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     },
     "offerHeading": "AI Agents services we offer",
     "capabilitiesIntro": "Connecting requests, documents, AI assistants, CRM/ERP systems, and human review into dependable workflows.",
+    "growthSolutions": [
+      {
+        "title": "Agentic Strategy & Discovery",
+        "items": [
+          "High-ROI Workflow & Bottleneck Audit",
+          "Deterministic vs. LLM Task Mapping",
+          "Golden Evaluation Dataset Design",
+          "Human-in-the-Loop Approval Matrix",
+          "Token Budget & Per-Task Cost Modeling",
+          "Phased Production Rollout Roadmap"
+        ]
+      },
+      {
+        "title": "RAG & Knowledge Systems",
+        "items": [
+          "Verified SOP & Policy Indexing",
+          "Hybrid Vector & Keyword Retrieval",
+          "Inline Source Citation Enforcement",
+          "Role-Scoped Document Permissions",
+          "Automated Knowledge Sync Pipelines",
+          "Hallucination & Grounding Guardrails"
+        ]
+      },
+      {
+        "title": "CRM, ERP & API Tooling",
+        "items": [
+          "Least-Privilege API Action Connectors",
+          "Strict JSON Schema Input Validation",
+          "Idempotent Record & Ticket Updates",
+          "Webhook Event Triggers & Listeners",
+          "Legacy System Integration Wrappers",
+          "Rate-Limit & Retry Error Handling"
+        ]
+      },
+      {
+        "title": "Document & Invoice AI",
+        "items": [
+          "Multi-Page PDF & Scan Extraction",
+          "PO-to-Invoice Line Item Matching",
+          "Tax, Currency & Total Verification",
+          "Duplicate & Mismatch Exception Flags",
+          "Structured ERP & Accounting Export",
+          "Confidence Threshold Routing Rules"
+        ]
+      },
+      {
+        "title": "Support & Lead Triage",
+        "items": [
+          "Email, WhatsApp & Form Classification",
+          "Customer History & Order Context Fetch",
+          "Drafted Replies for Staff Sign-Off",
+          "Lead Qualification & CRM Scoring",
+          "Automated Meeting Slot Proposals",
+          "Urgent Escalation & SLA Alerts"
+        ]
+      },
+      {
+        "title": "Security & Prompt Defense",
+        "items": [
+          "Prompt-Injection Isolation Boundaries",
+          "No Unattended Payments or Deletions",
+          "PII Redaction & Encrypted Payloads",
+          "Step Count & Spending Loop Caps",
+          "Immutable Tool-Call Audit Trails",
+          "Regional Data Residency Controls"
+        ]
+      },
+      {
+        "title": "Observability & Telemetry",
+        "items": [
+          "Real-Time Execution Trace Dashboards",
+          "Task Success & Escalation Rate KPIs",
+          "Per-Workflow Latency & Token Tracking",
+          "One-Tap Mobile Approval Notifications",
+          "Staff Correction Feedback Capture",
+          "Regression Testing Before Prompt Edits"
+        ]
+      },
+      {
+        "title": "Reporting & Operations AI",
+        "items": [
+          "Cross-System Daily Executive Briefs",
+          "Anomaly & Variance Detection Alerts",
+          "Automated Inventory & Reorder Summaries",
+          "Scheduled Finance & Receivables Digests",
+          "Multi-Branch Exception Aggregation",
+          "100% Source-Code & Prompt Ownership"
+        ]
+      }
+    ],
     "capabilities": [
       {
         "title": "Workflow Automation",
@@ -518,6 +616,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     "shortLabel": "SaaS",
     "title": "SaaS Platforms",
     "subtitle": "Multi-tenant cloud software, subscription billing, and scalable product dashboards",
+    "coverHeadline": "Custom SaaS Platforms Built to Scale Global Revenue",
     "coverSummary": "We build multi-tenant SaaS platforms designed for recurring subscription revenue, strict tenant data isolation, and reliable cloud scale. From idempotent payment webhooks and SSO authentication to super-admin telemetry, our architectures support fast product evolution across global markets.",
     "image": "/images/services/saas-poster.png",
     "mobileImage": "/images/services/saas-poster-mob.webp",
@@ -564,6 +663,96 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       ]
     },
     "capabilitiesIntro": "Core foundations we build into every modern subscription software platform.",
+    "growthSolutions": [
+      {
+        "title": "SaaS Product Strategy",
+        "items": [
+          "Core Buyer Workflow & MVP Scoping",
+          "Workspace & Multi-Org Hierarchy",
+          "Tiered, Per-Seat & Usage Pricing",
+          "Clickable Prototype Validation",
+          "Activation & Onboarding Funnel Design",
+          "6–10 Week Phased Launch Roadmap"
+        ]
+      },
+      {
+        "title": "Multi-Tenant Architecture",
+        "items": [
+          "Row-Level Tenant Data Isolation",
+          "Schema or DB-Per-Tenant Options",
+          "Automated Cross-Tenant Leak Tests",
+          "Per-Workspace Feature Flagging",
+          "Custom Subdomain & White-Label Routing",
+          "Zero-Downtime Migration Pipelines"
+        ]
+      },
+      {
+        "title": "Subscription Billing & Tax",
+        "items": [
+          "Stripe, Checkout.com & Regional Rails",
+          "Idempotent Webhook State Sync",
+          "Free Trials, Upgrades & Proration",
+          "Failed-Payment Dunning & Grace Modes",
+          "Multi-Currency Pricing & Invoices",
+          "Regional VAT & Tax-Ready Receipts"
+        ]
+      },
+      {
+        "title": "Enterprise Auth & Security",
+        "items": [
+          "OAuth2 & SAML Single Sign-On (SSO)",
+          "Role-Based Access Control (RBAC)",
+          "Multi-Factor Authentication (MFA)",
+          "Server-Enforced API Authorization",
+          "Immutable Tenant Audit Logging",
+          "Data Export & Deletion Workflows"
+        ]
+      },
+      {
+        "title": "Cloud Performance & Scale",
+        "items": [
+          "Next.js, Node.js & PostgreSQL Stack",
+          "Composite Tenant Database Indexing",
+          "Redis Caching for Hot Config Data",
+          "Background Queues for Heavy Exports",
+          "Keyset Pagination on Large Tables",
+          "Automated Daily Backups & Restores"
+        ]
+      },
+      {
+        "title": "Super-Admin Telemetry",
+        "items": [
+          "MRR, Churn & Conversion Dashboards",
+          "Active Tenant Usage Monitoring",
+          "Impersonation & Support Diagnostics",
+          "Plan Override & Manual Invoicing",
+          "Error Tracking & p95 Latency Alerts",
+          "Self-Service Customer Billing Portals"
+        ]
+      },
+      {
+        "title": "APIs & Ecosystem Sync",
+        "items": [
+          "Versioned REST & GraphQL APIs",
+          "Customer Webhook Delivery Engine",
+          "Scoped API Key Management",
+          "CRM, Accounting & Slack Connectors",
+          "AI Feature Metering & Cost Caps",
+          "Interactive Developer Documentation"
+        ]
+      },
+      {
+        "title": "Full Ownership & Growth",
+        "items": [
+          "100% Source-Code & IP Ownership",
+          "Modular Strict TypeScript Codebase",
+          "Your Own Cloud & Gateway Accounts",
+          "Automated Staging & CI/CD Pipelines",
+          "Post-Launch Sprints & Retainers",
+          "Built for Global Multi-Region Scale"
+        ]
+      }
+    ],
     "capabilities": [
       {
         "title": "Multi-Tenant Architecture",
@@ -810,6 +999,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     "shortLabel": "ERP",
     "title": "ERP Solutions",
     "subtitle": "Custom management software to run your daily operations in one place",
+    "coverHeadline": "Custom Cloud ERP Systems Built for Total Control",
     "coverSummary": "We deliver custom cloud ERP software for organizations unifying inventory, procurement, finance, HR, and multi-branch approvals in one system. Each platform is structured for role-based governance, regional tax-ready invoicing, and full source-code ownership without per-user license lock-in.",
     "image": "/images/services/ltcc.png",
     "mobileImage": "/images/services/ltcc-768.webp",
@@ -854,6 +1044,96 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       ]
     },
     "capabilitiesIntro": "Practical features built to save your team time every single day.",
+    "growthSolutions": [
+      {
+        "title": "ERP Discovery & Scoping",
+        "items": [
+          "Department-by-Department Flow Audit",
+          "Buy, Extend, or Custom Build Matrix",
+          "Exception & Rush-Order Mapping",
+          "Multi-Branch Permission Hierarchy",
+          "Phased Rollout Without Downtime",
+          "Zero Per-User License Lock-In"
+        ]
+      },
+      {
+        "title": "Sales, Quotes & CRM",
+        "items": [
+          "Lead Capture & Quote Generation",
+          "Price Lists & Discount Approval Rules",
+          "Sales Order to Delivery Tracking",
+          "Customer Credit Limit Controls",
+          "Pending Follow-Up & Pipeline Alerts",
+          "Client Portal Order Visibility"
+        ]
+      },
+      {
+        "title": "Procurement & Purchasing",
+        "items": [
+          "Department Purchase Requisitions",
+          "Tiered Budget Approval Workflows",
+          "Vendor Rate & Lead-Time Comparison",
+          "Automated Purchase Order (PO) Issue",
+          "Goods Receipt Note (GRN) Matching",
+          "Overdue Delivery Escalation Alerts"
+        ]
+      },
+      {
+        "title": "Multi-Branch Inventory",
+        "items": [
+          "Real-Time Stock Across Warehouses",
+          "Batch, Serial & Expiry Tracking",
+          "Inter-Branch Stock Transfer Logs",
+          "Low-Stock Reorder Threshold Alerts",
+          "Barcode & QR Scan Integration",
+          "Physical Audit & Variance Reports"
+        ]
+      },
+      {
+        "title": "Finance & Tax Compliance",
+        "items": [
+          "Multi-Currency Invoice Generation",
+          "Regional VAT & E-Invoicing Readiness",
+          "Receivables & Payables Aging Reports",
+          "Automated Payment & Expense Ledgers",
+          "Xero, QuickBooks & Zoho Books Sync",
+          "One-Click Audit-Ready PDF & Excel"
+        ]
+      },
+      {
+        "title": "HR, Attendance & Payroll",
+        "items": [
+          "Biometric & Mobile Attendance Sync",
+          "Shift Scheduling & Overtime Rules",
+          "Leave Requests & Manager Approvals",
+          "Departmental Roster & Capacity View",
+          "Salary Breakdown & Payslip Exports",
+          "Role-Isolated Staff Self-Service"
+        ]
+      },
+      {
+        "title": "Excel & Legacy Migration",
+        "items": [
+          "SKU, Vendor & Client Deduplication",
+          "Unified Unit & Naming Normalization",
+          "Staging Trial Imports & Reconciliation",
+          "Department Owner Data Sign-Off",
+          "Time-Boxed Parallel Run Verification",
+          "Zero Lost Opening Stock Balances"
+        ]
+      },
+      {
+        "title": "Mobile & Executive Control",
+        "items": [
+          "One-Tap Mobile Approval Workflows",
+          "Live Branch KPI & Cashflow Dashboards",
+          "WhatsApp & Email Deadline Alerts",
+          "Immutable User Action Audit Trails",
+          "100% Source-Code & Data Ownership",
+          "Dedicated Training & Launch Support"
+        ]
+      }
+    ],
     "capabilities": [
       {
         "title": "Workflow Automation",
@@ -1094,6 +1374,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     "shortLabel": "Websites",
     "title": "Business Websites",
     "subtitle": "Clean, fast websites that help customers trust your company",
+    "coverHeadline": "High-Speed Business Websites Built to Win Trust",
     "coverSummary": "We design and develop high-speed corporate websites engineered for Core Web Vitals, technical SEO clarity, and B2B lead conversion. Built with semantic Next.js architecture, structured schema markup, and direct CRM or WhatsApp routing, every site earns buyer trust across Asia, the GCC, Europe, and global markets.",
     "image": "/images/services/we.png",
     "mobileImage": "/images/services/we-768.webp",
@@ -1140,6 +1421,96 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       ]
     },
     "capabilitiesIntro": "Everything your company needs for a strong, reliable online presence.",
+    "growthSolutions": [
+      {
+        "title": "Corporate Web Strategy",
+        "items": [
+          "10-Second Value Proposition Clarity",
+          "Dedicated Page-Per-Service Silos",
+          "Buyer-Intent Information Architecture",
+          "Competitive Positioning & Messaging",
+          "Regional Localization Without Bloat",
+          "Conversion-Focused Page Hierarchy"
+        ]
+      },
+      {
+        "title": "Custom Next.js Engineering",
+        "items": [
+          "Zero Slow Page-Builder Templates",
+          "Server-Rendered HTML for Instant Crawl",
+          "Modular TypeScript & React Components",
+          "Clean Semantic Landmark Markup",
+          "Self-Hosted Optimized Font Delivery",
+          "100% Codebase & Domain Ownership"
+        ]
+      },
+      {
+        "title": "Core Web Vitals Speed",
+        "items": [
+          "LCP Under 2.5s on Mobile Networks",
+          "INP Under 200ms Interaction Speed",
+          "CLS Under 0.1 Zero Layout Jumping",
+          "Next-Gen AVIF & WebP Image Pipelines",
+          "Minimal JavaScript Payload Budgets",
+          "Aggressive Edge & Static Caching"
+        ]
+      },
+      {
+        "title": "Technical SEO & Schema",
+        "items": [
+          "Unique Titles, Meta & Canonical Tags",
+          "Single H1 & Logical Heading Order",
+          "Organization & Service JSON-LD",
+          "BreadcrumbList & FAQ Structured Data",
+          "Automated XML Sitemap & Robots Rules",
+          "Clean Internal Linking Architecture"
+        ]
+      },
+      {
+        "title": "Conversion & Lead Capture",
+        "items": [
+          "Frictionless Short Enquiry Forms",
+          "Direct WhatsApp & Click-to-Call CTAs",
+          "Instant CRM, Email & Webhook Sync",
+          "UTM Campaign Attribution Tracking",
+          "Honeypot & Rate-Limit Spam Defense",
+          "Consent-Aware Analytics Integration"
+        ]
+      },
+      {
+        "title": "Zero-Loss Redesigns",
+        "items": [
+          "Full Legacy URL & Traffic Inventory",
+          "Permanent 301/308 Redirect Mapping",
+          "High-Performing Copy Preservation",
+          "Post-Launch Search Console Monitoring",
+          "Zero Broken Backlink Equity Drops",
+          "Smooth Staging-to-Live Cutover"
+        ]
+      },
+      {
+        "title": "Accessibility & Compliance",
+        "items": [
+          "WCAG 2.2 AA Contrast & Typography",
+          "Full Keyboard Navigation & Focus Rings",
+          "Descriptive Image Alt Attributes",
+          "Reduced-Motion Media Query Support",
+          "Privacy Policy & Cookie Consent Ready",
+          "HTTPS & Security Header Hardening"
+        ]
+      },
+      {
+        "title": "Content & Ongoing Care",
+        "items": [
+          "Easy Team Content & Blog Publishing",
+          "Case Study & Proof Module Templates",
+          "Monthly Form & Webhook Health Checks",
+          "Dependency & Security Patch Updates",
+          "Tested Cloud Backups & Restores",
+          "Responsive 320px–2560px QA"
+        ]
+      }
+    ],
     "capabilities": [
       {
         "title": "Custom Website Design",
@@ -1350,6 +1721,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     "shortLabel": "Animations",
     "title": "Scroll-Driven Animations",
     "subtitle": "Plot twist — you're literally experiencing one right now",
+    "coverHeadline": "Scroll-Driven Websites Built for Fast Engagement",
     "coverSummary": "We engineer scroll-driven and WebGL2 interactive websites that turn complex product stories into smooth, GPU-accelerated visual sequences. Every experience preserves crawlable semantic HTML, mobile frame-rate stability, and reduced-motion accessibility without sacrificing search visibility.",
     "image": "/images/services/scroll-poster.png",
     "mobileImage": "/images/services/scroll-poster-mob.webp",
@@ -1399,6 +1771,96 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       ]
     },
     "capabilitiesIntro": "Interactive scroll effects we can build into your website or product launch page.",
+    "growthSolutions": [
+      {
+        "title": "Scroll Storyboarding",
+        "items": [
+          "Viewport-by-Viewport Narrative Pacing",
+          "Clear Product Assembly Sequences",
+          "Pinned Explanatory Feature Reveals",
+          "Zero-Distraction CTA Placement",
+          "Static Fallback State Planning",
+          "Concise Scene Duration Control"
+        ]
+      },
+      {
+        "title": "GSAP ScrollTrigger Engine",
+        "items": [
+          "GPU-Composited Transform & Opacity",
+          "Calibrated Scrub & Easing Physics",
+          "Zero Forced Layout Reflows",
+          "Clean Trigger Teardown on Navigation",
+          "Responsive Resize Geometry Refresh",
+          "Native Browser Scroll Preservation"
+        ]
+      },
+      {
+        "title": "WebGL2 & 3D Shaders",
+        "items": [
+          "Interactive Canvas Product Reveals",
+          "Aperture & Perspective Transitions",
+          "Off-Screen Canvas Render Pausing",
+          "Compressed Texture & Asset Loading",
+          "High-DPI Retina Display Scaling",
+          "Hardware-Accelerated Frame Pacing"
+        ]
+      },
+      {
+        "title": "SEO-Safe Scrollytelling",
+        "items": [
+          "100% Real Crawlable Semantic HTML",
+          "Never Trapping Copy Inside Canvas",
+          "Instant Initial Text Readability",
+          "Full Heading & Schema Indexing",
+          "Clean Anchor Link & Back-Button Sync",
+          "Search & AI-Crawler Friendly Markup"
+        ]
+      },
+      {
+        "title": "Zero-CLS & Fast Media",
+        "items": [
+          "Explicit Media Dimensions Reserved",
+          "Fast-Start MP4 Video Compression",
+          "Lightweight Poster-First Rendering",
+          "Just-In-Time Section Pre-Buffering",
+          "CLS Kept Strictly Below 0.05",
+          "Zero Jank During Rapid Scrolling"
+        ]
+      },
+      {
+        "title": "Mobile Touch Tuning",
+        "items": [
+          "Simplified Vertical Mobile Sequences",
+          "Dynamic Address-Bar Height Handling",
+          "Zero Hover-Dependent Interactions",
+          "Readable Typography Without Zooming",
+          "Real Android & iOS Device Profiling",
+          "Thermal & Battery-Friendly Budgets"
+        ]
+      },
+      {
+        "title": "Accessibility & Control",
+        "items": [
+          "Strict prefers-reduced-motion Support",
+          "Calm Static View When Motion Is Off",
+          "Keyboard & Screen-Reader Landmarks",
+          "No Disorienting Scroll-Jacking Locks",
+          "Visible Focus States on All Controls",
+          "WCAG 2.2 AA Contrast Compliance"
+        ]
+      },
+      {
+        "title": "Performance & Optimization",
+        "items": [
+          "Fixing Laggy Existing Animated Sites",
+          "Main-Thread Long-Task Elimination",
+          "Repaint & Blur-Layer Reduction",
+          "Scroll Depth & CTA Conversion Tracking",
+          "Before/After Frame-Rate Benchmarks",
+          "Clean Next.js App Router Integration"
+        ]
+      }
+    ],
     "capabilities": [
       {
         "title": "Full-Screen Story Sections",
@@ -1613,6 +2075,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     "shortLabel": "Portfolios",
     "title": "Brand & Portfolio Websites",
     "subtitle": "Standout websites to showcase your brand, creative work, and story",
+    "coverHeadline": "Custom Brand Websites Built for Market Leaders",
     "coverSummary": "We craft custom brand and portfolio websites for architecture studios, hospitality groups, and creative leaders who demand editorial precision. Built with responsive AVIF/WebP galleries, zero layout shift, and clean case-study SEO, your work loads quickly and converts across every screen.",
     "image": "/images/services/brand.jpeg",
     "mobileImage": "/images/services/brand-768.webp",
@@ -1656,6 +2119,96 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       ]
     },
     "capabilitiesIntro": "Designed to highlight your brand identity, projects, and story with clarity.",
+    "growthSolutions": [
+      {
+        "title": "Editorial Brand Direction",
+        "items": [
+          "Bespoke Typography & Grid Systems",
+          "Zero Generic Agency Templates",
+          "Considered Whitespace & Pacing",
+          "Tailored Color & Surface Hierarchy",
+          "Studio, Architecture & Luxury Focus",
+          "Memorable First-Screen Positioning"
+        ]
+      },
+      {
+        "title": "High-Converting Case Studies",
+        "items": [
+          "Client Brief, Constraints & Outcome",
+          "Before-and-After Visual Comparisons",
+          "Process Sketches & Material Details",
+          "Dedicated Project Detail URLs",
+          "Direct Enquiry Links Per Project",
+          "Curated 6–12 Flagship Showcase Flow"
+        ]
+      },
+      {
+        "title": "Retina Image & Video Speed",
+        "items": [
+          "Next-Gen AVIF & WebP Compression",
+          "Responsive Multi-Size Srcset Delivery",
+          "Aspect-Ratio Locking (Zero CLS)",
+          "Fast-Start MP4 Loop Optimization",
+          "Priority Hero & Lazy Deep Galleries",
+          "True-Color Accuracy Across Screens"
+        ]
+      },
+      {
+        "title": "Visual Search & SEO",
+        "items": [
+          "Descriptive Accessibility Alt Text",
+          "Project-Specific Titles & Meta Tags",
+          "Structured CreativeWork & Org Schema",
+          "Clean Category & Discipline Silos",
+          "Regional & Specialty Discoverability",
+          "Related Project Internal Linking"
+        ]
+      },
+      {
+        "title": "Pocket & Social Polish",
+        "items": [
+          "Executive Mobile Viewing Experience",
+          "Crisp WhatsApp & LinkedIn Link Cards",
+          "Custom OpenGraph Image Previews",
+          "Thumb-Reach Contact Triggers",
+          "Fluid Touch Gallery Navigation",
+          "High-Density Phone Screen Tuning"
+        ]
+      },
+      {
+        "title": "Easy Portfolio Publishing",
+        "items": [
+          "Structured Project CMS Fields",
+          "Consistent Grids Without Layout Breaks",
+          "Swap Featured Work in Seconds",
+          "Archive Outdated Commissions Cleanly",
+          "Zero Developer Needed for Updates",
+          "Staging Preview Before Publishing"
+        ]
+      },
+      {
+        "title": "Client Brief Conversion",
+        "items": [
+          "Clear Commission Scope & Regions",
+          "Frictionless 4-Field Enquiry Forms",
+          "Direct Email & WhatsApp Routing",
+          "Expected Response-Time Clarity",
+          "Spam-Protected Submission Handling",
+          "Inquiry Attribution Analytics"
+        ]
+      },
+      {
+        "title": "Craft & Reliability",
+        "items": [
+          "Subtle Hardware-Accelerated Motion",
+          "Zero Blocking Splash-Screen Delays",
+          "Cross-Browser Safari & Chrome QA",
+          "Full Codebase & Asset Ownership",
+          "HTTPS & Automated Cloud Backups",
+          "Long-Term Editorial Support"
+        ]
+      }
+    ],
     "capabilities": [
       {
         "title": "Custom Brand Design",
@@ -1863,6 +2416,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     "shortLabel": "Web Apps",
     "title": "Web Applications",
     "subtitle": "Custom web apps, customer portals, and online platforms",
+    "coverHeadline": "Custom Web Applications Built to Scale Your Business",
     "coverSummary": "We develop custom web applications, client portals, and booking platforms built on modern Next.js, Node.js, and PostgreSQL foundations. From server-enforced access control and online payments to third-party API integrations, every build ships with clean TypeScript code and full IP ownership.",
     "image": "/images/services/WEBAPPS.jpeg",
     "mobileImage": "/images/services/WEBAPPS-768.webp",
@@ -1907,6 +2461,96 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       ]
     },
     "capabilitiesIntro": "What we can build for your custom web application or online platform.",
+    "growthSolutions": [
+      {
+        "title": "Product & Role Scoping",
+        "items": [
+          "User Role & Permission Mapping",
+          "Core Day-One Workflow Prioritization",
+          "Clickable Prototype Verification",
+          "Clear Acceptance Criteria Milestones",
+          "Data Model & Integration Blueprint",
+          "100% Source-Code & IP Ownership"
+        ]
+      },
+      {
+        "title": "Full-Stack Architecture",
+        "items": [
+          "Modern Next.js & React Interfaces",
+          "Clean Node.js & TypeScript APIs",
+          "Transactional PostgreSQL Databases",
+          "Modular, Maintainable Monolith First",
+          "Predictable State & Form Handling",
+          "Zero Unnecessary Microservice Bloat"
+        ]
+      },
+      {
+        "title": "Client & Partner Portals",
+        "items": [
+          "Private Branded Customer Dashboards",
+          "Order, Invoice & Ticket Tracking",
+          "Booking, Scheduling & Slot Engines",
+          "Document Upload & Approval Flows",
+          "Real-Time Status & Email Alerts",
+          "Self-Service Profile & Team Settings"
+        ]
+      },
+      {
+        "title": "Auth & Server Security",
+        "items": [
+          "Google OAuth, Magic Link & OTP Login",
+          "Server-Enforced RBAC on Every Route",
+          "Cross-Account Record Isolation",
+          "Rate Limiting & Input Schema Checks",
+          "CSRF, XSS & SQL Injection Protection",
+          "Encrypted Secrets & Audit Logging"
+        ]
+      },
+      {
+        "title": "Payments & Integrations",
+        "items": [
+          "Stripe, Checkout.com & Regional Rails",
+          "Verified Webhook Payment Confirmation",
+          "Timeout & Retry Resilience",
+          "Legacy System Sync Wrappers",
+          "Practical AI Document & Chat Tools",
+          "Dead-Letter Error Queue Visibility"
+        ]
+      },
+      {
+        "title": "API Speed & Database Design",
+        "items": [
+          "Indexed Queries for Large Datasets",
+          "Paginated Tables & Fast Filtering",
+          "Background Jobs for Heavy Reports",
+          "Redis Caching for Repeated Lookups",
+          "Realistic Load & Volume Testing",
+          "Low-Latency p95 API Targets"
+        ]
+      },
+      {
+        "title": "Mobile-Browser Experience",
+        "items": [
+          "Zero App-Store Friction for Users",
+          "Responsive Multi-Step Forms",
+          "Optimistic UI Feedback & Retries",
+          "Offline/Slow-Network Save Safety",
+          "Tested Across Mobile & Desktop",
+          "Clean, Accessible Keyboard Support"
+        ]
+      },
+      {
+        "title": "QA, Launch & Maintenance",
+        "items": [
+          "Weekly Staging Preview Builds",
+          "End-to-End Failure & Edge-Case QA",
+          "Automated Cloud Backups & Restores",
+          "24/7 Uptime & Error Monitoring",
+          "Dependency & Security Patching",
+          "Ongoing Feature Evolution Sprints"
+        ]
+      }
+    ],
     "capabilities": [
       {
         "title": "Custom Software Platforms",
@@ -2117,6 +2761,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     "shortLabel": "Fintech",
     "title": "Trading & FinTech Platforms",
     "subtitle": "Trading terminals, live market dashboards, and financial platforms",
+    "coverHeadline": "High-Speed FinTech Platforms Built for Real-Time Markets",
     "coverSummary": "We engineer FinTech platforms, live market dashboards, and trading education portals built for low-latency data clarity and strict operational controls. With WebSocket price feeds, double-entry ledger integrity, and tamper-evident audit logs, our systems support demanding financial workflows globally.",
     "image": "/images/services/trading.png",
     "mobileImage": "/images/services/trading-768.webp",
@@ -2164,6 +2809,96 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       ]
     },
     "capabilitiesIntro": "Solutions we build for trading platforms, market portals, and fintech businesses.",
+    "growthSolutions": [
+      {
+        "title": "FinTech Product Scoping",
+        "items": [
+          "Display vs. Execution Boundary Design",
+          "Education Portal & Terminal Separation",
+          "Market-Data Licensing Alignment",
+          "Regulatory Scope Clarity Before Build",
+          "Phased Analytics & Journal Launches",
+          "100% Source-Code & IP Ownership"
+        ]
+      },
+      {
+        "title": "Real-Time Market Feeds",
+        "items": [
+          "Low-Latency WebSocket Price Streams",
+          "Clean Auto-Reconnect & Backoff",
+          "Visible Stale-Feed & Delay Warnings",
+          "Interactive Candlestick Charting",
+          "Watchlists & Technical Indicators",
+          "Diff-Only DOM Updates Without Lag"
+        ]
+      },
+      {
+        "title": "Double-Entry Ledger Safety",
+        "items": [
+          "Exact Decimal & Minor-Unit Math",
+          "Atomic Database Transfer Commits",
+          "Idempotent Payment Webhook Keys",
+          "Append-Only Reversing Corrections",
+          "Scheduled Gateway Reconciliation",
+          "Zero Duplicate Charge Protection"
+        ]
+      },
+      {
+        "title": "Trading Terminal UX",
+        "items": [
+          "Crisp Light & Dark Trading Modes",
+          "Time-Sensitive P&L & Risk First",
+          "Accessible +/- Labels Beyond Color",
+          "Clear Currency & Timestamp Badges",
+          "Explicit Irreversible Action Prompts",
+          "Responsive TradeMax Mobile Layouts"
+        ]
+      },
+      {
+        "title": "Trading Academy LMS",
+        "items": [
+          "Structured Video Course Libraries",
+          "Cohort Batches & Attendance Tracking",
+          "Student Progress & Quiz Dashboards",
+          "Paper-Trading Rule Alignment",
+          "Paid Membership & Tier Access",
+          "Admin Student & Content Controls"
+        ]
+      },
+      {
+        "title": "Market Scanners & Alerts",
+        "items": [
+          "Custom Rule-Based Setup Scanners",
+          "Telegram, Email & In-App Alerts",
+          "Timestamped Source Attribution",
+          "Non-Advisory Signal Disclaimers",
+          "Configurable Member Alert Limits",
+          "Delivery & Read Telemetry Logs"
+        ]
+      },
+      {
+        "title": "KYC, Auth & Audit Trails",
+        "items": [
+          "Accredited KYC Provider Integration",
+          "Multi-Factor Authentication (MFA)",
+          "Biometric-Ready Mobile Sessions",
+          "Unusual Login & IP Anomaly Alerts",
+          "Tamper-Evident Action Audit Logs",
+          "Strict Role-Based Admin Controls"
+        ]
+      },
+      {
+        "title": "Financial QA & Reliability",
+        "items": [
+          "Hand-Worked Fee & P&L Test Vectors",
+          "Out-of-Order Webhook Stress Tests",
+          "Dropped Feed & DB Failure Simulation",
+          "Encrypted Automated Cloud Backups",
+          "Uptime Monitoring & Incident Plans",
+          "Global Multi-Currency Rail Support"
+        ]
+      }
+    ],
     "capabilities": [
       {
         "title": "Web Trading Terminals",

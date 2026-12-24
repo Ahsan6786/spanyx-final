@@ -2,27 +2,38 @@
 
 import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
+import { fetchAdminJsonWithCache, getCachedAdminJson } from '@/lib/adminSwrCache';
 
 export default function AdminVisitorsPage() {
-  const [visitors, setVisitors] = useState<any[]>([]);
-  const [pagination, setPagination] = useState({ page: 1, pageSize: 20, total: 0, totalPages: 1 });
+  const initialCache = getCachedAdminJson('/api/admin/visitors?page=1&pageSize=20');
+  const [visitors, setVisitors] = useState<any[]>(() => initialCache?.visitors || []);
+  const [summary, setSummary] = useState<any>(() => initialCache?.summary || null);
+  const [pagination, setPagination] = useState<{ page: number; pageSize: number; total: number; totalPages: number }>(
+    () => initialCache?.pagination || { page: 1, pageSize: 20, total: 0, totalPages: 1 }
+  );
   const [search, setSearch] = useState('');
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(() => !initialCache);
   const [selectedVisitorId, setSelectedVisitorId] = useState<string | null>(null);
   const [visitorDetails, setVisitorDetails] = useState<any>(null);
   const [isDetailsLoading, setIsDetailsLoading] = useState(false);
 
   const fetchVisitors = async (page = 1, query = search) => {
-    setIsLoading(true);
+    const url = `/api/admin/visitors?page=${page}&pageSize=20${query ? `&search=${encodeURIComponent(query)}` : ''}`;
+    const cached = getCachedAdminJson(url);
+    if (cached?.success) {
+      setVisitors(cached.visitors || []);
+      if (cached.summary) setSummary(cached.summary);
+      setPagination(cached.pagination || { page: 1, pageSize: 20, total: 0, totalPages: 1 });
+      setIsLoading(false);
+    } else {
+      setIsLoading(true);
+    }
     try {
-      const url = `/api/admin/visitors?page=${page}&pageSize=20${query ? `&search=${encodeURIComponent(query)}` : ''}`;
-      const res = await fetch(url);
-      if (res.ok) {
-        const json = await res.json();
-        if (json.success) {
-          setVisitors(json.visitors || []);
-          setPagination(json.pagination || { page: 1, pageSize: 20, total: 0, totalPages: 1 });
-        }
+      const json = await fetchAdminJsonWithCache(url);
+      if (json?.success) {
+        setVisitors(json.visitors || []);
+        if (json.summary) setSummary(json.summary);
+        setPagination(json.pagination || { page: 1, pageSize: 20, total: 0, totalPages: 1 });
       }
     } catch (err) {
       console.error('Failed to load visitors:', err);
@@ -174,6 +185,36 @@ export default function AdminVisitorsPage() {
         </div>
       </div>
 
+      {/* Live Audience, Country & Device Intelligence Strip */}
+      <div className="admin-kpi-grid" style={{ marginBottom: 20 }}>
+        <div className="admin-kpi-card">
+          <span className="admin-kpi-label">Active Now (Last 5m)</span>
+          <span className="admin-kpi-value" style={{ color: '#059669' }}>
+            {summary?.liveCount ?? 0}
+          </span>
+          <span className="admin-kpi-subtext">Visitors currently watching site</span>
+        </div>
+        <div className="admin-kpi-card">
+          <span className="admin-kpi-label">Total Tracked Visitors</span>
+          <span className="admin-kpi-value">{pagination.total || 0}</span>
+          <span className="admin-kpi-subtext">Across all countries &amp; devices</span>
+        </div>
+        <div className="admin-kpi-card">
+          <span className="admin-kpi-label">Top Countries</span>
+          <div style={{ fontSize: 13, fontWeight: 600, color: '#0f172a', marginTop: 6, lineHeight: 1.5 }}>
+            {(summary?.byCountry || []).slice(0, 3).map((c: any) => `${c.label} (${c.count})`).join(' • ') || '—'}
+          </div>
+          <span className="admin-kpi-subtext">Real-time geo distribution</span>
+        </div>
+        <div className="admin-kpi-card">
+          <span className="admin-kpi-label">Device Breakdown</span>
+          <div style={{ fontSize: 13, fontWeight: 600, color: '#0f172a', marginTop: 6, lineHeight: 1.5 }}>
+            {(summary?.byDevice || []).map((d: any) => `${d.label}: ${d.count}`).join(' • ') || '—'}
+          </div>
+          <span className="admin-kpi-subtext">Desktop, Mobile &amp; Tablet</span>
+        </div>
+      </div>
+
       {/* Clean Visitor Table */}
       <div className="admin-card" style={{ padding: 0, overflow: 'hidden', marginBottom: 20 }}>
         <div style={{ overflowX: 'auto' }}>
@@ -181,51 +222,100 @@ export default function AdminVisitorsPage() {
             <thead>
               <tr>
                 <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 600 }}>Visitor</th>
-                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 600 }}>First Visit</th>
-                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 600 }}>Last Seen</th>
-                <th style={{ textAlign: 'center', padding: '10px 14px', fontWeight: 600 }}>Pages</th>
-                <th style={{ textAlign: 'center', padding: '10px 14px', fontWeight: 600 }}>Sessions</th>
+                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 600 }}>Country</th>
+                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 600 }}>Device &amp; OS</th>
+                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 600 }}>Watching / Last Page</th>
+                <th style={{ textAlign: 'center', padding: '10px 14px', fontWeight: 600 }}>Pages / Time</th>
+                <th style={{ textAlign: 'center', padding: '10px 14px', fontWeight: 600 }}>Cookies</th>
                 <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 600 }}>Source</th>
                 <th style={{ textAlign: 'right', padding: '10px 14px', fontWeight: 600 }}>Action</th>
               </tr>
             </thead>
             <tbody>
               {visitors.length > 0 ? (
-                visitors.map((v) => (
+                visitors.map((v) => {
+                  const isLive = v.last_visit_at && Date.now() - new Date(v.last_visit_at).getTime() < 5 * 60_000;
+                  return (
                   <tr
                     key={v.visitor_id}
                     onClick={() => openVisitorDrawer(v.visitor_id)}
                     style={{ cursor: 'pointer' }}
                   >
                     <td style={{ padding: '12px 14px' }}>
-                      <div style={{ fontWeight: 600, color: '#0066FF', fontFamily: 'monospace' }}>
-                        {v.visitor_id.substring(0, 16)}...
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600, color: '#0066FF', fontFamily: 'monospace' }}>
+                        {isLive && (
+                          <span
+                            title="Active in last 5 minutes"
+                            style={{ width: 8, height: 8, borderRadius: '50%', background: '#10b981', display: 'inline-block', flexShrink: 0 }}
+                          />
+                        )}
+                        <span>{v.visitor_id.substring(0, 14)}...</span>
                       </div>
                       <div style={{ fontSize: 11.5, color: 'var(--text-muted, #64748b)' }}>
-                        {v.device_category || 'Desktop'} • {v.browser || 'Web Browser'}
+                        Seen {formatDate(v.last_visit_at)}
                       </div>
                     </td>
-                    <td style={{ padding: '12px 14px', color: 'var(--text-muted, #64748b)' }}>
-                      {formatDate(v.first_visit_at)}
+                    <td style={{ padding: '12px 14px' }}>
+                      <div style={{ fontWeight: 600, color: 'var(--text-primary, #0f172a)' }}>
+                        {v.country || 'Unknown'}
+                      </div>
+                      {v.region && (
+                        <div style={{ fontSize: 11.5, color: 'var(--text-muted, #64748b)' }}>
+                          {v.region}
+                        </div>
+                      )}
                     </td>
-                    <td style={{ padding: '12px 14px', fontWeight: 500 }}>
-                      {formatDate(v.last_visit_at)}
+                    <td style={{ padding: '12px 14px' }}>
+                      <div style={{ fontWeight: 500 }}>
+                        {v.device_category || 'Desktop'} • {v.os || 'OS'}
+                      </div>
+                      <div style={{ fontSize: 11.5, color: 'var(--text-muted, #64748b)' }}>
+                        {v.browser || 'Browser'}{v.screen_resolution ? ` (${v.screen_resolution})` : ''}
+                      </div>
                     </td>
-                    <td style={{ padding: '12px 14px', textAlign: 'center', fontWeight: 600 }}>
-                      {v.total_pages || 1}
+                    <td style={{ padding: '12px 14px', maxWidth: 210 }}>
+                      <div
+                        style={{
+                          fontSize: 12.5,
+                          fontWeight: 500,
+                          color: '#0f172a',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                        title={v.last_page || '/'}
+                      >
+                        {v.last_page || '/'}
+                      </div>
+                    </td>
+                    <td style={{ padding: '12px 14px', textAlign: 'center' }}>
+                      <div style={{ fontWeight: 600 }}>{v.total_pages || 1} pg</div>
+                      <div style={{ fontSize: 11.5, color: 'var(--text-muted, #64748b)' }}>
+                        {formatDuration(v.total_duration || 0)}
+                      </div>
                     </td>
                     <td style={{ padding: '12px 14px', textAlign: 'center' }}>
                       <span
                         style={{
                           padding: '2px 8px',
                           borderRadius: 999,
-                          fontSize: 12,
-                          fontWeight: 700,
-                          background: v.visit_count > 1 ? 'rgba(0, 102, 255, 0.1)' : 'rgba(100, 116, 139, 0.1)',
-                          color: v.visit_count > 1 ? '#0066FF' : '#64748b',
+                          fontSize: 11.5,
+                          fontWeight: 600,
+                          background:
+                            v.consent_status === 'accepted_all'
+                              ? 'rgba(16, 185, 129, 0.12)'
+                              : v.consent_status === 'rejected_optional'
+                              ? 'rgba(100, 116, 139, 0.12)'
+                              : 'rgba(29, 92, 255, 0.1)',
+                          color:
+                            v.consent_status === 'accepted_all'
+                              ? '#059669'
+                              : v.consent_status === 'rejected_optional'
+                              ? '#64748b'
+                              : '#1d5cff',
                         }}
                       >
-                        {v.visit_count || 1}
+                        {v.consent_status || 'pending'}
                       </span>
                     </td>
                     <td style={{ padding: '12px 14px' }}>
@@ -263,10 +353,10 @@ export default function AdminVisitorsPage() {
                       </button>
                     </td>
                   </tr>
-                ))
+                );})
               ) : (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: 'center', padding: '36px', color: 'var(--text-muted, #64748b)' }}>
+                  <td colSpan={8} style={{ textAlign: 'center', padding: '36px', color: 'var(--text-muted, #64748b)' }}>
                     {isLoading ? 'Loading visitor logs...' : 'No visitors recorded for this criteria.'}
                   </td>
                 </tr>

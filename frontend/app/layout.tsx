@@ -7,10 +7,21 @@ import DynamicThemeColor from '@/components/DynamicThemeColor';
 import ScrollRestorationManager from '@/components/navigation/ScrollRestorationManager';
 import ScrollRevealObserver from '@/components/navigation/ScrollRevealObserver';
 import ScrollToTopButton from '@/components/navigation/ScrollToTopButton';
-import XSearchWelcomeModal from '@/components/XSearchWelcomeModal';
 import JsonLd from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { buildOrganizationSchema, buildWebSiteSchema } from '@/lib/seo/schema';
+
+const satoshi = localFont({
+  src: [
+    { path: './fonts/Satoshi-Regular.otf', weight: '400', style: 'normal' },
+    { path: './fonts/Satoshi-Medium.otf', weight: '500', style: 'normal' },
+    { path: './fonts/Satoshi-Bold.otf', weight: '700', style: 'normal' },
+    { path: './fonts/Satoshi-Black.otf', weight: '900', style: 'normal' },
+  ],
+  variable: '--font-satoshi',
+  display: 'swap',
+  preload: true,
+});
 
 const dmSans = localFont({
   src: './fonts/dm-sans-latin.woff2',
@@ -27,7 +38,7 @@ const inter = localFont({
   weight: '400 700',
   style: 'normal',
   display: 'swap',
-  preload: true,
+  preload: false,
 });
 
 const jetbrainsMono = localFont({
@@ -99,6 +110,7 @@ export const metadata: Metadata = {
       { url: '/icons/favicon-48.png', sizes: '48x48', type: 'image/png' },
       { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
     ],
+    shortcut: [{ url: '/favicon.ico' }],
     apple: [
       { url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
@@ -120,7 +132,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${dmSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${satoshi.variable} ${dmSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -141,7 +153,6 @@ export default function RootLayout({
         <ScrollRestorationManager />
         <ScrollRevealObserver />
         <ScrollToTopButton />
-        <XSearchWelcomeModal />
         <CookieManager />
         <VisitorTracker />
       </body>
