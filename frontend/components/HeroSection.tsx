@@ -6,9 +6,17 @@ import ServiceGlassCards from './ServiceGlassCards';
 
 interface HeroSectionProps {
   onOpenContact: (buttonEl: HTMLElement) => void;
+  headlineLine1?: string;
+  headlineLine2?: string;
+  description?: string;
 }
 
-export default function HeroSection({ onOpenContact }: HeroSectionProps) {
+export default function HeroSection({
+  onOpenContact,
+  headlineLine1 = 'CUSTOM SOFTWARE, WEB PLATFORMS',
+  headlineLine2 = '& ENTERPRISE AI SYSTEMS',
+  description = 'As a custom software development company in India, SPANYX engineers enterprise web platforms, multi-tenant SaaS products, custom ERP systems, and autonomous AI agents for businesses across India, Dubai, and global markets. From Next.js and Node.js architecture to UI/UX design, cloud deployment, and long-term support, we deliver dependable digital products.',
+}: HeroSectionProps) {
   const heroCardRef = useRef<HTMLDivElement>(null);
   const longMockupWrapRef = useRef<HTMLDivElement>(null);
   const shortMockupWrapRef = useRef<HTMLDivElement>(null);
@@ -74,8 +82,8 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
           {/* Hero Heading */}
           <div className="hero-headline-wrap">
             <h1 className="hero-headline">
-              <span className="line-1">CUSTOM SOFTWARE, WEB PLATFORMS</span>
-              <span className="line-2">&amp; ENTERPRISE AI SYSTEMS</span>
+              <span className="line-1">{headlineLine1}</span>
+              <span className="line-2">{headlineLine2}</span>
             </h1>
           </div>
 
@@ -90,14 +98,7 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
           >
             {/* Left Info Block */}
             <div className="hero-card-content">
-              <p className="hero-card-description">
-                As a custom software development company in India, SPANYX
-                engineers enterprise web platforms, multi-tenant SaaS products,
-                custom ERP systems, and autonomous AI agents for businesses
-                across India, Dubai, and global markets. From Next.js and
-                Node.js architecture to UI/UX design, cloud deployment, and
-                long-term support, we deliver dependable digital products.
-              </p>
+              <p className="hero-card-description">{description}</p>
 
               {/* Apple-style Glass Cards */}
               <ServiceGlassCards />

@@ -5,6 +5,10 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AI_MEGA_MENU_ITEMS } from '@/data/aiServicesMenuData';
+import {
+  clearRegionalHome,
+  getEffectiveHomeHref,
+} from '@/components/navigation/ScrollRestorationManager';
 
 interface MobileFullscreenMenuProps {
   isOpen: boolean;
@@ -101,6 +105,19 @@ const SIDEBAR_NAV_ITEMS: SidebarNavItem[] = [
     key: 'career',
     label: 'Career',
     href: '/careers',
+  },
+  {
+    key: 'global-presence',
+    label: 'Global Presence',
+    children: [
+      { label: '🇺🇸 United States (New York)', href: '/newyork' },
+      { label: '🇬🇧 United Kingdom (London)', href: '/london' },
+      { label: '🇦🇪 UAE (Dubai)', href: '/dubai' },
+      { label: '🇸🇦 Saudi Arabia (Riyadh)', href: '/riyadh' },
+      { label: '🇨🇦 Canada (Toronto)', href: '/toronto' },
+      { label: '🇦🇺 Australia (Sydney)', href: '/sydney' },
+      { label: '🇩🇪 Germany (Berlin)', href: '/berlin' },
+    ],
   },
   {
     key: 'blog',
@@ -257,12 +274,19 @@ export default function MobileFullscreenMenu({
             const isDirectActive = item.href ? pathname === item.href : false;
 
             if (!hasChildren && item.href) {
+              const resolvedHref =
+                item.href === '/' ? getEffectiveHomeHref(pathname) : item.href;
               return (
                 <div key={item.key} className="spx-mfm-item-wrap">
                   <Link
-                    href={item.href}
+                    href={resolvedHref}
                     className={`spx-mfm-row-link${isDirectActive ? ' is-active' : ''}`}
-                    onClick={onClose}
+                    onClick={() => {
+                      if (item.href === '/' && resolvedHref === '/') {
+                        clearRegionalHome();
+                      }
+                      onClose();
+                    }}
                   >
                     <span>{item.label}</span>
                   </Link>

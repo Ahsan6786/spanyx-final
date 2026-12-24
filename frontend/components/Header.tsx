@@ -5,7 +5,11 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import DynamicIslandNav from './DynamicIslandNav';
 import MobileFullscreenMenu from './MobileFullscreenMenu';
-import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
+import {
+  clearRegionalHome,
+  getEffectiveHomeHref,
+  handleSmartBackNavigation,
+} from '@/components/navigation/ScrollRestorationManager';
 
 interface HeaderProps {
   onOpenContact: (buttonEl: HTMLElement) => void;
@@ -25,14 +29,18 @@ export default function Header({
   const pathname = usePathname();
   const router = useRouter();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [effectiveHomeHref, setEffectiveHomeHref] = useState('/');
   const isAdminPage = pathname?.startsWith('/admin');
   const isBlogPage = pathname?.startsWith('/blog');
   const shouldShowLogo = showLogo && !isBlogPage;
 
-  // Auto-close mobile menu on route change
+  // Auto-close mobile menu on route change & resolve contextual regional home
   useEffect(() => {
     setIsMobileNavOpen(false);
+    setEffectiveHomeHref(getEffectiveHomeHref(pathname));
   }, [pathname]);
+
+  const resolvedBackHref = backHref === '/' ? effectiveHomeHref : backHref;
 
   const handleContactClick = (e: React.MouseEvent<HTMLElement>) => {
     e.preventDefault();
@@ -51,7 +59,14 @@ export default function Header({
       <div className="header-inner">
         <div className={brandGroupClass}>
           {shouldShowLogo && (
-            <Link href="/" className="brand-link" aria-label="Spanyx Homepage">
+            <Link
+              href={effectiveHomeHref}
+              className="brand-link"
+              aria-label="Spanyx Homepage"
+              onClick={() => {
+                if (effectiveHomeHref === '/') clearRegionalHome();
+              }}
+            >
               <img
                 src="/logos/spanyx-final-logo-done.png"
                 alt="Spanyx - Building Smarter Solutions"
@@ -62,12 +77,12 @@ export default function Header({
           )}
           {showBackButton && (
             <Link
-              href={backHref}
+              href={resolvedBackHref}
               className="header-back-link"
               aria-label="Back to home"
               title="Back to home"
               onClick={(e) =>
-                handleSmartBackNavigation(e, router, backHref, {
+                handleSmartBackNavigation(e, router, resolvedBackHref, {
                   requireParentMatch: true,
                 })
               }

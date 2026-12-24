@@ -9,7 +9,58 @@ const useIsomorphicLayoutEffect =
 
 const STORAGE_KEY = 'spx_scroll_positions_v2';
 const SHOWCASE_RETURN_KEY = 'spx_showcase_card_return_v1';
+const REGIONAL_HOME_KEY = 'spx_regional_home_v1';
 const MAX_ENTRIES = 80;
+
+export const REGIONAL_HOME_PATHS = [
+  '/newyork',
+  '/london',
+  '/dubai',
+  '/riyadh',
+  '/toronto',
+  '/sydney',
+  '/berlin',
+] as const;
+
+export function setRegionalHome(path: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    sessionStorage.setItem(REGIONAL_HOME_KEY, path);
+  } catch {}
+}
+
+export function clearRegionalHome(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    sessionStorage.removeItem(REGIONAL_HOME_KEY);
+  } catch {}
+}
+
+export function getRegionalHome(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const val = sessionStorage.getItem(REGIONAL_HOME_KEY);
+    if (val && (REGIONAL_HOME_PATHS as readonly string[]).includes(val)) {
+      return val;
+    }
+  } catch {}
+  return null;
+}
+
+/**
+ * Returns the effective "Home" href for Logo / Home / Back navigation:
+ * - If the user entered from a regional page (e.g. /newyork) and is now on another page
+ *   like /services or /industries, their regional page acts as their Home (/newyork).
+ * - If they are already ON that regional page, Home resolves to '/' (the global root).
+ */
+export function getEffectiveHomeHref(currentPathname?: string | null): string {
+  const regional = getRegionalHome();
+  if (!regional) return '/';
+  if (currentPathname && currentPathname === regional) {
+    return '/';
+  }
+  return regional;
+}
 
 export interface ShowcaseReturnDescriptor {
   slug: string;
@@ -301,14 +352,34 @@ export function handleSmartBackNavigation(
   if (runtime.activeIdx > 0) {
     const prevPath = runtime.pathByIdx.get(runtime.activeIdx - 1);
     const fallbackPath = fallbackHref.split('#')[0] || '/';
+    const isPrevRegionalHome =
+      Boolean(prevPath) &&
+      (REGIONAL_HOME_PATHS as readonly string[]).includes(prevPath!);
     const matchesParent =
-      !options?.requireParentMatch || !prevPath || prevPath === fallbackPath;
+      !options?.requireParentMatch ||
+      !prevPath ||
+      prevPath === fallbackPath ||
+      (fallbackPath === '/' && isPrevRegionalHome);
 
     if (matchesParent && prevPath) {
       e.preventDefault();
       window.history.back();
       return;
     }
+  }
+
+  // If no in-app history entry exists but a regional home is active and fallback is '/',
+  // route back to the active regional home first rather than skipping straight to '/'.
+  const regionalHome = getRegionalHome();
+  const fallbackPath = fallbackHref.split('#')[0] || '/';
+  if (
+    fallbackPath === '/' &&
+    regionalHome &&
+    window.location.pathname !== regionalHome
+  ) {
+    e.preventDefault();
+    router.push(regionalHome);
+    return;
   }
 
   if (options?.showcaseFallback) {

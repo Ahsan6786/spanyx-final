@@ -4,14 +4,18 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
-import { isHistoryPopRestoring } from '@/components/navigation/ScrollRestorationManager';
+import {
+  clearRegionalHome,
+  getEffectiveHomeHref,
+  isHistoryPopRestoring,
+} from '@/components/navigation/ScrollRestorationManager';
 import { AI_MEGA_MENU_ITEMS } from '@/data/aiServicesMenuData';
 
 interface DynamicIslandNavProps {
   onOpenContact?: (buttonEl: HTMLElement) => void;
 }
 
-type DropdownMenuKey = 'SpanyXAi' | 'About' | 'Services' | 'Industries' | 'AI Agents';
+type DropdownMenuKey = 'SpanyXAi' | 'About' | 'Services' | 'Industries' | 'Global Presence' | 'AI Agents';
 
 const ABOUT_DROPDOWN_ITEMS = [
   { label: 'Events', href: '/events' },
@@ -20,6 +24,16 @@ const ABOUT_DROPDOWN_ITEMS = [
   { label: 'Terms & Conditions', href: '/terms-and-conditions' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
   { label: 'Contact Us', href: '/contact' },
+];
+
+const GLOBAL_PRESENCE_DROPDOWN_ITEMS = [
+  { label: '🇺🇸 United States (New York)', href: '/newyork' },
+  { label: '🇬🇧 United Kingdom (London)', href: '/london' },
+  { label: '🇦🇪 UAE (Dubai)', href: '/dubai' },
+  { label: '🇸🇦 Saudi Arabia (Riyadh)', href: '/riyadh' },
+  { label: '🇨🇦 Canada (Toronto)', href: '/toronto' },
+  { label: '🇦🇺 Australia (Sydney)', href: '/sydney' },
+  { label: '🇩🇪 Germany (Berlin)', href: '/berlin' },
 ];
 
 interface MegaMenuConfig {
@@ -107,6 +121,7 @@ const DEFAULT_NAV_ITEMS = [
   { label: 'Industries', href: '/industries' },
   { label: 'XSearch', href: '/xsearch' },
   { label: 'Career', href: '/careers' },
+  { label: 'Global Presence', href: '#global-presence' },
   { label: 'Blog', href: '/blog' },
 ];
 
@@ -242,6 +257,18 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
         href: '/blog/healthcare-app-development-building-secure-connected-and-scalable-digital-health-solutions',
       },
     },
+    'Global Presence': {
+      primaryLink: { label: 'Explore All Services', href: '/services' },
+      secondaryLink: { label: 'About SPANYX', href: '/about' },
+      ctaText: 'Headquartered in India, partnering with businesses across global markets.',
+      ctaButtonLabel: 'Start a Project',
+      items: GLOBAL_PRESENCE_DROPDOWN_ITEMS,
+      insight: {
+        image: '/images/blogs/banner_2x-13-1.webp',
+        title: 'Engineering an AI Agent Platform from Scratch: A Step-by-Step Guide',
+        href: '/blog/engineering-an-ai-agent-platform-from-scratch-a-step-by-step-guide',
+      },
+    },
   };
 
   const scheduleCloseDropdown = (delayMs = 380) => {
@@ -366,8 +393,12 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
     let Y = 0;
 
     // Determine initial active index matching current pathname
+    const cityRoutes = ['/newyork', '/london', '/dubai', '/riyadh', '/toronto', '/sydney', '/berlin'];
     const activeFromPath = navItems.findIndex((item) => {
       if (item.href === '/') return pathname === '/';
+      if (item.href === '#global-presence') {
+        return cityRoutes.some((r) => pathname?.startsWith(r));
+      }
       return pathname?.startsWith(item.href);
     });
     let active = activeFromPath >= 0 ? activeFromPath : (isWhatWeCreate ? 1 : 0);
@@ -524,13 +555,14 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
 
     function measure() {
       if (!items[0] || !track || !copy || !lens || !refr) return;
-      const measuredW = items[0].offsetWidth;
-      const measuredH = items[0].offsetHeight;
+      const targetItem = items[active] || items[0];
+      const measuredW = targetItem.offsetWidth;
+      const measuredH = targetItem.offsetHeight;
       if (!measuredW || !measuredH) return;
 
       W = measuredW;
       H = measuredH;
-      Y = items[0].offsetTop;
+      Y = targetItem.offsetTop;
 
       copy.style.width = track.offsetWidth + 'px';
       copy.style.height = track.offsetHeight + 'px';
@@ -540,12 +572,22 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
       refr.style.inset = -M + 'px';
 
       buildMap();
-      st.tx = st.x = items[active].offsetLeft;
+      st.tx = st.x = targetItem.offsetLeft;
       render();
     }
 
     function selectItem(i: number, shouldTriggerNav = false) {
       active = i;
+      const targetItem = items[i];
+      if (targetItem && lens) {
+        W = targetItem.offsetWidth || W;
+        H = targetItem.offsetHeight || H;
+        Y = targetItem.offsetTop;
+        lens.style.width = W + 'px';
+        lens.style.height = H + 'px';
+        lens.style.borderRadius = Math.min(W, H) * 0.48 + 'px';
+        buildMap();
+      }
       st.tx = items[i].offsetLeft;
       items.forEach((a, n) => {
         if (n === i) {
@@ -557,10 +599,20 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
       kick();
 
       if (shouldTriggerNav) {
-        island?.classList.remove('open');
         const item = navItems[i];
-        if (item.href === '/' && pathname === '/') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (item.href === '#global-presence') {
+          openDropdownMenu('Global Presence');
+          return;
+        }
+        island?.classList.remove('open');
+        if (item.href === '/') {
+          const targetHome = getEffectiveHomeHref(pathname);
+          if (targetHome === '/') clearRegionalHome();
+          if (pathname === targetHome) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            router.push(targetHome);
+          }
         } else {
           router.push(item.href);
         }
@@ -729,7 +781,8 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
                     (item.label === 'SpanyXAi' ||
                       item.label === 'About' ||
                       item.label === 'Services' ||
-                      item.label === 'Industries')
+                      item.label === 'Industries' ||
+                      item.label === 'Global Presence')
                       ? item.label
                       : isWhatWeCreate && item.label === 'AI Agents'
                         ? 'AI Agents'

@@ -10,7 +10,10 @@ import Footer from '@/components/Footer';
 import ContactOverlay, {
   ContactOverlayHandle,
 } from '@/components/ContactOverlay';
-import { isHistoryPopRestoring } from '@/components/navigation/ScrollRestorationManager';
+import {
+  clearRegionalHome,
+  isHistoryPopRestoring,
+} from '@/components/navigation/ScrollRestorationManager';
 
 let hasHandledInitialReload = false;
 
@@ -18,6 +21,7 @@ export default function HomePageClient() {
   const contactOverlayRef = useRef<ContactOverlayHandle>(null);
 
   useEffect(() => {
+    clearRegionalHome();
     // Add page-specific class for mobile landing page scrollbar / indicator styling
     document.documentElement.classList.add('is-landing-page');
     document.body.classList.add('is-landing-page');

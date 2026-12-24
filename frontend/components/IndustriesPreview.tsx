@@ -7,6 +7,7 @@ import { prewarmIndustryImage } from '@/lib/performance/imagePrewarm';
 
 interface IndustriesPreviewProps {
   onOpenContact?: (buttonEl: HTMLElement) => void;
+  title?: string;
 }
 
 const PAGE_SIZE = 4;
@@ -49,7 +50,10 @@ function pad2(n: number): string {
   return String(n).padStart(2, '0');
 }
 
-export default function IndustriesPreview({ onOpenContact }: IndustriesPreviewProps) {
+export default function IndustriesPreview({
+  onOpenContact,
+  title = 'Empowering 16+ Global Industries With Custom Digital Platforms',
+}: IndustriesPreviewProps) {
   const [page, setPage] = useState(0);
   const total = INDUSTRIES_SUMMARY.length;
   const totalPages = Math.ceil(total / PAGE_SIZE);
@@ -76,7 +80,7 @@ export default function IndustriesPreview({ onOpenContact }: IndustriesPreviewPr
         {/* Editorial Left-Aligned Section Header */}
         <div className="landing-section-header industries-preview-header">
           <h2 id="industries-preview-title" className="landing-section-title">
-            Empowering 16+ Global Industries With Custom Digital Platforms
+            {title}
           </h2>
         </div>
 

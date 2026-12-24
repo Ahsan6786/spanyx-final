@@ -4,6 +4,8 @@ import React from 'react';
 
 interface AboutPreviewProps {
   onOpenContact?: (buttonEl: HTMLElement) => void;
+  title?: string;
+  subtitle?: string;
 }
 
 const VALUES = [
@@ -54,16 +56,20 @@ const VALUES = [
   },
 ];
 
-export default function AboutPreview({ onOpenContact }: AboutPreviewProps) {
+export default function AboutPreview({
+  onOpenContact,
+  title = 'Engineering Dependable Software Built for Enterprise Scale',
+  subtitle = 'Partner directly with senior full-stack and AI engineers to turn complex operations into fast, secure, and scalable digital systems across Asia, the GCC, Europe, and global markets.',
+}: AboutPreviewProps) {
   return (
     <section className="about-preview-section" id="about-preview" aria-labelledby="about-preview-title">
       <div className="about-preview-container">
         <div className="landing-section-header about-preview-header">
           <h2 id="about-preview-title" className="landing-section-title">
-            Engineering Dependable Software Built for Enterprise Scale
+            {title}
           </h2>
           <p className="landing-section-subtitle">
-            Partner directly with senior full-stack and AI engineers to turn complex operations into fast, secure, and scalable digital systems across Asia, the GCC, Europe, and global markets.
+            {subtitle}
           </p>
         </div>
       </div>

@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { SHOWCASE_CATEGORIES } from '@/data/whatWeCreateData';
 import { INDUSTRIES_DATA } from '@/data/industriesData';
+import { COUNTRY_LANDING_PAGES } from '@/data/globalPresenceData';
 import { fetchPublishedBlogs, fetchPublishedCareers } from '@/lib/api/backendClient';
 
 export const dynamic = 'force-dynamic';
@@ -123,8 +124,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  const countryRoutes: MetadataRoute.Sitemap = COUNTRY_LANDING_PAGES.map(
+    (country) => ({
+      url: `${baseUrl}/${country.slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    })
+  );
+
   return [
     ...staticRoutes,
+    ...countryRoutes,
     ...serviceRoutes,
     ...industryRoutes,
     ...careerRoutes,

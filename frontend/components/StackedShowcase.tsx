@@ -31,6 +31,9 @@ export type ShowcaseCategory = ShowcaseCategoryDetail;
 
 interface StackedShowcaseProps {
   onOpenContact: (buttonEl: HTMLElement) => void;
+  headingLine1?: string;
+  headingLine2?: string;
+  mobileHeading?: string;
 }
 
 const ShowcaseCards = React.memo(function ShowcaseCards({
@@ -192,6 +195,9 @@ const ShowcaseCards = React.memo(function ShowcaseCards({
 
 export default function StackedShowcase({
   onOpenContact,
+  headingLine1 = 'We',
+  headingLine2 = 'create',
+  mobileHeading = 'We create',
 }: StackedShowcaseProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const pinWrapRef = useRef<HTMLDivElement>(null);
@@ -520,8 +526,8 @@ export default function StackedShowcase({
           <div className="showcase-left">
             <div className="showcase-title-block">
               <h2 className="showcase-heading">
-                <span className="showcase-heading-line1">We</span>{' '}
-                <span className="showcase-heading-line2">create</span>
+                <span className="showcase-heading-line1">{headingLine1}</span>{' '}
+                <span className="showcase-heading-line2">{headingLine2}</span>
               </h2>
 
               <nav
@@ -572,7 +578,7 @@ export default function StackedShowcase({
           {/* CENTER COLUMN: Stacked Cards & Centered Project Caption */}
           <div className="showcase-center">
             <div className="showcase-mobile-header">
-              <h2 className="showcase-mobile-heading">We create</h2>
+              <h2 className="showcase-mobile-heading">{mobileHeading}</h2>
             </div>
 
             <div className="showcase-stack-viewport">
