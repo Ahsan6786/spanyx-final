@@ -46,7 +46,6 @@ export default function ServicesPageContent() {
               loop
               playsInline
               preload="auto"
-              poster="/images/services/ltcc.webp"
             >
               <source
                 media="(max-width: 767px)"

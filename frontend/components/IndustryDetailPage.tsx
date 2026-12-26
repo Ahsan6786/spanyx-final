@@ -265,7 +265,6 @@ export default function IndustryDetailPage({
                 loop
                 playsInline
                 preload="auto"
-                poster={industry.image.replace(/\.(png|jpe?g)$/i, '.webp')}
               >
                 {coverVideoMobSrc && (
                   <source
@@ -442,11 +441,13 @@ export default function IndustryDetailPage({
                 )}
               </div>
 
-              <div className="sdp-offer-clean-grid">
+              <div className="services-bento-grid ind-cap-bento-grid">
                 {industry.capabilities.map((cap) => (
-                  <div key={cap.title} className="sdp-offer-clean-card">
-                    <h3 className="sdp-offer-clean-card-title">{cap.title}</h3>
-                    <p className="sdp-offer-clean-card-desc">{cap.description}</p>
+                  <div key={cap.title} className="services-bento-card">
+                    <div className="services-bento-card-inner">
+                      <h3 className="services-bento-card-title">{cap.title}</h3>
+                      <p className="services-bento-card-desc">{cap.description}</p>
+                    </div>
                   </div>
                 ))}
               </div>

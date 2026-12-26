@@ -50,6 +50,63 @@ const ANIM_RULES: Array<{ selector: string; kind: AnimKind }> = [
 
 const COMBINED_SELECTOR = ANIM_RULES.map((r) => r.selector).join(', ');
 
+const TYPEWRITER_SELECTOR = [
+  'main h2:not(.sp-foot-giant-wordmark):not(.xs-sr-only):not(.spx-ev-name):not(.careers-card-title):not(.services-bento-card-title):not(.showcase-heading):not(.showcase-mobile-heading):not(.spx-modal-title):not(.spx-cookie-sheet-title)',
+  'section h2:not(.sp-foot-giant-wordmark):not(.xs-sr-only):not(.spx-ev-name):not(.careers-card-title):not(.services-bento-card-title):not(.showcase-heading):not(.showcase-mobile-heading):not(.spx-modal-title):not(.spx-cookie-sheet-title)',
+  '.spx-footer-cta-title',
+].join(', ');
+
+function splitTypewriterText(el: HTMLElement): boolean {
+  if (el.dataset.spxTwDone === '1') return false;
+  // Skip elements with interactive/media children or gradient-clipped text
+  if (el.querySelector('a, button, svg, img, video, input')) return false;
+  const cs = window.getComputedStyle(el);
+  if (cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text') return false;
+
+  const rawText = (el.textContent || '').replace(/\s+/g, ' ').trim();
+  if (!rawText || rawText.length < 4) return false;
+
+  el.dataset.spxTwDone = '1';
+  if (!el.getAttribute('aria-label')) {
+    el.setAttribute('aria-label', rawText);
+  }
+
+  const useWordMode = rawText.length > 85;
+  el.style.setProperty('--tw-step', useWordMode ? '32ms' : '13ms');
+  const frag = document.createDocumentFragment();
+  const words = rawText.split(' ');
+  let tokenIndex = 0;
+
+  words.forEach((word, wIdx) => {
+    const wordSpan = document.createElement('span');
+    wordSpan.className = 'spx-tw-word';
+    wordSpan.setAttribute('aria-hidden', 'true');
+
+    if (useWordMode) {
+      wordSpan.classList.add('spx-tw-token');
+      wordSpan.style.setProperty('--tw-i', String(Math.min(tokenIndex++, 26)));
+      wordSpan.textContent = word;
+    } else {
+      for (const ch of Array.from(word)) {
+        const chSpan = document.createElement('span');
+        chSpan.className = 'spx-tw-token';
+        chSpan.style.setProperty('--tw-i', String(Math.min(tokenIndex++, 60)));
+        chSpan.textContent = ch;
+        wordSpan.appendChild(chSpan);
+      }
+    }
+
+    frag.appendChild(wordSpan);
+    if (wIdx < words.length - 1) {
+      frag.appendChild(document.createTextNode(' '));
+    }
+  });
+
+  el.textContent = '';
+  el.appendChild(frag);
+  return true;
+}
+
 function getAnimKind(el: HTMLElement, idxInParent: number): AnimKind {
   // Alternate left/right subtly for 2-column FAQ/vision/reading pairs, or use rule
   if (el.matches('.about-vision-card')) {
@@ -75,12 +132,45 @@ export default function ScrollRevealObserver() {
     let rafScrollId: number | null = null;
 
     const setupElements = () => {
+      // 1. Setup selective smooth typewriting headings
+      const twNodes = Array.from(
+        document.querySelectorAll<HTMLElement>(TYPEWRITER_SELECTOR)
+      );
+      const viewportLimit = window.innerHeight * 0.96;
+
+      for (const el of twNodes) {
+        if (observedSet.has(el)) continue;
+        observedSet.add(el);
+
+        if (el.closest('header, nav, .spx-chatbot-stack-card, .spx-ais-solution-row, [role="dialog"]')) {
+          continue;
+        }
+        // Only apply footer typewriter on the main footer CTA title, skip other footer headings
+        if (el.closest('footer') && !el.classList.contains('spx-footer-cta-title')) {
+          continue;
+        }
+
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= viewportLimit) {
+          continue;
+        }
+
+        if (splitTypewriterText(el)) {
+          el.classList.add('spx-tw-ready');
+          if (io) {
+            io.observe(el);
+          } else {
+            el.classList.add('is-typed');
+          }
+        }
+      }
+
+      // 2. Setup standard scroll-reveal blocks
       const nodes = Array.from(
         document.querySelectorAll<HTMLElement>(COMBINED_SELECTOR)
       );
       if (nodes.length === 0) return;
 
-      const viewportLimit = window.innerHeight * 0.96;
       const parentCounts = new Map<Element, number>();
 
       for (const el of nodes) {
@@ -124,7 +214,11 @@ export default function ScrollRevealObserver() {
           for (const entry of entries) {
             if (entry.isIntersecting) {
               const target = entry.target as HTMLElement;
-              target.classList.add('is-revealed');
+              if (target.classList.contains('spx-tw-ready')) {
+                target.classList.add('is-typed');
+              } else {
+                target.classList.add('is-revealed');
+              }
               io?.unobserve(target);
             }
           }
@@ -151,15 +245,24 @@ export default function ScrollRevealObserver() {
       if (rafScrollId !== null) return;
       rafScrollId = requestAnimationFrame(() => {
         rafScrollId = null;
+        const vh = window.innerHeight;
         const hidden = document.querySelectorAll<HTMLElement>(
           '.spx-reveal-ready:not(.is-revealed)'
         );
-        if (hidden.length === 0) return;
-        const vh = window.innerHeight;
         hidden.forEach((el) => {
           const r = el.getBoundingClientRect();
           if (r.top <= vh + 48 && r.bottom >= -48) {
             el.classList.add('is-revealed');
+            io?.unobserve(el);
+          }
+        });
+        const untyped = document.querySelectorAll<HTMLElement>(
+          '.spx-tw-ready:not(.is-typed)'
+        );
+        untyped.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top <= vh + 48 && r.bottom >= -48) {
+            el.classList.add('is-typed');
             io?.unobserve(el);
           }
         });

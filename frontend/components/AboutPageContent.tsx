@@ -49,7 +49,6 @@ export default function AboutPageContent() {
               loop
               playsInline
               preload="auto"
-              poster="/images/hero/long1.webp"
             >
               <source
                 media="(max-width: 767px)"

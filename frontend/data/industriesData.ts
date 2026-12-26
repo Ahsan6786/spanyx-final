@@ -249,7 +249,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom software for your real estate operations?",
     "ctaSubtext": "Speak with our engineering team about your properties, workflows, and platform goals for a tailored architectural proposal.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-real-estate.jpg",
       "imageAlt": "Real Estate Software Architecture — SPANYX",
       "title": "Real Estate Software Architecture: RERA, CLP Billing & PropTech Portals",
       "intro": "Modern property developers and brokerages in India and Dubai need more than a static listing site. Here is how SPANYX engineers real-time inventory, channel-partner attribution, and compliant leasing systems.",
@@ -474,7 +474,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom software for your recruitment agency?",
     "ctaSubtext": "Speak with our senior engineers about your staffing workflows, client requirements, and candidate scale goals for an actionable technical plan.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-jobs-recruiters.jpg",
       "imageAlt": "Jobs & Recruiters Software Architecture — SPANYX",
       "title": "Recruitment & ATS Software Engineering: Resume Parsing, Matching & Job SEO",
       "intro": "Staffing agencies and enterprise HR teams lose placements to slow spreadsheets and fragmented job boards. Learn how custom ATS and recruitment portals accelerate candidate-to-offer velocity.",
@@ -699,7 +699,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build a trusted matrimonial platform for your community?",
     "ctaSubtext": "Speak with our product engineering team about your privacy requirements, matching algorithms, and monetization model.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-matrimonial.jpg",
       "imageAlt": "Matrimonial Software Architecture — SPANYX",
       "title": "Matrimonial Platform Architecture: KYC Trust, Privacy & Matchmaking Scale",
       "intro": "Successful matrimonial portals in India and across global NRI communities balance effortless discovery with strict identity verification, photo protection, and subscription monetization.",
@@ -924,7 +924,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom healthcare software for your medical practice?",
     "ctaSubtext": "Consult with our healthcare technology specialists to plan your clinic workflows, telemedicine features, and compliance requirements.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-medical-doctors.jpg",
       "imageAlt": "Medical & Doctors Software Architecture — SPANYX",
       "title": "Healthcare & Clinic Software: ABDM Readiness, Telemedicine & Patient Portals",
       "intro": "Clinics, diagnostic centers, and digital health startups in India and the UAE need dependable software that unites appointment scheduling, EMR/EHR records, and DPDP-compliant patient privacy.",
@@ -1149,7 +1149,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom food & beverage software for your brand?",
     "ctaSubtext": "Talk with our engineering team about your restaurant operations, cloud kitchen expansion, or direct ordering strategy.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-food-beverage.jpg",
       "imageAlt": "Food & Beverage Software Architecture — SPANYX",
       "title": "Direct Restaurant & Cloud Kitchen Software: Zero-Commission Ordering & POS Sync",
       "intro": "Food brands, QSRs, and cloud kitchens lose up to 30% per order to aggregator commissions. Here is how SPANYX builds owned D2C ordering, KDS routing, and hyperlocal delivery.",
@@ -1374,7 +1374,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom education software for your institution?",
     "ctaSubtext": "Speak with our educational software engineers to plan your admissions portal, campus ERP, and LMS roadmap.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-school-education.jpg",
       "imageAlt": "School & Education Software Architecture — SPANYX",
       "title": "School ERP & EdTech Architecture: Admission CRM, NEP 2020 & Fee Automation",
       "intro": "Schools, colleges, and coaching academies in India require unified software connecting admissions, academic records, Razorpay/UPI fee collection, and parent communication.",
@@ -1598,7 +1598,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom travel software for your agency or tour operations?",
     "ctaSubtext": "Consult with our travel technology team to plan your itinerary builder, booking engine, and supplier API integrations.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-tours-travel.jpg",
       "imageAlt": "Tours & Travel Software Architecture — SPANYX",
       "title": "Travel Portal & Booking Engine Engineering: GDS APIs, Itineraries & Multi-Currency",
       "intro": "Tour operators, DMCs, and OTAs in India and Dubai win direct bookings when complex multi-city trips feel effortless to search, customize, and pay for online.",
@@ -1822,7 +1822,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom B2C software for your brand or retail business?",
     "ctaSubtext": "Speak with our senior consumer engineering team about your catalog size, conversion bottlenecks, and omnichannel growth goals.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-b2c.jpg",
       "imageAlt": "B2C Platforms & Retail Software Architecture — SPANYX",
       "title": "B2C & D2C Platform Engineering: Core Web Vitals, WhatsApp Commerce & Loyalty",
       "intro": "Consumer brands competing across India and MENA cannot afford sluggish template stores. Learn how custom Next.js B2C platforms boost ad ROAS, organic SEO, and repeat purchases.",
@@ -2047,7 +2047,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom B2B software for your wholesale operations?",
     "ctaSubtext": "Speak with our enterprise commerce architects to plan your client portal, custom pricing rules, and ERP integrations.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-b2b.jpg",
       "imageAlt": "B2B Platforms & Wholesale Software Architecture — SPANYX",
       "title": "B2B Wholesale & Distributor Portals: Tally Sync, GSTIN & Bulk Ordering",
       "intro": "Manufacturers, importers, and wholesalers waste huge operational bandwidth taking dealer orders over phone calls and WhatsApp. Custom B2B portals automate repeat trade cleanly.",
@@ -2271,7 +2271,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom eCommerce software for high-growth digital sales?",
     "ctaSubtext": "Consult with our senior eCommerce engineers to plan your headless storefront, inventory architecture, and global fulfillment strategy.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-e-commerce.jpg",
       "imageAlt": "E-Commerce Software Architecture — SPANYX",
       "title": "Custom E-Commerce Architecture: Headless Next.js, UPI & Multi-Warehouse Scale",
       "intro": "When your online store outgrows template limits and plugin conflicts, a custom headless Next.js e-commerce platform delivers unmatched speed, checkout control, and scalability.",
@@ -2495,7 +2495,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom banking or FinTech software for your financial enterprise?",
     "ctaSubtext": "Speak with our financial engineering specialists to plan your digital lending engine, transaction ledgers, and compliance roadmap.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-banking-finance.jpg",
       "imageAlt": "Banking & Finance Software Architecture — SPANYX",
       "title": "Banking & FinTech Software: LOS, Double-Entry Ledgers & Compliance Controls",
       "intro": "NBFCs, wealth platforms, and FinTech innovators in India and the UAE need bulletproof transactional backends paired with intuitive borrower and investor dashboards.",
@@ -2719,7 +2719,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom salon or spa software for your beauty business?",
     "ctaSubtext": "Speak with our product team to plan your stylist booking workflows, client formula vaults, and multi-branch management system.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-health-beauty.jpg",
       "imageAlt": "Health & Beauty Software Architecture — SPANYX",
       "title": "Salon, Clinic & Wellness Software: Smart Booking, Memberships & D2C Retail",
       "intro": "Salons, aesthetic clinics, and wellness studios thrive on repeat visits and retail add-ons. Here is how custom booking and membership software eliminates no-shows and boosts LTV.",
@@ -2943,7 +2943,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom software for your community or non-profit organization?",
     "ctaSubtext": "Consult with our team to plan your donation engine, member directory, and community engagement platform.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-community-web-design.jpg",
       "imageAlt": "Community & Non-Profit Software Architecture — SPANYX",
       "title": "Community & Membership Portals: Directories, Dues & Event Ticketing",
       "intro": "Associations, alumni networks, and paid member communities deserve an owned digital home free from social-media noise, with integrated dues, events, and directories.",
@@ -3166,7 +3166,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom hospitality software for your hotel or restaurant?",
     "ctaSubtext": "Speak with our hospitality engineering specialists to plan your direct booking engine, channel manager sync, and guest management system.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-hotels-restaurants.jpg",
       "imageAlt": "Hotels & Restaurants Software Architecture — SPANYX",
       "title": "Hotel & Hospitality Software: Direct Booking Engines, PMS & OTA Channel Sync",
       "intro": "Hotels, resorts, and boutique stays lose substantial margin to OTA commissions. A high-speed direct booking engine synced with your PMS puts profit back into your property.",
@@ -3391,7 +3391,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom luxury software for your jewelry or fashion house?",
     "ctaSubtext": "Consult with our luxury engineering team to plan your 3D configurator, live bullion rate engine, and high-security commerce platform.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-jewelry-fashion.jpg",
       "imageAlt": "Jewelry & Luxury Fashion Software Architecture — SPANYX",
       "title": "Jewelry & Luxury Fashion E-Commerce: Live Bullion Pricing & Editorial Craft",
       "intro": "Fine jewelry and luxury apparel require digital storefronts that convey tactile craftsmanship while automating dynamic gold/diamond pricing and high-value order security.",
@@ -3615,7 +3615,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "ctaHeadline": "Ready to build custom digital publishing software for your media network?",
     "ctaSubtext": "Speak with our senior media technology engineers to plan your publishing platform, metered paywall, and high-yield monetization architecture.",
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/industries/edu-news-blogs-publications.jpg",
       "imageAlt": "News, Blogs & Publications Software Architecture — SPANYX",
       "title": "Digital Publishing & Media CMS: Google Discover, News Schema & Paywalls",
       "intro": "Newsrooms, trade publications, and digital magazines win traffic through sub-second SSR page loads, structured NewsArticle schema, and resilient editorial workflows.",

@@ -316,7 +316,6 @@ export default function ServiceDetailPage({
                 loop
                 playsInline
                 preload="auto"
-                poster={category.mobileImage || category.image.replace(/\.(png|jpe?g)$/i, '.webp')}
               >
                 {coverVideoMobSrc && (
                   <source

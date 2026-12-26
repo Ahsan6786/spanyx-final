@@ -41,7 +41,6 @@ export default function IndustriesPageContent() {
               loop
               playsInline
               preload="auto"
-              poster="/images/services/scroll-poster.png"
             >
               <source
                 media="(max-width: 767px)"

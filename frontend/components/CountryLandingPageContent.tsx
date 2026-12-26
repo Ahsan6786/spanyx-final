@@ -60,7 +60,6 @@ export default function CountryLandingPageContent({
                 loop
                 playsInline
                 preload="auto"
-                poster={country.heroPoster}
                 ref={(el) => {
                   if (el) {
                     el.muted = true;
