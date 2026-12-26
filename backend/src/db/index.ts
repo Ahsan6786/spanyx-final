@@ -124,7 +124,7 @@ export function getDb(): DatabaseSync {
   return _db;
 }
 
-const SCHEMA_USER_VERSION = 2;
+const SCHEMA_USER_VERSION = 3;
 
 function syncAdminPasswordIfConfigured(db: DatabaseSync) {
   const ADMIN_EMAIL = 'admin@spanyx.in';
