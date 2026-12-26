@@ -1,7 +1,18 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { COUNTRY_DIAL_CODES } from '@/data/countryDialCodes';
+
+const ROUTE_DEFAULT_COUNTRY: Record<string, string> = {
+  '/newyork': 'US',
+  '/london': 'GB',
+  '/dubai': 'AE',
+  '/riyadh': 'SA',
+  '/toronto': 'CA',
+  '/sydney': 'AU',
+  '/berlin': 'DE',
+};
 
 const WHAT_HAPPENS_NEXT = [
   'A focused conversation about your business goals, systems, and priorities',
@@ -11,7 +22,30 @@ const WHAT_HAPPENS_NEXT = [
 ];
 
 export default function ContactSection() {
-  const [countryDial, setCountryDial] = useState('+91');
+  const pathname = usePathname();
+  const targetCode = pathname ? ROUTE_DEFAULT_COUNTRY[pathname] : undefined;
+
+  const orderedDialCodes = useMemo(() => {
+    if (!targetCode) return COUNTRY_DIAL_CODES;
+    const matched = COUNTRY_DIAL_CODES.find((c) => c.code === targetCode);
+    if (!matched) return COUNTRY_DIAL_CODES;
+    return [matched, ...COUNTRY_DIAL_CODES.filter((c) => c.code !== targetCode)];
+  }, [targetCode]);
+
+  const defaultDialKey = useMemo(() => {
+    const matched = targetCode
+      ? COUNTRY_DIAL_CODES.find((c) => c.code === targetCode)
+      : COUNTRY_DIAL_CODES.find((c) => c.code === 'IN');
+    return matched ? `${matched.code}:${matched.dial}` : 'IN:+91';
+  }, [targetCode]);
+
+  const [countrySelection, setCountrySelection] = useState(defaultDialKey);
+
+  useEffect(() => {
+    setCountrySelection(defaultDialKey);
+  }, [defaultDialKey]);
+
+  const countryDial = countrySelection.split(':')[1] || '+91';
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -74,7 +108,7 @@ export default function ContactSection() {
       if (res.ok && data.success) {
         setSubmitSuccess(true);
         form.reset();
-        setCountryDial('+91');
+        setCountrySelection(defaultDialKey);
         setTimeout(() => {
           setSubmitSuccess(false);
         }, 5000);
@@ -176,11 +210,11 @@ export default function ContactSection() {
                     <select
                       aria-label="Country Dial Code"
                       className="spx-contact-country-select"
-                      value={countryDial}
-                      onChange={(e) => setCountryDial(e.target.value)}
+                      value={countrySelection}
+                      onChange={(e) => setCountrySelection(e.target.value)}
                     >
-                      {COUNTRY_DIAL_CODES.map((c) => (
-                        <option key={`${c.code}-${c.dial}`} value={c.dial}>
+                      {orderedDialCodes.map((c) => (
+                        <option key={`${c.code}-${c.dial}`} value={`${c.code}:${c.dial}`}>
                           {c.flag} {c.dial} ({c.name})
                         </option>
                       ))}

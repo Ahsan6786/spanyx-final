@@ -255,6 +255,50 @@ export default function BlogPageContent({
 
       <Footer onOpenContact={handleOpenContact} />
       <ContactOverlay ref={contactOverlayRef} />
+
+      {/* Sticky Top / Bottom Quick-Jump Dock */}
+      <div className="spx-blog-scroll-dock" aria-label="Quick page scroll controls">
+        <button
+          type="button"
+          className="spx-blog-scroll-btn"
+          aria-label="Scroll to top"
+          title="Top"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M8 12.5V3.5M8 3.5L4 7.5M8 3.5L12 7.5"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+        <span className="spx-blog-scroll-sep" aria-hidden="true" />
+        <button
+          type="button"
+          className="spx-blog-scroll-btn"
+          aria-label="Scroll to bottom"
+          title="Bottom"
+          onClick={() =>
+            window.scrollTo({
+              top: document.documentElement.scrollHeight,
+              behavior: 'smooth',
+            })
+          }
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M8 3.5V12.5M8 12.5L4 8.5M8 12.5L12 8.5"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import ContactOverlay, {
 } from '@/components/ContactOverlay';
 import RelatedBlogsSection from '@/components/RelatedBlogsSection';
 import DynamicIslandNav from '@/components/DynamicIslandNav';
+import SdpMobileMenuButton from '@/components/SdpMobileMenuButton';
 import Footer from '@/components/Footer';
 import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
 
@@ -241,6 +242,9 @@ export default function IndustryDetailPage({
                 />
               </svg>
             </button>
+            <SdpMobileMenuButton
+              onOpenContact={(btn) => contactOverlayRef.current?.openFrom(btn)}
+            />
           </div>
         </div>
       </header>

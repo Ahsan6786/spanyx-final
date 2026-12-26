@@ -4,6 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import DynamicIslandNav from '@/components/DynamicIslandNav';
+import SdpMobileMenuButton from '@/components/SdpMobileMenuButton';
 import ContactOverlay, { ContactOverlayHandle } from '@/components/ContactOverlay';
 import Footer from '@/components/Footer';
 import { SPANYX_EVENTS, SpanyxEventItem } from '@/data/eventsData';
@@ -112,6 +113,9 @@ export default function EventsPageContent() {
                 />
               </svg>
             </button>
+            <SdpMobileMenuButton
+              onOpenContact={(btn) => contactOverlayRef.current?.openFrom(btn)}
+            />
           </div>
         </div>
       </header>

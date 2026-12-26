@@ -457,6 +457,8 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
     h1: 'Software Development Company in Dubai & UAE',
     heroDescription:
       'Spanyx helps businesses across Dubai and the UAE build custom software, AI-powered business applications, scalable SaaS platforms and enterprise technology solutions.',
+    heroVideo: '/videos/countries/dubai.mp4',
+    heroPoster: '/videos/countries/dubai.jpg',
     hubCardDescription:
       'AI automation, FinTech platforms, enterprise ERP, and scalable SaaS engineering for ambitious businesses in Dubai, Abu Dhabi, and Sharjah.',
     introHeading: 'High-Velocity Software & AI Engineering for Dubai & the UAE',
@@ -625,6 +627,8 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
     h1: 'Software Development Company in Saudi Arabia',
     heroDescription:
       'Spanyx partners with businesses in Saudi Arabia to develop custom software, AI-powered business solutions, enterprise applications and scalable digital platforms.',
+    heroVideo: '/videos/countries/riyadh.mp4',
+    heroPoster: '/videos/countries/riyadh.jpg',
     hubCardDescription:
       'Enterprise digital transformation, AI-powered automation, and custom business applications for organizations across Riyadh, Jeddah, and Dammam.',
     introHeading: 'Engineering Digital Transformation for Saudi Arabian Enterprises',
@@ -1132,6 +1136,8 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
     h1: 'Software Development Company in Germany',
     heroDescription:
       'Spanyx delivers custom software engineering, AI-powered applications, enterprise solutions and scalable SaaS platforms for businesses across Germany.',
+    heroVideo: '/videos/countries/berlin.mp4',
+    heroPoster: '/videos/countries/berlin.jpg',
     hubCardDescription:
       'Disciplined enterprise software, industrial AI automation, and GDPR-conscious SaaS engineering for teams in Berlin, Munich, and Frankfurt.',
     introHeading: 'Precision Remote Software & AI Engineering for German Businesses',

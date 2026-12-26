@@ -3,6 +3,7 @@
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import DynamicIslandNav from '@/components/DynamicIslandNav';
+import SdpMobileMenuButton from '@/components/SdpMobileMenuButton';
 import Footer from '@/components/Footer';
 import RelatedBlogsSection from '@/components/RelatedBlogsSection';
 import ContactOverlay, { ContactOverlayHandle } from '@/components/ContactOverlay';
@@ -300,6 +301,9 @@ export default function AiDevelopmentPageContent() {
                 />
               </svg>
             </button>
+            <SdpMobileMenuButton
+              onOpenContact={(btn) => contactOverlayRef.current?.openFrom(btn)}
+            />
           </div>
         </div>
       </header>

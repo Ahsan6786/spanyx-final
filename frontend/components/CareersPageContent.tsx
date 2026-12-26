@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
 import Footer from '@/components/Footer';
 import DynamicIslandNav from '@/components/DynamicIslandNav';
+import SdpMobileMenuButton from '@/components/SdpMobileMenuButton';
 import ContactOverlay, {
   ContactOverlayHandle,
 } from '@/components/ContactOverlay';
@@ -110,6 +111,9 @@ export default function CareersPageContent() {
                 />
               </svg>
             </button>
+            <SdpMobileMenuButton
+              onOpenContact={(btn) => handleOpenContact(btn)}
+            />
           </div>
         </div>
       </header>

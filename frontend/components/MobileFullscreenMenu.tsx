@@ -38,6 +38,7 @@ const SIDEBAR_NAV_ITEMS: SidebarNavItem[] = [
     key: 'spanyxai',
     label: 'SpanyXAi',
     children: [
+      { label: 'SpanyXAi Hub', href: '/spanyx-ai' },
       ...AI_MEGA_MENU_ITEMS.map((item) => ({
         label: item.title,
         href: item.href,
@@ -110,13 +111,13 @@ const SIDEBAR_NAV_ITEMS: SidebarNavItem[] = [
     key: 'global-presence',
     label: 'Global Presence',
     children: [
-      { label: '🇺🇸 United States (New York)', href: '/newyork' },
-      { label: '🇬🇧 United Kingdom (London)', href: '/london' },
-      { label: '🇦🇪 UAE (Dubai)', href: '/dubai' },
-      { label: '🇸🇦 Saudi Arabia (Riyadh)', href: '/riyadh' },
-      { label: '🇨🇦 Canada (Toronto)', href: '/toronto' },
-      { label: '🇦🇺 Australia (Sydney)', href: '/sydney' },
-      { label: '🇩🇪 Germany (Berlin)', href: '/berlin' },
+      { label: 'United States (New York)', href: '/newyork' },
+      { label: 'United Kingdom (London)', href: '/london' },
+      { label: 'UAE (Dubai)', href: '/dubai' },
+      { label: 'Saudi Arabia (Riyadh)', href: '/riyadh' },
+      { label: 'Canada (Toronto)', href: '/toronto' },
+      { label: 'Australia (Sydney)', href: '/sydney' },
+      { label: 'Germany (Berlin)', href: '/berlin' },
     ],
   },
   {

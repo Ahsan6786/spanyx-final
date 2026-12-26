@@ -27,13 +27,13 @@ const ABOUT_DROPDOWN_ITEMS = [
 ];
 
 const GLOBAL_PRESENCE_DROPDOWN_ITEMS = [
-  { label: '🇺🇸 United States (New York)', href: '/newyork' },
-  { label: '🇬🇧 United Kingdom (London)', href: '/london' },
-  { label: '🇦🇪 UAE (Dubai)', href: '/dubai' },
-  { label: '🇸🇦 Saudi Arabia (Riyadh)', href: '/riyadh' },
-  { label: '🇨🇦 Canada (Toronto)', href: '/toronto' },
-  { label: '🇦🇺 Australia (Sydney)', href: '/sydney' },
-  { label: '🇩🇪 Germany (Berlin)', href: '/berlin' },
+  { label: 'United States (New York)', href: '/newyork' },
+  { label: 'United Kingdom (London)', href: '/london' },
+  { label: 'UAE (Dubai)', href: '/dubai' },
+  { label: 'Saudi Arabia (Riyadh)', href: '/riyadh' },
+  { label: 'Canada (Toronto)', href: '/toronto' },
+  { label: 'Australia (Sydney)', href: '/sydney' },
+  { label: 'Germany (Berlin)', href: '/berlin' },
 ];
 
 interface MegaMenuConfig {
@@ -113,9 +113,19 @@ const INDUSTRIES_DROPDOWN_ITEMS = [
   { label: 'News & Publications', href: '/industries/news-blogs-publications' },
 ];
 
+const REGIONAL_WELCOME_MESSAGES: Record<string, string> = {
+  '/newyork': 'Hello, Welcome to SpanyX USA',
+  '/london': 'Hello, Welcome to SpanyX UK',
+  '/dubai': 'مرحباً بكم في SpanyX الإمارات',
+  '/riyadh': 'مرحباً بكم في SpanyX السعودية',
+  '/toronto': 'Bonjour, Welcome to SpanyX Canada',
+  '/sydney': "G'day, Welcome to SpanyX Australia",
+  '/berlin': 'Hallo, Willkommen bei SpanyX Deutschland',
+};
+
 const DEFAULT_NAV_ITEMS = [
   { label: 'Home', href: '/' },
-  { label: 'SpanyXAi', href: '/what-we-create/ai-agents' },
+  { label: 'SpanyXAi', href: '/spanyx-ai' },
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Industries', href: '/industries' },
@@ -154,6 +164,9 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
       !pathname?.startsWith('/what-we-create/ai-agents')
   );
   const isLandingPage = pathname === '/';
+  const regionalWelcomeText = pathname
+    ? REGIONAL_WELCOME_MESSAGES[pathname]
+    : undefined;
   const navItems = isWhatWeCreate ? WHAT_WE_CREATE_NAV_ITEMS : DEFAULT_NAV_ITEMS;
 
   // Initial load welcome animation and smooth menu open/shrink sequence for landing page
@@ -280,7 +293,7 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
   };
 
   useEffect(() => {
-    if (!isLandingPage || isHistoryPopRestoring()) return;
+    if ((!isLandingPage && !regionalWelcomeText) || isHistoryPopRestoring()) return;
 
     if (
       typeof window !== 'undefined' &&
@@ -290,13 +303,27 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
       return;
     }
 
-    // Phase 1: Smoothly expand to show "WELCOME TO SPANYX"
+    hasUserInteracted.current = false;
+
+    // Phase 1: Smoothly expand to show localized welcome greeting
     const t1 = setTimeout(() => {
       if (hasUserInteracted.current) return;
       setIsWelcome(true);
-    }, 400);
+    }, 350);
 
-    // Phase 2: Smoothly expand to the full open menu bar
+    // On regional country pages, expand smoothly to greet in local language then return to compact Menu
+    if (regionalWelcomeText) {
+      const tEnd = setTimeout(() => {
+        if (hasUserInteracted.current) return;
+        setIsWelcome(false);
+      }, 2900);
+      return () => {
+        clearTimeout(t1);
+        clearTimeout(tEnd);
+      };
+    }
+
+    // Phase 2: On main landing page, smoothly expand to the full open menu bar
     const t2 = setTimeout(() => {
       if (hasUserInteracted.current) return;
       setIsWelcome(false);
@@ -314,7 +341,7 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
       clearTimeout(t2);
       clearTimeout(t3);
     };
-  }, [isLandingPage]);
+  }, [isLandingPage, regionalWelcomeText, pathname]);
 
   // Re-measure liquid glass track lens only on desktop when trackRef is active
   useEffect(() => {
@@ -682,6 +709,7 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
   const islandClass = [
     'island',
     isWelcome && 'is-welcome',
+    isWelcome && regionalWelcomeText && 'is-regional-welcome',
     (isIntroOpen || isUserOpen || activeDropdown !== null) && 'open',
     activeDropdown !== null && 'has-mega',
     activeDropdown && megaMenus[activeDropdown]?.twoColumns && 'is-wide-mega',
@@ -761,7 +789,9 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
         >
           <div className="face" aria-hidden="true">
             <span className={labelClass}>{collapsedLabel}</span>
-            <span className={welcomeLabelClass}>WELCOME TO SPANYX</span>
+            <span className={welcomeLabelClass}>
+              {regionalWelcomeText || 'WELCOME TO SPANYX'}
+            </span>
           </div>
 
           <div className="content">

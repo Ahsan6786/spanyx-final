@@ -780,7 +780,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       }
     ],
     "educationalGuide": {
-      "image": "/images/services/guide-saas.jpg",
+      "image": "/images/services/guide-saas.webp",
       "imageAlt": "SPANYX Multi-Tenant SaaS Platform Architecture",
       "title": "Production-Grade Multi-Tenant SaaS Architecture",
       "intro": "Before building a subscription software product, founders and CTOs need clarity on tenant data isolation, idempotent billing webhooks, security compliance, and modular architectures that scale across Asia, the GCC, the Middle East, Europe and global markets.",
@@ -1161,7 +1161,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       }
     ],
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/services/guide-erp.webp",
       "imageAlt": "SPANYX Custom ERP Software Architecture",
       "title": "Enterprise Cloud ERP Architecture & Operations Control",
       "intro": "Growing enterprises across global and GCC markets often outgrow spreadsheets and hit a wall with rigid, per-seat ERP licences. Here is how custom cloud ERP architecture unifies finance, inventory, and approvals.",
@@ -1538,7 +1538,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       }
     ],
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/services/guide-website.webp",
       "imageAlt": "SPANYX High-Conversion Corporate Website Architecture",
       "title": "High-Conversion Corporate Web Engineering & B2B SEO",
       "intro": "A modern corporate website is not a static brochure—it is a fast, crawlable acquisition asset engineered for Google Search, AI-search visibility, and qualified B2B enquiries.",
@@ -1888,7 +1888,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       }
     ],
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/services/guide-animation.webp",
       "imageAlt": "SPANYX Scroll-Driven Animation Architecture",
       "title": "High-Frame-Rate Scrollytelling & Interactive Web Engineering",
       "intro": "Interactive storytelling keeps global visitors engaged—but only when engineered cleanly. Here is how SPANYX achieves fluid scroll choreography while preserving Core Web Vitals and search crawlability.",
@@ -2236,7 +2236,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       }
     ],
     "educationalGuide": {
-      "image": "/images/services/guide-portfolio.jpg",
+      "image": "/images/services/guide-portfolio.webp",
       "imageAlt": "SPANYX Brand and Portfolio Website Engineering",
       "title": "Editorial Brand & Luxury Portfolio Web Engineering",
       "intro": "Creative studios, architectural practices, and luxury brands need digital showcases that feel like an editorial book while loading quickly on mobile and ranking for high-intent searches.",
@@ -2926,7 +2926,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       }
     ],
     "educationalGuide": {
-      "image": "/images/services/black-square.svg",
+      "image": "/images/services/guide-fintech.webp",
       "imageAlt": "SPANYX FinTech and Trading Platform Architecture",
       "title": "Low-Latency FinTech & Trading Platform Engineering",
       "intro": "Financial products demand zero ambiguity. From live WebSocket market feeds to double-entry accounting ledgers, here is how SPANYX engineers dependable trading and FinTech software.",

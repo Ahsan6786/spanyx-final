@@ -1033,6 +1033,76 @@ Collecting metrics should never slow down the website. Using lightweight asynchr
     }
   }
 
+  // 13b. Ensure all 90 published blogs from publishedBlogsSeed.json are present & published
+  try {
+    const seedPath = path.join(BACKEND_ROOT, 'src', 'data', 'publishedBlogsSeed.json');
+    if (fs.existsSync(seedPath)) {
+      const seedBlogs = JSON.parse(fs.readFileSync(seedPath, 'utf8')) as Array<{
+        id: string;
+        title: string;
+        slug: string;
+        excerpt: string;
+        content: string;
+        featured_image: string;
+        author_name: string;
+        author_role: string;
+        author_avatar: string;
+        category: string;
+        tags: string;
+        read_time_minutes: number;
+        status: string;
+        views: number;
+        published_at: string;
+        created_at: string;
+        updated_at: string;
+      }>;
+
+      const findBySlug = db.prepare('SELECT id, status FROM blogs WHERE slug = ?');
+      const insertMissingBlog = db.prepare(`
+        INSERT OR IGNORE INTO blogs (
+          id, title, slug, excerpt, content, featured_image, author_name, author_role, author_avatar, category, tags, read_time_minutes, status, views, published_at, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `);
+      const publishExistingBlog = db.prepare(`UPDATE blogs SET status = 'published' WHERE id = ?`);
+
+      db.exec('BEGIN');
+      try {
+        for (const b of seedBlogs) {
+          const existing = findBySlug.get(b.slug) as { id: string; status: string } | undefined;
+          if (!existing) {
+            insertMissingBlog.run(
+              b.id,
+              b.title,
+              b.slug,
+              b.excerpt || '',
+              b.content,
+              b.featured_image || '/images/hero/back-square.png',
+              b.author_name || 'SpanyX Engineering Team',
+              b.author_role || 'Core Architecture',
+              b.author_avatar || '/logos/small-logo.png',
+              b.category || 'Engineering',
+              b.tags || '',
+              b.read_time_minutes || 5,
+              'published',
+              b.views || 0,
+              b.published_at || b.created_at || new Date().toISOString(),
+              b.created_at || new Date().toISOString(),
+              b.updated_at || new Date().toISOString()
+            );
+          } else if (existing.status !== 'published') {
+            publishExistingBlog.run(existing.id);
+          }
+        }
+        db.exec('COMMIT');
+      } catch (innerErr) {
+        db.exec('ROLLBACK');
+        throw innerErr;
+      }
+    }
+  } catch (err) {
+    console.error('[DB] Failed to sync publishedBlogsSeed.json:', err);
+  }
+
   // 14. Communication Centre Schema + Contact Sync
   initializeCommunicationSchema(db);
   syncAllContactsFromDatabase(db);

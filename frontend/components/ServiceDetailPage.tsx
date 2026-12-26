@@ -11,6 +11,7 @@ import ContactOverlay, {
   ContactOverlayHandle,
 } from '@/components/ContactOverlay';
 import DynamicIslandNav from '@/components/DynamicIslandNav';
+import SdpMobileMenuButton from '@/components/SdpMobileMenuButton';
 import Footer from '@/components/Footer';
 import RelatedBlogsSection from '@/components/RelatedBlogsSection';
 import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
@@ -295,6 +296,9 @@ export default function ServiceDetailPage({
                 />
               </svg>
             </button>
+            <SdpMobileMenuButton
+              onOpenContact={(btn) => contactOverlayRef.current?.openFrom(btn)}
+            />
           </div>
         </div>
       </header>
@@ -602,7 +606,7 @@ export default function ServiceDetailPage({
                         loop
                         muted
                         playsInline
-                        preload="auto"
+                        preload="metadata"
                         onLoadedData={(e) => {
                           setIsMobileVideoReady(true);
                           if (isMobileInView) {

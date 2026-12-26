@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import ContactSection from './ContactSection';
+import GlobalMarketsStrip from './GlobalMarketsStrip';
 
 interface FooterProps {
   onOpenContact?: (buttonEl: HTMLElement) => void;
@@ -31,6 +32,7 @@ export default function Footer({ onOpenContact, hideContactForm = false }: Foote
   return (
     <>
       {!hideContactForm && <ContactSection />}
+      <GlobalMarketsStrip />
       <footer className="sp-gradient-footer" aria-label="Spanyx Footer">
       <div className="sp-foot-canvas">
         {/* Top Header Row with Navigation */}
@@ -92,14 +94,14 @@ export default function Footer({ onOpenContact, hideContactForm = false }: Foote
           <div className="sp-foot-brand-row">
             <div className="sp-foot-wordmark-wrap">
               <h2 className="sp-foot-giant-wordmark">
-                Spanyx<span className="sp-foot-copyright-mark">©</span>
+                SpanyX<span className="sp-foot-copyright-mark">©</span>
               </h2>
             </div>
 
             <div className="sp-foot-right-meta">
               <div className="sp-foot-meta-divider" aria-hidden="true" />
               <div className="sp-foot-meta-actions">
-                <span className="sp-foot-tagline">Code by Spanyx</span>
+                <span className="sp-foot-tagline">Code by SpanyX</span>
                 <button
                   type="button"
                   className="sp-foot-back-top-btn"

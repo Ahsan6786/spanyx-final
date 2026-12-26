@@ -7,6 +7,7 @@ import ContactOverlay, {
   ContactOverlayHandle,
 } from '@/components/ContactOverlay';
 import TeamSection from '@/components/TeamSection';
+import TrustedClientsSection from '@/components/TrustedClientsSection';
 import ContactSection from '@/components/ContactSection';
 
 export default function AboutPageContent() {
@@ -267,6 +268,11 @@ export default function AboutPageContent() {
             </div>
           </div>
         </section>
+
+        {/* Trusted by Leading Organizations & Academic Institutions */}
+        <TrustedClientsSection
+          onOpenContact={(btnEl) => handleOpenContact(btnEl)}
+        />
 
         {/* ============================================================
             SECTION 6: CONTACT CARD
