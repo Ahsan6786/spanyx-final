@@ -14269,7 +14269,7 @@ body.is-page-navigating .legal-page {
    ========================================================================= */
 @media (max-width: 767px) {
   .site-header {
-    padding-top: max(10px, env(safe-area-inset-top, 0px)) !important;
+    padding-top: 0 !important;
     padding-bottom: 0 !important;
     padding-left: 0 !important;
     padding-right: 0 !important;
@@ -14277,9 +14277,9 @@ body.is-page-navigating .legal-page {
 
   .site-header .header-inner {
     height: auto !important;
-    min-height: 48px !important;
-    padding-top: 6px !important;
-    padding-bottom: 6px !important;
+    min-height: 52px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
     padding-left: 16px !important;
     padding-right: 16px !important;
   }

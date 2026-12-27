@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description:
       'SPANYX builds custom software, enterprise ERP systems, SaaS platforms, and AI agents for businesses worldwide.',
     start_url: '/',
-    display: 'standalone',
+    display: 'browser',
     background_color: '#ffffff',
     theme_color: '#ffffff',
     icons: [

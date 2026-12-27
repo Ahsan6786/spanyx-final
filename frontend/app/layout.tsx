@@ -114,7 +114,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  viewportFit: 'cover',
   themeColor: '#ffffff',
 };
 
@@ -132,12 +131,6 @@ export default function RootLayout({
       <head>
         <meta name="msvalidate.01" content="FA99B2F186074E65EAE541885A9BC784" />
         <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
-        <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta
-          name="apple-mobile-web-app-status-bar-style"
-          content="default"
-        />
         <JsonLd schema={[buildOrganizationSchema(), buildWebSiteSchema()]} />
         <Script id="spanyx-gtm-consent" strategy="beforeInteractive">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
