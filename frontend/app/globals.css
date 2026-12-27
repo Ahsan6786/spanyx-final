@@ -21111,6 +21111,152 @@ html.spxai-hide-scrollbar body::-webkit-scrollbar {
   text-align: center;
 }
 
+/* Antier-style What We Did, Current Scenario & Process */
+.spx-mitra-what-we-did {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.spx-mitra-wwd-kicker {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #475569;
+  margin-bottom: 12px;
+}
+
+.spx-mitra-wwd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin: 0;
+}
+
+.spx-mitra-wwd-grid dt {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.spx-mitra-wwd-grid dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #060e24;
+  line-height: 1.45;
+}
+
+.spx-mitra-wwd-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #060e24;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.spx-mitra-scenario-section {
+  background: #ffffff;
+  padding: 72px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.spx-mitra-scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+}
+
+.spx-mitra-scenario-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+
+.spx-mitra-scenario-num {
+  flex: 0 0 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #060e24;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.spx-mitra-scenario-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.spx-mitra-process-wrap {
+  margin-top: 64px;
+  padding-top: 56px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.spx-mitra-process-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.spx-mitra-process-card {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spx-mitra-process-num {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #060e24;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.spx-mitra-process-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #060e24;
+}
+
+.spx-mitra-process-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #475569;
+}
+
 @media (max-width: 1023px) {
   .spx-mitra-mockup-img {
     max-height: 400px;
@@ -21118,5 +21264,20 @@ html.spxai-hide-scrollbar body::-webkit-scrollbar {
 
   .spx-mitra-mockup-caption {
     font-size: 15px;
+  }
+
+  .spx-mitra-wwd-grid,
+  .spx-mitra-scenario-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spx-mitra-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .spx-mitra-process-grid {
+    grid-template-columns: 1fr;
   }
 }

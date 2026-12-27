@@ -161,16 +161,16 @@ export default function MitraAiCaseStudyContent() {
           </div>
 
           <div className="ind-cinematic-content sdp-cinematic-content">
-            <span className="ind-cinematic-eyebrow">SPANYX AI INNOVATION · CASE STUDY</span>
+            <span className="ind-cinematic-eyebrow">SPANYX AI CASE STUDY · MULTIMODAL INTELLIGENCE</span>
             <p className="ind-cinematic-title" id="mitra-banner-title">
-              MitraAI — Multimodal AI Mental Wellness Intelligence System
+              MitraAI — Turn Every Human Signal into Adaptive Emotional Intelligence
             </p>
             <button
               type="button"
               className="spx-banner-demo-btn"
               onClick={(e) => handleOpenContact(e.currentTarget)}
             >
-              Discuss Your AI Innovation
+              Upgrade Your AI Execution
             </button>
           </div>
         </section>
@@ -181,12 +181,13 @@ export default function MitraAiCaseStudyContent() {
             <div className="sdp-hero-grid">
               <div className="sdp-hero-copy">
                 <h1 className="sdp-hero-category-title" id="mitra-hero-title">
-                  Multimodal AI Mental Wellness Intelligence with Real-Time Emotion Recognition
+                  Turn Multimodal Human Signals into Context-Aware AI Support
                 </h1>
 
                 <p className="sdp-hero-intro">
-                  An advanced multimodal AI system combining computer vision, voice
-                  intelligence, persistent emotional memory, and predictive analytics.
+                  MitraAI is an enterprise-grade affective intelligence architecture combining
+                  real-time computer vision, voice prosody analysis, persistent emotional
+                  memory, and deterministic behavioural guardrails.
                 </p>
 
                 <div className="spx-mitra-patent-strip">
@@ -250,70 +251,173 @@ export default function MitraAiCaseStudyContent() {
                     className="spx-mitra-asset-img"
                   />
                 </div>
-                <p className="spx-cs-eyebrow">INTRODUCTION</p>
+                <p className="spx-cs-eyebrow">CLIENT BACKGROUND</p>
                 <h2 id="mitra-what-is" className="spx-cs-h2">
-                  What is MitraAI?
+                  Client Background
                 </h2>
                 <p className="spx-mitra-p">
-                  MitraAI is a real-time multimodal AI mental wellness system that reads
-                  facial, voice, text, and gesture cues, retains emotional context across
-                  sessions, and adapts every response.
+                  The engagement focused on the digital mental wellness and human-AI
+                  interaction domain, serving users who require continuous, empathetic,
+                  and privacy-first conversational support across global markets.
                 </p>
-                <ul className="spx-mitra-list">
-                  <li>
-                    <strong>Live Mood Analysis:</strong> Fuses facial and vocal affective
-                    cues in real time with explicit user camera permission.
-                  </li>
-                  <li>
-                    <strong>MitraGPT:</strong> Multilingual conversational AI with adaptive
-                    personality modes for calm, structured exchanges.
-                  </li>
-                  <li>
-                    <strong>Talk to Mitra:</strong> Natural spoken voice AI sharing the same
-                    persistent emotional memory and safety rules.
-                  </li>
-                  <li>
-                    <strong>Gesture Accessibility:</strong> Dedicated non-verbal hand-tracking
-                    mode and neon relaxation guidance (not a medical device).
-                  </li>
-                </ul>
+                <p className="spx-mitra-p">
+                  Due to privacy and product confidentiality constraints, deployment
+                  partner details are not disclosed. However, the initiative centered on
+                  engineering a scalable, multimodal affective-intelligence platform
+                  that integrates cleanly across web, voice, and gesture interfaces.
+                </p>
+                <div className="spx-mitra-what-we-did">
+                  <span className="spx-mitra-wwd-kicker">What we did</span>
+                  <dl className="spx-mitra-wwd-grid">
+                    <div>
+                      <dt>Solution</dt>
+                      <dd>Multimodal AI Mental Wellness &amp; Affective Intelligence Platform</dd>
+                    </div>
+                    <div>
+                      <dt>Industry</dt>
+                      <dd>Digital Mental Wellness / Human-AI Interaction</dd>
+                    </div>
+                    <div>
+                      <dt>Deployment</dt>
+                      <dd>Global / Web, Voice &amp; Gesture-Accessible Systems</dd>
+                    </div>
+                    <div>
+                      <dt>Consult</dt>
+                      <dd>
+                        <button
+                          type="button"
+                          className="spx-mitra-wwd-link"
+                          onClick={(e) => handleOpenContact(e.currentTarget)}
+                        >
+                          Connect with Our AI Engineers →
+                        </button>
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
               </div>
 
               <div className="spx-mitra-light-on-dark-card">
                 <div className="spx-mitra-card-media">
                   <img
                     src="/images/spanyx-ai/piller4_Bxc2.webp"
-                    alt="Emotionally aware AI system engineering"
+                    alt="Problem statement and key challenges solved by MitraAI"
                     loading="lazy"
                     className="spx-mitra-asset-img"
                   />
                 </div>
-                <p className="spx-cs-eyebrow">SYSTEM DESIGN</p>
+                <p className="spx-cs-eyebrow">PROBLEM STATEMENT</p>
                 <h2 id="mitra-innovation" className="spx-cs-h2">
-                  Engineering Emotionally Aware Interaction
+                  Problem Statement
                 </h2>
                 <p className="spx-mitra-p">
-                  MitraAI treats emotional context as a core system architecture rather than
-                  a chat add-on. Four subsystems work together to overcome standard AI limits:
+                  Existing wellness chatbots struggled to deliver emotionally aware,
+                  consistent support, leading to shallow interactions and user drop-off
+                  across sessions. Key challenges included:
                 </p>
                 <ul className="spx-mitra-list">
                   <li>
-                    <strong>Multimodal Sensing:</strong> Reads across facial, vocal,
-                    textual, and gesture cues instead of relying on text alone.
+                    <strong>Loss of context across sessions:</strong> Stateless text
+                    chatbots reset every conversation, erasing longitudinal emotional
+                    history.
                   </li>
                   <li>
-                    <strong>Persistent Memory:</strong> Retains affective history across
-                    sessions with user consent, retention, and deletion controls.
+                    <strong>Text-only blind spots:</strong> Conventional NLP missed vocal
+                    cadence, facial affect, and non-verbal distress signals.
                   </li>
                   <li>
-                    <strong>Predictive Forecasting:</strong> Tracks emotional trajectories
-                    to surface early stress alerts and daily mood summaries.
+                    <strong>Unconstrained LLM tone drift:</strong> Generative models lacked
+                    deterministic behavioural rules for sensitive conversations.
                   </li>
                   <li>
-                    <strong>Rule-Based Control:</strong> Enforces deterministic tone,
-                    style, and safety guardrails around generative responses.
+                    <strong>Privacy &amp; accessibility gaps:</strong> Always-on cameras
+                    eroded user trust, while voice-first tools excluded deaf and non-verbal
+                    users.
                   </li>
                 </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* B2. LIGHT THEME: CURRENT SCENARIO (01-06) + PROCESS (01-05) */}
+        <section className="spx-mitra-scenario-section" aria-labelledby="mitra-scenario-title">
+          <div className="sdp-container">
+            <div className="spx-mitra-section-head">
+              <h2 id="mitra-scenario-title" className="spx-cs-h2">
+                Pre-Implementation Scenario
+              </h2>
+              <p className="spx-cs-sub">
+                Before implementing the MitraAI architecture:
+              </p>
+            </div>
+
+            <div className="services-bento-grid">
+              {[
+                {
+                  title: 'Isolated Text Prompts',
+                  desc: 'Conversational tools relied on disconnected, text-only exchanges.',
+                },
+                {
+                  title: 'Erased Emotional History',
+                  desc: 'Session context was incomplete, reset, or unretained across visits.',
+                },
+                {
+                  title: 'Missed Vocal & Facial Cues',
+                  desc: 'Vocal cadence and facial affect signals were ignored completely.',
+                },
+                {
+                  title: 'Missing Tone Guardrails',
+                  desc: 'AI replies lacked deterministic safety and behavioural boundaries.',
+                },
+                {
+                  title: 'Privacy & Accessibility Gaps',
+                  desc: 'Always-on cameras eroded user trust while non-verbal users lacked gesture support.',
+                },
+              ].map((item) => (
+                <div key={item.title} className="services-bento-card">
+                  <div className="services-bento-card-inner">
+                    <h3 className="services-bento-card-title">{item.title}</h3>
+                    <p className="services-bento-card-desc">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="spx-mitra-process-wrap">
+              <div className="spx-mitra-section-head spx-mitra-section-head--center">
+                <h2 className="spx-cs-h2">Process</h2>
+              </div>
+              <div className="services-bento-grid">
+                {[
+                  {
+                    title: 'Consent & Sensing',
+                    desc: 'Captures text, voice cadence, optional opt-in camera cues, and hand gestures.',
+                  },
+                  {
+                    title: 'Affective Fusion',
+                    desc: 'Live Mood Analysis fuses multi-channel signals into one unified emotional state.',
+                  },
+                  {
+                    title: 'Memory & Forecasting',
+                    desc: 'Retains longitudinal mood history and forecasts near-term stress trajectories.',
+                  },
+                  {
+                    title: 'Rule Governance',
+                    desc: 'Applies deterministic personality modes, tone boundaries, and safety rules.',
+                  },
+                  {
+                    title: 'Adaptive Delivery',
+                    desc: 'Responds via MitraGPT chat, Talk to Mitra voice AI, or gesture-to-sentence output.',
+                  },
+                ].map((step) => (
+                  <div key={step.title} className="services-bento-card">
+                    <div className="services-bento-card-inner">
+                      <h3 className="services-bento-card-title">{step.title}</h3>
+                      <p className="services-bento-card-desc">{step.desc}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -324,7 +428,7 @@ export default function MitraAiCaseStudyContent() {
           <div className="sdp-container">
             <div className="spx-mitra-section-head spx-mitra-section-head--center">
               <h2 id="mitra-tech-deep-dive" className="spx-cs-h2">
-                How MitraAI Works Under the Hood
+                Proposed Solution
               </h2>
             </div>
 
@@ -364,7 +468,7 @@ export default function MitraAiCaseStudyContent() {
           <div className="sdp-container">
             <div className="growth-solutions-header">
               <h2 className="growth-solutions-heading" id="mitra-markets-title">
-                Market Challenges Solved Across Global Regions
+                Use Cases &amp; Market Challenges Solved Globally
               </h2>
             </div>
 
@@ -413,14 +517,14 @@ export default function MitraAiCaseStudyContent() {
         <section className="spx-mitra-arch-section" aria-labelledby="mitra-arch-title">
           <div className="sdp-container">
             <div className="spx-mitra-section-head">
-              <p className="spx-cs-eyebrow">SYSTEM PIPELINE</p>
+              <p className="spx-cs-eyebrow">SYSTEM PIPELINE &amp; KEY DIFFERENTIATORS</p>
               <h2 id="mitra-arch-title" className="spx-cs-h2">
-                Seven-Layer Technical Architecture
+                Seven-Layer Architecture &amp; Key Differentiators
               </h2>
               <p className="spx-cs-sub">
-                MitraAI processes user interaction through a structured seven-layer flow,
-                connecting Live Mood Analysis, MitraGPT, Talk to Mitra, the AI Feedback
-                System, Gesture Accessibility, and hand-based interactive engagement.
+                MitraAI orchestrates a seven-layer pipeline connecting Live Mood Analysis,
+                MitraGPT, Talk to Mitra, predictive trajectory modeling, and gesture
+                accessibility under unified governance.
               </p>
             </div>
 
@@ -533,14 +637,14 @@ export default function MitraAiCaseStudyContent() {
                     className="spx-mitra-asset-img"
                   />
                 </div>
-                <p className="spx-cs-eyebrow">SPANYX AI ENGINEERING</p>
-                <h2 className="spx-cs-h2">
-                  Engineering Beyond Standard Chatbots
+                <p className="spx-cs-eyebrow">FINAL OUTCOMES &amp; ENTERPRISE CAPABILITIES</p>
+                <h2 id="mitra-outcomes-title" className="spx-cs-h2">
+                  Final Outcomes &amp; Architectural Impact
                 </h2>
                 <p className="spx-mitra-p">
-                  MitraAI demonstrates the systems engineering SPANYX brings to enterprise
-                  and product teams: multimodal AI pipelines, computer vision, persistent
-                  memory, predictive intelligence, and inclusive human-AI interfaces.
+                  MitraAI validates how SPANYX engineers production-grade AI systems:
+                  unifying multimodal perception, longitudinal memory, deterministic
+                  guardrails, and inclusive human-AI interfaces into one resilient platform.
                 </p>
                 <div className="spx-mitra-domain-list">
                   {MITRA_ENGINEERING_DOMAINS.map((d) => (
