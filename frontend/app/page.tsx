@@ -3,8 +3,10 @@ import HomePageClient from '@/components/HomePageClient';
 import JsonLd from '@/components/seo/JsonLd';
 import {
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildHomeWebPageSchema,
 } from '@/lib/seo/schema';
+import { HOME_FAQS } from '@/data/homeAeoData';
 import { HREFLANG_ALTERNATES, SITE_CONFIG } from '@/lib/seo/siteConfig';
 
 export const metadata: Metadata = {
@@ -46,10 +48,11 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const breadcrumbSchema = buildBreadcrumbSchema([{ name: 'Home', url: '/' }]);
   const webPageSchema = buildHomeWebPageSchema();
+  const faqSchema = buildFaqSchema(HOME_FAQS);
 
   return (
     <>
-      <JsonLd schema={[webPageSchema, breadcrumbSchema]} />
+      <JsonLd schema={[webPageSchema, breadcrumbSchema, faqSchema]} />
       <link
         rel="preload"
         as="image"

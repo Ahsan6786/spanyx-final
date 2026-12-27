@@ -38,6 +38,11 @@ const nextConfig = (phase) => ({
         permanent: true,
       },
       {
+        source: '/case-studies',
+        destination: '/case-studies/mitra-ai',
+        permanent: true,
+      },
+      {
         source: '/about-us',
         destination: '/about',
         permanent: true,

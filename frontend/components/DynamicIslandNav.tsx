@@ -15,7 +15,7 @@ interface DynamicIslandNavProps {
   onOpenContact?: (buttonEl: HTMLElement) => void;
 }
 
-type DropdownMenuKey = 'SpanyXAi' | 'About' | 'Services' | 'Industries' | 'Global Presence' | 'AI Agents';
+type DropdownMenuKey = 'SpanyXAi' | 'About' | 'Services' | 'Industries' | 'Portfolios' | 'Global Presence' | 'AI Agents';
 
 const ABOUT_DROPDOWN_ITEMS = [
   { label: 'Events', href: '/events' },
@@ -26,15 +26,19 @@ const ABOUT_DROPDOWN_ITEMS = [
   { label: 'Contact Us', href: '/contact' },
 ];
 
+const PORTFOLIOS_DROPDOWN_ITEMS = [
+  { label: 'MitraAI', href: '/case-studies/mitra-ai' },
+];
+
 const GLOBAL_PRESENCE_DROPDOWN_ITEMS = [
-  { label: 'United States (New York)', href: '/newyork' },
-  { label: 'United Kingdom (London)', href: '/london' },
-  { label: 'UAE (Dubai)', href: '/dubai' },
-  { label: 'Saudi Arabia (Riyadh)', href: '/riyadh' },
-  { label: 'Canada (Toronto)', href: '/toronto' },
-  { label: 'Australia (Sydney)', href: '/sydney' },
-  { label: 'Germany (Berlin)', href: '/berlin' },
-  { label: 'India (Pune)', href: '/' },
+  { label: 'United States', href: '/newyork' },
+  { label: 'United Kingdom', href: '/london' },
+  { label: 'UAE', href: '/dubai' },
+  { label: 'Saudi Arabia', href: '/riyadh' },
+  { label: 'Canada', href: '/toronto' },
+  { label: 'Australia', href: '/sydney' },
+  { label: 'Germany', href: '/berlin' },
+  { label: 'India', href: '/' },
 ];
 
 interface MegaMenuConfig {
@@ -132,8 +136,8 @@ const DEFAULT_NAV_ITEMS = [
   { label: 'Industries', href: '/industries' },
   { label: 'XSearch', href: '/xsearch' },
   { label: 'Career', href: '/careers' },
+  { label: 'Portfolios', href: '/case-studies/mitra-ai' },
   { label: 'Global Presence', href: '#global-presence' },
-  { label: 'Blog', href: '/blog' },
 ];
 
 const WHAT_WE_CREATE_NAV_ITEMS = [
@@ -180,6 +184,8 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
   const [isMounted, setIsMounted] = useState(false);
   const dropdownCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hasUserInteracted = useRef(false);
+  const isHoverExpandedRef = useRef(false);
+  const navOpenedAtRef = useRef(0);
 
   useEffect(() => {
     setIsMounted(true);
@@ -269,6 +275,18 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
         image: '/images/blogs/banner_1x-21-1.webp',
         title: 'Healthcare App Development: Secure & Scalable Digital Health Systems',
         href: '/blog/healthcare-app-development-building-secure-connected-and-scalable-digital-health-solutions',
+      },
+    },
+    Portfolios: {
+      primaryLink: { label: 'MitraAI Case Study', href: '/case-studies/mitra-ai' },
+      secondaryLink: { label: 'SpanyXAi', href: '/spanyx-ai' },
+      ctaText: 'Explore proprietary AI platforms and custom digital systems engineered by SPANYX.',
+      ctaButtonLabel: 'Talk to Our Team',
+      items: PORTFOLIOS_DROPDOWN_ITEMS,
+      insight: {
+        image: '/images/case-studies/mitra-ai-human-ai.jpg',
+        title: 'MitraAI: Multimodal AI Mental Wellness & Real-Time Emotion Recognition',
+        href: '/case-studies/mitra-ai',
       },
     },
     'Global Presence': {
@@ -777,6 +795,10 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
           ref={islandRef}
           onMouseEnter={() => {
             hasUserInteracted.current = true;
+            if (!isHoverExpandedRef.current && !isUserOpen && !isIntroOpen && !activeDropdown) {
+              navOpenedAtRef.current = performance.now();
+            }
+            isHoverExpandedRef.current = true;
             if (isWelcome) setIsWelcome(false);
             if (isIntroOpen) setIsIntroOpen(false);
             if (dropdownCloseTimerRef.current) {
@@ -785,6 +807,7 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
             }
           }}
           onMouseLeave={() => {
+            isHoverExpandedRef.current = false;
             scheduleCloseDropdown();
           }}
         >
@@ -813,6 +836,7 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
                       item.label === 'About' ||
                       item.label === 'Services' ||
                       item.label === 'Industries' ||
+                      item.label === 'Portfolios' ||
                       item.label === 'Global Presence')
                       ? item.label
                       : isWhatWeCreate && item.label === 'AI Agents'
@@ -823,10 +847,21 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
                       key={item.label}
                       href={item.href}
                       onMouseEnter={() => {
+                        if (performance.now() - navOpenedAtRef.current < 380) {
+                          return;
+                        }
                         if (dropdownKey) {
                           openDropdownMenu(dropdownKey);
                         } else {
                           scheduleCloseDropdown(160);
+                        }
+                      }}
+                      onMouseMove={() => {
+                        if (performance.now() - navOpenedAtRef.current < 380) {
+                          return;
+                        }
+                        if (dropdownKey && activeDropdown !== dropdownKey) {
+                          openDropdownMenu(dropdownKey);
                         }
                       }}
                       onFocus={() => {
@@ -865,14 +900,18 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
               </div>
             </div>
 
-            <button
+            <Link
+              href="/blog"
               className="cta"
-              type="button"
-              onClick={handleContactClick}
-              title="Open Contact Dialog"
+              title="Read SPANYX Blog"
+              onClick={() => {
+                setIsUserOpen(false);
+                setIsIntroOpen(false);
+                setActiveDropdown(null);
+              }}
             >
-              Contact
-            </button>
+              Blog
+            </Link>
           </div>
 
           {/* Expanded Dynamic Island Drawer (Inside the same black island) */}

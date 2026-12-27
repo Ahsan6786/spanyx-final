@@ -3,6 +3,7 @@
 import React, { useRef } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AboutAeoOverview from '@/components/AboutAeoOverview';
 import ContactOverlay, {
   ContactOverlayHandle,
 } from '@/components/ContactOverlay';
@@ -242,6 +243,8 @@ export default function AboutPageContent() {
             </div>
           </div>
         </section>
+
+        <AboutAeoOverview />
       </main>
 
       {/* Atmospheric Footer & Contact Overlay */}

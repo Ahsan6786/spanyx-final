@@ -108,17 +108,24 @@ const SIDEBAR_NAV_ITEMS: SidebarNavItem[] = [
     href: '/careers',
   },
   {
+    key: 'portfolios',
+    label: 'Portfolios',
+    children: [
+      { label: 'MitraAI', href: '/case-studies/mitra-ai' },
+    ],
+  },
+  {
     key: 'global-presence',
     label: 'Global Presence',
     children: [
-      { label: 'United States (New York)', href: '/newyork' },
-      { label: 'United Kingdom (London)', href: '/london' },
-      { label: 'UAE (Dubai)', href: '/dubai' },
-      { label: 'Saudi Arabia (Riyadh)', href: '/riyadh' },
-      { label: 'Canada (Toronto)', href: '/toronto' },
-      { label: 'Australia (Sydney)', href: '/sydney' },
-      { label: 'Germany (Berlin)', href: '/berlin' },
-      { label: 'India (Pune)', href: '/' },
+      { label: 'United States', href: '/newyork' },
+      { label: 'United Kingdom', href: '/london' },
+      { label: 'UAE', href: '/dubai' },
+      { label: 'Saudi Arabia', href: '/riyadh' },
+      { label: 'Canada', href: '/toronto' },
+      { label: 'Australia', href: '/sydney' },
+      { label: 'Germany', href: '/berlin' },
+      { label: 'India', href: '/' },
     ],
   },
   {

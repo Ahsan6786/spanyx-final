@@ -50,6 +50,9 @@ export default function Footer({ onOpenContact, hideContactForm = false }: Foote
             <Link href="/about" className="sp-foot-nav-item">
               About
             </Link>
+            <Link href="/case-studies/mitra-ai" className="sp-foot-nav-item">
+              Case Studies
+            </Link>
             <Link href="/industries" className="sp-foot-nav-item">
               Industries
             </Link>

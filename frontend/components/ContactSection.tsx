@@ -186,6 +186,9 @@ export default function ContactSection() {
                     required
                     autoComplete="given-name"
                     placeholder="Enter First Name"
+                    {...({
+                      toolparamdescription: 'Client first name.',
+                    } as React.InputHTMLAttributes<HTMLInputElement>)}
                   />
                 </div>
 
@@ -200,6 +203,9 @@ export default function ContactSection() {
                     required
                     autoComplete="family-name"
                     placeholder="Enter Last Name"
+                    {...({
+                      toolparamdescription: 'Client last name.',
+                    } as React.InputHTMLAttributes<HTMLInputElement>)}
                   />
                 </div>
               </div>
@@ -216,6 +222,9 @@ export default function ContactSection() {
                     required
                     autoComplete="email"
                     placeholder="Enter Email ID"
+                    {...({
+                      toolparamdescription: 'Client work email address.',
+                    } as React.InputHTMLAttributes<HTMLInputElement>)}
                   />
                 </div>
 
@@ -229,6 +238,9 @@ export default function ContactSection() {
                       className="spx-contact-country-select"
                       value={countrySelection}
                       onChange={(e) => setCountrySelection(e.target.value)}
+                      {...({
+                        toolparamdescription: 'Country dialing code for the phone number.',
+                      } as React.SelectHTMLAttributes<HTMLSelectElement>)}
                     >
                       {orderedDialCodes.map((c) => (
                         <option key={`${c.code}-${c.dial}`} value={`${c.code}:${c.dial}`}>
@@ -243,6 +255,9 @@ export default function ContactSection() {
                       required
                       autoComplete="tel-national"
                       placeholder="123 456 789"
+                      {...({
+                        toolparamdescription: 'Client contact phone number.',
+                      } as React.InputHTMLAttributes<HTMLInputElement>)}
                     />
                   </div>
                 </div>
@@ -255,6 +270,9 @@ export default function ContactSection() {
                   name="message"
                   rows={4}
                   placeholder="Enter your message"
+                  {...({
+                    toolparamdescription: 'Project goals, software requirements, or questions for SPANYX.',
+                  } as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
                 />
               </div>
 
