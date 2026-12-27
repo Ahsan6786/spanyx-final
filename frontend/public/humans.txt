@@ -1,0 +1,9 @@
+/* TEAM */
+Company: SPANYX
+Site: https://spanyx.in/
+Contact: spanyx.ai@gmail.com
+Location: Pune, Maharashtra, India
+
+/* TECHNOLOGY */
+Stack: Next.js, React, TypeScript, Node.js, PostgreSQL, SQLite, AWS
+Doctype: HTML5

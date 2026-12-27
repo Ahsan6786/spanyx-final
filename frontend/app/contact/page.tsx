@@ -5,9 +5,9 @@ import JsonLd from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 
-const CONTACT_TITLE = 'Contact SPANYX | Software Consultation India';
+const CONTACT_TITLE = 'Contact SPANYX | Discuss Your Software Project';
 const CONTACT_DESC =
-  'Contact SPANYX in India for custom software, SaaS, ERP, and AI agent development. Email spanyx.ai@gmail.com or send your project brief today.';
+  'Tell SPANYX about your ERP, SaaS, AI or web project. Send a short brief to our global engineering team in Pune, India or email spanyx.ai@gmail.com.';
 const CONTACT_URL = `${SITE_CONFIG.domain}/contact`;
 
 export const metadata: Metadata = {

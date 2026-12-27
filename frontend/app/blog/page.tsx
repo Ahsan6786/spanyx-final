@@ -9,24 +9,17 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Software Architecture Blog & Guides | SPANYX',
+    absolute: 'Software Engineering Blog: AI, ERP, FinTech | SPANYX',
   },
   description:
-    'Read software architecture guides, system design notes, and AI engineering lessons from SPANYX engineers building platforms in India. Explore posts.',
-  keywords: [
-    'Software Engineering Blog',
-    'System Design Case Studies',
-    'Nextjs Performance Optimization',
-    'Enterprise Architecture Insights',
-    'Tech Engineering Articles',
-  ],
+    'Practical guides on AI agents, RAG pipelines, ERP, SaaS, FinTech and blockchain architecture, written by the SPANYX engineering team.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/blog`,
   },
   openGraph: {
-    title: 'SPANYX Engineering Blog & Technical Publications',
+    title: 'Software Engineering Blog: AI, ERP, FinTech | SPANYX',
     description:
-      'Deep architectural explorations, system design blueprints, and technical case studies from the Spanyx engineering squad.',
+      'Practical guides on AI agents, RAG pipelines, ERP, SaaS, FinTech and blockchain architecture, written by the SPANYX engineering team.',
     url: `${SITE_CONFIG.domain}/blog`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,

@@ -1980,7 +1980,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
           "id": "scroll-effects-mobile",
           "heading": "Tuned Touch Physics for Mobile Devices",
           "paragraphs": [
-            "Mobile phones have narrower viewports, shifting browser address bars, and tighter thermal/GPU budgets. A multi-column pinned layout on desktop often reads far better as a streamlined vertical sequence on mobile.",
+            "Mobile phones have narrower viewports, shifting browser address bars, and tighter thermal/GPU budgets. A multi-column pinned layout on desktop often reads far better as a simple vertical sequence on mobile.",
             "Ensure body text remains readable without zooming, never hide critical CTAs behind desktop hover states, and verify frame rates on physical iOS and Android devices."
           ]
         },
@@ -2306,7 +2306,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
           "heading": "Effortless Post-Launch Portfolio Publishing",
           "paragraphs": [
             "A portfolio goes stale when publishing new work feels cumbersome. A structured content schema with clean fields for title, category, photography, and outcome keeps every new entry visually consistent without manual layout tweaks.",
-            "Review your showcase every quarter: lead with your strongest recent commissions, archive outdated pieces, and verify that enquiry forms and social links work seamlessly."
+            "Review your showcase every quarter: lead with your strongest recent commissions, archive outdated pieces, and verify that enquiry forms and social links work smoothly."
           ]
         },
         {
@@ -2664,7 +2664,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
         },
         {
           "id": "testing-before-launch",
-          "heading": "Comprehensive Pre-Launch Security & QA Testing",
+          "heading": "Complete Pre-Launch Security & QA Testing",
           "paragraphs": [
             "Test both normal happy paths and real-world failure modes: malformed form inputs, rapid double-clicks, expired auth tokens, declined payments, and unstable mobile networks. Verify tenant and user authorization so changing a URL parameter never exposes another account’s records.",
             "Pair automated end-to-end tests on critical flows with cross-device QA across desktop and mobile viewports using an isolated staging environment before production cutover."

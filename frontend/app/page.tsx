@@ -1,20 +1,21 @@
 import type { Metadata } from 'next';
 import HomePageClient from '@/components/HomePageClient';
-import { SITE_CONFIG } from '@/lib/seo/siteConfig';
+import { HREFLANG_ALTERNATES, SITE_CONFIG } from '@/lib/seo/siteConfig';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'SPANYX | Custom Software Development Company India',
+    absolute: 'Custom Software Development Company | SPANYX',
   },
   description:
-    'Custom software development company in India engineering web platforms, enterprise ERP, SaaS products, and AI agents. Start your project with SPANYX.',
+    'SPANYX builds custom software, AI agents, ERP and SaaS platforms for businesses worldwide, engineered from Pune, India with direct engineer access.',
   alternates: {
     canonical: SITE_CONFIG.domain,
+    languages: HREFLANG_ALTERNATES,
   },
   openGraph: {
-    title: 'SPANYX | Custom Software Development Company India',
+    title: 'Custom Software Development Company | SPANYX',
     description:
-      'Custom software development company in India engineering web platforms, enterprise ERP, SaaS products, and AI agents. Start your project with SPANYX.',
+      'SPANYX builds custom software, AI agents, ERP and SaaS platforms for businesses worldwide, engineered from Pune, India with direct engineer access.',
     url: SITE_CONFIG.domain,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
@@ -24,15 +25,15 @@ export const metadata: Metadata = {
         url: '/images/hero/long1.webp',
         width: 1200,
         height: 630,
-        alt: 'SPANYX — Custom Software Development Company India',
+        alt: 'SPANYX — Custom Software Development Company',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SPANYX | Custom Software Development Company India',
+    title: 'Custom Software Development Company | SPANYX',
     description:
-      'Custom software development company in India engineering web platforms, enterprise ERP, SaaS products, and AI agents. Start your project with SPANYX.',
+      'SPANYX builds custom software, AI agents, ERP and SaaS platforms for businesses worldwide, engineered from Pune, India with direct engineer access.',
     images: ['/images/hero/long1.webp'],
   },
 };

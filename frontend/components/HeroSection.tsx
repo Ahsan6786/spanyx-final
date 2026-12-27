@@ -15,7 +15,7 @@ export default function HeroSection({
   onOpenContact,
   headlineLine1 = 'CUSTOM SOFTWARE, WEB PLATFORMS',
   headlineLine2 = '& ENTERPRISE AI SYSTEMS',
-  description = 'As a custom software development company in India, SPANYX engineers enterprise web platforms, multi-tenant SaaS products, custom ERP systems, and autonomous AI agents for businesses across India, Dubai, and global markets. From Next.js and Node.js architecture to UI/UX design, cloud deployment, and long-term support, we deliver dependable digital products.',
+  description = 'SPANYX is a global software engineering company headquartered in Pune, India, building enterprise web platforms, multi-tenant SaaS products, custom ERP systems, and autonomous AI agents for businesses worldwide. From Next.js and Node.js architecture to UI/UX design, cloud deployment, and long-term support, we deliver dependable digital products.',
 }: HeroSectionProps) {
   const heroCardRef = useRef<HTMLDivElement>(null);
   const longMockupWrapRef = useRef<HTMLDivElement>(null);

@@ -42,7 +42,7 @@ const FLOATING_PILL_LINKS = [
 const DILEMMA_CARDS = [
   {
     title: 'We optimize your value chains and business processes',
-    desc: 'Streamline multi-department approvals, customer triage, and data pipelines with production-grade AI workflows.',
+    desc: 'Simplify multi-department approvals, customer triage, and data pipelines with production-grade AI workflows.',
     img: '/images/spanyx-ai/ai-optimisation_Bxc2.webp',
   },
   {
@@ -57,7 +57,7 @@ const DILEMMA_CARDS = [
   },
   {
     title: 'We bring in advanced, certified expertise to integrate AI into your existing workflows',
-    desc: 'Connect models seamlessly to your ERP, CRM, databases, and cloud VPC with zero disruption to live operations.',
+    desc: 'Connect models smoothly to your ERP, CRM, databases, and cloud VPC without disrupting live operations.',
     img: '/images/spanyx-ai/expertise-integration-ai_Bxc2.webp',
   },
 ];
@@ -152,7 +152,7 @@ const PHILOSOPHY_CARDS = [
   },
   {
     title: 'Cloud-Native Scalability',
-    desc: 'With cloud-native architectures and robust scalability, we ensure long-term AI system performance while future-proofing your business across AWS, Azure, and GCP.',
+    desc: 'With cloud-native architectures and reliable scalability, we keep your AI systems fast and adaptable across AWS, Azure, and GCP.',
     img: '/images/spanyx-ai/piller4_Bxc2.webp',
   },
   {
@@ -288,7 +288,8 @@ export default function SpanyxAiPageContent() {
           <div className="spxai-hero-scrim" />
 
           <div className="spxai-hero-inner">
-            <h1 className="spxai-wordmark" aria-label="SpanyXAi">
+            <h1 className="spxai-wordmark" aria-label="Enterprise AI Development Company | SPANYX AI">
+              <span className="xs-sr-only">Enterprise AI Development Company | SPANYX AI</span>
               <img
                 src="/logos/spanyx-ai-logo-white.png"
                 alt="SpanyXAi"

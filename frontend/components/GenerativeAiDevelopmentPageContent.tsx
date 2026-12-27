@@ -55,7 +55,7 @@ const GENAI_CAPABILITIES = [
   {
     id: 'maintenance',
     title: 'Continuous Upgrades & Observability',
-    desc: 'Keep your generative AI systems accurate over time with automated drift monitoring, prompt regression testing, and seamless model version upgrades.',
+    desc: 'Keep your generative AI systems accurate over time with automated drift monitoring, prompt regression testing, and smooth model version upgrades.',
     deliverables: ['Hallucination Telemetry', 'Prompt Version Control', 'Ongoing Model Tuning'],
   },
 ];
@@ -84,7 +84,7 @@ const GENAI_SOLUTIONS = [
   {
     num: '05',
     title: 'Natural-Language-to-SQL & BI Analytics',
-    desc: 'Empower executives and operations managers to query live PostgreSQL, Snowflake, or BigQuery warehouses in plain English with verified SQL and charts.',
+    desc: 'Help executives and operations managers query live PostgreSQL, Snowflake, or BigQuery warehouses in plain English with verified SQL and charts.',
   },
   {
     num: '06',

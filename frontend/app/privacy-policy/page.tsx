@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     absolute: 'Privacy Policy & Data Protection | SPANYX',
   },
   description:
-    'Read how SPANYX collects, uses, and protects inquiry data in India under transparent privacy and DPDP-aligned practices. Contact us with questions.',
+    'How SPANYX collects, uses, stores and protects personal data from website visitors and global project enquiries. Contact us with privacy questions.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/privacy-policy`,
   },

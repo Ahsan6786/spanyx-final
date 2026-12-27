@@ -1,28 +1,40 @@
 import type { Metadata } from 'next';
 import { CountryLandingData } from '@/data/globalPresenceData';
-import { SITE_CONFIG } from '@/lib/seo/siteConfig';
+import { HREFLANG_ALTERNATES, SITE_CONFIG } from '@/lib/seo/siteConfig';
 import {
   buildBreadcrumbSchema,
   buildOrganizationSchema,
 } from '@/lib/seo/schema';
 
+const COUNTRY_OG_LOCALES: Record<string, string> = {
+  newyork: 'en_US',
+  london: 'en_GB',
+  dubai: 'en_AE',
+  riyadh: 'en_SA',
+  toronto: 'en_CA',
+  sydney: 'en_AU',
+  berlin: 'en_DE',
+  india: 'en_IN',
+};
+
 export function buildCountryMetadata(country: CountryLandingData): Metadata {
   const canonicalUrl = `${SITE_CONFIG.domain}/${country.slug}`;
+  const ogLocale = COUNTRY_OG_LOCALES[country.slug] || SITE_CONFIG.locale;
   return {
     title: {
       absolute: country.metaTitle,
     },
     description: country.metaDescription,
-    keywords: [country.primaryKeyword, ...country.secondaryKeywords],
     alternates: {
       canonical: canonicalUrl,
+      languages: HREFLANG_ALTERNATES,
     },
     openGraph: {
       title: country.metaTitle,
       description: country.metaDescription,
       url: canonicalUrl,
       siteName: SITE_CONFIG.name,
-      locale: SITE_CONFIG.locale,
+      locale: ogLocale,
       type: 'website',
       images: [
         {

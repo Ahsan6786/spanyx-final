@@ -77,7 +77,7 @@ export default function IndustriesPageContent() {
                 INDUSTRIES WE SERVE
               </h2>
               <p className="services-bento-intro">
-                We architect mission-critical custom software, compliance-ready enterprise portals, and autonomous AI platforms for 16 specialized industries across Asia, the GCC, the Middle East, Europe, and global markets—leading digital transformation across real estate PropTech, healthcare &amp; clinical systems, FinTech, EdTech, B2B supply chains, and high-growth e-commerce.
+                We build dependable custom software, compliance-ready enterprise portals, and AI platforms for 16 specialized industries worldwide—supporting real estate, healthcare, FinTech, education, B2B supply chains, and e-commerce.
               </p>
             </div>
 

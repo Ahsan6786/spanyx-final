@@ -11,26 +11,17 @@ const PAGE_URL = `${SITE_CONFIG.domain}/spanyx-ai`;
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'SpanyXAi | Enterprise AI Development, LLM & AI Agent Services — SPANYX',
+    absolute: 'Enterprise AI Development Company | SPANYX AI',
   },
   description:
-    'SpanyXAi by SPANYX delivers enterprise AI development, custom LLM engineering, OpenAI & Anthropic integration, RAG pipelines, generative AI, and autonomous AI agents.',
-  keywords: [
-    'Enterprise AI Development Company',
-    'AI Agent Development Services',
-    'Generative AI Development',
-    'Custom LLM Engineering',
-    'AI Chatbot Development',
-    'RAG Pipeline Engineering',
-    'SpanyXAi',
-  ],
+    'SPANYX AI builds custom AI agents, RAG assistants and LLM integrations that work reliably with your ERP, CRM and internal data.',
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
-    title: 'SpanyXAi | Enterprise AI Solutions & Agent Engineering — SPANYX',
+    title: 'Enterprise AI Development Company | SPANYX AI',
     description:
-      'SpanyXAi delivers custom AI development, OpenAI & Anthropic engineering, RAG pipelines, and enterprise automation.',
+      'SPANYX AI builds custom AI agents, RAG assistants and LLM integrations that work reliably with your ERP, CRM and internal data.',
     url: PAGE_URL,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
@@ -40,9 +31,16 @@ export const metadata: Metadata = {
         url: '/images/spanyx-ai/spanyx-ai-hero.webp',
         width: 1200,
         height: 630,
-        alt: 'SpanyXAi — Enterprise AI Solutions by SPANYX',
+        alt: 'SPANYX AI — Enterprise AI Solutions',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Enterprise AI Development Company | SPANYX AI',
+    description:
+      'SPANYX AI builds custom AI agents, RAG assistants and LLM integrations that work reliably with your ERP, CRM and internal data.',
+    images: ['/images/spanyx-ai/spanyx-ai-hero.webp'],
   },
 };
 

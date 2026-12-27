@@ -192,7 +192,7 @@ const DEV_LIFECYCLE_STEPS = [
   {
     step: '05',
     title: 'Deployment & System Integration',
-    desc: 'We ship into your cloud VPC with CI/CD checks, rate limiting, and seamless integration into your ERP/CRM.',
+    desc: 'We ship into your cloud VPC with CI/CD checks, rate limiting, and direct integration into your ERP and CRM.',
   },
   {
     step: '06',

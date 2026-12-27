@@ -6,17 +6,17 @@ import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'About SPANYX | Software Engineering Company India',
+    absolute: 'About SPANYX | Global Software Engineering Team',
   },
   description:
-    'Software engineering company in India building scalable custom platforms, enterprise ERP systems, and AI workflows for businesses. Meet our team.',
+    'Meet the engineering team behind SPANYX—headquartered in Pune, India and building custom ERP, SaaS, AI and web platforms for businesses worldwide.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/about`,
   },
   openGraph: {
-    title: 'About Spanyx — Engineering Team & Digital Vision',
+    title: 'About SPANYX | Global Software Engineering Team',
     description:
-      'Learn how Spanyx builds scalable, resilient software platforms, enterprise applications, and AI integrations designed for measurable business impact.',
+      'Meet the engineering team behind SPANYX—headquartered in Pune, India and building custom ERP, SaaS, AI and web platforms for businesses worldwide.',
     url: `${SITE_CONFIG.domain}/about`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
@@ -26,15 +26,15 @@ export const metadata: Metadata = {
         url: '/images/hero/long1.webp',
         width: 1200,
         height: 630,
-        alt: 'About Spanyx — Engineering Team & Digital Vision',
+        alt: 'About SPANYX — Global Software Engineering Team',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Spanyx — Engineering Team & Digital Vision',
+    title: 'About SPANYX | Global Software Engineering Team',
     description:
-      'Learn how Spanyx builds scalable, resilient software platforms, enterprise applications, and AI integrations.',
+      'Meet the engineering team behind SPANYX—headquartered in Pune, India and building custom ERP, SaaS, AI and web platforms for businesses worldwide.',
     images: ['/images/hero/long1.webp'],
   },
 };
@@ -58,9 +58,23 @@ export default function AboutPage() {
     },
   };
 
+  const personSchemas = [
+    { name: 'Shiv Sutar', url: `${SITE_CONFIG.domain}/about#team` },
+    { name: 'Poonam Bhosale', url: `${SITE_CONFIG.domain}/about#team` },
+    { name: 'Ahsan Imam Khan', url: `${SITE_CONFIG.domain}/about#team` },
+  ].map((member) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: member.name,
+    url: member.url,
+    worksFor: {
+      '@id': `${SITE_CONFIG.domain}/#organization`,
+    },
+  }));
+
   return (
     <>
-      <JsonLd schema={[breadcrumbSchema, aboutPageSchema]} />
+      <JsonLd schema={[breadcrumbSchema, aboutPageSchema, ...personSchemas]} />
       <AboutPageContent />
     </>
   );

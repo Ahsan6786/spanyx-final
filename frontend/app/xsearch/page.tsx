@@ -16,17 +16,17 @@ import './xsearch.css';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'XSearch: AI Software Project Discovery | SPANYX',
+    absolute: 'XSearch: Scope a Software Project with AI | SPANYX',
   },
   description:
-    'Discover SPANYX AI agents, SaaS, ERP, and industry solutions via XSearch — interactive AI software project discovery for India. Ask now.',
+    'Describe your software idea in XSearch and explore relevant SPANYX services, architecture options, and AI project discovery. Ask now.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/xsearch`,
   },
   openGraph: {
-    title: 'XSearch: AI Software Project Discovery | SPANYX',
+    title: 'XSearch: Scope a Software Project with AI | SPANYX',
     description:
-      'Discover SPANYX AI agents, SaaS, ERP, and industry solutions via XSearch — interactive AI software project discovery for India. Ask now.',
+      'Describe your software idea in XSearch and explore relevant SPANYX services, architecture options, and AI project discovery. Ask now.',
     url: `${SITE_CONFIG.domain}/xsearch`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,

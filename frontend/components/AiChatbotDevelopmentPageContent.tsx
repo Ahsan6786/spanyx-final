@@ -31,7 +31,7 @@ const CHATBOT_CAPABILITIES = [
   {
     id: 'ux-design',
     title: 'Conversation Flow & UX Design',
-    desc: 'Natural multi-turn dialogue design with structured quick-replies, inline form collection, fallback handling, and seamless warm handoff to live human agents.',
+    desc: 'Natural multi-turn dialogue design with structured quick-replies, inline form collection, fallback handling, and smooth warm handoff to live human agents.',
     deliverables: ['Multi-Turn Dialogue Flows', 'Smart Escalation Rules', 'Rich Card & Form UI'],
   },
   {

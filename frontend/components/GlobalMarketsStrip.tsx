@@ -31,7 +31,7 @@ const MARKETS: MarketCard[] = [
   {
     name: 'India',
     city: 'Pune',
-    href: '/',
+    href: '/india',
     image: '/images/markets/india.webp',
     imageAlt: 'Pune, India — SpanyX Headquarters',
     flag: (

@@ -53,27 +53,18 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
   title: {
-    default: 'SPANYX — Custom Software Development & Enterprise Digital Engineering',
+    default: 'Custom Software Development Company | SPANYX',
     template: '%s | SPANYX',
   },
   description: SITE_CONFIG.description,
   applicationName: SITE_CONFIG.name,
   authors: [{ name: SITE_CONFIG.name, url: SITE_CONFIG.domain }],
   generator: 'Next.js',
-  keywords: [
-    'Custom Software Development',
-    'Enterprise ERP Solutions',
-    'Custom Web Applications',
-    'AI Agents & LLM Workflows',
-    'High-Performance Websites',
-    'FinTech Platform Development',
-    'Digital Transformation Agency India',
-  ],
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'SPANYX — Custom Software Development & Enterprise Digital Engineering',
+    title: 'Custom Software Development Company | SPANYX',
     description: SITE_CONFIG.description,
     url: SITE_CONFIG.domain,
     siteName: SITE_CONFIG.name,
@@ -84,13 +75,13 @@ export const metadata: Metadata = {
         url: '/images/hero/long1.webp',
         width: 1200,
         height: 630,
-        alt: 'SPANYX — Custom Software Development & Enterprise Digital Engineering',
+        alt: 'SPANYX — Custom Software Development Company',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SPANYX — Custom Software Development & Enterprise Digital Engineering',
+    title: 'Custom Software Development Company | SPANYX',
     description: SITE_CONFIG.description,
     images: ['/images/hero/long1.webp'],
   },
@@ -131,7 +122,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en-IN"
+      lang="en"
       className={`${satoshi.variable} ${dmSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >

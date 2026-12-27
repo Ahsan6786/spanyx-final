@@ -121,7 +121,7 @@ export const CAREERS_DATA: CareerPostingItem[] = [
     eligibility: 'Students pursuing Computer Science, Data Science, or Mathematics with strong linear algebra and Python foundations',
     certificate_available: 1,
     has_ppo: 1,
-    description: 'Work on cutting-edge generative AI workflows, agentic automation systems, and domain-specific LLM fine-tuning.',
+    description: 'Work on modern generative AI workflows, agentic automation systems, and domain-specific LLM fine-tuning.',
     responsibilities: 'Build multi-step AI agent orchestrations; benchmark embeddings and retrieval pipelines; assist in fine-tuning internal automation models.',
     status: 'published',
     created_at: '2026-01-15T00:00:00.000Z',

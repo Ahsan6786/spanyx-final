@@ -26,9 +26,9 @@ const SERVICE_SEO_MAP: Record<
   }
 > = {
   'ai-agents': {
-    title: 'AI Agent Development Company | Custom Agents | Spanyx',
+    title: 'AI Agent Development Company | Custom Agents | SPANYX',
     description:
-      'Custom AI agents that read documents, update your CRM or ERP and route approvals, with human review and audit logs. Built for Asia, GCC, Middle East, Europe & global teams.',
+      'Custom AI agents that read documents, update your CRM or ERP and route approvals with human review and audit logs for global engineering teams.',
     serviceType: 'AI Agent Development',
     keywords: [
       'AI agent development company',
@@ -40,9 +40,9 @@ const SERVICE_SEO_MAP: Record<
     ],
   },
   'saas-platforms': {
-    title: 'SaaS Development Company | Build Your Platform | Spanyx',
+    title: 'SaaS Development Company | Build Your Platform | SPANYX',
     description:
-      'Custom SaaS development with multi-tenant architecture, Stripe and regional billing, admin dashboards and full code ownership for Asia, GCC, Europe & global teams.',
+      'Custom SaaS development with multi-tenant architecture, Stripe and global billing, admin dashboards and full code ownership for B2B teams worldwide.',
     serviceType: 'SaaS Platform Development',
     keywords: [
       'SaaS development company',
@@ -66,9 +66,9 @@ const SERVICE_SEO_MAP: Record<
     ],
   },
   'business-websites': {
-    title: 'Business Website Development Company | Spanyx',
+    title: 'Business Website Development Company | SPANYX',
     description:
-      'Fast, custom Next.js corporate websites with clean SEO structure, mobile-first design and lead forms linked to email, WhatsApp or CRM across Asia, GCC, Europe & globally.',
+      'Fast, custom Next.js corporate websites with clean SEO structure, mobile-first design and lead forms linked to email, WhatsApp or CRM globally.',
     serviceType: 'Business Website Development',
     keywords: [
       'business website development company',

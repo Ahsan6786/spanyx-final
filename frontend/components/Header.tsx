@@ -95,9 +95,7 @@ export default function Header({
   const brandLogoAlt = dynamicLogoPair
     ? dynamicLogoPair.alt
     : 'Spanyx - Building Smarter Solutions';
-  const brandLogoClass = matchedCountryLogo
-    ? 'brand-logo brand-logo-country'
-    : 'brand-logo';
+  const brandLogoClass = 'brand-logo';
 
   // Auto-close mobile menu on route change & resolve contextual regional home
   useEffect(() => {

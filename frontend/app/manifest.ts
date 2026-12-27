@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'SPANYX — Custom Software Development & Enterprise AI',
     short_name: 'SPANYX',
     description:
-      'Custom software development company in India engineering web platforms, enterprise ERP, SaaS products, and AI agents.',
+      'SPANYX builds custom software, enterprise ERP systems, SaaS platforms, and AI agents for businesses worldwide.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

@@ -17,7 +17,7 @@ function pad2(n: number): string {
 }
 
 export default function IndustriesPreview({
-  title = 'Empowering 16+ Global Industries With Custom Digital Platforms',
+  title = 'Supporting 16+ Global Industries With Custom Digital Platforms',
 }: IndustriesPreviewProps) {
   const [page, setPage] = useState(0);
   const total = INDUSTRIES_SUMMARY.length;

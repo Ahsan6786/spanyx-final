@@ -350,7 +350,7 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
           <div className="ind-cinematic-media" aria-hidden="true">
             <img
               src={blog.featured_image || '/images/blogs/banner_2x-3-1.webp'}
-              alt=""
+              alt={blog.title}
               className="ind-cinematic-video"
               fetchPriority="high"
               decoding="async"

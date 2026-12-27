@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     absolute: 'AI Services & Solutions | Enterprise AI Engineering | SPANYX',
   },
   description:
-    'End-to-end AI services & solutions: AI consulting, generative AI, RAG knowledge platforms, autonomous agents, computer vision, and secure enterprise integration.',
+    'End-to-end AI services: AI consulting, generative AI, RAG knowledge platforms, autonomous agents, computer vision, and secure enterprise integration.',
   alternates: {
     canonical: PAGE_URL,
   },

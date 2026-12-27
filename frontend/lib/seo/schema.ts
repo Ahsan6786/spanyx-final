@@ -18,6 +18,7 @@ export function buildOrganizationSchema() {
     email: SITE_CONFIG.email,
     address: {
       '@type': 'PostalAddress',
+      addressLocality: 'Pune',
       addressCountry: 'IN',
     },
     contactPoint: [
@@ -25,7 +26,7 @@ export function buildOrganizationSchema() {
         '@type': 'ContactPoint',
         email: SITE_CONFIG.email,
         contactType: 'customer support',
-        availableLanguage: ['en', 'hi'],
+        availableLanguage: ['en'],
       },
     ],
   };
@@ -42,7 +43,7 @@ export function buildWebSiteSchema() {
     publisher: {
       '@id': `${SITE_CONFIG.domain}/#organization`,
     },
-    inLanguage: 'en-IN',
+    inLanguage: 'en',
   };
 }
 
@@ -272,7 +273,7 @@ export function buildArticleSchema({
     publisher: {
       '@id': `${SITE_CONFIG.domain}/#organization`,
     },
-    inLanguage: 'en-IN',
+    inLanguage: 'en',
     ...(featuredImage
       ? {
           image: {

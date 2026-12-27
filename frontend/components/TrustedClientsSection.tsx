@@ -54,7 +54,7 @@ export default function TrustedClientsSection({
             Trusted by Leading Organizations &amp; Academic Institutions
           </h2>
           <p className="spx-home-clients-sub">
-            Delivering mission-critical software, enterprise portals, and AI
+            Delivering core business software, enterprise portals, and AI
             systems for universities, retail leaders, and high-growth ventures.
           </p>
           <button

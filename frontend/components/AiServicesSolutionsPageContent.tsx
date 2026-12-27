@@ -12,7 +12,7 @@ import { INDUSTRIES_SUMMARY } from '@/data/industriesSummary';
 const DELIVERY_CAPABILITIES = [
   {
     id: 'integrate',
-    text: 'Seamless AI integration across your existing ERP, CRM, and cloud stack',
+    text: 'Smooth AI integration across your existing ERP, CRM, and cloud stack',
   },
   {
     id: 'mlops',
@@ -642,7 +642,7 @@ export default function AiServicesSolutionsPageContent() {
           <div className="spx-ais-container">
             <div className="spx-ais-section-header">
               <h2 id="ais-industries-heading" className="spx-ais-heading-wht">
-                Industries We Empower With AI Services
+                Industries We Support With AI Services
               </h2>
               <p className="spx-ais-subhead-wht">
                 Domain-specific AI platforms built for compliance, speed, and measurable operational impact across 16 core industries.

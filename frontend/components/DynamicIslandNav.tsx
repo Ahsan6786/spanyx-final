@@ -34,6 +34,7 @@ const GLOBAL_PRESENCE_DROPDOWN_ITEMS = [
   { label: 'Canada (Toronto)', href: '/toronto' },
   { label: 'Australia (Sydney)', href: '/sydney' },
   { label: 'Germany (Berlin)', href: '/berlin' },
+  { label: 'India (Pune)', href: '/india' },
 ];
 
 interface MegaMenuConfig {
@@ -121,6 +122,7 @@ const REGIONAL_WELCOME_MESSAGES: Record<string, string> = {
   '/toronto': 'Bonjour, Welcome to SpanyX Canada',
   '/sydney': "G'day, Welcome to SpanyX Australia",
   '/berlin': 'Hallo, Willkommen bei SpanyX Deutschland',
+  '/india': 'नमस्ते, Welcome to SpanyX India',
 };
 
 const DEFAULT_NAV_ITEMS = [
@@ -420,7 +422,7 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
     let Y = 0;
 
     // Determine initial active index matching current pathname
-    const cityRoutes = ['/newyork', '/london', '/dubai', '/riyadh', '/toronto', '/sydney', '/berlin'];
+    const cityRoutes = ['/newyork', '/london', '/dubai', '/riyadh', '/toronto', '/sydney', '/berlin', '/india'];
     const activeFromPath = navItems.findIndex((item) => {
       if (item.href === '/') return pathname === '/';
       if (item.href === '#global-presence') {

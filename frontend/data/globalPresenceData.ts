@@ -97,13 +97,13 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
     flag: '🇺🇸',
     countryName: 'United States',
     shortName: 'USA',
-    primaryCity: 'Boston / New York',
-    marketCities: ['Boston', 'New York', 'San Francisco', 'Austin'],
+    primaryCity: 'New York / Boston',
+    marketCities: ['New York', 'Boston', 'San Francisco', 'Austin'],
     timezoneNote: 'EST / CST / PST overlap windows for daily standups and sprint demos',
     locale: 'en',
-    metaTitle: 'Software Development Company USA | Spanyx',
+    metaTitle: 'Custom Software Development Company in USA | SPANYX',
     metaDescription:
-      'Looking for a software development company in the USA? Spanyx builds custom software, AI solutions, SaaS platforms and scalable digital products for businesses.',
+      'Custom software, AI, ERP and SaaS development for US companies. Daily Eastern Time overlap, direct engineer access and full source-code ownership.',
     primaryKeyword: 'Software Development Company USA',
     secondaryKeywords: [
       'Software Development Agency USA',
@@ -269,11 +269,11 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
     shortName: 'UK',
     primaryCity: 'London',
     marketCities: ['London', 'Manchester', 'Birmingham'],
-    timezoneNote: 'Full GMT / BST business-hour overlap for seamless UK collaboration',
+    timezoneNote: 'Full GMT / BST business-hour overlap for smooth UK collaboration',
     locale: 'en',
-    metaTitle: 'Software Development Company UK | Spanyx',
+    metaTitle: 'Bespoke Software Development Company UK | SPANYX',
     metaDescription:
-      'Spanyx provides custom software development, AI engineering, SaaS development and web application solutions for businesses across the United Kingdom.',
+      'Bespoke software, AI, ERP and SaaS development for UK businesses. Same-day overlap with UK hours, direct engineer access and full code ownership.',
     primaryKeyword: 'Software Development Company UK',
     secondaryKeywords: [
       'Software Development Agency UK',
@@ -356,7 +356,7 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
       'We build UK platforms with maintainable, open-standard stacks engineered for long-term stability and regional cloud hosting.',
     whyWorkPoints: [
       {
-        title: 'Seamless GMT / BST Overlap',
+        title: 'Direct GMT / BST Overlap',
         description:
           'India and the UK share 4.5 to 5.5 hours of daily business overlap, making live standups, pair debugging, and stakeholder reviews effortless.',
       },
@@ -440,9 +440,9 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
     marketCities: ['Dubai', 'Abu Dhabi', 'Sharjah'],
     timezoneNote: 'Near-identical GST / IST business hours (1.5-hour difference) for real-time delivery',
     locale: 'en',
-    metaTitle: 'Software Development Company Dubai & UAE | Spanyx',
+    metaTitle: 'Software Development Company in Dubai, UAE | SPANYX',
     metaDescription:
-      'Looking for a software development company in Dubai? Spanyx delivers AI development, custom software, SaaS platforms and enterprise technology solutions across the UAE.',
+      'Custom software, ERP and AI development for Dubai and UAE businesses. VAT and 2027 e-invoicing readiness, Arabic/English RTL and direct engineer access.',
     primaryKeyword: 'Software Development Company Dubai',
     secondaryKeywords: [
       'Software Development Company UAE',
@@ -538,7 +538,7 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
       {
         title: 'UAE Cloud Region Deployments',
         description:
-          'Deploy seamlessly to AWS Middle East (UAE) or Azure UAE North for ultra-low latency and local data residency.',
+          'Deploy directly to AWS Middle East (UAE) or Azure UAE North for low latency and local data residency.',
       },
       {
         title: 'Zero Agency Handoffs',
@@ -610,9 +610,9 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
     marketCities: ['Riyadh', 'Jeddah', 'Dammam'],
     timezoneNote: '5.5+ hours of daily AST / IST overlap for real-time enterprise collaboration',
     locale: 'en',
-    metaTitle: 'Software Development Company Saudi Arabia | Spanyx',
+    metaTitle: 'Software Development Company in Saudi Arabia | SPANYX',
     metaDescription:
-      'Spanyx provides custom software development, AI solutions, enterprise applications and SaaS development services for businesses across Saudi Arabia.',
+      'Custom software, Arabic ERP and AI development for Saudi businesses, including ZATCA Phase 2 & Wave 25 e-invoicing readiness and direct engineer access.',
     primaryKeyword: 'Software Development Company Saudi Arabia',
     secondaryKeywords: [
       'Software Development Company Riyadh',
@@ -780,9 +780,9 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
     marketCities: ['Toronto', 'Vancouver', 'Montreal'],
     timezoneNote: 'EST / PST morning overlap for smooth Toronto, Montreal, and Vancouver sprints',
     locale: 'en',
-    metaTitle: 'Software Development Company Canada | Spanyx',
+    metaTitle: 'Software Development Company in Canada | SPANYX',
     metaDescription:
-      'Spanyx delivers custom software development, AI engineering, SaaS platforms and web application solutions for businesses across Canada.',
+      'Custom software, SaaS, ERP and AI development for Canadian businesses. Bilingual EN/FR interfaces, PIPEDA & Law 25 readiness and direct engineer access.',
     primaryKeyword: 'Software Development Company Canada',
     secondaryKeywords: [
       'Software Development Agency Canada',
@@ -949,9 +949,9 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
     marketCities: ['Sydney', 'Melbourne', 'Brisbane'],
     timezoneNote: '4.5 to 5.5 hours of AEST / AEDT overlap for same-day sprint collaboration',
     locale: 'en',
-    metaTitle: 'Software Development Company Australia | Spanyx',
+    metaTitle: 'Software Development Company in Australia | SPANYX',
     metaDescription:
-      'Spanyx provides custom software development, AI solutions, SaaS development and enterprise technology services for businesses across Australia.',
+      'Custom software, AI and ERP development for Australian businesses. Xero and MYOB integrations, Australian Privacy Act readiness and direct engineer access.',
     primaryKeyword: 'Software Development Company Australia',
     secondaryKeywords: [
       'Software Development Agency Australia',
@@ -1119,9 +1119,9 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
     timezoneNote: '4.5+ hours of daily CET / CEST overlap for structured German engineering sprints',
     locale: 'en',
     localizationReadyNote: 'Structured for future German (de-DE) localization',
-    metaTitle: 'Software Development Company Germany | Spanyx',
+    metaTitle: 'Software Development Company in Germany | SPANYX',
     metaDescription:
-      'Spanyx offers custom software development, AI engineering, enterprise applications and SaaS development solutions for businesses across Germany.',
+      'Custom software, ERP and AI development for companies in Germany. GDPR-aware architecture, EU hosting, E-Rechnung readiness and direct engineer access.',
     primaryKeyword: 'Software Development Company Germany',
     secondaryKeywords: [
       'Software Development Agency Germany',
@@ -1265,7 +1265,7 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
       {
         question: 'Can Spanyx build German-language (de-DE) user interfaces?',
         answer:
-          'Yes. Our Next.js applications use structured i18n-ready architecture so German-language localization can be integrated seamlessly alongside English.',
+          'Yes. Our Next.js applications use structured i18n-ready architecture so German-language localization can be added smoothly alongside English.',
       },
       {
         question: 'What industries in Germany does Spanyx support?',
@@ -1276,6 +1276,148 @@ export const COUNTRY_LANDING_PAGES: CountryLandingData[] = [
         question: 'Does Spanyx have a physical office in Germany?',
         answer:
           'No. Spanyx is headquartered in India and serves German businesses through dedicated remote software engineering partnerships.',
+      },
+    ],
+  },
+  {
+    slug: 'india',
+    countryCode: 'IN',
+    flag: '🇮🇳',
+    countryName: 'India',
+    shortName: 'India',
+    primaryCity: 'Pune',
+    marketCities: ['Pune', 'Mumbai', 'Bengaluru', 'Delhi NCR'],
+    timezoneNote: 'IST (UTC+5:30) · Headquarters & Core Engineering Base',
+    locale: 'en',
+    metaTitle: 'Software Development Company in India, Pune | SPANYX',
+    metaDescription:
+      'Pune-based software development company building custom ERP, SaaS, AI and web applications for Indian enterprises with Tally, GST and UPI integration.',
+    primaryKeyword: 'software development company in India',
+    secondaryKeywords: [
+      'custom software development company in India',
+      'software development company in Pune',
+      'ERP software development India',
+      'AI development company India',
+      'SaaS development company India',
+    ],
+    h1: 'Software Development Company in Pune, India',
+    heroDescription:
+      'Headquartered in Pune, India, SPANYX builds custom ERP platforms, SaaS products, enterprise web applications, and AI agent workflows for businesses across Pune, Mumbai, Bengaluru, and Delhi NCR—with native Tally/SAP, GST e-invoicing, UPI/Razorpay, and DPDP-aligned engineering.',
+    hubCardDescription:
+      'Our Pune headquarters and core engineering centre delivering custom ERP, SaaS, AI agents, and Tally/GST/UPI integrations across India.',
+    introHeading: 'Custom Software Engineering from Pune for Indian Enterprises',
+    introParagraphs: [
+      'From our engineering headquarters in Pune, SPANYX partners with Indian enterprises, universities, healthcare groups, and high-growth startups across Mumbai, Bengaluru, Hyderabad, and Delhi NCR.',
+      'We build systems tailored for Indian operations—including GST e-invoicing, Tally and SAP ERP sync, Razorpay and UPI payment rails, WhatsApp business workflows, and Digital Personal Data Protection (DPDP) Act readiness.',
+    ],
+    servicesIntro:
+      'Full-stack engineering services delivered directly by our Pune-based team with clear sprint milestones and full source-code ownership.',
+    featuredServices: [
+      {
+        title: 'Custom ERP & Tally Integration',
+        description:
+          'Unified ERP dashboards with GST billing, e-way bills, Tally/SAP sync, and multi-branch inventory tracking.',
+        href: '/what-we-create/erp-solutions',
+        linkLabel: 'Explore ERP Solutions',
+      },
+      {
+        title: 'AI Agents & WhatsApp Automation',
+        description:
+          'Grounded RAG assistants, document parsing, and automated WhatsApp/CRM workflows for Indian operations.',
+        href: '/what-we-create/ai-agents',
+        linkLabel: 'Explore AI Agents',
+      },
+      {
+        title: 'SaaS & Web Platforms',
+        description:
+          'Multi-tenant SaaS products and high-speed Next.js web applications with Razorpay/UPI checkout.',
+        href: '/what-we-create/saas-platforms',
+        linkLabel: 'Explore SaaS Platforms',
+      },
+    ],
+    industriesIntro:
+      'Serving Indian real estate, education, healthcare, B2B distribution, and FinTech organizations.',
+    priorityIndustries: [
+      {
+        slug: 'school-education',
+        name: 'School & Education',
+        marketContext: 'University ERP portals, attendance, fee automation, and LMS platforms.',
+      },
+      {
+        slug: 'b2b',
+        name: 'B2B Platforms & Wholesale',
+        marketContext: 'Distributor portals with GST invoicing, tiered pricing, and Tally sync.',
+      },
+      {
+        slug: 'real-estate',
+        name: 'Real Estate',
+        marketContext: 'RERA-ready property portals, channel partner CRMs, and automated leasing.',
+      },
+      {
+        slug: 'banking-finance',
+        name: 'Banking & Finance',
+        marketContext: 'FinTech dashboards, UPI/Razorpay rails, and DPDP-aligned audit logs.',
+      },
+    ],
+    techIntro:
+      'Production TypeScript, Next.js, Node.js, Python, PostgreSQL, and AWS architectures engineered in Pune.',
+    whyWorkPoints: [
+      {
+        title: 'Pune Engineering Headquarters',
+        description:
+          'Collaborate directly with our senior full-stack, ERP, and AI engineers based in Pune, India—with zero outsourcing layers.',
+      },
+      {
+        title: 'GST, Tally & UPI Ready',
+        description:
+          'Deep experience integrating GST e-invoicing, Tally/SAP accounting, Razorpay/UPI payments, and WhatsApp Business APIs.',
+      },
+      {
+        title: 'DPDP-Aligned Security & IP Ownership',
+        description:
+          'Role-based access control, encrypted audit logs, and 100% source-code ownership transferred to your company.',
+      },
+      {
+        title: 'Transparent Milestone Delivery',
+        description:
+          'Written project scopes, predictable sprint demos, and long-term maintenance without hidden agency markups.',
+      },
+    ],
+    engagementSteps: [
+      {
+        step: '01',
+        title: 'Discovery & Scope Definition',
+        description:
+          'We map your operational workflows, GST/ERP integration needs, and technical architecture in a written scope.',
+      },
+      {
+        step: '02',
+        title: 'Sprint-Based Engineering',
+        description:
+          'Weekly demos directly with the Pune engineering team building your platform.',
+      },
+      {
+        step: '03',
+        title: 'QA, Launch & Support',
+        description:
+          'Automated testing, cloud deployment, and ongoing SLA-backed maintenance.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Where is SPANYX headquartered in India?',
+        answer:
+          'SPANYX is headquartered in Pune, Maharashtra, India, and serves businesses across Pune, Mumbai, Bengaluru, Hyderabad, Delhi NCR, and international markets.',
+      },
+      {
+        question: 'Can SPANYX integrate custom ERP software with Tally and GST e-invoicing?',
+        answer:
+          'Yes. We build custom ERP platforms that sync with Tally and SAP accounting, automate GST e-invoicing, and connect with Razorpay/UPI payment gateways.',
+      },
+      {
+        question: 'Do clients receive full source-code ownership?',
+        answer:
+          'Yes. Every repository, database schema, and cloud configuration built for your project is delivered with 100% client IP ownership.',
       },
     ],
   },

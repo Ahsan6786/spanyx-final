@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     absolute: 'Terms & Conditions of Service | SPANYX',
   },
   description:
-    'Review the terms governing your use of the SPANYX website, digital services, and software project inquiries in India. Reach out for clarifications.',
+    'Review the terms governing your use of the SPANYX website, digital services, XSearch, and international software project enquiries.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/terms-and-conditions`,
   },

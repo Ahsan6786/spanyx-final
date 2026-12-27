@@ -7,17 +7,17 @@ import { INDUSTRIES_DATA } from '@/data/industriesData';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Industry Software Engineering India | SPANYX',
+    absolute: 'Industry Software Solutions | 16 Sectors | SPANYX',
   },
   description:
-    'Custom software engineering for 16 industries across India, from real estate and FinTech to healthcare, EdTech, and e-commerce. Book a discovery call.',
+    'Custom software engineering for 16 global industries, from real estate and FinTech to healthcare, EdTech, B2B wholesale, and e-commerce. Book a discovery call.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/industries`,
   },
   openGraph: {
-    title: 'Industries We Serve — Specialized Software Engineering | SPANYX',
+    title: 'Industry Software Solutions | 16 Sectors | SPANYX',
     description:
-      'Specialized software engineering and custom technology solutions engineered for 16 core industry sectors.',
+      'Custom software engineering for 16 global industries, from real estate and FinTech to healthcare, EdTech, B2B wholesale, and e-commerce.',
     url: `${SITE_CONFIG.domain}/industries`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
@@ -27,15 +27,15 @@ export const metadata: Metadata = {
         url: '/images/hero/long1.webp',
         width: 1200,
         height: 630,
-        alt: 'Industries We Serve — SPANYX Software Engineering',
+        alt: 'Industry Software Solutions — SPANYX',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Industries We Serve — Specialized Software Engineering | SPANYX',
+    title: 'Industry Software Solutions | 16 Sectors | SPANYX',
     description:
-      'Specialized software engineering and custom technology solutions engineered for 16 core industry sectors.',
+      'Custom software engineering for 16 global industries, from real estate and FinTech to healthcare, EdTech, B2B wholesale, and e-commerce.',
     images: ['/images/hero/long1.webp'],
   },
 };

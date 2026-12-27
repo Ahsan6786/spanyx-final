@@ -25,8 +25,17 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
     };
   }
 
-  const title = `${blog.title} — Technical Case Study`;
-  const description = blog.excerpt || blog.title;
+  const cleanBaseTitle = blog.title
+    .replace(/:\s*SPANYX Engineering & Architecture Guide$/i, '')
+    .trim();
+  const shortTitle =
+    cleanBaseTitle.length > 51
+      ? `${cleanBaseTitle.slice(0, 48).replace(/\s+\S*$/, '')}...`
+      : cleanBaseTitle;
+  const title = { absolute: `${shortTitle} | SPANYX` };
+  const rawDesc = (blog.excerpt || cleanBaseTitle).replace(/\s+/g, ' ').trim();
+  const description =
+    rawDesc.length > 158 ? `${rawDesc.slice(0, 155).replace(/\s+\S*$/, '')}...` : rawDesc;
   const canonicalUrl = `${SITE_CONFIG.domain}/blog/${blog.slug}`;
   const imageUrl = blog.featured_image
     ? blog.featured_image.startsWith('http')

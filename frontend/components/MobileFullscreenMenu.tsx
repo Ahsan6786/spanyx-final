@@ -118,6 +118,7 @@ const SIDEBAR_NAV_ITEMS: SidebarNavItem[] = [
       { label: 'Canada (Toronto)', href: '/toronto' },
       { label: 'Australia (Sydney)', href: '/sydney' },
       { label: 'Germany (Berlin)', href: '/berlin' },
+      { label: 'India (Pune)', href: '/india' },
     ],
   },
   {
@@ -163,7 +164,7 @@ export default function MobileFullscreenMenu({
       closeTimerRef.current = setTimeout(() => {
         setShouldRender(false);
         setOpenDropdown(null);
-      }, 380);
+      }, 280);
       return () => {
         if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
       };
@@ -348,29 +349,56 @@ export default function MobileFullscreenMenu({
           })}
         </nav>
 
-        {/* Bottom Contact CTA */}
+        {/* Bottom Contact CTA & Instagram */}
         <div className="spx-mfm-bottom">
-          <button
-            type="button"
-            className="spx-mfm-cta-btn"
-            onClick={handleCtaClick}
-          >
-            <span>Contact Us</span>
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+          <div className="spx-mfm-bottom-row">
+            <a
+              href="https://www.instagram.com/spany_x?bqrl=MXVrZ3o3NThyN3lmdA%3D%3D"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="spx-mfm-ig-btn"
+              aria-label="Follow SPANYX on Instagram"
+              title="Instagram"
+              onClick={onClose}
             >
-              <line x1="7" y1="17" x2="17" y2="7" />
-              <polyline points="7 7 17 7 17 17" />
-            </svg>
-          </button>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <button
+              type="button"
+              className="spx-mfm-cta-btn"
+              onClick={handleCtaClick}
+            >
+              <span>Contact Us</span>
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </button>
+          </div>
         </div>
       </aside>
     </div>,

@@ -7,17 +7,17 @@ import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Software & AI Development Services | Spanyx',
+    absolute: 'Software Development Services | AI, ERP, SaaS & Web | SPANYX',
   },
   description:
-    'AI agents, SaaS, ERP, websites, web apps and FinTech platforms designed and built by Spanyx for businesses across Asia, the GCC, the Middle East, Europe and North America.',
+    'Compare SPANYX software development services: AI agents, custom ERP, SaaS platforms, web applications and FinTech systems for businesses worldwide.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/services`,
   },
   openGraph: {
-    title: 'Software & AI Development Services | Spanyx',
+    title: 'Software Development Services | AI, ERP, SaaS & Web | SPANYX',
     description:
-      'AI agents, SaaS, ERP, websites, web apps and FinTech platforms designed and built by Spanyx for businesses across Asia, the GCC, the Middle East, Europe and North America.',
+      'Compare SPANYX software development services: AI agents, custom ERP, SaaS platforms, web applications and FinTech systems for businesses worldwide.',
     url: `${SITE_CONFIG.domain}/services`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
@@ -27,15 +27,15 @@ export const metadata: Metadata = {
         url: '/images/hero/long1.webp',
         width: 1200,
         height: 630,
-        alt: 'Software & AI Development Services — SPANYX',
+        alt: 'Software Development Services — SPANYX',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Software & AI Development Services | Spanyx',
+    title: 'Software Development Services | AI, ERP, SaaS & Web | SPANYX',
     description:
-      'AI agents, SaaS, ERP, websites, web apps and FinTech platforms designed and built by Spanyx for businesses across Asia, the GCC, the Middle East, Europe and North America.',
+      'Compare SPANYX software development services: AI agents, custom ERP, SaaS platforms, web applications and FinTech systems for businesses worldwide.',
     images: ['/images/hero/long1.webp'],
   },
   robots: {

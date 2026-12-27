@@ -63,7 +63,7 @@ const FALLBACK_GROWTH_SOLUTIONS: GrowthSolutionCard[] = [
   {
     title: 'Domain Strategy',
     items: [
-      'Comprehensive Technology Audit',
+      'Complete Technology Audit',
       'In-depth Market & Competitor Research',
       'Tailored Architecture Roadmap',
       'User Journey & Funnel Optimization',
@@ -76,7 +76,7 @@ const FALLBACK_GROWTH_SOLUTIONS: GrowthSolutionCard[] = [
     items: [
       'Headless High-Speed Architecture',
       'Secure Multi-Tenant Cloud Database',
-      'Robust REST & GraphQL APIs',
+      'Reliable REST & GraphQL APIs',
       'Third-Party Ecosystem Connectors',
       'Automated Data Pipelines',
       'High-Availability Microservices',
@@ -120,7 +120,7 @@ const FALLBACK_GROWTH_SOLUTIONS: GrowthSolutionCard[] = [
     items: [
       'End-to-End Data Encryption at Rest & Transit',
       'Role-Based Granular Access Control',
-      'Comprehensive Vulnerability Auditing',
+      'Full Vulnerability Auditing',
       'Regulatory Compliance Conformance',
       'Automated Disaster Recovery Backups',
       'Zero-Trust Network Architecture',

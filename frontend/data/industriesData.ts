@@ -65,7 +65,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "subtitle": "High-performance property portals, broker workflows, and automated lease systems",
     "image": "/images/industries/real-estate.png",
     "heroHeadline": "Modern software architectures engineered for modern real estate portfolios.",
-    "heroIntro": "We engineer custom real estate platforms that streamline property discovery, agent commissions, and lease operations. From MLS integrations to tenant self-service portals, our systems give developers, brokerages, and property managers total visibility.",
+    "heroIntro": "We engineer custom real estate platforms that simplify property discovery, agent commissions, and lease operations. From MLS integrations to tenant self-service portals, our systems give developers, brokerages, and property managers total visibility.",
     "keyHighlights": [
       "Real-time MLS & IDX property synchronization",
       "Automated tenant lease & documentation pipelines",
@@ -130,7 +130,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       {
         "title": "PropTech Strategy",
         "items": [
-          "Comprehensive Real Estate Technology Audit",
+          "Complete Real Estate Technology Audit",
           "MLS & IDX Syndication Architecture",
           "Broker Commission & Split Modeling",
           "Tenant Lifecycle & Retention Blueprint",
@@ -269,7 +269,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
           ],
           "takeaways": [
             "Real-time unit inventory prevents double-booking across sales offices and brokers.",
-            "Automated CLP milestones and GST demand letters streamline post-sales collections.",
+            "Automated CLP milestones and GST demand letters simplify post-sales collections.",
             "Timestamped channel-partner attribution eliminates duplicate commission claims."
           ]
         },
@@ -603,7 +603,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         "title": "Empathetic UX & UI",
         "items": [
           "Dignified & Respectful Profile Presentation",
-          "Seamless Photo Request & Grant Flows",
+          "Smooth Photo Request & Grant Flows",
           "Clear Privacy Toggle Dashboards",
           "Mobile App Experience for Parents & Youth",
           "High-Touch Matchmaker Assisted View",
@@ -740,7 +740,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "subtitle": "HIPAA-compliant telemedicine, electronic health records, and clinic appointment systems",
     "image": "/images/industries/medical-doctors.png",
     "heroHeadline": "Secure digital healthcare software engineered for clinics, hospitals, and doctors.",
-    "heroIntro": "We engineer secure medical portals, clinic management software, and telemedicine platforms. Built with strict data privacy, HIPAA compliance awareness, and seamless appointment booking, our systems modernize patient care workflows.",
+    "heroIntro": "We engineer secure medical portals, clinic management software, and telemedicine platforms. Built with strict data privacy, HIPAA compliance awareness, and smooth appointment booking, our systems modernize patient care workflows.",
     "keyHighlights": [
       "Encrypted telemedicine video & digital prescriptions",
       "OPD appointment scheduling & queue token management",
@@ -1190,7 +1190,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "subtitle": "Campus enterprise systems, digital admissions, automated fee billing, and LMS platforms",
     "image": "/images/industries/school-education.png",
     "heroHeadline": "Institutional education software engineered for schools, academies, and universities.",
-    "heroIntro": "We engineer comprehensive educational ERPs, student information systems (SIS), and online learning portals that streamline admissions, automated fee collections, dynamic timetabling, and parent communication.",
+    "heroIntro": "We engineer complete educational ERPs, student information systems (SIS), and online learning portals that simplify admissions, automated fee collections, dynamic timetabling, and parent communication.",
     "keyHighlights": [
       "Digital admissions, enrollment & document verification",
       "Automated fee scheduling, online payments & receipting",
@@ -1364,7 +1364,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       },
       {
         "question": "Does your School ERP support CBSE/ICSE grading, NEP 2020 structures, and UDISE+ exports?",
-        "answer": "Yes. We configure custom mark-sheet templates, NEP-aligned holistic progress cards, and structured student data exports compatible with Indian board and UDISE+ reporting."
+        "answer": "Yes. We configure custom mark-sheet templates, NEP-aligned complete progress cards, and structured student data exports compatible with Indian board and UDISE+ reporting."
       },
       {
         "question": "Can parents pay school fees via UPI and receive automated receipts on WhatsApp?",
@@ -1388,7 +1388,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         {
           "heading": "2. CBSE/ICSE/NEP 2020 Grading, UDISE+ & Automated UPI Fees",
           "paragraphs": [
-            "Our academic modules generate custom CBSE/ICSE and NEP 2020 holistic report cards alongside structured UDISE+ student exports.",
+            "Our academic modules generate custom CBSE/ICSE and NEP 2020 complete report cards alongside structured UDISE+ student exports.",
             "On the finance side, parents receive automated WhatsApp fee reminders, pay term installments via UPI/Razorpay, and download instant PDF receipts while reconciliation updates automatically."
           ],
           "takeaways": [
@@ -1414,7 +1414,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "subtitle": "Dynamic itinerary builders, GDS/OTA integrations, and multi-currency booking engines",
     "image": "/images/industries/tours-travel.png",
     "heroHeadline": "High-converting travel platforms engineered for tour operators and agencies.",
-    "heroIntro": "We engineer custom travel booking engines, dynamic itinerary creators, and global distribution system (GDS) integrations. Empower travel companies to sell packaged tours, hotels, and custom travel experiences with automated confirmations.",
+    "heroIntro": "We engineer custom travel booking engines, dynamic itinerary creators, and global distribution system (GDS) integrations. Help travel companies to sell packaged tours, hotels, and custom travel experiences with automated confirmations.",
     "keyHighlights": [
       "Interactive day-by-day dynamic itinerary builders",
       "Live flight, hotel & transfer GDS/API synchronization",
@@ -1648,7 +1648,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutHeadline": "Outpace sluggish template stores with bespoke high-velocity consumer software.",
     "aboutLead": "Consumer brands lose up to 50% of potential buyers due to slow page loads, clunky multi-step checkouts, and generic storefront designs that fail to build emotional brand connection.",
     "aboutBody": [
-      "At SPANYX, we build custom B2C software engineered for conversion. We utilize headless modern architectures (Next.js, fast edge APIs) delivering instantaneous product browsing and frictionless 1-click checkouts.",
+      "At SPANYX, we build custom B2C software engineered for conversion. We use headless modern architectures (Next.js, fast edge APIs) delivering instantaneous product browsing and frictionless 1-click checkouts.",
       "Our retail platforms integrate real-time inventory across physical stores and warehouses, automated courier fulfillment routing, and intelligent retention funnels that turn one-time shoppers into lifelong brand advocates.",
       "High-growth B2C brands in India and the MENA region outgrow rigid template themes quickly when scaling paid acquisition and SEO. SPANYX engineers headless Next.js B2C platforms tuned for sub-second mobile LCP, rich product storytelling, and high checkout conversion.",
       "We connect WhatsApp conversational commerce, UPI/Razorpay/COD verification, loyalty wallets, and automated courier tracking (Shiprocket, Delhivery, Aramex) into a single owned digital flagship."
@@ -1808,7 +1808,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       },
       {
         "question": "How fast can the platform handle flash sales with high traffic spikes?",
-        "answer": "By leveraging serverless edge compute, Redis inventory locking, and decoupled checkout queues, our architectures effortlessly process tens of thousands of concurrent checkouts during festive flash sales."
+        "answer": "By using serverless edge compute, Redis inventory locking, and decoupled checkout queues, our architectures effortlessly process tens of thousands of concurrent checkouts during festive flash sales."
       },
       {
         "question": "How does a custom Next.js B2C platform improve ad ROAS and organic SEO?",
@@ -2098,7 +2098,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutLead": "Growing eCommerce brands suffer crippling cart abandonment when pages lag during marketing surges, inventory oversells during flash sales, and customer checkout flows feel cumbersome.",
     "aboutBody": [
       "SPANYX engineers bespoke eCommerce platforms built on modern headless stacks. We decouple frontend user interfaces from backend commerce engines, ensuring pages load in milliseconds regardless of catalog size or traffic spikes.",
-      "Our platforms feature intelligent inventory locking, predictive search, personalized dynamic bundling, and seamless integrations with regional 3PL logistics networks—giving you the infrastructure to scale from hundreds to millions of orders.",
+      "Our platforms feature intelligent inventory locking, predictive search, personalized dynamic bundling, and smooth integrations with regional 3PL logistics networks—giving you the infrastructure to scale from hundreds to millions of orders.",
       "Scaling online stores in India and the UAE require resilient checkout, multi-warehouse inventory routing, and fast faceted search. SPANYX builds custom e-commerce platforms on Next.js, Node.js, and PostgreSQL with zero plugin bloat.",
       "We integrate Razorpay, UPI, Stripe, ONDC-ready catalogs, Shiprocket/Delhivery fulfillment, automated GST credit-note handling, and AI-powered product recommendations engineered to maximize average order value."
     ],
@@ -2145,7 +2145,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       },
       {
         "title": "04 Self-Service Returns Portal & Automated Instant Refund Processing",
-        "description": "Empower buyers to request returns or size exchanges through a branded self-service hub, booking reverse courier pickups and issuing refunds on scan."
+        "description": "Help buyers to request returns or size exchanges through a branded self-service hub, booking reverse courier pickups and issuing refunds on scan."
       }
     ],
     "growthSolutions": [
@@ -2179,7 +2179,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
           "Sticky Checkout Bar with Live Cart Total",
           "Visual Customer Review & Photo Galleries",
           "Clear Stock Scarcity & Urgency Signals",
-          "Seamless Multi-Step Form Address Validation"
+          "Smooth Multi-Step Form Address Validation"
         ]
       },
       {
@@ -2253,7 +2253,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       },
       {
         "question": "Does the system handle international currencies and localized taxes?",
-        "answer": "Yes. The platform detects visitor geolocation, displays prices in their local currency, applies accurate regional taxes (VAT, GST, sales tax), and supports local payment methods seamlessly."
+        "answer": "Yes. The platform detects visitor geolocation, displays prices in their local currency, applies accurate regional taxes (VAT, GST, sales tax), and supports local payment methods smoothly."
       },
       {
         "question": "How does the platform handle returns and exchanges without staff overhead?",
@@ -2350,7 +2350,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       },
       {
         "title": "Regulatory Audit & Reporting Console",
-        "description": "Comprehensive audit trails, automated compliance reports, suspicious activity alerts, and encrypted data archiving."
+        "description": "Complete audit trails, automated compliance reports, suspicious activity alerts, and encrypted data archiving."
       }
     ],
     "approachIntro": "Domain-specific financial engineering lifecycle from onboarding KYC to immutable ledger settlement.",
@@ -2465,7 +2465,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "faqs": [
       {
         "question": "How do you ensure bank-grade security and regulatory compliance?",
-        "answer": "We engineer field-level AES-256 encryption, TLS 1.3 transit encryption, zero-trust network policies, comprehensive penetration test suites, and cryptographic audit logs adhering to RBI/PCI-DSS standards."
+        "answer": "We engineer field-level AES-256 encryption, TLS 1.3 transit encryption, zero-trust network policies, complete penetration test suites, and cryptographic audit logs adhering to RBI/PCI-DSS standards."
       },
       {
         "question": "Can the platform automate loan underwriting and credit decisions?",
@@ -2547,10 +2547,10 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "aboutBody": [
       "SPANYX builds specialized health and beauty technology designed for premium salons, day spas, and aesthetic dermatology clinics. Our systems let clients book preferred stylists, select treatments, and pay reservation deposits online.",
       "Our platforms equip therapists with digital formula cards—recording hair dye recipes, skin treatment parameters, and before/after photos—ensuring consistent luxury service across visits and multiple salon branches.",
-      "Salons, aesthetic clinics, dermatology studios, and D2C beauty brands across India and Dubai need seamless booking paired with retail retention. SPANYX builds custom appointment platforms with practitioner calendars, room/chair allocation, and package/wallet memberships.",
+      "Salons, aesthetic clinics, dermatology studios, and D2C beauty brands across India and Dubai need smooth booking paired with retail retention. SPANYX builds custom appointment platforms with practitioner calendars, room/chair allocation, and package/wallet memberships.",
       "Clients book treatments in seconds on mobile, pay deposits via UPI/Razorpay, receive automated WhatsApp reminders, and reorder skincare products directly from your integrated D2C storefront."
     ],
-    "capabilitiesIntro": "Engineered capabilities to streamline salon operations and maximize client lifetime value.",
+    "capabilitiesIntro": "Engineered capabilities to simplify salon operations and maximize client lifetime value.",
     "capabilities": [
       {
         "title": "Stylist & Resource Booking Calendar",
@@ -2581,7 +2581,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "approach": [
       {
         "title": "01 Omnichannel Treatment Discovery & Stylist Portfolio Showcase",
-        "description": "Showcase treatment menus, before/after galleries, and stylist specialties with seamless mobile booking flows across web and social channels."
+        "description": "Showcase treatment menus, before/after galleries, and stylist specialties with smooth mobile booking flows across web and social channels."
       },
       {
         "title": "02 Smart Chair & Resource Scheduling with No-Show Deposit Holds",
@@ -2766,7 +2766,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       "Event ticketing, check-in QR codes & speaker schedules",
       "Transparent impact telemetry & donor fund utilization"
     ],
-    "aboutHeadline": "Empower civic communities and non-profits with modern digital infrastructure.",
+    "aboutHeadline": "Help civic communities and non-profits with modern digital infrastructure.",
     "aboutLead": "Non-profits and community associations struggle with scattered donor lists, manual tax receipt generation, disorganized WhatsApp groups, and lost volunteer engagement.",
     "aboutBody": [
       "SPANYX builds custom community and non-profit technology that drives real social impact. We engineer intuitive donation engines supporting recurring monthly gifts, multi-currency international contributions, and instant tax exemption receipt generation.",
@@ -2809,7 +2809,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       },
       {
         "title": "02 Recurring Membership Dues & Instant 80G/Tax Receipt Generation",
-        "description": "Collect recurring monthly/annual pledges seamlessly, instantly issuing compliant 80G / 501(c)(3) tax receipts with encrypted verification seals."
+        "description": "Collect recurring monthly/annual pledges smoothly, instantly issuing compliant 80G / 501(c)(3) tax receipts with encrypted verification seals."
       },
       {
         "title": "03 Event Ticketing, RSVP Management & Speaker Agenda Coordination",
@@ -2995,7 +2995,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       "SPANYX builds specialized hospitality software that drives direct bookings. We engineer high-converting hotel reservation engines that showcase room amenities, seasonal package rates, and dining experiences with zero third-party commissions.",
       "Our platforms sync two-way with major channel managers and Property Management Systems (PMS), preventing double bookings across OTAs while giving hotel managers integrated control over room rates, guest loyalty, and table reservations.",
       "Independent hotels, boutique resorts, and hospitality groups in India and the UAE lose substantial revenue to OTA commissions. SPANYX builds high-converting direct booking engines with real-time room inventory, promo codes, and instant UPI/card settlement.",
-      "We integrate Property Management Systems (PMS), OTA channel managers (MakeMyTrip, Booking.com, Agoda), table reservation widgets, and GST-compliant guest folios—delivering a seamless digital concierge experience."
+      "We integrate Property Management Systems (PMS), OTA channel managers (MakeMyTrip, Booking.com, Agoda), table reservation widgets, and GST-compliant guest folios—delivering a smooth digital concierge experience."
     ],
     "capabilitiesIntro": "Hospitality engineering capabilities to automate reservations and guest operations.",
     "capabilities": [
@@ -3032,7 +3032,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       },
       {
         "title": "02 Contactless Digital Check-in & Mobile Keycard Integration",
-        "description": "Empower arriving guests to upload travel IDs, sign digital registration cards, and access digital room keys without waiting in reception lines."
+        "description": "Help arriving guests to upload travel IDs, sign digital registration cards, and access digital room keys without waiting in reception lines."
       },
       {
         "title": "03 Table Reservation, Table turnover & Unified Kitchen POS Sync",
@@ -3385,7 +3385,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       },
       {
         "question": "Can you support custom sizing, video try-on/appointment booking, and PAN verification?",
-        "answer": "Yes. Buyers can select custom sizes, book virtual or in-store showroom consultations, and complete PAN verification seamlessly for high-value transactions."
+        "answer": "Yes. Buyers can select custom sizes, book virtual or in-store showroom consultations, and complete PAN verification smoothly for high-value transactions."
       }
     ],
     "ctaHeadline": "Ready to build custom luxury software for your jewelry or fashion house?",
@@ -3417,7 +3417,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         {
           "heading": "3. Bespoke Brand Storytelling for India & Dubai Showrooms",
           "paragraphs": [
-            "Connect online discovery seamlessly with private showroom appointments across flagship boutiques."
+            "Connect online discovery smoothly with private showroom appointments across flagship boutiques."
           ]
         }
       ]
@@ -3454,7 +3454,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       },
       {
         "title": "Intelligent Metered Paywalls",
-        "description": "Configurable paywall rules (e.g. 3 free articles per month, dynamic propensity scoring) with seamless subscription billing via Stripe or Razorpay."
+        "description": "Configurable paywall rules (e.g. 3 free articles per month, dynamic propensity scoring) with smooth subscription billing via Stripe or Razorpay."
       },
       {
         "title": "Collaborative Editorial CMS",
@@ -3477,7 +3477,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "approach": [
       {
         "title": "01 Low-Latency Headless Content Authoring & Editorial Review Desk",
-        "description": "Empower editorial teams with collaborative, block-based writing desks, automated SEO auditing, and multi-tier editor review approvals."
+        "description": "Help editorial teams with collaborative, block-based writing desks, automated SEO auditing, and multi-tier editor review approvals."
       },
       {
         "title": "02 Dynamic Multi-Format Publishing (AMP, RSS, Apple News, Newsletters)",

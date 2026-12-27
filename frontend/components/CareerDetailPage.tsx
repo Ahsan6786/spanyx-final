@@ -368,7 +368,7 @@ export default function CareerDetailPage({ posting }: CareerDetailPageProps) {
                         ? 'Dedicated internship track with hands-on production engineering. All roles are Remote.'
                         : isFresher
                         ? 'Build your engineering foundation with SPANYX. High autonomy and high ownership.'
-                        : 'Join the SPANYX core engineering team delivering mission-critical digital systems.'}
+                        : 'Join the SPANYX core engineering team building reliable digital systems.'}
                     </p>
                   </div>
 

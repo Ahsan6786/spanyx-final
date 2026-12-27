@@ -1,0 +1,54 @@
+# SPANYX — Global Custom Software, ERP, SaaS & AI Engineering
+
+> SPANYX is a global software development, enterprise ERP, SaaS, and AI engineering company headquartered in Pune, India, serving businesses across the United States, United Kingdom, UAE, Saudi Arabia, Canada, Australia, Germany, and India.
+
+- Official Website: https://spanyx.in/
+- Contact Email: spanyx.ai@gmail.com
+- Headquarters: Pune, Maharashtra, India
+- Sitemap: https://spanyx.in/sitemap.xml
+
+## Core Positioning
+SPANYX builds custom operational software—enterprise web applications, multi-tenant SaaS platforms, custom cloud ERP systems, FinTech platforms, and autonomous AI agent workflows—with direct senior engineer collaboration and full client source-code ownership.
+
+## Primary Services
+- [All Services](https://spanyx.in/services): Overview of SPANYX custom software and AI engineering capabilities.
+- [AI Agents](https://spanyx.in/what-we-create/ai-agents): Autonomous AI workflows, document processing, and CRM/ERP tool calling with human approvals.
+- [SaaS Platforms](https://spanyx.in/what-we-create/saas-platforms): Multi-tenant B2B and B2C SaaS engineering with billing, RBAC, and admin portals.
+- [Custom ERP Solutions](https://spanyx.in/what-we-create/erp-solutions): Cloud ERP systems for inventory, procurement, finance, HR, and regional e-invoicing.
+- [Business Websites](https://spanyx.in/what-we-create/business-websites): Fast, SEO-engineered corporate websites built with Next.js.
+- [Brand & Portfolio Websites](https://spanyx.in/what-we-create/brand-portfolio-websites): Editorial showcase websites with zero layout shift.
+- [Scroll-Driven Animations](https://spanyx.in/what-we-create/scroll-driven-animations): GPU-accelerated GSAP ScrollTrigger and WebGL2 product storytelling.
+- [Web Applications](https://spanyx.in/what-we-create/web-applications): Custom client portals, booking engines, and operational dashboards.
+- [Trading & FinTech Platforms](https://spanyx.in/what-we-create/trading-fintech-platforms): Real-time trading dashboards, double-entry ledgers, and financial portals.
+
+## SPANYX AI & Interactive Discovery
+- [SPANYX AI Hub](https://spanyx.in/spanyx-ai): Enterprise AI consulting, LLM engineering, and private-VPC AI deployment.
+- [AI Services & Solutions](https://spanyx.in/what-we-create/ai-agents/ai-services-solutions): End-to-end enterprise AI consulting and integration.
+- [AI Development](https://spanyx.in/what-we-create/ai-agents/ai-development): Custom AI software, RAG pipelines, and MLOps.
+- [AI Chatbot Development](https://spanyx.in/what-we-create/ai-agents/ai-chatbot-development): Grounded customer support and WhatsApp/CRM assistants.
+- [Generative AI Development](https://spanyx.in/what-we-create/ai-agents/generative-ai-development): Custom LLM fine-tuning and enterprise document automation.
+- [Agentic AI](https://spanyx.in/what-we-create/ai-agents/agentic-ai): Multi-agent orchestration with LangGraph, MCP tool calling, and audit logs.
+- [XSearch](https://spanyx.in/xsearch): Interactive AI project discovery tool to explore SPANYX capabilities.
+
+## Target Markets (Country Landing Pages)
+- [United States (New York / Boston)](https://spanyx.in/newyork): EST/CST/PST overlap, SOC-ready architecture, Stripe & QuickBooks integrations.
+- [United Kingdom (London)](https://spanyx.in/london): Bespoke software development, UK GDPR, FCA/HMRC MTD readiness.
+- [United Arab Emirates (Dubai)](https://spanyx.in/dubai): Arabic/English RTL systems, UAE VAT, and 2027 e-invoicing readiness.
+- [Saudi Arabia (Riyadh)](https://spanyx.in/riyadh): ZATCA Phase 2 & Wave 25 e-invoicing ERP, Arabic RTL, Nafath & Mada integration.
+- [Canada (Toronto)](https://spanyx.in/toronto): Bilingual English/French interfaces, PIPEDA & Quebec Law 25 readiness.
+- [Australia (Sydney)](https://spanyx.in/sydney): Xero and MYOB integrations, Australian Privacy Act readiness.
+- [Germany (Berlin)](https://spanyx.in/berlin): GDPR-aware EU hosting, E-Rechnung / XRechnung / ZUGFeRD readiness.
+- [India (Pune HQ)](https://spanyx.in/india): Pune headquarters, GST e-invoicing, Tally/SAP sync, UPI/Razorpay, DPDP Act readiness.
+
+## 16 Industries Served
+- [Industries Hub](https://spanyx.in/industries): Real Estate, Jobs & Recruiters, Matrimonial, Medical & Doctors, Food & Beverage, School & Education, Tours & Travel, B2C Retail, B2B Wholesale, E-Commerce, Banking & Finance, Health & Beauty, Community & Non-Profit, Hotels & Restaurants, Jewelry & Fashion, News & Digital Publications.
+
+## Company & Resources
+- [About SPANYX](https://spanyx.in/about)
+- [Engineering Blog](https://spanyx.in/blog)
+- [Events & Conferences](https://spanyx.in/events)
+- [Careers & Internships](https://spanyx.in/careers)
+- [Contact SPANYX](https://spanyx.in/contact)
+- [Privacy Policy](https://spanyx.in/privacy-policy)
+- [Terms & Conditions](https://spanyx.in/terms-and-conditions)
+- [Full LLM Documentation](https://spanyx.in/llms-full.txt)

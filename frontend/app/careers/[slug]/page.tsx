@@ -30,7 +30,7 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${posting.title} — Careers & Opportunities`;
+  const title = posting.title;
   const description =
     posting.description?.length > 155
       ? `${posting.description.substring(0, 152)}...`

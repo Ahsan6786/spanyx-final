@@ -300,7 +300,7 @@ export const RELATED_BLOGS_BY_SLUG: Record<string, RelatedBlogCard[]> = {
       "title": "Deploying Blockchain in the Travel Industry: Key Use Cases, Benefits, and Emerging Trends",
       "category": "Enterprise AI",
       "image": "/images/blogs/banner_2x-19.webp",
-      "excerpt": "Learn how travel companies leverage blockchain for booking sync, cross-brand loyalty, baggage tracking, verifiable credentials, settlements, and AI-Web3 automation.",
+      "excerpt": "Learn how travel companies use blockchain for booking sync, cross-brand loyalty, baggage tracking, verifiable credentials, settlements, and AI-Web3 automation.",
       "readTime": 11
     },
     {
@@ -386,7 +386,7 @@ export const RELATED_BLOGS_BY_SLUG: Record<string, RelatedBlogCard[]> = {
       "title": "AI Agents in Healthcare: Elevating Patient Outcomes and Clinical Efficiency in 2025: SPANYX Engineering & Architecture Guide",
       "category": "Healthcare",
       "image": "/images/blogs/banner_1x-48.webp",
-      "excerpt": "Explore how healthcare AI agents streamline diagnostics, automate administration, support remote monitoring, and improve patient engagement in 2025.",
+      "excerpt": "Explore how healthcare AI agents simplify diagnostics, automate administration, support remote monitoring, and improve patient engagement in 2025.",
       "readTime": 7
     },
     {
@@ -430,7 +430,7 @@ export const RELATED_BLOGS_BY_SLUG: Record<string, RelatedBlogCard[]> = {
       "title": "Blockchain Digital Credentials for Universities: Architecture, Workflow, and Key Use Cases: SPANYX Engineering & Architecture Guide",
       "category": "Education",
       "image": "/images/blogs/banner_2x-13-1.webp",
-      "excerpt": "Discover how universities build privacy-aware blockchain digital credentials with verifiable standards, student wallets, and seamless SIS integration.",
+      "excerpt": "Discover how universities build privacy-aware blockchain digital credentials with verifiable standards, student wallets, and direct SIS integration.",
       "readTime": 12
     },
     {
@@ -534,7 +534,7 @@ export const RELATED_BLOGS_BY_SLUG: Record<string, RelatedBlogCard[]> = {
       "title": "Virtual Health Assistants: How AI Chatbots Are Transforming Modern Healthcare: SPANYX Engineering & Architecture Guide",
       "category": "Healthcare",
       "image": "/images/blogs/banner_1x-48.webp",
-      "excerpt": "Discover how AI chatbots and virtual health assistants improve 24/7 patient engagement, streamline EHR workflows, ensure HIPAA compliance, and lower care costs.",
+      "excerpt": "Discover how AI chatbots and virtual health assistants improve 24/7 patient engagement, simplify EHR workflows, ensure HIPAA compliance, and lower care costs.",
       "readTime": 7
     },
     {
@@ -594,7 +594,7 @@ export const RELATED_BLOGS_BY_SLUG: Record<string, RelatedBlogCard[]> = {
       "title": "Deploying Blockchain in the Travel Industry: Key Use Cases, Benefits, and Emerging Trends",
       "category": "Enterprise AI",
       "image": "/images/blogs/banner_2x-19.webp",
-      "excerpt": "Learn how travel companies leverage blockchain for booking sync, cross-brand loyalty, baggage tracking, verifiable credentials, settlements, and AI-Web3 automation.",
+      "excerpt": "Learn how travel companies use blockchain for booking sync, cross-brand loyalty, baggage tracking, verifiable credentials, settlements, and AI-Web3 automation.",
       "readTime": 11
     },
     {
@@ -654,7 +654,7 @@ export const RELATED_BLOGS_BY_SLUG: Record<string, RelatedBlogCard[]> = {
       "title": "AI for SEO: How Artificial Intelligence Enhances Optimization: SPANYX Engineering & Architecture Guide",
       "category": "AI & Automation",
       "image": "/images/blogs/banner_1x-21-1.webp",
-      "excerpt": "Discover how AI can revolutionize your SEO strategy with actionable insights, content optimization, and data-driven tools in our comprehensive guide.",
+      "excerpt": "Discover how AI can improve your SEO strategy with practical insights, content optimization, and data-driven tools in our complete guide.",
       "readTime": 19
     }
   ]

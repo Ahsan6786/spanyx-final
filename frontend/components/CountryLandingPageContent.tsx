@@ -109,11 +109,12 @@ export default function CountryLandingPageContent({
       <AboutPreview
         onOpenContact={handleOpenContact}
         title={`Engineering Dependable Software for ${country.countryName} Enterprises`}
-        subtitle={`Partner directly with SPANYX's India-based senior full-stack and AI engineers to build custom software, SaaS platforms, and enterprise AI systems for ${country.marketCities.join(', ')}, and across ${country.countryName}.`}
+        subtitle={`Partner directly with SPANYX's Pune, India senior full-stack and AI engineers to build custom software, SaaS platforms, and enterprise AI systems for ${country.marketCities.join(', ')}, and across ${country.countryName}.`}
+        values={country.whyWorkPoints.slice(0, 4)}
       />
       <IndustriesPreview
         onOpenContact={handleOpenContact}
-        title={`Empowering 16+ ${country.shortName} Industries With Custom Digital Platforms`}
+        title={`Supporting 16+ ${country.shortName} Industries With Custom Digital Platforms`}
       />
       <Footer onOpenContact={handleOpenContact} />
       <ContactOverlay ref={contactOverlayRef} />

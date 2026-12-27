@@ -260,7 +260,7 @@ export const AI_TOPIC_PAGES: Record<string, AiTopicPageContent> = {
       {
         id: 'readiness',
         label: 'AI Readiness & Data Audits',
-        title: 'Comprehensive Data & Infrastructure Readiness Assessment',
+        title: 'Complete Data & Infrastructure Readiness Assessment',
         description:
           'We evaluate 20+ data dependencies—quality, accessibility, lineage, and security constraints—before writing a single line of model code.',
         deliverables: [
@@ -286,7 +286,7 @@ export const AI_TOPIC_PAGES: Record<string, AiTopicPageContent> = {
         label: 'Vendor-Neutral Architecture',
         title: 'Modular Architecture & Model Selection Blueprints',
         description:
-          'Avoid costly vendor lock-in with clean abstraction layers that let your team switch seamlessly across OpenAI, Anthropic, Gemini, and self-hosted open models.',
+          'Avoid costly vendor lock-in with clean abstraction layers that let your team switch smoothly across OpenAI, Anthropic, Gemini, and self-hosted open models.',
         deliverables: [
           'Reference architecture diagrams & API contracts',
           'Token economics & cloud cost projections',
@@ -402,7 +402,7 @@ export const AI_TOPIC_PAGES: Record<string, AiTopicPageContent> = {
       },
       {
         q: 'Can SPANYX also build the systems recommended in the roadmap?',
-        a: 'Yes. Our consulting blueprints are written by the same senior engineers who build and ship production AI platforms, ensuring seamless transition from strategy to engineering.',
+        a: 'Yes. Our consulting blueprints are written by the same senior engineers who build and ship production AI platforms, ensuring a smooth transition from strategy to engineering.',
       },
       {
         q: 'Do you help with AI compliance for healthcare and finance?',
@@ -426,7 +426,7 @@ export const AI_TOPIC_PAGES: Record<string, AiTopicPageContent> = {
         label: 'Omnichannel Support AI',
         title: '24/7 Grounded Customer Support Assistants',
         description:
-          'Resolve tier-1 and tier-2 customer inquiries instantly across Web Chat, WhatsApp, iOS, and Android with verified knowledge-base citations and seamless human agent handoff.',
+          'Resolve tier-1 and tier-2 customer inquiries instantly across Web Chat, WhatsApp, iOS, and Android with verified knowledge-base citations and smooth human agent handoff.',
         deliverables: [
           'RAG-grounded answers with zero policy hallucination',
           'Multilingual support across English, Arabic, Hindi & European languages',
@@ -707,7 +707,7 @@ export const AI_TOPIC_PAGES: Record<string, AiTopicPageContent> = {
       {
         step: '03',
         title: 'Application & UI Integration',
-        desc: 'Embed streaming GenAI copilots seamlessly into your web, mobile, or ERP interfaces.',
+        desc: 'Embed streaming GenAI copilots directly into your web, mobile, or ERP interfaces.',
       },
       {
         step: '04',

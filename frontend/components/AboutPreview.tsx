@@ -6,61 +6,39 @@ interface AboutPreviewProps {
   onOpenContact?: (buttonEl: HTMLElement) => void;
   title?: string;
   subtitle?: string;
+  values?: Array<{ title: string; description: string }>;
 }
 
-const VALUES = [
+const DEFAULT_VALUES = [
   {
     title: 'Direct Collaboration',
-    statement: 'Work directly with senior full-stack and AI engineers across India and the UAE—with clear sprint milestones, transparent architecture decisions, and zero agency handoffs.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      </svg>
-    ),
+    description:
+      'Work directly with senior full-stack and AI engineers from our Pune, India headquarters—with timezone-aligned sprint demos, transparent architecture decisions, and zero agency handoffs.',
   },
   {
     title: 'Operational Clarity',
-    statement: 'We transform fragmented spreadsheets, manual approvals, and disconnected legacy tools into unified ERP dashboards, client portals, and dependable digital workflows.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <line x1="18" y1="20" x2="18" y2="10" />
-        <line x1="12" y1="20" x2="12" y2="4" />
-        <line x1="6" y1="20" x2="6" y2="14" />
-      </svg>
-    ),
+    description:
+      'We transform fragmented spreadsheets, manual approvals, and disconnected legacy tools into unified ERP dashboards, client portals, and dependable digital workflows.',
   },
   {
-    title: 'Seamless Integration',
-    statement: 'We build software that connects reliably with your existing CRM, Tally/SAP accounting, Razorpay/UPI payment gateways, REST/GraphQL APIs, and cloud databases.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <polygon points="12 2 2 7 12 12 22 7 12 2" />
-        <polyline points="2 17 12 22 22 17" />
-        <polyline points="2 12 12 17 22 12" />
-      </svg>
-    ),
+    title: 'Direct Integration',
+    description:
+      'We build software that connects reliably with your existing CRM, accounting & ERP systems (SAP, NetSuite, Xero, QuickBooks, Tally), payment gateways (Stripe, Adyen, Razorpay), REST/GraphQL APIs, and cloud databases.',
   },
   {
     title: 'Disciplined Engineering',
-    statement: 'Every system is built with clean TypeScript, Next.js, Node.js, and PostgreSQL/SQLite architectures—backed by role-based security, Core Web Vitals speed, and full IP ownership.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-        <line x1="3" y1="9" x2="21" y2="9" />
-        <line x1="9" y1="21" x2="9" y2="9" />
-      </svg>
-    ),
+    description:
+      'Every system is built with clean TypeScript, Next.js, Node.js, and PostgreSQL architectures—backed by role-based access control, Core Web Vitals speed, and full client IP ownership.',
   },
 ];
 
 export default function AboutPreview({
   onOpenContact,
   title = 'Engineering Dependable Software Built for Enterprise Scale',
-  subtitle = 'Partner directly with senior full-stack and AI engineers to turn complex operations into fast, secure, and scalable digital systems across Asia, the GCC, Europe, and global markets.',
+  subtitle = 'Partner directly with senior full-stack and AI engineers to turn complex operations into fast, secure, and scalable digital systems across North America, Europe, the GCC, APAC, and India.',
+  values,
 }: AboutPreviewProps) {
+  const cards = values && values.length > 0 ? values : DEFAULT_VALUES;
   return (
     <section className="about-preview-section" id="about-preview" aria-labelledby="about-preview-title">
       <div className="about-preview-container">
@@ -77,11 +55,11 @@ export default function AboutPreview({
       {/* 4 Core Value Pillars using /services Bento Card design */}
       <div className="about-values-container about-preview-values-container">
         <div className="services-bento-grid about-values-bento-grid">
-          {VALUES.map((val) => (
+          {cards.map((val) => (
             <div key={val.title} className="services-bento-card">
               <div className="services-bento-card-inner">
                 <h3 className="services-bento-card-title">{val.title}</h3>
-                <p className="services-bento-card-desc">{val.statement}</p>
+                <p className="services-bento-card-desc">{val.description}</p>
               </div>
             </div>
           ))}
