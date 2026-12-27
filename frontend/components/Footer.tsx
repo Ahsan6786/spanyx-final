@@ -93,7 +93,7 @@ export default function Footer({ onOpenContact, hideContactForm = false }: Foote
         <div className="sp-foot-bottom-section">
           <div className="sp-foot-brand-row">
             <div className="sp-foot-wordmark-wrap">
-              <h2 className="sp-foot-giant-wordmark">
+              <h2 id="footer-brand-title" className="sp-foot-giant-wordmark">
                 SpanyX<span className="sp-foot-copyright-mark">©</span>
               </h2>
             </div>

@@ -15,7 +15,7 @@ export default function HeroSection({
   onOpenContact,
   headlineLine1 = 'CUSTOM SOFTWARE, WEB PLATFORMS',
   headlineLine2 = '& ENTERPRISE AI SYSTEMS',
-  description = 'SPANYX is a global software engineering company headquartered in Pune, India, building enterprise web platforms, multi-tenant SaaS products, custom ERP systems, and autonomous AI agents for businesses worldwide. From Next.js and Node.js architecture to UI/UX design, cloud deployment, and long-term support, we deliver dependable digital products.',
+  description = 'SPANYX is a global software engineering company in Pune, India. We build fast web apps, SaaS platforms, custom ERP tools, and AI agents for businesses worldwide.',
 }: HeroSectionProps) {
   const heroCardRef = useRef<HTMLDivElement>(null);
   const longMockupWrapRef = useRef<HTMLDivElement>(null);
@@ -76,12 +76,11 @@ export default function HeroSection({
   };
 
   return (
-    <main id="main-content">
-      <section className="hero-section" id="hero">
+    <section className="hero-section" id="hero">
         <div className="hero-container">
           {/* Hero Heading */}
           <div className="hero-headline-wrap">
-            <h1 className="hero-headline">
+            <h1 id="hero-headline" className="hero-headline">
               <span className="line-1">{headlineLine1}</span>
               <span className="line-2">{headlineLine2}</span>
             </h1>
@@ -98,7 +97,7 @@ export default function HeroSection({
           >
             {/* Left Info Block */}
             <div className="hero-card-content">
-              <p className="hero-card-description">{description}</p>
+              <p id="hero-description" className="hero-card-description">{description}</p>
 
               {/* Apple-style Glass Cards */}
               <ServiceGlassCards />
@@ -204,7 +203,6 @@ export default function HeroSection({
         </div>
         {/* /.hero-container */}
       </section>
-    </main>
   );
 }
 

@@ -131,6 +131,7 @@ export default function RootLayout({
     >
       <head>
         <meta name="msvalidate.01" content="FA99B2F186074E65EAE541885A9BC784" />
+        <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta

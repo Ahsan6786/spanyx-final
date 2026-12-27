@@ -55,10 +55,10 @@ export default function AboutPreview({
       {/* 4 Core Value Pillars using /services Bento Card design */}
       <div className="about-values-container about-preview-values-container">
         <div className="services-bento-grid about-values-bento-grid">
-          {cards.map((val) => (
+          {cards.map((val, idx) => (
             <div key={val.title} className="services-bento-card">
               <div className="services-bento-card-inner">
-                <h3 className="services-bento-card-title">{val.title}</h3>
+                <h3 id={`about-value-${idx + 1}`} className="services-bento-card-title">{val.title}</h3>
                 <p className="services-bento-card-desc">{val.description}</p>
               </div>
             </div>

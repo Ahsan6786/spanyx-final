@@ -1,5 +1,13 @@
 import type { Metadata } from 'next';
 import HomePageClient from '@/components/HomePageClient';
+import JsonLd from '@/components/seo/JsonLd';
+import { HOME_FAQS, HOME_HOWTO_STEPS } from '@/data/homeAeoData';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildHomeWebPageSchema,
+  buildHowToSchema,
+} from '@/lib/seo/schema';
 import { HREFLANG_ALTERNATES, SITE_CONFIG } from '@/lib/seo/siteConfig';
 
 export const metadata: Metadata = {
@@ -39,8 +47,19 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const breadcrumbSchema = buildBreadcrumbSchema([{ name: 'Home', url: '/' }]);
+  const webPageSchema = buildHomeWebPageSchema();
+  const faqSchema = buildFaqSchema(HOME_FAQS);
+  const howToSchema = buildHowToSchema({
+    name: 'How to Start a Custom Software or AI Project with SPANYX',
+    description:
+      'Four simple steps to plan, build, and launch custom software, ERP, SaaS, or AI agents with SPANYX.',
+    steps: HOME_HOWTO_STEPS,
+  });
+
   return (
     <>
+      <JsonLd schema={[webPageSchema, breadcrumbSchema, faqSchema, howToSchema]} />
       <link
         rel="preload"
         as="image"

@@ -525,7 +525,7 @@ export default function StackedShowcase({
           {/* LEFT COLUMN: Clean Heading, Pure Glassmorphic Category Buttons & Action */}
           <div className="showcase-left">
             <div className="showcase-title-block">
-              <h2 className="showcase-heading">
+              <h2 id="showcase-heading-desktop" className="showcase-heading">
                 <span className="showcase-heading-line1">{headingLine1}</span>{' '}
                 <span className="showcase-heading-line2">{headingLine2}</span>
               </h2>
@@ -578,7 +578,7 @@ export default function StackedShowcase({
           {/* CENTER COLUMN: Stacked Cards & Centered Project Caption */}
           <div className="showcase-center">
             <div className="showcase-mobile-header">
-              <h2 className="showcase-mobile-heading">{mobileHeading}</h2>
+              <h2 id="showcase-heading-mobile" className="showcase-mobile-heading">{mobileHeading}</h2>
             </div>
 
             <div className="showcase-stack-viewport">
@@ -604,7 +604,7 @@ export default function StackedShowcase({
 
             <div className="showcase-caption-bar">
               <div className="showcase-caption-center">
-                <h3 className="showcase-caption-title">
+                <h3 id="showcase-active-title" className="showcase-caption-title">
                   {activeCategory.title}
                 </h3>
                 <p className="showcase-caption-sub">

@@ -462,18 +462,23 @@ const ContactOverlay = forwardRef<ContactOverlayHandle, ContactOverlayProps>(
           <form
             className="contact-form"
             id="contactForm"
+            name="contactForm"
             noValidate
             ref={formRef}
             onSubmit={handleSubmit}
+            {...({
+              toolname: 'submitSpanyxInquiry',
+              tooldescription:
+                'Submit a custom software, ERP, SaaS, or AI agent project inquiry to SPANYX.',
+            } as React.FormHTMLAttributes<HTMLFormElement>)}
           >
             <input
               type="text"
               name="_spx_hp"
               defaultValue=""
-              tabIndex={-1}
               autoComplete="off"
               aria-hidden="true"
-              style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
+              style={{ display: 'none' }}
             />
             {/* Row 1: Full Name * & Work Email * */}
             <div className="row contact-form-row">

@@ -156,13 +156,24 @@ export default function ContactSection() {
           {/* Right White Sharp Form Card */}
           <div className="spx-contact-panel-right">
             <div className="spx-contact-form-head">
-              <h3 className="spx-contact-form-heading">CONTACT US</h3>
+              <h3 id="contact-form-heading" className="spx-contact-form-heading">CONTACT US</h3>
               <p className="spx-contact-form-sub">
                 Share your goals and our senior engineering specialists will map the right technical next step.
               </p>
             </div>
 
-            <form className="spx-contact-form" onSubmit={handleSubmit} noValidate>
+            <form
+              className="spx-contact-form"
+              id="contactDemoForm"
+              name="contactDemoForm"
+              onSubmit={handleSubmit}
+              noValidate
+              {...({
+                toolname: 'bookSpanyxDemo',
+                tooldescription:
+                  'Book a free custom software, ERP, SaaS, or AI consultation demo with SPANYX.',
+              } as React.FormHTMLAttributes<HTMLFormElement>)}
+            >
               <div className="spx-contact-form-row">
                 <div className="spx-contact-field">
                   <label htmlFor="contact-first-name">

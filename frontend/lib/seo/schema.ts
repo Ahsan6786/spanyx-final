@@ -16,6 +16,9 @@ export function buildOrganizationSchema() {
     image: SITE_CONFIG.defaultOgImage,
     description: SITE_CONFIG.description,
     email: SITE_CONFIG.email,
+    sameAs: [
+      'https://www.instagram.com/spany_x?bqrl=MXVrZ3o3NThyN3lmdA%3D%3D',
+    ],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Pune',
@@ -43,7 +46,91 @@ export function buildWebSiteSchema() {
     publisher: {
       '@id': `${SITE_CONFIG.domain}/#organization`,
     },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${SITE_CONFIG.domain}/xsearch?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
     inLanguage: 'en',
+  };
+}
+
+export function buildHomeWebPageSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${SITE_CONFIG.domain}/#webpage`,
+    url: SITE_CONFIG.domain,
+    name: 'Custom Software Development Company | SPANYX',
+    description: SITE_CONFIG.description,
+    isPartOf: {
+      '@id': `${SITE_CONFIG.domain}/#website`,
+    },
+    about: {
+      '@id': `${SITE_CONFIG.domain}/#organization`,
+    },
+    author: {
+      '@id': `${SITE_CONFIG.domain}/#organization`,
+    },
+    publisher: {
+      '@id': `${SITE_CONFIG.domain}/#organization`,
+    },
+    datePublished: '2026-01-15T00:00:00Z',
+    dateModified: '2026-12-27T00:00:00Z',
+    inLanguage: 'en',
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: [
+        '#hero-headline',
+        '#hero-description',
+        '#aeo-what-is-spanyx',
+        '#aeo-what-is-spanyx-answer',
+        '#aeo-faq-heading',
+      ],
+    },
+  };
+}
+
+export function buildFaqSchema(
+  items: Array<{ question: string; answer: string }>
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function buildHowToSchema({
+  name,
+  description,
+  steps,
+}: {
+  name: string;
+  description: string;
+  steps: Array<{ name: string; text: string }>;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name,
+    description,
+    step: steps.map((step, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+    })),
   };
 }
 

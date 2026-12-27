@@ -205,6 +205,8 @@ export default function Header({
               <img
                 src={brandLogoSrc}
                 alt={brandLogoAlt}
+                width={150}
+                height={38}
                 className={`${brandLogoClass} brand-logo-layer${dynamicLogoPair && isOverDarkBg ? ' is-hidden' : ''}`}
                 loading="eager"
               />
@@ -212,6 +214,8 @@ export default function Header({
                 <img
                   src={dynamicLogoPair.darkBgSrc}
                   alt={brandLogoAlt}
+                  width={150}
+                  height={38}
                   aria-hidden="true"
                   className={`${brandLogoClass} brand-logo-layer brand-logo-overlay${isOverDarkBg ? '' : ' is-hidden'}`}
                   loading="eager"

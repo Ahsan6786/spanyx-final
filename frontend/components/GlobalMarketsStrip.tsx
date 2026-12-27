@@ -181,7 +181,7 @@ export default function GlobalMarketsStrip() {
                     →
                   </span>
                 </div>
-                <h3 className="spx-market-name">{market.name}</h3>
+                <h3 id={`market-${market.href.replace('/', '')}`} className="spx-market-name">{market.name}</h3>
                 <p className="spx-market-city">{market.city}</p>
               </div>
             </Link>

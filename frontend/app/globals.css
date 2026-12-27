@@ -2195,6 +2195,241 @@ main,
   transform: scale(0.98);
 }
 
+/* ===== Homepage AEO / GEO FAQ, Definitions & Comparison Section ===== */
+.spx-aeo-section {
+  background: #ffffff;
+  padding: 64px 20px 56px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.spx-aeo-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.spx-aeo-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.spx-aeo-breadcrumb ol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+.spx-aeo-breadcrumb li + li::before {
+  content: '/';
+  margin-right: 8px;
+  color: #94a3b8;
+}
+
+.spx-aeo-breadcrumb a {
+  color: #1d5cff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.spx-aeo-anchors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.spx-aeo-anchors a {
+  color: #334155;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.spx-aeo-anchors a:hover {
+  color: #1d5cff;
+}
+
+.spx-aeo-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.spx-aeo-card,
+.spx-aeo-block {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 24px;
+}
+
+.spx-aeo-h2 {
+  font-family: var(--font);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: #060e24;
+  margin: 0 0 12px;
+}
+
+.spx-aeo-h3 {
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #060e24;
+  margin: 0 0 14px;
+}
+
+.spx-aeo-p {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #334155;
+  margin: 0 0 14px;
+}
+
+.spx-aeo-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #64748b;
+  margin: 0;
+}
+
+.spx-aeo-meta-row a {
+  color: #1d5cff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.spx-aeo-ol {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.spx-aeo-dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.spx-aeo-dl-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+
+.spx-aeo-dl-item dt {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #060e24;
+  margin-bottom: 4px;
+}
+
+.spx-aeo-dl-item dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.spx-aeo-table-wrap {
+  overflow-x: auto;
+}
+
+.spx-aeo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.spx-aeo-table th,
+.spx-aeo-table td {
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.spx-aeo-table thead th {
+  background: #060e24;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.spx-aeo-table tbody th {
+  font-weight: 600;
+  color: #060e24;
+  background: #f8fafc;
+}
+
+.spx-aeo-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.spx-aeo-faq-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 16px 18px;
+}
+
+.spx-aeo-faq-q {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #060e24;
+  margin: 0 0 8px;
+  line-height: 1.35;
+}
+
+.spx-aeo-faq-a {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .spx-aeo-section {
+    padding: 44px 16px 36px;
+  }
+
+  .spx-aeo-intro-grid,
+  .spx-aeo-dl,
+  .spx-aeo-faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spx-aeo-card,
+  .spx-aeo-block {
+    padding: 18px;
+  }
+}
+
 /* ===== Contact overlay ===== */
 .contact-overlay {
   position: fixed;

@@ -121,7 +121,7 @@ export default function IndustriesPreview({
                   alt={industry.name}
                   width={840}
                   height={1120}
-                  loading={page === 0 ? 'eager' : 'lazy'}
+                  loading="lazy"
                   decoding="async"
                   className="ind-showcase-card-img"
                 />
@@ -166,7 +166,7 @@ export default function IndustriesPreview({
                 {/* Bottom Content: Number + Uppercase Name + Expandable Highlights */}
                 <div className="ind-showcase-card-bottom">
                   <span className="ind-showcase-num">{globalNumber}</span>
-                  <h3 className="ind-showcase-name">{industry.name}</h3>
+                  <h3 id={`home-industry-title-${industry.id}`} className="ind-showcase-name">{industry.name}</h3>
 
                   <ul className="ind-showcase-highlights" aria-label={`${industry.name} capabilities`}>
                     {industry.highlights.map((item) => (
