@@ -7,8 +7,6 @@ import ContactOverlay, {
   ContactOverlayHandle,
 } from '@/components/ContactOverlay';
 import TeamSection from '@/components/TeamSection';
-import TrustedClientsSection from '@/components/TrustedClientsSection';
-import ContactSection from '@/components/ContactSection';
 
 export default function AboutPageContent() {
   const contactOverlayRef = useRef<ContactOverlayHandle>(null);
@@ -146,10 +144,10 @@ export default function AboutPageContent() {
           <div className="about-container about-clients-container">
             <div className="about-clients-header">
               <h2 id="about-clients-title" className="about-clients-title">
-                Our Clients
+                Trusted by Leading Organizations &amp; Academic Institutions
               </h2>
               <p className="about-clients-subtitle">
-                Partnering with enterprises, academic institutions, and high-growth businesses to engineer dependable software solutions.
+                Partnering with universities, retail leaders, enterprises, and high-growth ventures to deliver core business software, enterprise portals, and AI systems.
               </p>
             </div>
 
@@ -242,41 +240,8 @@ export default function AboutPageContent() {
                 </picture>
               </div>
             </div>
-
-            {/* Impact Scale Numbers Strip */}
-            <div className="about-clients-stats-strip">
-              <div className="about-client-stat">
-                <span className="about-client-stat-num">Full</span>
-                <span className="about-client-stat-label">Lifecycle Delivery</span>
-              </div>
-              <div className="about-client-stat-divider" aria-hidden="true"></div>
-              <div className="about-client-stat">
-                <span className="about-client-stat-num">100%</span>
-                <span className="about-client-stat-label">Code &amp; IP Ownership</span>
-              </div>
-              <div className="about-client-stat-divider" aria-hidden="true"></div>
-              <div className="about-client-stat">
-                <span className="about-client-stat-num">Custom</span>
-                <span className="about-client-stat-label">Modular Architecture</span>
-              </div>
-              <div className="about-client-stat-divider" aria-hidden="true"></div>
-              <div className="about-client-stat">
-                <span className="about-client-stat-num">Direct</span>
-                <span className="about-client-stat-label">Engineer Collaboration</span>
-              </div>
-            </div>
           </div>
         </section>
-
-        {/* Trusted by Leading Organizations & Academic Institutions */}
-        <TrustedClientsSection
-          onOpenContact={(btnEl) => handleOpenContact(btnEl)}
-        />
-
-        {/* ============================================================
-            SECTION 6: CONTACT CARD
-            ============================================================ */}
-        <ContactSection />
       </main>
 
       {/* Atmospheric Footer & Contact Overlay */}

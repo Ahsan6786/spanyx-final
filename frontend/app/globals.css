@@ -1338,7 +1338,7 @@ main,
   }
 
   .brand-link {
-    position: static !important;
+    position: relative !important;
     left: auto !important;
     top: auto !important;
     width: 114px !important;
@@ -18689,6 +18689,16 @@ body.is-page-navigating .legal-page {
   max-width: none;
 }
 
+.spxai-eyebrow {
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1d5cff;
+  margin: 0 0 10px;
+}
+
 .spxai-h2-single-line {
   font-size: clamp(22px, 2.8vw, 38px);
 }
@@ -19234,7 +19244,7 @@ html.spxai-hide-scrollbar body::-webkit-scrollbar {
   position: relative;
   padding: 0;
   height: 340vh;
-  height: 340dvh;
+  height: 340svh;
   background: #000000;
 }
 
@@ -19243,13 +19253,14 @@ html.spxai-hide-scrollbar body::-webkit-scrollbar {
   top: 0;
   width: 100%;
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: 88px 0 40px;
   box-sizing: border-box;
   overflow: hidden;
+  transform: translateZ(0);
 }
 
 .spxai-ecosystems-section .spxai-reveal {
@@ -19271,17 +19282,36 @@ html.spxai-hide-scrollbar body::-webkit-scrollbar {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.spxai-partner-preview-img {
+.spxai-partner-media-stage {
+  position: relative;
   width: 100%;
   height: 260px;
-  object-fit: cover;
   border-radius: 14px;
-  display: block;
+  overflow: hidden;
   margin-bottom: 14px;
+  background: #05070c;
+}
+
+.spxai-partner-preview-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: opacity;
+}
+
+.spxai-partner-preview-img.is-active {
+  opacity: 1;
 }
 
 .spxai-partner-caption {
   font-size: 14.5px;
+  line-height: 1.45;
+  min-height: 42px;
   color: #d1d5db;
   margin: 0;
 }
@@ -19533,8 +19563,8 @@ html.spxai-hide-scrollbar body::-webkit-scrollbar {
   }
 
   .spxai-ecosystems-section {
-    height: 280vh;
-    height: 280dvh;
+    height: 260vh;
+    height: 260svh;
   }
 
   .spxai-ecosystems-pin {
@@ -19550,9 +19580,14 @@ html.spxai-hide-scrollbar body::-webkit-scrollbar {
     border-radius: 14px;
   }
 
-  .spxai-partner-preview-img {
+  .spxai-partner-media-stage {
     height: 155px;
     margin-bottom: 8px;
+  }
+
+  .spxai-partner-caption {
+    font-size: 13px;
+    min-height: 38px;
   }
 
   .spxai-partner-row {

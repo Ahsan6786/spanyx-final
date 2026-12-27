@@ -229,6 +229,9 @@ export default function SpanyxAiPageContent() {
     );
     revealEls.forEach((el) => io.observe(el));
 
+    // Prevent mobile address-bar resize from triggering ScrollTrigger layout jumps
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     // Scrub Cloud AI Infrastructure & Foundation Model Ecosystems while CSS sticky pins the viewport
     const ctx = gsap.context(() => {
       const section = ecosystemsRef.current;
@@ -288,8 +291,7 @@ export default function SpanyxAiPageContent() {
           <div className="spxai-hero-scrim" />
 
           <div className="spxai-hero-inner">
-            <h1 className="spxai-wordmark" aria-label="Enterprise AI Development Company | SPANYX AI">
-              <span className="xs-sr-only">Enterprise AI Development Company | SPANYX AI</span>
+            <h1 className="spxai-wordmark" aria-label="SpanyXAi">
               <img
                 src="/logos/spanyx-ai-logo-white.png"
                 alt="SpanyXAi"
@@ -337,6 +339,9 @@ export default function SpanyxAiPageContent() {
         <section className="spxai-section spxai-sec-light">
           <div className="spxai-container">
             <div className="spxai-section-head spxai-section-head-wide">
+              <p className="spxai-eyebrow">
+                Enterprise AI Development Company | SPANYX AI
+              </p>
               <h2 className="spxai-h2">
                 Enterprise AI Development &amp; Custom Software Engineering
               </h2>
@@ -494,12 +499,18 @@ export default function SpanyxAiPageContent() {
 
               <div className="spxai-partners-showcase">
                 <div className="spxai-partners-preview">
-                  <img
-                    key={activePartner.img}
-                    src={activePartner.img}
-                    alt={activePartner.name}
-                    className="spxai-partner-preview-img"
-                  />
+                  <div className="spxai-partner-media-stage">
+                    {TECH_PARTNERS.map((p, idx) => (
+                      <img
+                        key={p.name}
+                        src={p.img}
+                        alt={p.name}
+                        loading="eager"
+                        decoding="async"
+                        className={`spxai-partner-preview-img${idx === activePartnerIdx ? ' is-active' : ''}`}
+                      />
+                    ))}
+                  </div>
                   <p className="spxai-partner-caption">{activePartner.caption}</p>
                 </div>
 
