@@ -11,6 +11,7 @@ import React, {
 import { createPortal, flushSync } from 'react-dom';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { trackLeadConversion } from '@/lib/analytics/gtm';
 
 const CONTACT_NAV_ITEMS = [
   { label: 'Home', href: '/' },
@@ -305,6 +306,11 @@ const ContactOverlay = forwardRef<ContactOverlayHandle, ContactOverlayProps>(
 
         const data = await res.json();
         if (res.ok && data.success) {
+          trackLeadConversion({
+            formName: standalone ? 'contact_page_form' : 'contact_overlay_form',
+            leadType: 'contact_inquiry',
+            interestedService: service || 'General Inquiry',
+          });
           setSubmitSuccess(true);
           form.reset();
           setTimeout(() => {

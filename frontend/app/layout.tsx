@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import localFont from 'next/font/local';
 import './globals.css';
 import CookieManager from '@/components/cookies/CookieManager';
 import VisitorTracker from '@/components/analytics/VisitorTracker';
+import GoogleTagManagerTracker from '@/components/analytics/GoogleTagManagerTracker';
+import { GTM_CONTAINER_ID } from '@/lib/analytics/gtm';
 import DynamicThemeColor from '@/components/DynamicThemeColor';
 import ScrollRestorationManager from '@/components/navigation/ScrollRestorationManager';
 import ScrollRevealObserver from '@/components/navigation/ScrollRevealObserver';
@@ -127,6 +130,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <meta name="msvalidate.01" content="FA99B2F186074E65EAE541885A9BC784" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta
@@ -134,8 +138,25 @@ export default function RootLayout({
           content="default"
         />
         <JsonLd schema={[buildOrganizationSchema(), buildWebSiteSchema()]} />
+        <Script id="spanyx-gtm-consent" strategy="beforeInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
+(function(){var d={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted'};
+try{var s=localStorage.getItem('spx_consent_preferences');if(s){var p=(JSON.parse(s)||{}).preferences;if(p){d.analytics_storage=p.analytics?'granted':'denied';d.ad_storage=p.marketing?'granted':'denied';d.ad_user_data=p.marketing?'granted':'denied';d.ad_personalization=p.marketing?'granted':'denied';d.functionality_storage=p.functional?'granted':'denied';d.personalization_storage=p.functional?'granted':'denied';}}}catch(e){}
+gtag('consent','default',Object.assign({},d,{wait_for_update:500}));})();`}
+        </Script>
+        <Script id="spanyx-gtm-init" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_CONTAINER_ID}');`}
+        </Script>
       </head>
       <body suppressHydrationWarning>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_CONTAINER_ID}`}
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
         <a href="#main-content" className="spx-skip-link">
           Skip to content
         </a>
@@ -146,6 +167,7 @@ export default function RootLayout({
         <ScrollToTopButton />
         <CookieManager />
         <VisitorTracker />
+        <GoogleTagManagerTracker />
       </body>
     </html>
   );

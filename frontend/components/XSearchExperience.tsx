@@ -10,6 +10,7 @@ import ContactOverlay, {
   type ContactPrefill,
 } from '@/components/ContactOverlay';
 import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
+import { trackLeadConversion } from '@/lib/analytics/gtm';
 
 interface XSearchRecommendation {
   title: string;
@@ -287,6 +288,12 @@ function DockContactCard({
       if (!res.ok || !data?.success) {
         throw new Error(data?.error || 'Could not submit inquiry. Please try again.');
       }
+      trackLeadConversion({
+        formName: 'xsearch_lead_form',
+        leadType: 'xsearch_inquiry',
+        interestedService: suggestedService || 'Custom Software Development',
+        pagePath: '/xsearch',
+      });
       onSubmitted({
         name: cleanName,
         phone: cleanPhone,

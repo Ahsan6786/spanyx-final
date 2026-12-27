@@ -7,6 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactOverlay, { ContactOverlayHandle } from '@/components/ContactOverlay';
 import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
+import { trackLeadConversion } from '@/lib/analytics/gtm';
 
 interface BlogItem {
   id: string;
@@ -249,6 +250,11 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
       });
       const data = await res.json();
       if (res.ok && data.success) {
+        trackLeadConversion({
+          formName: 'blog_consultation_form',
+          leadType: 'blog_consultation',
+          interestedService: blog.category || 'Software Engineering',
+        });
         setLeadSuccess(true);
         setLeadName('');
         setLeadEmail('');

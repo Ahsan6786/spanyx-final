@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { COUNTRY_DIAL_CODES } from '@/data/countryDialCodes';
+import { trackLeadConversion } from '@/lib/analytics/gtm';
 
 const ROUTE_DEFAULT_COUNTRY: Record<string, string> = {
   '/newyork': 'US',
@@ -106,6 +107,11 @@ export default function ContactSection() {
 
       const data = await res.json();
       if (res.ok && data.success) {
+        trackLeadConversion({
+          formName: 'inline_contact_demo_form',
+          leadType: 'demo_request',
+          interestedService: 'Project Demo / Consultation',
+        });
         setSubmitSuccess(true);
         form.reset();
         setCountrySelection(defaultDialKey);
