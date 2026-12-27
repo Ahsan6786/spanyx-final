@@ -33,6 +33,11 @@ const nextConfig = (phase) => ({
   async redirects() {
     return [
       {
+        source: '/india',
+        destination: '/',
+        permanent: true,
+      },
+      {
         source: '/about-us',
         destination: '/about',
         permanent: true,

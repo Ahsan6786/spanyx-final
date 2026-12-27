@@ -118,7 +118,7 @@ const SIDEBAR_NAV_ITEMS: SidebarNavItem[] = [
       { label: 'Canada (Toronto)', href: '/toronto' },
       { label: 'Australia (Sydney)', href: '/sydney' },
       { label: 'Germany (Berlin)', href: '/berlin' },
-      { label: 'India (Pune)', href: '/india' },
+      { label: 'India (Pune)', href: '/' },
     ],
   },
   {

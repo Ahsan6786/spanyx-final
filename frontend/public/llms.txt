@@ -38,7 +38,7 @@ SPANYX builds custom operational software—enterprise web applications, multi-t
 - [Canada (Toronto)](https://spanyx.in/toronto): Bilingual English/French interfaces, PIPEDA & Quebec Law 25 readiness.
 - [Australia (Sydney)](https://spanyx.in/sydney): Xero and MYOB integrations, Australian Privacy Act readiness.
 - [Germany (Berlin)](https://spanyx.in/berlin): GDPR-aware EU hosting, E-Rechnung / XRechnung / ZUGFeRD readiness.
-- [India (Pune HQ)](https://spanyx.in/india): Pune headquarters, GST e-invoicing, Tally/SAP sync, UPI/Razorpay, DPDP Act readiness.
+- [India (Pune HQ)](https://spanyx.in/): Pune headquarters, GST e-invoicing, Tally/SAP sync, UPI/Razorpay, DPDP Act readiness.
 
 ## 16 Industries Served
 - [Industries Hub](https://spanyx.in/industries): Real Estate, Jobs & Recruiters, Matrimonial, Medical & Doctors, Food & Beverage, School & Education, Tours & Travel, B2C Retail, B2B Wholesale, E-Commerce, Banking & Finance, Health & Beauty, Community & Non-Profit, Hotels & Restaurants, Jewelry & Fashion, News & Digital Publications.

@@ -822,7 +822,7 @@ main,
 
 .hero-headline {
   font-family: var(--font);
-  font-size: calc(50 * var(--u));
+  font-size: calc(49 * var(--u));
   font-weight: 700;
   line-height: calc(60 * var(--u));
   letter-spacing: 0.012em;
@@ -1151,7 +1151,7 @@ main,
   }
 
   .hero-headline {
-    font-size: 44px;
+    font-size: 43px;
     line-height: 1.12;
     letter-spacing: -1.2px;
   }
@@ -1438,7 +1438,7 @@ main,
   }
 
   .hero-headline {
-    font-size: clamp(28px, 7.8vw, 34px) !important;
+    font-size: clamp(27px, 7.6vw, 33px) !important;
     font-weight: 700 !important;
     line-height: 1.08 !important;
     letter-spacing: -1.4px !important;
@@ -1845,7 +1845,7 @@ main,
   }
 
   .hero-headline {
-    font-size: 28px !important;
+    font-size: 27px !important;
     letter-spacing: -1.2px !important;
   }
 
@@ -14291,7 +14291,7 @@ body.is-page-navigating .legal-page {
   }
 
   .hero-headline-wrap {
-    margin-top: clamp(24px, 4vh, 36px) !important;
+    margin-top: clamp(110px, 13.5vh, 132px) !important;
   }
 }
 

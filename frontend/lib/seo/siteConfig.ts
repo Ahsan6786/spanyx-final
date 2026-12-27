@@ -29,5 +29,5 @@ export const HREFLANG_ALTERNATES: Record<string, string> = {
   'en-CA': `${SITE_CONFIG.domain}/toronto`,
   'en-AU': `${SITE_CONFIG.domain}/sydney`,
   'en-DE': `${SITE_CONFIG.domain}/berlin`,
-  'en-IN': `${SITE_CONFIG.domain}/india`,
+  'en-IN': SITE_CONFIG.domain,
 };

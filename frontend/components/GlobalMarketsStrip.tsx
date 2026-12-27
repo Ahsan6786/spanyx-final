@@ -31,7 +31,7 @@ const MARKETS: MarketCard[] = [
   {
     name: 'India',
     city: 'Pune',
-    href: '/india',
+    href: '/',
     image: '/images/markets/india.webp',
     imageAlt: 'Pune, India — SpanyX Headquarters',
     flag: (
@@ -181,7 +181,7 @@ export default function GlobalMarketsStrip() {
                     →
                   </span>
                 </div>
-                <h3 id={`market-${market.href.replace('/', '')}`} className="spx-market-name">{market.name}</h3>
+                <h3 id={`market-${market.name.toLowerCase().replace(/\s+/g, '-')}`} className="spx-market-name">{market.name}</h3>
                 <p className="spx-market-city">{market.city}</p>
               </div>
             </Link>

@@ -15,7 +15,7 @@ export default function HeroSection({
   onOpenContact,
   headlineLine1 = 'CUSTOM SOFTWARE, WEB PLATFORMS',
   headlineLine2 = '& ENTERPRISE AI SYSTEMS',
-  description = 'SPANYX is a global software engineering company in Pune, India. We build fast web apps, SaaS platforms, custom ERP tools, and AI agents for businesses worldwide.',
+  description = 'SPANYX is a global software development and AI engineering company delivering custom software solutions, scalable web applications, SaaS platforms, enterprise ERP systems, and intelligent AI solutions. We help businesses worldwide transform ideas into powerful digital products through innovative technology and engineering excellence.',
 }: HeroSectionProps) {
   const heroCardRef = useRef<HTMLDivElement>(null);
   const longMockupWrapRef = useRef<HTMLDivElement>(null);
@@ -77,132 +77,132 @@ export default function HeroSection({
 
   return (
     <section className="hero-section" id="hero">
-        <div className="hero-container">
-          {/* Hero Heading */}
-          <div className="hero-headline-wrap">
-            <h1 id="hero-headline" className="hero-headline">
-              <span className="line-1">{headlineLine1}</span>
-              <span className="line-2">{headlineLine2}</span>
-            </h1>
-          </div>
-
-          {/* Hero Visual Card */}
-          <div
-            className="hero-card"
-            id="heroCard"
-            ref={heroCardRef}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            onMouseEnter={handleMouseEnter}
-          >
-            {/* Left Info Block */}
-            <div className="hero-card-content">
-              <p id="hero-description" className="hero-card-description">{description}</p>
-
-              {/* Apple-style Glass Cards */}
-              <ServiceGlassCards />
-
-              <div className="hero-card-actions">
-                <Link
-                  href="/xsearch"
-                  className="btn-primary"
-                  id="btnGetStarted"
-                >
-                  <span>XSearch</span>
-                  <svg
-                    className="arrow-icon"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 18 18"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </Link>
-
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  id="btnContact"
-                  onClick={handleContactClick}
-                >
-                  <span>Contact Us</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Right Visual Mockups Area */}
-            <div className="hero-card-mockups">
-              {/* Short iPhone Mockup (In Progress screen, sits behind) */}
-              <div
-                className="mockup-wrap mockup-short-wrap"
-                id="shortMockupWrap"
-                ref={shortMockupWrapRef}
-              >
-                <picture>
-                  <source
-                    media="(max-width: 767px)"
-                    srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                  />
-                  <source
-                    media="(min-width: 768px)"
-                    srcSet="/images/hero/short-clean.webp"
-                    type="image/webp"
-                  />
-                  <img
-                    src="/images/hero/short-clean.png"
-                    alt="Spanyx Project Management in progress iPhone mockup"
-                    className="mockup-img mockup-short"
-                    loading="eager"
-                    decoding="async"
-                    width={908}
-                    height={1008}
-                  />
-                </picture>
-              </div>
-
-              {/* Long iPhone Mockup (Main screen with 3D ribbon logo, sticks out above card) */}
-              <div
-                className="mockup-wrap mockup-long-wrap"
-                id="longMockupWrap"
-                ref={longMockupWrapRef}
-              >
-                <picture>
-                  <source
-                    media="(max-width: 767px)"
-                    srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                  />
-                  <source
-                    media="(min-width: 768px)"
-                    srcSet="/images/hero/long1.webp"
-                    type="image/webp"
-                  />
-                  <img
-                    src="/images/hero/long1.png"
-                    alt="Spanyx Software Solutions iPhone mockup"
-                    className="mockup-img mockup-long"
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    width={1024}
-                    height={1536}
-                  />
-                </picture>
-              </div>
-            </div>
-          </div>
-          {/* /.hero-card */}
+      <div className="hero-container">
+        {/* Hero Heading */}
+        <div className="hero-headline-wrap">
+          <h1 id="hero-headline" className="hero-headline">
+            <span className="line-1">{headlineLine1}</span>
+            <span className="line-2">{headlineLine2}</span>
+          </h1>
         </div>
-        {/* /.hero-container */}
-      </section>
+
+        {/* Hero Visual Card */}
+        <div
+          className="hero-card"
+          id="heroCard"
+          ref={heroCardRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          onMouseEnter={handleMouseEnter}
+        >
+          {/* Left Info Block */}
+          <div className="hero-card-content">
+            <p id="hero-description" className="hero-card-description">{description}</p>
+
+            {/* Apple-style Glass Cards */}
+            <ServiceGlassCards />
+
+            <div className="hero-card-actions">
+              <Link
+                href="/xsearch"
+                className="btn-primary"
+                id="btnGetStarted"
+              >
+                <span>XSearch</span>
+                <svg
+                  className="arrow-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+
+              <button
+                type="button"
+                className="btn-secondary"
+                id="btnContact"
+                onClick={handleContactClick}
+              >
+                <span>Contact Us</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Right Visual Mockups Area */}
+          <div className="hero-card-mockups">
+            {/* Short iPhone Mockup (In Progress screen, sits behind) */}
+            <div
+              className="mockup-wrap mockup-short-wrap"
+              id="shortMockupWrap"
+              ref={shortMockupWrapRef}
+            >
+              <picture>
+                <source
+                  media="(max-width: 767px)"
+                  srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                />
+                <source
+                  media="(min-width: 768px)"
+                  srcSet="/images/hero/short-clean.webp"
+                  type="image/webp"
+                />
+                <img
+                  src="/images/hero/short-clean.png"
+                  alt="Spanyx Project Management in progress iPhone mockup"
+                  className="mockup-img mockup-short"
+                  loading="eager"
+                  decoding="async"
+                  width={908}
+                  height={1008}
+                />
+              </picture>
+            </div>
+
+            {/* Long iPhone Mockup (Main screen with 3D ribbon logo, sticks out above card) */}
+            <div
+              className="mockup-wrap mockup-long-wrap"
+              id="longMockupWrap"
+              ref={longMockupWrapRef}
+            >
+              <picture>
+                <source
+                  media="(max-width: 767px)"
+                  srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                />
+                <source
+                  media="(min-width: 768px)"
+                  srcSet="/images/hero/long1.webp"
+                  type="image/webp"
+                />
+                <img
+                  src="/images/hero/long1.png"
+                  alt="Spanyx Software Solutions iPhone mockup"
+                  className="mockup-img mockup-long"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  width={1024}
+                  height={1536}
+                />
+              </picture>
+            </div>
+          </div>
+        </div>
+        {/* /.hero-card */}
+      </div>
+      {/* /.hero-container */}
+    </section>
   );
 }
 
