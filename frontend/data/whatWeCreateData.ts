@@ -117,7 +117,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     "shortLabel": "AI Agents",
     "title": "AI Agents",
     "subtitle": "Autonomous AI agents, intelligent workflows, and custom LLM tools",
-    "image": "/images/services/ai-poster.png",
+    "image": "/images/services/ai-poster.webp",
     "mobileImage": "/images/services/ai-poster-mob.webp",
     "video": "/videos/ai.mp4",
     "mobileVideo": "/videos/ai-mob.mp4",
@@ -155,7 +155,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       }
     ],
     "mobileShowcase": {
-      "image": "/images/services/ai-mockk.png",
+      "image": "/images/services/ai-mockk.webp",
       "badge": "Mobile Agent Hub",
       "heading": "Approve AI actions from your phone",
       "description": "Stay connected to your automated workflows anywhere. Get instant notifications when high-priority tasks complete, review agent summaries, and approve critical actions on the go.",
@@ -618,7 +618,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     "subtitle": "Multi-tenant cloud software, subscription billing, and scalable product dashboards",
     "coverHeadline": "Custom SaaS Platforms Built to Scale Global Revenue",
     "coverSummary": "We build multi-tenant SaaS platforms designed for recurring subscription revenue, strict tenant data isolation, and reliable cloud scale. From idempotent payment webhooks and SSO authentication to super-admin telemetry, our architectures support fast product evolution across global markets.",
-    "image": "/images/services/saas-poster.png",
+    "image": "/images/services/saas-poster.webp",
     "mobileImage": "/images/services/saas-poster-mob.webp",
     "video": "/videos/saas.mp4",
     "mobileVideo": "/videos/saas-mob.mp4",
@@ -652,7 +652,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       }
     ],
     "mobileShowcase": {
-      "image": "/images/services/web-app-mob.png",
+      "image": "/images/services/web-app-mob.webp",
       "badge": "Pocket SaaS Workspace",
       "heading": "SaaS dashboards that work on mobile",
       "description": "Modern SaaS customers check metrics, approve requests, and collaborate from their phones throughout the day. Every dashboard, chart, and account setting we build adapts naturally to mobile screens so your users stay engaged wherever they work.",
@@ -1001,7 +1001,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     "subtitle": "Custom management software to run your daily operations in one place",
     "coverHeadline": "Custom Cloud ERP Systems Built for Total Control",
     "coverSummary": "We deliver custom cloud ERP software for organizations unifying inventory, procurement, finance, HR, and multi-branch approvals in one system. Each platform is structured for role-based governance, regional tax-ready invoicing, and full source-code ownership without per-user license lock-in.",
-    "image": "/images/services/ltcc.png",
+    "image": "/images/services/ltcc.webp",
     "mobileImage": "/images/services/ltcc-768.webp",
     "heroHeadline": "Custom ERP software development for unified operations, tax-ready billing, and inventory control.",
     "heroIntro": "Run inventory, procurement, attendance, invoicing, regional tax workflows and approvals in one cloud ERP built around how your team works, with separate access for every role.",
@@ -1033,7 +1033,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       }
     ],
     "mobileShowcase": {
-      "image": "/images/services/erp-mob.png",
+      "image": "/images/services/erp-mob.webp",
       "badge": "Mobile Dashboard Experience",
       "heading": "Approve and track ERP tasks on mobile",
       "description": "Business doesn’t stop when you step away from your desk. Our ERP platforms are fully responsive, giving managers and staff instant access to live attendance, batch updates, and one-tap approval requests wherever they are.",
@@ -1376,7 +1376,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     "subtitle": "Clean, fast websites that help customers trust your company",
     "coverHeadline": "High-Speed Business Websites Built to Win Trust",
     "coverSummary": "We design and develop high-speed corporate websites engineered for Core Web Vitals, technical SEO clarity, and B2B lead conversion. Built with semantic Next.js architecture, structured schema markup, and direct CRM or WhatsApp routing, every site earns buyer trust across Asia, the GCC, Europe, and global markets.",
-    "image": "/images/services/we.png",
+    "image": "/images/services/we.webp",
     "mobileImage": "/images/services/we-768.webp",
     "heroHeadline": "High-conversion corporate website development engineered for Core Web Vitals and B2B SEO.",
     "heroIntro": "Spanyx designs and builds fast, custom corporate websites that explain what you do, earn trust and turn visitors into enquiries across Asia, the GCC, the Middle East, Europe and global markets.",
@@ -1407,7 +1407,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       }
     ],
     "mobileShowcase": {
-      "image": "/images/services/business-vid-poster.png",
+      "image": "/images/services/business-vid-poster.webp",
       "mobileImage": "/images/services/business-vid-poster-mob.webp",
       "video": "/videos/business-vid.mp4",
       "mobileVideo": "/videos/business-vid-mob.mp4",
@@ -1723,7 +1723,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     "subtitle": "Plot twist — you're literally experiencing one right now",
     "coverHeadline": "Scroll-Driven Websites Built for Fast Engagement",
     "coverSummary": "We engineer scroll-driven and WebGL2 interactive websites that turn complex product stories into smooth, GPU-accelerated visual sequences. Every experience preserves crawlable semantic HTML, mobile frame-rate stability, and reduced-motion accessibility without sacrificing search visibility.",
-    "image": "/images/services/scroll-poster.png",
+    "image": "/images/services/scroll-poster.webp",
     "mobileImage": "/images/services/scroll-poster-mob.webp",
     "ogImage": "/images/services/scroll-showcase.webp",
     "video": "/videos/scroll.mp4",
@@ -1757,7 +1757,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       }
     ],
     "mobileShowcase": {
-      "image": "/images/services/scroll-2-poster.png",
+      "image": "/images/services/scroll-2-poster.webp",
       "mobileImage": "/images/services/scroll-2-poster-mob.webp",
       "video": "/videos/scroll-2.mp4",
       "mobileVideo": "/videos/scroll-2-mob.mp4",
@@ -2108,7 +2108,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       }
     ],
     "mobileShowcase": {
-      "image": "/images/services/brand-mob.png",
+      "image": "/images/services/brand-mob.webp",
       "badge": "Pocket Portfolio",
       "heading": "A portfolio that shines on phones",
       "description": "When you share your link over WhatsApp or email, your portfolio needs to leave a strong executive impression. Every case study, photograph, and typography choice is tuned for high-density mobile screens.",
@@ -2450,7 +2450,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       }
     ],
     "mobileShowcase": {
-      "image": "/images/services/web-app-mob.png",
+      "image": "/images/services/web-app-mob.webp",
       "badge": "Native App Feel",
       "heading": "Web apps that feel at home on mobile",
       "description": "Skip the complex App Store download process. Our web applications use modern responsive architecture so your clients and team members can submit records, complete multi-step workflows, and inspect live data directly in their mobile browser.",
@@ -2763,7 +2763,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
     "subtitle": "Trading terminals, live market dashboards, and financial platforms",
     "coverHeadline": "High-Speed FinTech Platforms Built for Real-Time Markets",
     "coverSummary": "We engineer FinTech platforms, live market dashboards, and trading education portals built for low-latency data clarity and strict operational controls. With WebSocket price feeds, double-entry ledger integrity, and tamper-evident audit logs, our systems support demanding financial workflows globally.",
-    "image": "/images/services/trading.png",
+    "image": "/images/services/trading.webp",
     "mobileImage": "/images/services/trading-768.webp",
     "heroHeadline": "Low-latency FinTech software development, OMS/RMS trading dashboards, and financial portals.",
     "heroIntro": "Spanyx engineers trading dashboards, market data interfaces, financial portals and learning platforms for global FinTech teams—with a focus on accuracy, security and clear screens.",
@@ -2795,7 +2795,7 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
       }
     ],
     "mobileShowcase": {
-      "image": "/images/services/crypto-poster.png",
+      "image": "/images/services/crypto-poster.webp",
       "mobileImage": "/images/services/crypto-poster-mob.webp",
       "video": "/videos/crypto.mp4",
       "mobileVideo": "/videos/crypto-mob.mp4",

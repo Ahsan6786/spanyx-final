@@ -569,7 +569,7 @@ export default function GenerativeAiDevelopmentPageContent() {
                   alt="SPANYX Generative AI Architecture"
                   className="spx-aidev-cta-img"
                   loading="lazy"
-                />
+                 width={948} height={441}/>
               </div>
             </div>
           </div>
@@ -709,7 +709,7 @@ export default function GenerativeAiDevelopmentPageContent() {
                     alt={tech.name}
                     className={`spx-aidev-stack-icon${tech.white ? ' is-white' : ''}`}
                     loading="lazy"
-                  />
+                   width={1200} height={800}/>
                   <span className="spx-aidev-stack-name">{tech.name}</span>
                 </div>
               ))}
@@ -768,7 +768,7 @@ export default function GenerativeAiDevelopmentPageContent() {
                   alt="SPANYX Generative AI Platform"
                   className="spx-aidev-cta-img"
                   loading="lazy"
-                />
+                 width={1174} height={650}/>
               </div>
             </div>
           </div>

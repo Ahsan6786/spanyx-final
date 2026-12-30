@@ -33,7 +33,7 @@ const CASE_STUDY_CARDS: CaseStudyCard[] = [
     description:
       'An affordable OpenAI Skydive alternative that turns plain voice and text requests into finished desktop work—from everyday tasks to writing code.',
     href: '/case-studies/airborne',
-    image: '/images/case-studies/airborne.png',
+    image: '/images/case-studies/airborne.webp',
     alt: 'Airborne AI Desktop Agent logo',
     contain: true,
   },
@@ -88,7 +88,7 @@ export default function HomeCaseStudiesShowcase() {
                   loading="lazy"
                   decoding="async"
                   className="spx-home-cs3-img"
-                />
+                 width={1200} height={800}/>
               </div>
 
               <div className="spx-home-cs3-body">

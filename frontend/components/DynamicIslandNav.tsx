@@ -43,7 +43,7 @@ const PORTFOLIO_INSIGHTS: Record<
     href: '/case-studies/mitra-ai',
   },
   '/case-studies/airborne': {
-    image: '/images/case-studies/airborne.png',
+    image: '/images/case-studies/airborne.webp',
     title: 'Airborne: Affordable OpenAI Skydive Alternative for Mac & Windows',
     href: '/case-studies/airborne',
     contain: true,
@@ -310,7 +310,7 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
       ctaButtonLabel: 'Talk to Our Team',
       items: PORTFOLIOS_DROPDOWN_ITEMS,
       insight: {
-        image: '/images/case-studies/airborne.png',
+        image: '/images/case-studies/airborne.webp',
         title: 'Airborne: Affordable OpenAI Skydive Alternative for Mac & Windows',
         href: '/case-studies/airborne',
       },

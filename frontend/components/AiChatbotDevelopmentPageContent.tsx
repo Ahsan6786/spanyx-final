@@ -741,7 +741,7 @@ export default function AiChatbotDevelopmentPageContent() {
                   alt="SPANYX Conversational AI Assistant"
                   className="spx-aidev-cta-img"
                   loading="lazy"
-                />
+                 width={544} height={442}/>
               </div>
             </div>
           </div>
@@ -871,7 +871,7 @@ export default function AiChatbotDevelopmentPageContent() {
                     alt={tech.name}
                     className="spx-aidev-stack-icon"
                     loading="lazy"
-                  />
+                   width={1200} height={800}/>
                   <span className="spx-aidev-stack-name">{tech.name}</span>
                 </div>
               ))}
@@ -900,7 +900,7 @@ export default function AiChatbotDevelopmentPageContent() {
                       alt={item.title}
                       className="spx-chatbot-why-icon"
                       loading="lazy"
-                    />
+                     width={1200} height={800}/>
                   </div>
                   <h3 className="spx-chatbot-why-title">{item.title}</h3>
                   <p className="spx-chatbot-why-desc">{item.desc}</p>
@@ -996,7 +996,7 @@ export default function AiChatbotDevelopmentPageContent() {
                   alt="SPANYX Enterprise AI Chatbot Architecture"
                   className="spx-aidev-cta-img"
                   loading="lazy"
-                />
+                 width={544} height={302}/>
               </div>
             </div>
           </div>

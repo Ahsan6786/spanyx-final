@@ -5,7 +5,7 @@ import { AIRBORNE_FAQS } from '@/data/airborneCaseStudyData';
 import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { buildBreadcrumbSchema, buildFaqSchema } from '@/lib/seo/schema';
 
-const PAGE_TITLE = 'Airborne: Affordable OpenAI Skydive Alternative for Mac & Windows | SPANYX';
+const PAGE_TITLE = 'Airborne: AI Desktop Agent for Mac & Windows | SPANYX';
 const PAGE_DESC =
   'Case study on Airborne: a lower-cost voice and prompt driven AI desktop agent for Mac and Windows, engineered for everyday tasks and code generation.';
 const PAGE_URL = `${SITE_CONFIG.domain}/case-studies/airborne`;

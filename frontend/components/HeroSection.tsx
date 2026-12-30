@@ -158,7 +158,7 @@ export default function HeroSection({
                   type="image/webp"
                 />
                 <img
-                  src="/images/hero/short-clean.png"
+                  src="/images/hero/short-clean.webp"
                   alt="Spanyx Project Management in progress iPhone mockup"
                   className="mockup-img mockup-short"
                   loading="eager"
@@ -186,7 +186,7 @@ export default function HeroSection({
                   type="image/webp"
                 />
                 <img
-                  src="/images/hero/long1.png"
+                  src="/images/hero/long1.webp"
                   alt="Spanyx Software Solutions iPhone mockup"
                   className="mockup-img mockup-long"
                   loading="eager"

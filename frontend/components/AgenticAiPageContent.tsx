@@ -541,7 +541,7 @@ export default function AgenticAiPageContent() {
                   alt="SPANYX Agentic AI Architecture"
                   className="spx-aidev-cta-img"
                   loading="lazy"
-                />
+                 width={912} height={357}/>
               </div>
             </div>
           </div>
@@ -681,7 +681,7 @@ export default function AgenticAiPageContent() {
                     alt={tech.name}
                     className={`spx-aidev-stack-icon${tech.white ? ' is-white' : ''}`}
                     loading="lazy"
-                  />
+                   width={1200} height={800}/>
                   <span className="spx-aidev-stack-name">{tech.name}</span>
                 </div>
               ))}
@@ -776,7 +776,7 @@ export default function AgenticAiPageContent() {
                   alt="SPANYX Multi-Agent Platform"
                   className="spx-aidev-cta-img"
                   loading="lazy"
-                />
+                 width={912} height={357}/>
               </div>
             </div>
           </div>

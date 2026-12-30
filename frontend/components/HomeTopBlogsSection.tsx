@@ -54,7 +54,7 @@ export default function HomeTopBlogsSection() {
                   loading="lazy"
                   decoding="async"
                   className="spx-home-blog-img"
-                />
+                 width={1200} height={800}/>
               </div>
               <div className="spx-home-blog-body">
                 <div className="spx-home-blog-meta">

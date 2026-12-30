@@ -15,6 +15,30 @@ export const metadata: Metadata = {
   alternates: {
     canonical: PAGE_URL,
   },
+  openGraph: {
+    title: 'AI Development Services | SPANYX',
+    description:
+      'Custom AI software development, enterprise RAG copilots, autonomous agents, and production MLOps engineered by SPANYX for scalable business workflows.',
+    url: PAGE_URL,
+    siteName: SITE_CONFIG.name,
+    locale: SITE_CONFIG.locale,
+    type: 'website',
+    images: [
+      {
+        url: '/images/hero/long1.webp',
+        width: 1200,
+        height: 630,
+        alt: 'AI Development Services | SPANYX',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AI Development Services | SPANYX',
+    description:
+      'Custom AI software development, enterprise RAG copilots, autonomous agents, and production MLOps engineered by SPANYX for scalable business workflows.',
+    images: ['/images/hero/long1.webp'],
+  },
 };
 
 export default function AiDevelopmentPage() {

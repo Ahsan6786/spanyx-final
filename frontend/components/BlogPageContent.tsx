@@ -223,6 +223,7 @@ export default function BlogPageContent({
                         href={`/blog/${b.slug}`}
                         className="spx-blog-intel-media"
                       >
+                        <span className="sr-only">{b.title}</span>
                         <img
                           src={b.featured_image || '/images/blogs/banner_2x-3-1.webp'}
                           alt={b.title}

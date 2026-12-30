@@ -545,7 +545,7 @@ export default function BlogEditor({ initialData, isEditing = false }: BlogEdito
                   loading="lazy"
                   decoding="async"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
+                 width={1200} height={800}/>
                 <button
                   type="button"
                   onClick={() => setFeaturedImage('')}
@@ -621,7 +621,7 @@ export default function BlogEditor({ initialData, isEditing = false }: BlogEdito
               </label>
               <input
                 type="text"
-                placeholder="https://... or /images/hero/back-square.png"
+                placeholder="https://... or /images/hero/back-square.webp"
                 value={featuredImage}
                 onChange={(e) => setFeaturedImage(e.target.value)}
                 style={{
@@ -742,7 +742,7 @@ export default function BlogEditor({ initialData, isEditing = false }: BlogEdito
                   loading="lazy"
                   decoding="async"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
+                 width={1200} height={800}/>
               </div>
             )}
             <div

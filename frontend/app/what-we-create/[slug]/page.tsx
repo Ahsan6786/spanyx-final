@@ -81,7 +81,7 @@ const SERVICE_SEO_MAP: Record<
   'scroll-driven-animations': {
     title: 'Scroll Animation Website Design & Development | Spanyx',
     description:
-      'GSAP ScrollTrigger and WebGL2 websites with smooth product storytelling, crawlable HTML, mobile tuning and reduced-motion support for global brand launches.',
+      'GSAP ScrollTrigger and WebGL2 websites with smooth product storytelling, crawlable HTML, mobile tuning and reduced-motion support for brands.',
     serviceType: 'Scroll-Driven Animation Web Development',
     keywords: [
       'scroll animation website',

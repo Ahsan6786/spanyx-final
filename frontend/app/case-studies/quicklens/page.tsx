@@ -5,9 +5,9 @@ import { QUICKLENS_FAQS } from '@/data/quicklensCaseStudyData';
 import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { buildBreadcrumbSchema, buildFaqSchema } from '@/lib/seo/schema';
 
-const PAGE_TITLE = 'QuickLens: AI Form Analysis for 120,000+ Student Forms at MIT-WPU | SPANYX';
+const PAGE_TITLE = 'QuickLens: AI Form Analysis at MIT-WPU | SPANYX';
 const PAGE_DESC =
-  'Case study on QuickLens at MIT-WPU: integrating 50,000 to 120,000 annual student forms into the university ERP with one-click AI analysis, class-wise segregation, and DPDP compliance.';
+  'QuickLens at MIT-WPU: integrating 120,000 annual student forms into the university ERP with one-click AI analysis and DPDP compliance.';
 const PAGE_URL = `${SITE_CONFIG.domain}/case-studies/quicklens`;
 
 export const metadata: Metadata = {

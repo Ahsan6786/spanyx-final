@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     absolute: 'Industry Software Solutions | 16 Sectors | SPANYX',
   },
   description:
-    'Custom software engineering for 16 global industries, from real estate and FinTech to healthcare, EdTech, B2B wholesale, and e-commerce. Book a discovery call.',
+    'Custom software engineering for 16 global industries, from real estate and FinTech to healthcare, EdTech, B2B wholesale, and e-commerce. Book a call.',
   alternates: {
     canonical: `${SITE_CONFIG.domain}/industries`,
   },

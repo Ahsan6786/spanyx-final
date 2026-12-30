@@ -66,7 +66,7 @@ export default function MitraAiDiagram({
             loading="eager"
             decoding="async"
             className={`spx-mitra-mockup-img${key === type ? ' is-active' : ''}`}
-          />
+           width={1200} height={800}/>
         ))}
       </div>
       <figcaption className="spx-mitra-mockup-caption">{active.caption}</figcaption>

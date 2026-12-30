@@ -154,7 +154,7 @@ export default function ContactSection() {
             <div className="spx-goodfirms-badge-wrap">
               <div className="spx-goodfirms-badge">
                 <img
-                  src="/images/badges/goodfirm.png"
+                  src="/images/badges/goodfirm.webp"
                   alt="GoodFirms Verified Software Development Partner"
                   width={1311}
                   height={1200}

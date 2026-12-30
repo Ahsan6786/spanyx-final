@@ -460,7 +460,7 @@ const ContactOverlay = forwardRef<ContactOverlayHandle, ContactOverlayProps>(
             <div className="spx-goodfirms-badge-wrap spx-goodfirms-badge-wrap--overlay">
               <div className="spx-goodfirms-badge">
                 <img
-                  src="/images/badges/goodfirm.png"
+                  src="/images/badges/goodfirm.webp"
                   alt="GoodFirms Verified Software Development Partner"
                   width={1311}
                   height={1200}

@@ -436,7 +436,7 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
               className="ind-cinematic-video"
               fetchPriority="high"
               decoding="async"
-            />
+             width={1200} height={800}/>
             <div className="ind-cinematic-scrim" />
           </div>
 

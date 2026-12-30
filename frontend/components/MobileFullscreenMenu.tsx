@@ -252,7 +252,7 @@ export default function MobileFullscreenMenu({
               alt="SPANYX"
               className="spx-mfm-logo-img"
               loading="eager"
-            />
+             width={600} height={200}/>
           </Link>
 
           <button

@@ -223,7 +223,7 @@ export default function AirborneCaseStudyContent() {
                     className="spx-airborne-hero-img"
                     loading="eager"
                     decoding="async"
-                  />
+                   width={1152} height={864}/>
                 </div>
               </div>
             </div>
@@ -236,7 +236,7 @@ export default function AirborneCaseStudyContent() {
             <div className="spx-airborne-what-grid">
               <div className="spx-airborne-logo-wrap">
                 <img
-                  src="/images/case-studies/airborne.png"
+                  src="/images/case-studies/airborne.webp"
                   alt="Airborne AI Desktop Agent logo"
                   width={1024}
                   height={1024}
@@ -279,7 +279,7 @@ export default function AirborneCaseStudyContent() {
                     alt="Airborne working backwards intent planner on MacBook Pro"
                     loading="lazy"
                     className="spx-airborne-card-mockup-img"
-                  />
+                   width={1000} height={750}/>
                 </div>
                 <p className="spx-cs-eyebrow">PROJECT BACKGROUND</p>
                 <h2 id="airborne-bg-title" className="spx-cs-h2">
@@ -325,7 +325,7 @@ export default function AirborneCaseStudyContent() {
                     alt="Airborne code and desktop workflow automation on Studio Display"
                     loading="lazy"
                     className="spx-airborne-card-mockup-img"
-                  />
+                   width={1000} height={750}/>
                 </div>
                 <p className="spx-cs-eyebrow">PROBLEM STATEMENT</p>
                 <h2 id="airborne-problem-title" className="spx-cs-h2">
@@ -406,7 +406,7 @@ export default function AirborneCaseStudyContent() {
                       loading="lazy"
                       decoding="async"
                       className="spx-airborne-intel-img"
-                    />
+                     width={1200} height={800}/>
                   </div>
                   <div className="spx-airborne-intel-body">
                     <span className="spx-airborne-intel-eyebrow">{item.eyebrow}</span>
@@ -456,7 +456,7 @@ export default function AirborneCaseStudyContent() {
                         loading="lazy"
                         decoding="async"
                         className="spx-airborne-intel-img"
-                      />
+                       width={1200} height={800}/>
                     </div>
                     <div className="spx-airborne-intel-body">
                       <span className="spx-airborne-intel-eyebrow">{step.eyebrow}</span>

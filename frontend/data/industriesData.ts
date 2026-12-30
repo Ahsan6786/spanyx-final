@@ -63,7 +63,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "Real Estate",
     "iconSrc": "/icons/real-estate.svg",
     "subtitle": "High-performance property portals, broker workflows, and automated lease systems",
-    "image": "/images/industries/real-estate.png",
+    "image": "/images/industries/real-estate.webp",
     "heroHeadline": "Modern software architectures engineered for modern real estate portfolios.",
     "heroIntro": "We engineer custom real estate platforms that simplify property discovery, agent commissions, and lease operations. From MLS integrations to tenant self-service portals, our systems give developers, brokerages, and property managers total visibility.",
     "keyHighlights": [
@@ -288,7 +288,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "Jobs & Recruiters",
     "iconSrc": "/icons/jobs-recruiters.svg",
     "subtitle": "Scalable applicant tracking systems, candidate portals, and automated recruitment pipelines",
-    "image": "/images/industries/jobs-recruiters.png",
+    "image": "/images/industries/jobs-recruiters.webp",
     "heroHeadline": "High-velocity recruitment engines engineered for modern staffing firms.",
     "heroIntro": "We design and develop custom applicant tracking systems (ATS), talent databases, and client submission portals. Enable recruitment agencies and corporate talent teams to source, screen, and place top candidates with speed and precision.",
     "keyHighlights": [
@@ -513,7 +513,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "Matrimonial",
     "iconSrc": "/icons/matrimonial.svg",
     "subtitle": "Verified matchmaking portals, granular privacy controls, and community-centric algorithms",
-    "image": "/images/industries/matrimonial.png",
+    "image": "/images/industries/matrimonial.webp",
     "heroHeadline": "High-trust matrimonial software engineered for modern matchmaking communities.",
     "heroIntro": "We engineer secure, high-trust matrimonial and matchmaking platforms. From AI-assisted partner recommendations to multi-tiered photo privacy, our software provides a dignified, private experience that fosters genuine connections.",
     "keyHighlights": [
@@ -738,7 +738,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "Medical & Doctors",
     "iconSrc": "/icons/medical-doctors.svg",
     "subtitle": "HIPAA-compliant telemedicine, electronic health records, and clinic appointment systems",
-    "image": "/images/industries/medical-doctors.png",
+    "image": "/images/industries/medical-doctors.webp",
     "heroHeadline": "Secure digital healthcare software engineered for clinics, hospitals, and doctors.",
     "heroIntro": "We engineer secure medical portals, clinic management software, and telemedicine platforms. Built with strict data privacy, HIPAA compliance awareness, and smooth appointment booking, our systems modernize patient care workflows.",
     "keyHighlights": [
@@ -963,7 +963,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "Food & Beverage",
     "iconSrc": "/icons/food-beverage.svg",
     "subtitle": "Cloud kitchen operating systems, online ordering engines, and dynamic recipe inventory",
-    "image": "/images/industries/food-beverage.png",
+    "image": "/images/industries/food-beverage.webp",
     "heroHeadline": "High-throughput restaurant and cloud kitchen software engineered for scale.",
     "heroIntro": "We engineer direct-to-consumer online ordering platforms, multi-brand cloud kitchen management systems, and smart QR menu solutions that slash third-party aggregator commissions and maximize kitchen output.",
     "keyHighlights": [
@@ -1188,7 +1188,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "School & Education",
     "iconSrc": "/icons/school-education.svg",
     "subtitle": "Campus enterprise systems, digital admissions, automated fee billing, and LMS platforms",
-    "image": "/images/industries/school-education.png",
+    "image": "/images/industries/school-education.webp",
     "heroHeadline": "Institutional education software engineered for schools, academies, and universities.",
     "heroIntro": "We engineer complete educational ERPs, student information systems (SIS), and online learning portals that simplify admissions, automated fee collections, dynamic timetabling, and parent communication.",
     "keyHighlights": [
@@ -1412,7 +1412,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "Tours & Travel",
     "iconSrc": "/icons/tours-travel.svg",
     "subtitle": "Dynamic itinerary builders, GDS/OTA integrations, and multi-currency booking engines",
-    "image": "/images/industries/tours-travel.png",
+    "image": "/images/industries/tours-travel.webp",
     "heroHeadline": "High-converting travel platforms engineered for tour operators and agencies.",
     "heroIntro": "We engineer custom travel booking engines, dynamic itinerary creators, and global distribution system (GDS) integrations. Help travel companies to sell packaged tours, hotels, and custom travel experiences with automated confirmations.",
     "keyHighlights": [
@@ -1636,7 +1636,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "B2C Platforms & Retail",
     "iconSrc": "/icons/b2c.svg",
     "subtitle": "High-speed consumer marketplaces, omnichannel storefronts, and retention loyalty engines",
-    "image": "/images/industries/b2c.png",
+    "image": "/images/industries/b2c.webp",
     "heroHeadline": "Direct-to-consumer software architectures engineered for extreme sales velocity.",
     "heroIntro": "We engineer ultra-fast B2C eCommerce platforms, consumer web applications, and omnichannel retail hubs. Designed for lightning-fast catalog discovery, effortless one-click checkouts, and high lifetime customer value.",
     "keyHighlights": [
@@ -1861,7 +1861,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "B2B Platforms & Wholesale",
     "iconSrc": "/icons/b2b.svg",
     "subtitle": "Wholesale client portals, tiered pricing engines, RFQ negotiation, and ERP integrations",
-    "image": "/images/industries/b2b.png",
+    "image": "/images/industries/b2b.webp",
     "heroHeadline": "Enterprise wholesale and B2B ordering platforms engineered for volume commerce.",
     "heroIntro": "We engineer custom B2B eCommerce portals, distributor ordering hubs, and quotation workflows. Enable manufacturers, wholesalers, and corporate suppliers to manage tiered pricing, credit lines, and bulk orders efficiently.",
     "keyHighlights": [
@@ -2085,7 +2085,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "E-Commerce",
     "iconSrc": "/icons/e-commerce.svg",
     "subtitle": "Scalable commerce architectures, high-concurrency checkout, and unified warehouse logistics",
-    "image": "/images/industries/e-commerce.png",
+    "image": "/images/industries/e-commerce.webp",
     "heroHeadline": "High-performance eCommerce platforms engineered for global scale.",
     "heroIntro": "We engineer enterprise eCommerce systems, multi-vendor marketplaces, and omnichannel shopping architectures. Built for extreme concurrency, sub-second product filtering, and frictionless mobile checkouts.",
     "keyHighlights": [
@@ -2309,7 +2309,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "Banking & Finance",
     "iconSrc": "/icons/banking-finance.svg",
     "subtitle": "Bank-grade FinTech platforms, digital loan origination, e-KYC, and transaction ledgers",
-    "image": "/images/industries/banking-finance.png",
+    "image": "/images/industries/banking-finance.webp",
     "heroHeadline": "Bank-grade financial platforms engineered for security, scale, and compliance.",
     "heroIntro": "We engineer custom FinTech applications, digital lending systems, e-KYC verification pipelines, and wealth management dashboards. Built with military-grade encryption, immutable audit trails, and strict regulatory compliance.",
     "keyHighlights": [
@@ -2533,7 +2533,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "Health & Beauty",
     "iconSrc": "/icons/health-beauty.svg",
     "subtitle": "Salon and spa appointment engines, stylist scheduling, and personalized beauty formulas",
-    "image": "/images/industries/health-beauty.png",
+    "image": "/images/industries/health-beauty.webp",
     "heroHeadline": "Modern salon, spa, and beauty clinic software engineered for high client retention.",
     "heroIntro": "We engineer custom booking platforms, therapist management systems, and client consultation records for luxury salons, wellness spas, and aesthetic beauty clinics. Designed to eliminate no-shows and boost repeat visits.",
     "keyHighlights": [
@@ -2757,7 +2757,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "Community & Non-Profit",
     "iconSrc": "/icons/community-web-design.svg",
     "subtitle": "Member management platforms, donation engines, 80G tax receipts, and event ticketing",
-    "image": "/images/industries/community-web-design.png",
+    "image": "/images/industries/community-web-design.webp",
     "heroHeadline": "High-trust community and non-profit platforms engineered for civic impact.",
     "heroIntro": "We engineer custom member engagement platforms, donation management engines, and non-profit websites. Designed for verified community directories, transparent fundraising, automated tax exemption receipts, and volunteer coordination.",
     "keyHighlights": [
@@ -2980,7 +2980,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "Hotels & Restaurants",
     "iconSrc": "/icons/hotels-restaurants.svg",
     "subtitle": "Zero-commission hotel booking engines, 2-way PMS/OTA channel managers, and table reservations",
-    "image": "/images/industries/hotels-restaurants.png",
+    "image": "/images/industries/hotels-restaurants.webp",
     "heroHeadline": "Hospitality software architectures engineered for boutique hotels, resorts, and dining.",
     "heroIntro": "We engineer direct booking engines, two-way OTA channel synchronization, and table reservation systems for hotels, luxury resorts, and fine dining restaurants. Designed to cut OTA commissions and elevate guest experiences.",
     "keyHighlights": [
@@ -3205,7 +3205,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "Jewelry & Luxury Fashion",
     "iconSrc": "/icons/jewelry-fashion.svg",
     "subtitle": "Photorealistic 3D configurators, live gold rate sync, diamond certificates, and luxury atelier portals",
-    "image": "/images/industries/jewelry-fashion.png",
+    "image": "/images/industries/jewelry-fashion.webp",
     "heroHeadline": "Luxury jewelry and haute fashion platforms engineered for bespoke elegance.",
     "heroIntro": "We engineer photorealistic 3D jewelry configurators, live gold/diamond market rate synchronizers, and high-security luxury eCommerce platforms for fine jewelers and luxury fashion ateliers.",
     "keyHighlights": [
@@ -3429,7 +3429,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     "name": "News, Blogs & Publications",
     "iconSrc": "/icons/news-blogs-publications.svg",
     "subtitle": "High-traffic publishing architectures, headless CMS, metered paywalls, and programmatic ad tech",
-    "image": "/images/industries/news-blogs-publications.png",
+    "image": "/images/industries/news-blogs-publications.webp",
     "heroHeadline": "High-throughput digital publishing platforms engineered for millions of readers.",
     "heroIntro": "We engineer ultra-fast publishing architectures, custom headless CMS solutions, and reader subscription paywalls for digital magazines, news publications, and editorial networks.",
     "keyHighlights": [

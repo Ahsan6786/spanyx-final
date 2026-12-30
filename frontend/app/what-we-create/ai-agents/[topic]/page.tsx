@@ -31,13 +31,39 @@ export async function generateMetadata({
     };
   }
 
+  const pageTitle =
+    item.title.length + 9 > 60 ? item.title : `${item.title} | SPANYX`;
+  const pageUrl = `${SITE_CONFIG.domain}${item.href}`;
+
   return {
     title: {
-      absolute: `${item.title} | SPANYX`,
+      absolute: pageTitle,
     },
     description: item.description,
     alternates: {
-      canonical: `${SITE_CONFIG.domain}${item.href}`,
+      canonical: pageUrl,
+    },
+    openGraph: {
+      title: pageTitle,
+      description: item.description,
+      url: pageUrl,
+      siteName: SITE_CONFIG.name,
+      locale: SITE_CONFIG.locale,
+      type: 'website',
+      images: [
+        {
+          url: '/images/hero/long1.webp',
+          width: 1200,
+          height: 630,
+          alt: pageTitle,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: pageTitle,
+      description: item.description,
+      images: ['/images/hero/long1.webp'],
     },
   };
 }

@@ -286,18 +286,19 @@ export default function SpanyxAiPageContent() {
               alt="SpanyXAi Enterprise AI Solutions"
               className="spxai-hero-bg"
               loading="eager"
-            />
+             width={1280} height={727}/>
           </picture>
           <div className="spxai-hero-scrim" />
 
           <div className="spxai-hero-inner">
             <h1 className="spxai-wordmark" aria-label="SpanyXAi">
+              <span className="sr-only">SPANYX AI Engineering &amp; Enterprise Agents</span>
               <img
-                src="/logos/spanyx-ai-logo-white.png"
+                src="/logos/spanyx-ai-logo-white.webp"
                 alt="SpanyXAi"
                 className="spxai-hero-logo-img"
                 loading="eager"
-              />
+               width={1120} height={386}/>
             </h1>
             <Link href="/xsearch" className="spxai-hero-cta spxai-xsearch-btn">
               <span>XSearch</span>
@@ -360,7 +361,7 @@ export default function SpanyxAiPageContent() {
                     <p>{card.desc}</p>
                   </div>
                   <div className="spxai-dilemma-img-wrap">
-                    <img src={card.img} alt={card.title} loading="lazy" />
+                    <img src={card.img} alt={card.title} loading="lazy"  width={1200} height={800}/>
                   </div>
                 </div>
               ))}
@@ -390,13 +391,13 @@ export default function SpanyxAiPageContent() {
                   src="/images/spanyx-ai/open-ai-bg_Bxc2.webp"
                   alt="OpenAI GPT and autonomous agent engineering background"
                   className="spxai-card-bg"
-                />
+                 width={796} height={240}/>
                 <div className="spxai-card-body">
                   <img
                     src="/images/spanyx-ai/openai-white_Bxc2.svg"
                     alt="OpenAI"
                     className="spxai-card-brand"
-                  />
+                   width={120} height={40}/>
                   <p className="spxai-card-desc">
                     Production GPT, Codex, and autonomous agent architectures
                     engineered for reliability, low latency, and enterprise scale.
@@ -414,13 +415,13 @@ export default function SpanyxAiPageContent() {
                   src="/images/spanyx-ai/anthropic-bg_Bxc2.webp"
                   alt="Anthropic Claude enterprise AI architecture background"
                   className="spxai-card-bg"
-                />
+                 width={796} height={240}/>
                 <div className="spxai-card-body">
                   <img
                     src="/images/spanyx-ai/anthropic-white_Bxc2.svg"
                     alt="Anthropic"
                     className="spxai-card-brand"
-                  />
+                   width={120} height={40}/>
                   <p className="spxai-card-desc">
                     Taking Claude from proof of concept to production across
                     complex reasoning, enterprise search, and code workflows.
@@ -506,7 +507,7 @@ export default function SpanyxAiPageContent() {
                         loading="eager"
                         decoding="async"
                         className={`spxai-partner-preview-img${idx === activePartnerIdx ? ' is-active' : ''}`}
-                      />
+                       width={1200} height={800}/>
                     ))}
                   </div>
                   <p className="spxai-partner-caption">{activePartner.caption}</p>
@@ -542,7 +543,7 @@ export default function SpanyxAiPageContent() {
             <div className="spxai-philosophy-grid">
               {PHILOSOPHY_CARDS.map((card) => (
                 <div key={card.title} className="spxai-philosophy-card">
-                  <img src={card.img} alt={card.title} loading="lazy" />
+                  <img src={card.img} alt={card.title} loading="lazy"  width={1200} height={800}/>
                   <div className="spxai-philosophy-body">
                     <h3>{card.title}</h3>
                     <p>{card.desc}</p>
@@ -573,7 +574,7 @@ export default function SpanyxAiPageContent() {
                   className="spxai-knowledge-card"
                 >
                   <div className="spxai-knowledge-img-wrap">
-                    <img src={art.img} alt={art.title} loading="lazy" />
+                    <img src={art.img} alt={art.title} loading="lazy"  width={1200} height={800}/>
                   </div>
                   <h3>{art.title}</h3>
                 </Link>

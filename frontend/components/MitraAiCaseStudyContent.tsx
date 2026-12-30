@@ -248,7 +248,7 @@ export default function MitraAiCaseStudyContent() {
                     alt="Human and AI interaction representing MitraAI multimodal intelligence"
                     loading="lazy"
                     className="spx-mitra-asset-img"
-                  />
+                   width={1084} height={408}/>
                 </div>
                 <p className="spx-cs-eyebrow">CLIENT BACKGROUND</p>
                 <h2 id="mitra-what-is" className="spx-cs-h2">
@@ -303,7 +303,7 @@ export default function MitraAiCaseStudyContent() {
                     alt="Problem statement and key challenges solved by MitraAI"
                     loading="lazy"
                     className="spx-mitra-asset-img"
-                  />
+                   width={960} height={960}/>
                 </div>
                 <p className="spx-cs-eyebrow">PROBLEM STATEMENT</p>
                 <h2 id="mitra-innovation" className="spx-cs-h2">
@@ -634,7 +634,7 @@ export default function MitraAiCaseStudyContent() {
                     alt="SPANYX multimodal AI engineering capabilities"
                     loading="lazy"
                     className="spx-mitra-asset-img"
-                  />
+                   width={960} height={960}/>
                 </div>
                 <p className="spx-cs-eyebrow">FINAL OUTCOMES &amp; ENTERPRISE CAPABILITIES</p>
                 <h2 id="mitra-outcomes-title" className="spx-cs-h2">

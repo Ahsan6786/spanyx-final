@@ -7,7 +7,7 @@ import { buildBreadcrumbSchema, buildFaqSchema } from '@/lib/seo/schema';
 
 const PAGE_TITLE = 'MitraAI: Multimodal AI Mental Wellness System | SPANYX';
 const PAGE_DESC =
-  'Explore MitraAI, a SPANYX AI innovation: face, voice, text and gesture intelligence with persistent emotional memory, predictive analytics, and a published Indian patent application.';
+  'Explore MitraAI by SPANYX: face, voice, text & gesture AI with persistent emotional memory, predictive analytics, and a published patent.';
 const PAGE_URL = `${SITE_CONFIG.domain}/case-studies/mitra-ai`;
 
 export const metadata: Metadata = {

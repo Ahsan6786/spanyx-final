@@ -226,7 +226,7 @@ export default function QuickLensCaseStudyContent() {
                     className="spx-airborne-hero-img"
                     loading="eager"
                     decoding="async"
-                  />
+                   width={1000} height={750}/>
                 </div>
               </div>
             </div>
@@ -244,7 +244,7 @@ export default function QuickLensCaseStudyContent() {
                     alt="QuickLens one-click bulk AI form analysis on Studio Display"
                     loading="lazy"
                     className="spx-airborne-card-mockup-img"
-                  />
+                   width={1000} height={750}/>
                 </div>
                 <p className="spx-cs-eyebrow">PROJECT BACKGROUND</p>
                 <h2 id="quicklens-bg-title" className="spx-cs-h2">
@@ -291,7 +291,7 @@ export default function QuickLensCaseStudyContent() {
                     alt="QuickLens class-wise segregation and batch analytics on Studio Display"
                     loading="lazy"
                     className="spx-airborne-card-mockup-img"
-                  />
+                   width={1000} height={750}/>
                 </div>
                 <p className="spx-cs-eyebrow">PROBLEM STATEMENT</p>
                 <h2 id="quicklens-problem-title" className="spx-cs-h2">
@@ -342,12 +342,12 @@ export default function QuickLensCaseStudyContent() {
               <article className="spx-quicklens-ba-card">
                 <div className="spx-quicklens-ba-media">
                   <img
-                    src="/images/case-studies/quicklens-before.png"
+                    src="/images/case-studies/quicklens-before.webp"
                     alt="Before QuickLens: staff overwhelmed by stacks of 50,000 to 120,000 student forms"
                     loading="lazy"
                     decoding="async"
                     className="spx-quicklens-ba-img"
-                  />
+                   width={960} height={640}/>
                 </div>
                 <div className="spx-quicklens-ba-body">
                   <p className="spx-cs-eyebrow">BEFORE QUICKLENS</p>
@@ -365,12 +365,12 @@ export default function QuickLensCaseStudyContent() {
               <article className="spx-quicklens-ba-card">
                 <div className="spx-quicklens-ba-media">
                   <img
-                    src="/images/case-studies/quicklens-after.png"
+                    src="/images/case-studies/quicklens-after.webp"
                     alt="After QuickLens: relaxed coordinator completing bulk AI form analysis in one click"
                     loading="lazy"
                     decoding="async"
                     className="spx-quicklens-ba-img"
-                  />
+                   width={960} height={640}/>
                 </div>
                 <div className="spx-quicklens-ba-body">
                   <p className="spx-cs-eyebrow">AFTER QUICKLENS</p>
@@ -435,7 +435,7 @@ export default function QuickLensCaseStudyContent() {
                       loading="lazy"
                       decoding="async"
                       className="spx-airborne-intel-img"
-                    />
+                     width={1200} height={800}/>
                   </div>
                   <div className="spx-airborne-intel-body">
                     <span className="spx-airborne-intel-eyebrow">{item.eyebrow}</span>
@@ -485,7 +485,7 @@ export default function QuickLensCaseStudyContent() {
                         loading="lazy"
                         decoding="async"
                         className="spx-airborne-intel-img"
-                      />
+                       width={1200} height={800}/>
                     </div>
                     <div className="spx-airborne-intel-body">
                       <span className="spx-airborne-intel-eyebrow">{step.eyebrow}</span>

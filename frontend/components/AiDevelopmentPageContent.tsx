@@ -545,7 +545,7 @@ export default function AiDevelopmentPageContent() {
                     alt={tech.name}
                     className="spx-aidev-stack-icon"
                     loading="lazy"
-                  />
+                   width={1200} height={800}/>
                   <span className="spx-aidev-stack-name">{tech.name}</span>
                 </div>
               ))}
@@ -640,7 +640,7 @@ export default function AiDevelopmentPageContent() {
                   alt="SPANYX AI Development Architecture"
                   className="spx-aidev-cta-img"
                   loading="lazy"
-                />
+                 width={912} height={389}/>
               </div>
             </div>
           </div>

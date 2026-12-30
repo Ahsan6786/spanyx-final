@@ -15,6 +15,30 @@ export const metadata: Metadata = {
   alternates: {
     canonical: PAGE_URL,
   },
+  openGraph: {
+    title: 'AI Chatbot Development Services | SPANYX',
+    description:
+      'Custom AI chatbot development, grounded RAG support assistants, and WhatsApp/CRM conversational workflows engineered by SPANYX.',
+    url: PAGE_URL,
+    siteName: SITE_CONFIG.name,
+    locale: SITE_CONFIG.locale,
+    type: 'website',
+    images: [
+      {
+        url: '/images/hero/long1.webp',
+        width: 1200,
+        height: 630,
+        alt: 'AI Chatbot Development Services | SPANYX',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AI Chatbot Development Services | SPANYX',
+    description:
+      'Custom AI chatbot development, grounded RAG support assistants, and WhatsApp/CRM conversational workflows engineered by SPANYX.',
+    images: ['/images/hero/long1.webp'],
+  },
 };
 
 export default function AiChatbotDevelopmentPage() {

@@ -81,7 +81,7 @@ export default function Header({
     ? matchedCountryLogo
     : isSpanyxAiPage
       ? {
-          darkBgSrc: '/logos/spanyx-ai-logo-white.png',
+          darkBgSrc: '/logos/spanyx-ai-logo-white.webp',
           lightBgSrc: '/logos/spanyx-ai-logo.png',
           alt: 'SpanyXAi',
         }

@@ -24,6 +24,21 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
     type: 'website',
+    images: [
+      {
+        url: '/images/hero/long1.webp',
+        width: 1200,
+        height: 630,
+        alt: 'AI Services & Solutions — SPANYX',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AI Services & Solutions | Enterprise AI Engineering | SPANYX',
+    description:
+      'Custom AI architecture, generative AI pipelines, autonomous agents, and MLOps engineered for production reliability and data security.',
+    images: ['/images/hero/long1.webp'],
   },
 };
 

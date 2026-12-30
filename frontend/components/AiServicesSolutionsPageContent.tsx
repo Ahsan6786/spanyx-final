@@ -782,7 +782,7 @@ export default function AiServicesSolutionsPageContent() {
                         alt={cp.name}
                         className="spx-ais-cloud-icon"
                         loading="lazy"
-                      />
+                       width={1200} height={800}/>
                     </div>
                     <div className="spx-ais-cloud-card-body">
                       <h3 className="spx-ais-cloud-card-title">{cp.name}</h3>

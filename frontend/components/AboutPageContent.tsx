@@ -108,12 +108,12 @@ export default function AboutPageContent() {
 
               <div className="about-who-media">
                 <img
-                  src="/logos/spanyx-logo-good.png"
+                  src="/logos/spanyx-logo-good.webp"
                   alt="SPANYX"
                   className="about-who-logo-img"
                   loading="lazy"
                   decoding="async"
-                />
+                 width={1280} height={811}/>
               </div>
             </div>
           </div>

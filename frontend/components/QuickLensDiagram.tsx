@@ -56,7 +56,7 @@ export default function QuickLensDiagram({
             loading="eager"
             decoding="async"
             className={`spx-airborne-mockup-img${key === type ? ' is-active' : ''}`}
-          />
+           width={1200} height={800}/>
         ))}
       </div>
       <figcaption className="spx-mitra-mockup-caption">{active.caption}</figcaption>
