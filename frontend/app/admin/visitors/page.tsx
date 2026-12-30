@@ -67,7 +67,17 @@ export default function AdminVisitorsPage() {
 
   useEffect(() => {
     fetchVisitors(1, search);
-  }, [search]);
+    const timer = window.setInterval(() => {
+      fetchVisitors(pagination.page, search);
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, [search, pagination.page]);
+
+  const formatSourceLabel = (src?: string) => {
+    if (!src) return 'Direct';
+    if (src.includes('facebook.') || src.includes('fb.com')) return 'Social Media (Facebook)';
+    return src.replace('Referral (www.', 'Referral (');
+  };
 
   const formatDate = (isoString?: string) => {
     if (!isoString) return '—';
@@ -222,7 +232,7 @@ export default function AdminVisitorsPage() {
             <thead>
               <tr>
                 <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 600 }}>Visitor</th>
-                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 600 }}>Country</th>
+                <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 600 }}>Country &amp; City</th>
                 <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 600 }}>Device &amp; OS</th>
                 <th style={{ textAlign: 'left', padding: '10px 14px', fontWeight: 600 }}>Watching / Last Page</th>
                 <th style={{ textAlign: 'center', padding: '10px 14px', fontWeight: 600 }}>Pages / Time</th>
@@ -259,11 +269,9 @@ export default function AdminVisitorsPage() {
                       <div style={{ fontWeight: 600, color: 'var(--text-primary, #0f172a)' }}>
                         {v.country || 'Unknown'}
                       </div>
-                      {v.region && (
-                        <div style={{ fontSize: 11.5, color: 'var(--text-muted, #64748b)' }}>
-                          {v.region}
-                        </div>
-                      )}
+                      <div style={{ fontSize: 11.5, color: 'var(--text-muted, #64748b)' }}>
+                        {v.region || '—'}
+                      </div>
                     </td>
                     <td style={{ padding: '12px 14px' }}>
                       <div style={{ fontWeight: 500 }}>
@@ -328,7 +336,7 @@ export default function AdminVisitorsPage() {
                           borderRadius: 4,
                         }}
                       >
-                        {v.last_source || 'Direct'}
+                        {formatSourceLabel(v.last_source)}
                       </span>
                     </td>
                     <td style={{ padding: '12px 14px', textAlign: 'right' }}>

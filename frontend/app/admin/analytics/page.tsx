@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
-import { AreaTimelineChart, HorizontalBarChart } from '@/components/admin/Charts';
 import { fetchAdminJsonWithCache, getCachedAdminJson } from '@/lib/adminSwrCache';
 
 export default function UnifiedAnalyticsPage() {
@@ -37,10 +36,9 @@ export default function UnifiedAnalyticsPage() {
   }, [range]);
 
   const overview = data?.overview || {};
-  const timeline = data?.timeline || [];
-  const popularPages = data?.popularPages || [];
-  const sources = data?.sources || [];
   const devices = data?.devices?.devices || [];
+  const browsers = data?.devices?.browsers || [];
+  const operatingSystems = data?.devices?.operatingSystems || [];
 
   const formatDuration = (seconds: number) => {
     if (!seconds) return '0s';
@@ -51,225 +49,118 @@ export default function UnifiedAnalyticsPage() {
     return s > 0 ? `${m}m ${s}s` : `${m}m`;
   };
 
-  return (
-    <AdminLayout title="Analytics">
-      {/* Header & Range Filters */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: 12,
-          marginBottom: 20,
-        }}
-      >
-        <div>
-          <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0, color: 'var(--text-primary, #0f172a)' }}>
-            Audience Traffic &amp; Content Analytics
-          </h2>
-          <p style={{ fontSize: 13, color: 'var(--text-muted, #64748b)', margin: '2px 0 0' }}>
-            Consolidated telemetry across sessions, pages, acquisition channels, and devices
-          </p>
-        </div>
+  const kpiCards = [
+    {
+      label: 'Total Visitors',
+      value: overview.total_visitors ?? 0,
+      sub: 'All recorded visits',
+    },
+    {
+      label: 'Unique Visitors',
+      value: overview.unique_visitors ?? 0,
+      sub: 'Distinct visitors',
+    },
+    {
+      label: 'Total Page Views',
+      value: overview.total_pageviews ?? 0,
+      sub: 'Pages viewed',
+    },
+    {
+      label: 'Avg. Session Duration',
+      value: formatDuration(overview.avg_session_duration || 0),
+      sub: 'Total session span',
+    },
+    {
+      label: 'Total Sessions',
+      value: overview.total_sessions ?? 0,
+      sub: 'Active browsing visits',
+    },
+    {
+      label: 'Bounce Rate',
+      value: `${overview.bounce_rate || '0.0'}%`,
+      sub: 'Single-page <10s visits',
+    },
+    {
+      label: 'Contact Submissions',
+      value: overview.contact_submissions ?? 0,
+      sub: 'Enquiries received',
+    },
+    {
+      label: 'Conversion Rate',
+      value: `${overview.conversion_rate || '0.00'}%`,
+      sub: 'Enquiries / sessions',
+    },
+  ];
 
-        <div className="admin-filter-pills" style={{ display: 'inline-flex', gap: 4 }}>
+  const breakdownCards = [
+    {
+      title: 'Devices',
+      rows: devices.map((d: any) => ({ name: d.category || 'Other', count: d.count || 0 })),
+    },
+    {
+      title: 'Browsers',
+      rows: browsers.map((b: any) => ({ name: b.browser || 'Other', count: b.count || 0 })),
+    },
+    {
+      title: 'Operating Systems',
+      rows: operatingSystems.map((o: any) => ({ name: o.os || 'Other', count: o.count || 0 })),
+    },
+  ];
+
+  return (
+    <AdminLayout title="How Visitors Use Your Website">
+      {/* Range Filter Bar */}
+      <div className="admin-card spx-admin-filter-card">
+        <div className="spx-admin-filter-pills">
           {[
-            { id: 'today', label: 'Today', shortLabel: 'Today' },
-            { id: '7d', label: 'Last 7 Days', shortLabel: '7D' },
-            { id: '30d', label: 'Last 30 Days', shortLabel: '30D' },
-            { id: '90d', label: 'Last 90 Days', shortLabel: '90D' },
+            { id: 'today', label: 'Today' },
+            { id: 'yesterday', label: 'Yesterday' },
+            { id: '7d', label: 'Last 7 Days' },
+            { id: '30d', label: 'Last 30 Days' },
+            { id: '90d', label: 'Last 90 Days' },
           ].map((pill) => (
             <button
               key={pill.id}
               type="button"
-              className={`admin-filter-pill ${range === pill.id ? 'is-active' : ''}`}
+              className={`spx-admin-filter-btn ${range === pill.id ? 'is-active' : ''}`}
               onClick={() => setRange(pill.id)}
             >
-              <span className="admin-mobile-hide">{pill.label}</span>
-              <span className="admin-mobile-only">{pill.shortLabel}</span>
+              {pill.label}
             </button>
           ))}
         </div>
       </div>
 
-      {/* KPI Cards */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
-          gap: 14,
-          marginBottom: 22,
-        }}
-      >
-        <div className="admin-kpi-card" style={{ padding: '16px 18px' }}>
-          <span className="admin-kpi-label" style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase' }}>
-            Unique Visitors
-          </span>
-          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 2px' }}>
-            {overview.unique_visitors || 0}
-          </span>
-          <span className="admin-kpi-subtext" style={{ fontSize: 12, color: 'var(--text-muted, #64748b)' }}>
-            Deduplicated audience
-          </span>
-        </div>
-
-        <div className="admin-kpi-card" style={{ padding: '16px 18px' }}>
-          <span className="admin-kpi-label" style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase' }}>
-            Total Pageviews
-          </span>
-          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 2px' }}>
-            {overview.total_pageviews || 0}
-          </span>
-          <span className="admin-kpi-subtext" style={{ fontSize: 12, color: 'var(--text-muted, #64748b)' }}>
-            Total page reads
-          </span>
-        </div>
-
-        <div className="admin-kpi-card" style={{ padding: '16px 18px' }}>
-          <span className="admin-kpi-label" style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase' }}>
-            Total Sessions
-          </span>
-          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 2px' }}>
-            {overview.total_sessions || 0}
-          </span>
-          <span className="admin-kpi-subtext" style={{ fontSize: 12, color: 'var(--text-muted, #64748b)' }}>
-            Browsing visits
-          </span>
-        </div>
-
-        <div className="admin-kpi-card" style={{ padding: '16px 18px' }}>
-          <span className="admin-kpi-label" style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase' }}>
-            Avg Dwell Time
-          </span>
-          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 2px' }}>
-            {formatDuration(overview.avg_session_duration || 0)}
-          </span>
-          <span className="admin-kpi-subtext" style={{ fontSize: 12, color: 'var(--text-muted, #64748b)' }}>
-            Time per session
-          </span>
-        </div>
-
-        <div className="admin-kpi-card" style={{ padding: '16px 18px' }}>
-          <span className="admin-kpi-label" style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase' }}>
-            Bounce Rate
-          </span>
-          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 2px' }}>
-            {overview.bounce_rate || '0.0'}%
-          </span>
-          <span className="admin-kpi-subtext" style={{ fontSize: 12, color: 'var(--text-muted, #64748b)' }}>
-            Single page visits
-          </span>
-        </div>
+      {/* 4x2 Simple KPI Cards */}
+      <div className="spx-admin-overview-kpis" aria-busy={isLoading}>
+        {kpiCards.map((card) => (
+          <div key={card.label} className="admin-kpi-card spx-admin-overview-kpi-card">
+            <span className="spx-admin-overview-kpi-label">{card.label}</span>
+            <span className="spx-admin-overview-kpi-value">{card.value}</span>
+            <span className="spx-admin-overview-kpi-sub">{card.sub}</span>
+          </div>
+        ))}
       </div>
 
-      {/* Traffic Over Time Chart */}
-      <div className="admin-card" style={{ padding: '20px', marginBottom: 22 }}>
-        <div style={{ marginBottom: 14 }}>
-          <h3 style={{ fontSize: 15, fontWeight: 700, margin: 0, color: 'var(--text-primary, #0f172a)' }}>
-            Traffic &amp; Visitor Trajectory
-          </h3>
-          <p style={{ fontSize: 12.5, color: 'var(--text-muted, #64748b)', margin: '2px 0 0' }}>
-            Daily unique visitors and session volume over the selected timeframe
-          </p>
-        </div>
-        <AreaTimelineChart data={timeline} height={240} />
-      </div>
-
-      {/* Content & Channels Grid */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-          gap: 18,
-          marginBottom: 22,
-        }}
-      >
-        {/* Top Pages */}
-        <div className="admin-card" style={{ padding: '18px 20px' }}>
-          <div style={{ marginBottom: 14 }}>
-            <h3 style={{ fontSize: 14.5, fontWeight: 700, margin: 0, color: 'var(--text-primary, #0f172a)' }}>
-              Page Engagement Breakdown
-            </h3>
-            <p style={{ fontSize: 12, color: 'var(--text-muted, #64748b)', margin: '2px 0 0' }}>
-              Pages ranked by total views, unique visitors, and average dwell
-            </p>
-          </div>
-
-          <div style={{ overflowX: 'auto' }}>
-            <table className="admin-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
-              <thead>
-                <tr>
-                  <th style={{ textAlign: 'left', padding: '8px 6px', fontWeight: 600 }}>Page URL</th>
-                  <th style={{ textAlign: 'right', padding: '8px 6px', fontWeight: 600 }}>Views</th>
-                  <th style={{ textAlign: 'right', padding: '8px 6px', fontWeight: 600 }}>Visitors</th>
-                  <th style={{ textAlign: 'right', padding: '8px 6px', fontWeight: 600 }}>Avg Dwell</th>
-                </tr>
-              </thead>
-              <tbody>
-                {popularPages.length > 0 ? (
-                  popularPages.slice(0, 8).map((p: any, i: number) => (
-                    <tr key={i}>
-                      <td style={{ padding: '10px 6px', maxWidth: 190, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        <code style={{ fontSize: 12 }}>{p.page_url}</code>
-                      </td>
-                      <td style={{ textAlign: 'right', padding: '10px 6px', fontWeight: 600 }}>
-                        {p.views}
-                      </td>
-                      <td style={{ textAlign: 'right', padding: '10px 6px' }}>
-                        {p.unique_visitors}
-                      </td>
-                      <td style={{ textAlign: 'right', padding: '10px 6px', color: 'var(--text-muted, #64748b)' }}>
-                        {formatDuration(p.avg_time || 0)}
-                      </td>
-                    </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan={4} style={{ textAlign: 'center', padding: '20px', color: 'var(--text-muted, #64748b)' }}>
-                      No pageviews recorded yet.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* Acquisition Sources */}
-        <div className="admin-card" style={{ padding: '18px 20px' }}>
-          <div style={{ marginBottom: 14 }}>
-            <h3 style={{ fontSize: 14.5, fontWeight: 700, margin: 0, color: 'var(--text-primary, #0f172a)' }}>
-              Acquisition Channels
-            </h3>
-            <p style={{ fontSize: 12, color: 'var(--text-muted, #64748b)', margin: '2px 0 0' }}>
-              Traffic source attribution and session volume
-            </p>
-          </div>
-
-          <HorizontalBarChart
-            items={sources.map((s: any) => ({
-              label: s.source,
-              value: s.sessions,
-              secondary: `${s.visitors} unique visitors`,
-            }))}
-          />
-
-          {devices.length > 0 && (
-            <div style={{ marginTop: 20, paddingTop: 14, borderTop: '1px solid var(--border-color, #e2e8f0)' }}>
-              <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-muted, #64748b)', marginBottom: 8 }}>
-                DEVICE CATEGORY DISTRIBUTION
-              </div>
-              <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-                {devices.map((d: any, i: number) => (
-                  <div key={i} style={{ fontSize: 13, color: 'var(--text-primary, #0f172a)' }}>
-                    <strong>{d.category}:</strong> {d.count} ({Math.round((d.count / (overview.total_visitors || 1)) * 100)}%)
-                  </div>
+      {/* 3-Column Breakdown Cards: Devices, Browsers, Operating Systems */}
+      <div className="spx-admin-overview-breakdowns">
+        {breakdownCards.map((section) => (
+          <div key={section.title} className="admin-card spx-admin-breakdown-card">
+            <h3 className="spx-admin-breakdown-title">{section.title}</h3>
+            {section.rows.length > 0 ? (
+              <ul className="spx-admin-breakdown-list">
+                {section.rows.map((row: { name: string; count: number }) => (
+                  <li key={row.name} className="spx-admin-breakdown-row">
+                    <span className="spx-admin-breakdown-name">{row.name}</span>
+                    <span className="spx-admin-breakdown-count">{row.count}</span>
+                  </li>
                 ))}
-              </div>
-            </div>
-          )}
-        </div>
+              </ul>
+            ) : (
+              <p className="spx-admin-breakdown-empty">No data recorded yet.</p>
+            )}
+          </div>
+        ))}
       </div>
     </AdminLayout>
   );

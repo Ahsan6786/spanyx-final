@@ -248,10 +248,14 @@ export default function AdminShell({ children }: AdminShellProps) {
               prefetch={true}
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <picture>
-                <source srcSet="/logos/logo.webp" type="image/webp" />
-                <img src="/logos/logo.png" alt="Spanyx" className="admin-sidebar-logo" width={140} height={46} decoding="async" />
-              </picture>
+              <img
+                src="/logos/spanyx-final-logo-done.png"
+                alt="SPANYX"
+                className="admin-sidebar-logo"
+                width={132}
+                height={34}
+                decoding="async"
+              />
             </Link>
 
             {/* Close button for mobile drawer */}

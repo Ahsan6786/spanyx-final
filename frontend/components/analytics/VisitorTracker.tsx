@@ -82,8 +82,27 @@ function extractUtmParams() {
 export default function VisitorTracker() {
   const pathname = usePathname();
   const pageStartTimeRef = useRef<number>(Date.now());
+  const activeElapsedMsRef = useRef<number>(0);
+  const visibleSinceRef = useRef<number | null>(
+    typeof document !== 'undefined' && document.visibilityState === 'visible' ? Date.now() : null
+  );
   const maxScrollDepthRef = useRef<number>(0);
   const scrollMilestonesHitRef = useRef<Set<number>>(new Set());
+
+  const getActiveDwellSeconds = () => {
+    let totalMs = activeElapsedMsRef.current;
+    if (visibleSinceRef.current !== null) {
+      totalMs += Date.now() - visibleSinceRef.current;
+    }
+    return Math.min(14400, Math.max(0, Math.round(totalMs / 1000)));
+  };
+
+  const getSessionDurationSeconds = () => {
+    if (typeof window === 'undefined') return 0;
+    const rawStart = parseInt(localStorage.getItem('spx_sid_start') || '0', 10);
+    if (!rawStart) return getActiveDwellSeconds();
+    return Math.min(14400, Math.max(getActiveDwellSeconds(), Math.round((Date.now() - rawStart) / 1000)));
+  };
 
   // Never execute telemetry or scroll listeners inside the administrative portal
   const isAdmin = pathname.startsWith('/admin');
@@ -114,11 +133,16 @@ export default function VisitorTracker() {
     if (!hasAnalyticsConsent()) return;
 
     pageStartTimeRef.current = Date.now();
+    activeElapsedMsRef.current = 0;
+    visibleSinceRef.current = document.visibilityState === 'visible' ? Date.now() : null;
     maxScrollDepthRef.current = 0;
     scrollMilestonesHitRef.current.clear();
 
     const visitorId = getOrCreateVisitorId();
     const sessionId = getOrCreateSessionId();
+    if (!localStorage.getItem('spx_sid_start')) {
+      localStorage.setItem('spx_sid_start', String(Date.now()));
+    }
     const deviceInfo = detectDeviceInfo();
     const utmParams = extractUtmParams();
 
@@ -133,10 +157,10 @@ export default function VisitorTracker() {
       utm_params: utmParams,
     });
 
-    // Heartbeat every 15s to update active dwell time
-    const heartbeatTimer = setInterval(() => {
+    const sendHeartbeat = () => {
       if (!hasAnalyticsConsent()) return;
-      const dwellSeconds = Math.round((Date.now() - pageStartTimeRef.current) / 1000);
+      const dwellSeconds = getActiveDwellSeconds();
+      const sessionDuration = getSessionDurationSeconds();
       sendPayload({
         type: 'heartbeat',
         visitor_id: visitorId,
@@ -144,27 +168,46 @@ export default function VisitorTracker() {
         page_url: window.location.pathname,
         metrics: {
           timeSpent: dwellSeconds,
+          sessionDuration,
           scrollDepth: maxScrollDepthRef.current,
         },
       });
-    }, 15000);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        if (visibleSinceRef.current !== null) {
+          activeElapsedMsRef.current += Date.now() - visibleSinceRef.current;
+          visibleSinceRef.current = null;
+        }
+        sendHeartbeat();
+      } else {
+        visibleSinceRef.current = Date.now();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', sendHeartbeat);
+
+    // Early 5s heartbeat so short visits record dwell time, then every 10s while visible
+    const earlyTimer = setTimeout(() => {
+      if (document.visibilityState === 'visible') sendHeartbeat();
+    }, 5000);
+
+    const heartbeatTimer = setInterval(() => {
+      if (document.visibilityState === 'visible') sendHeartbeat();
+    }, 10000);
 
     return () => {
+      clearTimeout(earlyTimer);
       clearInterval(heartbeatTimer);
-      // Send final exit dwell time on page unload / navigation
-      if (hasAnalyticsConsent()) {
-        const finalDwellSeconds = Math.round((Date.now() - pageStartTimeRef.current) / 1000);
-        sendPayload({
-          type: 'heartbeat',
-          visitor_id: visitorId,
-          session_id: sessionId,
-          page_url: window.location.pathname,
-          metrics: {
-            timeSpent: finalDwellSeconds,
-            scrollDepth: maxScrollDepthRef.current,
-          },
-        });
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', sendHeartbeat);
+      if (visibleSinceRef.current !== null) {
+        activeElapsedMsRef.current += Date.now() - visibleSinceRef.current;
+        visibleSinceRef.current = null;
       }
+      sendHeartbeat();
     };
   }, [pathname]);
 

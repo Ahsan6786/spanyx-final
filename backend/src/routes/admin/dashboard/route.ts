@@ -8,6 +8,7 @@ import {
   getPopularPages,
   getServiceInterestStats,
   getLeadsList,
+  getDashboardLeadCharts,
   type DateFilter,
 } from '../../../db/queries.ts';
 
@@ -52,6 +53,7 @@ export async function GET(req: NextRequest) {
     const popularPages = getPopularPages(10, filter);
     const serviceInterests = getServiceInterestStats(filter);
     const recentLeads = getLeadsList(1, 5);
+    const leadCharts = getDashboardLeadCharts(filter);
 
     return NextResponse.json({
       success: true,
@@ -63,6 +65,10 @@ export async function GET(req: NextRequest) {
         popularPages,
         serviceInterests,
         recentLeads: recentLeads.leads,
+        leadStatusDistribution: leadCharts.leadStatusDistribution,
+        leadsOverTime: leadCharts.leadsOverTime,
+        monthlySubmissions: leadCharts.monthlySubmissions,
+        recentBlogs: leadCharts.recentBlogs,
       },
     });
   } catch (err: any) {

@@ -2,7 +2,22 @@ import { NextRequest, NextResponse } from '../../../http/nextCompat.ts';
 import { getDb } from '../../../db/index.ts';
 import crypto from 'node:crypto';
 
-function resolveGeoFromRequest(req: NextRequest, deviceInfo: any): { country: string; region: string | null } {
+const geoIpCache = new Map<string, { country: string; region: string | null; expiresAt: number }>();
+
+function extractClientIp(req: NextRequest): string | null {
+  const raw =
+    req.headers.get('cf-connecting-ip') ||
+    req.headers.get('x-real-ip') ||
+    req.headers.get('x-forwarded-for')?.split(',')[0] ||
+    '';
+  const ip = raw.trim().replace(/^::ffff:/, '');
+  if (!ip || ip === '127.0.0.1' || ip === '::1' || ip.startsWith('10.') || ip.startsWith('192.168.') || ip.startsWith('172.16.')) {
+    return null;
+  }
+  return ip;
+}
+
+async function resolveGeoFromRequest(req: NextRequest, deviceInfo: any): Promise<{ country: string; region: string | null }> {
   const headerCountry =
     req.headers.get('cf-ipcountry') ||
     req.headers.get('x-vercel-ip-country') ||
@@ -13,6 +28,38 @@ function resolveGeoFromRequest(req: NextRequest, deviceInfo: any): { country: st
     req.headers.get('x-vercel-ip-country-region') ||
     deviceInfo?.region ||
     null;
+
+  const clientIp = extractClientIp(req);
+  const cacheKey = clientIp || '__local__';
+  if (!headerRegion || !headerCountry) {
+    const cached = geoIpCache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) {
+      return { country: cached.country, region: cached.region };
+    }
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 900);
+      const endpoint = clientIp
+        ? `http://ip-api.com/json/${encodeURIComponent(clientIp)}?fields=status,country,city`
+        : 'http://ip-api.com/json/?fields=status,country,city';
+      const geoRes = await fetch(endpoint, { signal: controller.signal });
+      clearTimeout(timer);
+      if (geoRes.ok) {
+        const geoJson = (await geoRes.json()) as { status?: string; country?: string; city?: string };
+        if (geoJson?.status === 'success' && geoJson.country) {
+          const resolved = {
+            country: geoJson.country,
+            region: geoJson.city || headerRegion || null,
+          };
+          if (geoIpCache.size > 2000) geoIpCache.clear();
+          geoIpCache.set(cacheKey, { ...resolved, expiresAt: Date.now() + 24 * 60 * 60 * 1000 });
+          return resolved;
+        }
+      }
+    } catch {
+      // Fall back cleanly to header/timezone inference
+    }
+  }
 
   const codeMap: Record<string, string> = {
     IN: 'India',
@@ -98,7 +145,7 @@ export async function POST(req: NextRequest) {
     }
 
     const now = new Date().toISOString();
-    const resolvedGeo = resolveGeoFromRequest(req, device_info);
+    const resolvedGeo = await resolveGeoFromRequest(req, device_info);
 
     // 2. Upsert Visitor
     const existingVisitor = db.prepare(`SELECT * FROM analytics_visitors WHERE visitor_id = ?`).get(visitor_id) as any;
@@ -140,7 +187,8 @@ export async function POST(req: NextRequest) {
     // 3. Upsert Session
     const existingSession = db.prepare(`SELECT * FROM analytics_sessions WHERE session_id = ?`).get(session_id) as any;
     if (existingSession) {
-      const duration = metrics?.sessionDuration || 0;
+      const rawDuration = Number(metrics?.sessionDuration || metrics?.timeSpent || 0);
+      const duration = Number.isFinite(rawDuration) ? Math.max(0, Math.min(14400, Math.round(rawDuration))) : 0;
       const isEngaged = duration > 10 || existingSession.pageviews_count > 1 ? 1 : 0;
       const isBounce = existingSession.pageviews_count <= 1 && duration < 10 ? 1 : 0;
 
@@ -170,12 +218,24 @@ export async function POST(req: NextRequest) {
         source = `Campaign: ${utm_params.utm_source}`;
       } else if (ref.includes('google.') || ref.includes('bing.') || ref.includes('duckduckgo.')) {
         source = 'Organic Search';
-      } else if (ref.includes('linkedin.') || ref.includes('twitter.') || ref.includes('x.com') || ref.includes('instagram.')) {
+      } else if (
+        ref.includes('linkedin.') ||
+        ref.includes('twitter.') ||
+        ref.includes('x.com') ||
+        ref.includes('instagram.') ||
+        ref.includes('facebook.') ||
+        ref.includes('fb.com') ||
+        ref.includes('youtube.') ||
+        ref.includes('youtu.be') ||
+        ref.includes('threads.net')
+      ) {
         source = 'Social Media';
       } else if (ref) {
         try {
-          const domain = new URL(ref).hostname;
-          source = `Referral (${domain})`;
+          const domain = new URL(ref).hostname.replace(/^www\./, '');
+          if (domain && !domain.includes('spanyx.in') && domain !== 'localhost') {
+            source = `Referral (${domain})`;
+          }
         } catch {
           source = 'Referral';
         }
@@ -273,8 +333,9 @@ export async function POST(req: NextRequest) {
       );
     } else if (type === 'heartbeat') {
       // Update dwell time & scroll depth on latest pageview
-      const timeSpent = metrics?.timeSpent || 0;
-      const scrollDepth = metrics?.scrollDepth || 0;
+      const rawTimeSpent = Number(metrics?.timeSpent || 0);
+      const timeSpent = Number.isFinite(rawTimeSpent) ? Math.max(0, Math.min(14400, Math.round(rawTimeSpent))) : 0;
+      const scrollDepth = Math.min(100, Math.max(0, Number(metrics?.scrollDepth || 0)));
 
       db.prepare(`
         UPDATE analytics_pageviews

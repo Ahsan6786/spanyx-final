@@ -7,6 +7,7 @@ import SdpMobileMenuButton from '@/components/SdpMobileMenuButton';
 import Footer from '@/components/Footer';
 import WhatsAppCtaButton from '@/components/WhatsAppCtaButton';
 import RelatedBlogsSection from '@/components/RelatedBlogsSection';
+import HomeCaseStudiesShowcase from '@/components/HomeCaseStudiesShowcase';
 import ContactOverlay, { ContactOverlayHandle } from '@/components/ContactOverlay';
 import { INDUSTRIES_SUMMARY } from '@/data/industriesSummary';
 
@@ -606,6 +607,9 @@ export default function AiChatbotDevelopmentPageContent() {
                 Book a Free Demo
               </button>
               <WhatsAppCtaButton variant="banner" label="WhatsApp" />
+              <Link href="/xsearch" className="spx-banner-xsearch-btn">
+                Use XSearch AI
+              </Link>
             </div>
           </div>
         </section>
@@ -999,6 +1003,8 @@ export default function AiChatbotDevelopmentPageContent() {
         </section>
 
         {/* 13. STANDARD SPANYX FAQ SECTION (10 FAQs) */}
+        <HomeCaseStudiesShowcase />
+
         <section className="ind-faq-section spx-ais-faq-wrap" aria-labelledby="chatbot-faq-heading">
           <div className="ind-faq-container">
             <div className="ind-faq-header">

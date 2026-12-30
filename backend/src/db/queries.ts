@@ -152,7 +152,18 @@ export function getDeviceDistribution(filter?: DateFilter) {
     LIMIT 6
   `).all(...visitorDate.params) as any[];
 
-  return { devices, browsers };
+  const operatingSystems = db.prepare(`
+    SELECT
+      COALESCE(os, 'Other') as os,
+      COUNT(*) as count
+    FROM analytics_visitors
+    WHERE ${visitorDate.clause}
+    GROUP BY os
+    ORDER BY count DESC
+    LIMIT 6
+  `).all(...visitorDate.params) as any[];
+
+  return { devices, browsers, operatingSystems };
 }
 
 // Table: Popular Pages
@@ -225,16 +236,19 @@ export function getVisitorsList(page: number = 1, pageSize: number = 15, search?
       (SELECT traffic_source FROM analytics_sessions WHERE visitor_id = v.visitor_id ORDER BY started_at DESC LIMIT 1) as last_source,
       (SELECT page_url FROM analytics_pageviews WHERE visitor_id = v.visitor_id ORDER BY entered_at DESC LIMIT 1) as last_page,
       (SELECT COUNT(*) FROM analytics_pageviews WHERE visitor_id = v.visitor_id) as total_pages,
-      (SELECT SUM(duration_seconds) FROM analytics_sessions WHERE visitor_id = v.visitor_id) as total_duration,
+      MAX(
+        COALESCE((SELECT SUM(duration_seconds) FROM analytics_sessions WHERE visitor_id = v.visitor_id), 0),
+        COALESCE((SELECT SUM(time_spent_seconds) FROM analytics_pageviews WHERE visitor_id = v.visitor_id), 0)
+      ) as total_duration,
       (SELECT consent_status FROM consent_records WHERE visitor_id = v.visitor_id ORDER BY created_at DESC LIMIT 1) as consent_status
     FROM analytics_visitors v
   `;
 
   const params: any[] = [];
   if (search && search.trim()) {
-    query += ` WHERE v.visitor_id LIKE ? OR v.browser LIKE ? OR v.country LIKE ? OR v.device_category LIKE ? `;
+    query += ` WHERE v.visitor_id LIKE ? OR v.browser LIKE ? OR v.country LIKE ? OR v.region LIKE ? OR v.device_category LIKE ? `;
     const term = `%${search.trim()}%`;
-    params.push(term, term, term, term);
+    params.push(term, term, term, term, term);
   }
 
   query += ` ORDER BY v.last_visit_at DESC LIMIT ? OFFSET ? `;
@@ -246,9 +260,9 @@ export function getVisitorsList(page: number = 1, pageSize: number = 15, search?
   let countQuery = `SELECT COUNT(*) as total FROM analytics_visitors`;
   const countParams: any[] = [];
   if (search && search.trim()) {
-    countQuery += ` WHERE visitor_id LIKE ? OR browser LIKE ? OR country LIKE ? OR device_category LIKE ? `;
+    countQuery += ` WHERE visitor_id LIKE ? OR browser LIKE ? OR country LIKE ? OR region LIKE ? OR device_category LIKE ? `;
     const term = `%${search.trim()}%`;
-    countParams.push(term, term, term, term);
+    countParams.push(term, term, term, term, term);
   }
   const total = (db.prepare(countQuery).get(...countParams) as any)?.total || 0;
 
@@ -711,7 +725,7 @@ export function getAllBlogs(options?: {
 
   const selectCols =
     options?.includeContent === false
-      ? `id, title, slug, excerpt, '' AS content, featured_image, author_name, author_role, author_avatar, category, tags, status, is_featured, views_count, read_time_minutes, published_at, created_at, updated_at`
+      ? `id, title, slug, excerpt, '' AS content, featured_image, author_name, author_role, author_avatar, category, tags, read_time_minutes, status, views, published_at, created_at, updated_at`
       : '*';
 
   const blogs = db.prepare(`
@@ -1246,6 +1260,69 @@ export function getCareersStats() {
       new: appStats?.new_applications || 0,
       shortlisted: appStats?.shortlisted_applications || 0,
     },
+  };
+}
+
+export function getDashboardLeadCharts(filter?: DateFilter) {
+  const db = getDb();
+  const leadDate = getDateClause('created_at', filter);
+
+  const statusRows = db.prepare(`
+    SELECT COALESCE(status, 'New') as status, COUNT(*) as count
+    FROM leads
+    WHERE ${leadDate.clause}
+    GROUP BY COALESCE(status, 'New')
+  `).all(...leadDate.params) as Array<{ status: string; count: number }>;
+
+  const statusOrder = ['New', 'Contacted', 'Qualified', 'Converted', 'Closed', 'Spam'];
+  const statusMap = new Map<string, number>();
+  statusRows.forEach((r) => statusMap.set(String(r.status || 'New'), Number(r.count || 0)));
+  const leadStatusDistribution = statusOrder.map((st) => ({
+    status: st,
+    count: statusMap.get(st) || 0,
+  }));
+
+  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+  const leadsOverTime = db.prepare(`
+    SELECT substr(created_at, 1, 10) as date, COUNT(*) as count
+    FROM leads
+    WHERE created_at >= ?
+    GROUP BY substr(created_at, 1, 10)
+    ORDER BY date ASC
+  `).all(thirtyDaysAgo) as Array<{ date: string; count: number }>;
+
+  const sixMonthsAgo = new Date();
+  sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 5);
+  sixMonthsAgo.setDate(1);
+  sixMonthsAgo.setHours(0, 0, 0, 0);
+  const monthlySubmissions = db.prepare(`
+    SELECT substr(created_at, 1, 7) as month, COUNT(*) as count
+    FROM leads
+    WHERE created_at >= ?
+    GROUP BY substr(created_at, 1, 7)
+    ORDER BY month ASC
+  `).all(sixMonthsAgo.toISOString()) as Array<{ month: string; count: number }>;
+
+  const recentBlogs = db.prepare(`
+    SELECT id, title, slug, category, status, updated_at, published_at
+    FROM blogs
+    ORDER BY COALESCE(updated_at, created_at) DESC
+    LIMIT 4
+  `).all() as Array<{
+    id: string;
+    title: string;
+    slug: string;
+    category: string;
+    status: string;
+    updated_at: string;
+    published_at: string | null;
+  }>;
+
+  return {
+    leadStatusDistribution,
+    leadsOverTime,
+    monthlySubmissions,
+    recentBlogs,
   };
 }
 

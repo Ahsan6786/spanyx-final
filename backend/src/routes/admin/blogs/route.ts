@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
     const status = url.searchParams.get('status') || undefined;
     const category = url.searchParams.get('category') || undefined;
     const search = url.searchParams.get('search') || undefined;
-    const limit = parseInt(url.searchParams.get('limit') || '50', 10);
+    const limit = parseInt(url.searchParams.get('limit') || '500', 10);
     const offset = parseInt(url.searchParams.get('offset') || '0', 10);
 
     const { blogs, total } = getAllBlogs({

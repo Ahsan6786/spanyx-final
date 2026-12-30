@@ -28,6 +28,68 @@ interface BlogItem {
   created_at: string;
 }
 
+function getBlogLeadCardTitle(post: Pick<BlogItem, 'title' | 'slug' | 'category'>): string {
+  const haystack = `${post.title} ${post.slug}`.toLowerCase();
+
+  if (haystack.includes('token') && (haystack.includes('launch') || haystack.includes('marketing'))) {
+    return 'Plan Your Token Launch Marketing Strategy Today';
+  }
+  if (haystack.includes('mobile app') && haystack.includes('cost')) {
+    return 'Plan Your Mobile App Development Cost Today';
+  }
+  if (haystack.includes('erp') && haystack.includes('cost')) {
+    return 'Plan Your Custom ERP Development Cost Today';
+  }
+  if (haystack.includes('ai development') && haystack.includes('cost')) {
+    return 'Plan Your AI Development Cost & Roadmap Today';
+  }
+  if (haystack.includes('chatbot') || haystack.includes('virtual health assistant')) {
+    return 'Plan Your Custom AI Chatbot Architecture Today';
+  }
+  if (haystack.includes('rag')) {
+    return 'Plan Your Enterprise RAG Pipeline Today';
+  }
+  if (haystack.includes('crm')) {
+    return 'Plan Your Agentic AI CRM System Today';
+  }
+  if (haystack.includes('dex') || haystack.includes('trading bot') || haystack.includes('crypto')) {
+    return 'Plan Your Crypto & Trading Platform Today';
+  }
+  if (haystack.includes('seo') || haystack.includes('llm seo') || haystack.includes('ai search')) {
+    return 'Plan Your Technical & AI Search SEO Today';
+  }
+  if (haystack.includes('web design') || haystack.includes('website')) {
+    return 'Plan Your Custom Web Platform Today';
+  }
+  if (haystack.includes('saas')) {
+    return 'Plan Your Multi-Tenant SaaS Platform Today';
+  }
+  if (haystack.includes('agentic') || haystack.includes('ai agent')) {
+    return 'Plan Your Custom AI Agent Architecture Today';
+  }
+
+  const byCategory: Record<string, string> = {
+    'AI Agents': 'Plan Your Custom AI Agent Architecture Today',
+    'Enterprise AI': 'Plan Your Enterprise AI Roadmap Today',
+    'AI & Automation': 'Plan Your AI Automation Workflow Today',
+    'ERP Development': 'Plan Your Custom ERP System Today',
+    'FinTech': 'Plan Your FinTech Platform Architecture Today',
+    'Web3 & Blockchain': 'Plan Your Web3 & Blockchain Platform Today',
+    'Healthcare': 'Plan Your Healthcare Software Solution Today',
+    'Supply Chain': 'Plan Your Supply Chain Software Today',
+    'Real Estate': 'Plan Your Real Estate Tech Platform Today',
+    'Education': 'Plan Your EdTech Platform Today',
+    'Gaming': 'Plan Your Gaming Platform Architecture Today',
+    'Energy & Utilities': 'Plan Your Energy & Utilities AI System Today',
+    'Telecom & Media': 'Plan Your Telecom & Media Platform Today',
+    'Content Marketing': 'Plan Your Digital Growth Strategy Today',
+    'Data Studies': 'Plan Your Data & Analytics Platform Today',
+    'Engineering': 'Plan Your Custom Software Architecture Today',
+  };
+
+  return byCategory[post.category] || 'Plan Your Custom Software Project Today';
+}
+
 interface BlogDetailContentProps {
   blog: BlogItem;
 }
@@ -201,7 +263,9 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
       if (el) observer.observe(el);
     });
 
-    return () => observer.disconnect();
+    const leadCardTitle = getBlogLeadCardTitle(blog);
+
+  return () => observer.disconnect();
   }, [tocItems]);
 
   const handleTocClick = (
@@ -273,14 +337,18 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
   const renderMarkdownBlock = (block: string, idx: number) => {
     const headingId = headingIdMap.get(idx);
     if (block.startsWith('### ')) {
-      return (
+      const leadCardTitle = getBlogLeadCardTitle(blog);
+
+  return (
         <h3 key={idx} id={headingId} className="spx-blog-h3">
           {block.slice(4).trim()}
         </h3>
       );
     }
     if (block.startsWith('## ')) {
-      return (
+      const leadCardTitle = getBlogLeadCardTitle(blog);
+
+  return (
         <h2 key={idx} id={headingId} className="spx-blog-h2">
           {block.slice(3).trim()}
         </h2>
@@ -297,7 +365,9 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
           .map((c) => c.trim());
       const headers = parseRow(lines[0]);
       const rows = lines.slice(2).filter((l) => l.startsWith('|')).map(parseRow);
-      return (
+      const leadCardTitle = getBlogLeadCardTitle(blog);
+
+  return (
         <div key={idx} className="spx-blog-table-wrap">
           <table className="spx-blog-table">
             <thead>
@@ -322,7 +392,9 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
     }
 
     if (lines.every((l) => l.startsWith('- '))) {
-      return (
+      const leadCardTitle = getBlogLeadCardTitle(blog);
+
+  return (
         <ul key={idx} className="spx-blog-list">
           {lines.map((l, lIdx) => (
             <li key={lIdx}>{l.slice(2).trim()}</li>
@@ -331,12 +403,16 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
       );
     }
 
-    return (
+    const leadCardTitle = getBlogLeadCardTitle(blog);
+
+  return (
       <p key={idx} className="spx-blog-paragraph">
         {block}
       </p>
     );
   };
+
+  const leadCardTitle = getBlogLeadCardTitle(blog);
 
   return (
     <div className="spx-blog-page apple-page-root ind-has-top-banner">
@@ -418,7 +494,9 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
                 <ul className="spx-blog-toc-list">
                   {tocItems.map((item) => {
                     const isActive = activeTocId === item.id;
-                    return (
+                    const leadCardTitle = getBlogLeadCardTitle(blog);
+
+  return (
                       <li key={item.id}>
                         <a
                           href={`#${item.id}`}
@@ -463,10 +541,10 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
             </div>
           </div>
 
-          {/* Right Sticky Discuss Your Project Card */}
-          <aside className="spx-blog-lead-col" aria-label="Discuss Your Project">
+          {/* Right Sticky Topic-Matched Lead Card */}
+          <aside className="spx-blog-lead-col" aria-label={leadCardTitle}>
             <div className="spx-blog-dark-lead-card">
-              <h2 className="spx-blog-dark-lead-title">Discuss Your Project</h2>
+              <h2 className="spx-blog-dark-lead-title">{leadCardTitle}</h2>
 
               {leadSuccess ? (
                 <div className="spx-blog-lead-success" role="status">

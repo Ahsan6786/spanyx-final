@@ -10,6 +10,7 @@ import {
 import ContactOverlay, {
   ContactOverlayHandle,
 } from '@/components/ContactOverlay';
+import HomeCaseStudiesShowcase from '@/components/HomeCaseStudiesShowcase';
 import DynamicIslandNav from '@/components/DynamicIslandNav';
 import SdpMobileMenuButton from '@/components/SdpMobileMenuButton';
 import Footer from '@/components/Footer';
@@ -345,6 +346,11 @@ export default function ServiceDetailPage({
                 Book a Free Demo
               </button>
               <WhatsAppCtaButton variant="banner" label="WhatsApp" />
+              {category.slug === 'ai-agents' && (
+                <Link href="/xsearch" className="spx-banner-xsearch-btn">
+                  Use XSearch AI
+                </Link>
+              )}
             </div>
           </div>
         </section>
@@ -859,6 +865,8 @@ export default function ServiceDetailPage({
         )}
 
         {/* FREQUENTLY ASKED QUESTIONS */}
+        {category.slug === 'ai-agents' && <HomeCaseStudiesShowcase />}
+
         {category.faqs && category.faqs.length > 0 && (
           <section className="ind-faq-section" aria-labelledby="sdp-faq-title">
             <div className="sdp-container">

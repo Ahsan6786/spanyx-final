@@ -26,6 +26,7 @@ export default function AdminBlogManagementPage() {
 
   const fetchBlogs = async () => {
     const q = new URLSearchParams();
+    q.set('limit', '500');
     if (statusFilter !== 'all') q.set('status', statusFilter);
     if (searchQuery.trim()) q.set('search', searchQuery.trim());
     const qs = q.toString();
