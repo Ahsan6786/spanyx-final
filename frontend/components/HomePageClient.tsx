@@ -6,6 +6,7 @@ import HeroSection from '@/components/HeroSection';
 import StackedShowcase from '@/components/StackedShowcase';
 import AboutPreview from '@/components/AboutPreview';
 import IndustriesPreview from '@/components/IndustriesPreview';
+import HomeTopBlogsSection from '@/components/HomeTopBlogsSection';
 import HomeAeoSection from '@/components/HomeAeoSection';
 import Footer from '@/components/Footer';
 import ContactOverlay, {
@@ -134,6 +135,7 @@ export default function HomePageClient() {
         <StackedShowcase onOpenContact={handleOpenContact} />
         <AboutPreview onOpenContact={handleOpenContact} />
         <IndustriesPreview onOpenContact={handleOpenContact} />
+        <HomeTopBlogsSection />
         <HomeAeoSection />
       </main>
       <Footer onOpenContact={handleOpenContact} />

@@ -388,9 +388,8 @@ export default function SpanyxAiPageContent() {
               <div className="spxai-partner-card spxai-card-openai">
                 <img
                   src="/images/spanyx-ai/open-ai-bg_Bxc2.webp"
-                  alt=""
+                  alt="OpenAI GPT and autonomous agent engineering background"
                   className="spxai-card-bg"
-                  aria-hidden="true"
                 />
                 <div className="spxai-card-body">
                   <img
@@ -413,9 +412,8 @@ export default function SpanyxAiPageContent() {
               <div className="spxai-partner-card spxai-card-anthropic">
                 <img
                   src="/images/spanyx-ai/anthropic-bg_Bxc2.webp"
-                  alt=""
+                  alt="Anthropic Claude enterprise AI architecture background"
                   className="spxai-card-bg"
-                  aria-hidden="true"
                 />
                 <div className="spxai-card-body">
                   <img

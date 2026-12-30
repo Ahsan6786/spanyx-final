@@ -11,31 +11,31 @@ interface AboutPreviewProps {
 
 const DEFAULT_VALUES = [
   {
-    title: 'Direct Collaboration',
+    title: 'Talk to Developers',
     description:
-      'Work directly with senior full-stack and AI engineers from our Pune, India headquarters—with timezone-aligned sprint demos, transparent architecture decisions, and zero agency handoffs.',
+      'Work directly with our senior software and AI engineers, with regular demos in your time zone, clear decisions and no middlemen.',
   },
   {
-    title: 'Operational Clarity',
+    title: 'Business Automation',
     description:
-      'We transform fragmented spreadsheets, manual approvals, and disconnected legacy tools into unified ERP dashboards, client portals, and dependable digital workflows.',
+      'Replace spreadsheets, manual approvals and old tools with a custom ERP, dashboard or client portal that keeps your work in one place.',
   },
   {
-    title: 'Direct Integration',
+    title: 'Software Integration',
     description:
-      'We build software that connects reliably with your existing CRM, accounting & ERP systems (SAP, NetSuite, Xero, QuickBooks, Tally), payment gateways (Stripe, Adyen, Razorpay), REST/GraphQL APIs, and cloud databases.',
+      'We connect your CRM, accounting and ERP tools (SAP, NetSuite, Xero, QuickBooks, Tally), payment gateways (Stripe, Adyen, Razorpay) and APIs.',
   },
   {
-    title: 'Disciplined Engineering',
+    title: 'Secure & Scalable Code',
     description:
-      'Every system is built with clean TypeScript, Next.js, Node.js, and PostgreSQL architectures—backed by role-based access control, Core Web Vitals speed, and full client IP ownership.',
+      'We build with TypeScript, Next.js, Node.js and PostgreSQL for fast, secure and scalable software. You own the code after project milestones are complete.',
   },
 ];
 
 export default function AboutPreview({
   onOpenContact,
-  title = 'Engineering Dependable Software Built for Enterprise Scale',
-  subtitle = 'Partner directly with senior full-stack and AI engineers to turn complex operations into fast, secure, and scalable digital systems across North America, Europe, the GCC, APAC, and India.',
+  title = 'Custom Software Built to Grow With Your Business',
+  subtitle = 'Work directly with our senior software and AI engineers to build fast, secure and scalable software for your business, wherever you are in the world.',
   values,
 }: AboutPreviewProps) {
   const cards = values && values.length > 0 ? values : DEFAULT_VALUES;

@@ -4,6 +4,7 @@ import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import WhatsAppCtaButton from '@/components/WhatsAppCtaButton';
 import RelatedBlogsSection from '@/components/RelatedBlogsSection';
 import ContactOverlay, { ContactOverlayHandle } from '@/components/ContactOverlay';
 import { AiServiceSubItem } from '@/data/aiServicesMenuData';
@@ -82,7 +83,7 @@ export default function AiTopicComingSoonContent({
             {content?.heroSub && (
               <p className="spx-ais-hero-sub">{content.heroSub}</p>
             )}
-            <div className="spx-ais-hero-actions">
+            <div className="spx-ais-hero-actions spx-banner-actions">
               <button
                 type="button"
                 className="spx-banner-demo-btn"
@@ -90,6 +91,7 @@ export default function AiTopicComingSoonContent({
               >
                 Book a Free Demo
               </button>
+              <WhatsAppCtaButton variant="banner" label="WhatsApp" />
             </div>
           </div>
         </section>

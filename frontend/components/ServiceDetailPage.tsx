@@ -13,6 +13,7 @@ import ContactOverlay, {
 import DynamicIslandNav from '@/components/DynamicIslandNav';
 import SdpMobileMenuButton from '@/components/SdpMobileMenuButton';
 import Footer from '@/components/Footer';
+import WhatsAppCtaButton from '@/components/WhatsAppCtaButton';
 import RelatedBlogsSection from '@/components/RelatedBlogsSection';
 import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
 
@@ -335,13 +336,16 @@ export default function ServiceDetailPage({
             <p className="ind-cinematic-title" id="sdp-banner-title">
               {category.coverHeadline || category.title}
             </p>
-            <button
-              type="button"
-              className="spx-banner-demo-btn"
-              onClick={(e) => handleOpenContact(e.currentTarget)}
-            >
-              Book a Free Demo
-            </button>
+            <div className="spx-banner-actions">
+              <button
+                type="button"
+                className="spx-banner-demo-btn"
+                onClick={(e) => handleOpenContact(e.currentTarget)}
+              >
+                Book a Free Demo
+              </button>
+              <WhatsAppCtaButton variant="banner" label="WhatsApp" />
+            </div>
           </div>
         </section>
 

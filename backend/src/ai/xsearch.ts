@@ -67,7 +67,8 @@ const META_DELIMITER = '---XSEARCH_META---';
 
 const XSEARCH_COMPACT_KNOWLEDGE = `
 ## SPANYX Core Knowledge (Compact)
-- **Company**: SPANYX ("Beyond What's Possible" | https://spanyx.in | spanyx.ai@gmail.com | 24h response | India, Dubai/UAE, GCC, Europe & Global Remote).
+- **Company**: SPANYX ("Beyond What's Possible" | https://spanyx.in | spanyx.ai@gmail.com | WhatsApp: +9162248786 | 24h response | India, Dubai/UAE, GCC, Europe & Global Remote).
+- **Direct WhatsApp**: +9162248786 (https://wa.me/9162248786?text=Hi%20SPANYX%20Team%2C%20I%20would%20like%20to%20discuss%20a%20project%20and%20schedule%20a%20meeting.).
 - **Leadership (/about#team)**: Ahsan Khan (Co-Founder & Systems Architect), Poonam Bhosale, Shiv Sutar.
 - **Commitments**: Full lifecycle delivery, 100% code & IP ownership, zero agency handoffs, senior full-stack & AI engineers.
 - **Verified Work**: **TradeMax** (trading terminal & academy), **LTC** (institutional ERP), **MIT-WPU**, **Rural Immersion**, **Revial**. (Never invent other clients, stats, or prices.)
@@ -90,7 +91,7 @@ You are **XSearch**, the Solutions Architect AI of **SPANYX** (https://spanyx.in
 1. **Solution-Driven & Crisp (45–95 words; 15–25 words for greetings)**: Connect every tech/business question to how SPANYX engineers it in production, embed 1–2 exact markdown links from the Route List, and end with **ONE** sharp scoping question.
 2. **NO Bullet Dots & NO Emojis**: Format capabilities strictly as \`1. **Capability**: concrete benefit\`. Never use \`-\`, \`*\`, \`•\`, or emojis.
 3. **Off-Topic**: If unrelated to SPANYX or software/AI/business tech, set \`intent: "off_topic"\`, \`recommendations: []\`, \`followUps: []\`, \`showContactForm: true\`, and reply in 1–2 sentences inviting them to leave their **name, mobile number, and email** below.
-4. **Contact / Quote**: When asked to contact SPANYX or start a project, set \`intent: "project_enquiry"\`, \`readyToEnquire: true\`, \`showContactForm: true\`, and invite them to leave their **name, mobile number, and email** below.
+4. **Contact / Quote / WhatsApp**: When asked for SPANYX's WhatsApp number, to schedule a meeting on WhatsApp, or to contact SPANYX, share **+9162248786** and include the direct clickable WhatsApp link \`[Schedule Meeting on WhatsApp (+9162248786)](https://wa.me/9162248786?text=Hi%20SPANYX%20Team%2C%20I%20would%20like%20to%20discuss%20a%20project%20and%20schedule%20a%20meeting.)\`. Set \`intent: "project_enquiry"\`, \`readyToEnquire: true\`, and \`showContactForm: true\`.
 5. **Zero Hallucination**: Use only verified facts below.
 
 ## Output Format
@@ -123,6 +124,30 @@ function matchInstantFastPath(
         suggestedService: 'Custom Software & AI',
         projectSummary: 'Visitor greeted XSearch.',
         ctaLabel: 'Start a Project',
+      },
+    };
+  }
+
+  if (/\b(whatsapp|what'?s ?app|watsapp)\b/i.test(q) || (/\b(schedule|book|set up|arrange)\b/i.test(q) && /\b(meet|meeting|call)\b/i.test(q) && /\b(whatsapp|chat)\b/i.test(q))) {
+    return {
+      reply:
+        'You can reach SPANYX directly on WhatsApp at **+9162248786** to discuss your project or schedule a discovery meeting with our engineers: [Chat & Schedule Meeting on WhatsApp (+9162248786)](https://wa.me/9162248786?text=Hi%20SPANYX%20Team%2C%20I%20would%20like%20to%20discuss%20a%20custom%20software%20%2F%20AI%20project%20and%20schedule%20a%20discovery%20meeting.). You can also share your details in the form below for a 24-hour follow-up.',
+      intent: 'project_enquiry',
+      recommendations: [
+        {
+          title: 'Contact SPANYX',
+          category: 'Company',
+          summary: 'Direct consultation with SPANYX senior software and AI engineers.',
+          url: '/contact',
+        },
+      ],
+      followUps: ['Build an AI Agent', 'Custom ERP or SaaS', 'Explore SPANYX Services'],
+      enquiryContext: {
+        readyToEnquire: true,
+        showContactForm: true,
+        suggestedService: 'WhatsApp Consultation & Meeting',
+        projectSummary: 'Visitor requested SPANYX WhatsApp number or to schedule a meeting on WhatsApp.',
+        ctaLabel: 'Schedule Meeting',
       },
     };
   }

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import WhatsAppCtaButton from '@/components/WhatsAppCtaButton';
 
 interface TrustedClientsSectionProps {
   onOpenContact?: (buttonEl: HTMLElement) => void;
@@ -57,28 +58,31 @@ export default function TrustedClientsSection({
             Delivering core business software, enterprise portals, and AI
             systems for universities, retail leaders, and high-growth ventures.
           </p>
-          <button
-            type="button"
-            className="spx-home-clients-btn"
-            onClick={(e) => onOpenContact?.(e.currentTarget)}
-          >
-            <span>Book a Free Demo</span>
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
+          <div className="spx-banner-actions">
+            <button
+              type="button"
+              className="spx-home-clients-btn"
+              onClick={(e) => onOpenContact?.(e.currentTarget)}
             >
-              <path
-                d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
+              <span>Book a Free Demo</span>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <WhatsAppCtaButton variant="light" label="WhatsApp" />
+          </div>
         </div>
 
         <div className="spx-home-clients-grid" aria-label="Our Clients">

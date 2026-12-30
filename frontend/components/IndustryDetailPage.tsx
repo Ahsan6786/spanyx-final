@@ -11,6 +11,7 @@ import RelatedBlogsSection from '@/components/RelatedBlogsSection';
 import DynamicIslandNav from '@/components/DynamicIslandNav';
 import SdpMobileMenuButton from '@/components/SdpMobileMenuButton';
 import Footer from '@/components/Footer';
+import WhatsAppCtaButton from '@/components/WhatsAppCtaButton';
 import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
 
 const INDUSTRIES_WITH_VIDEO = new Set([
@@ -283,13 +284,16 @@ export default function IndustryDetailPage({
             <h1 className="ind-cinematic-title" id="ind-banner-title">
               {displayName}
             </h1>
-            <button
-              type="button"
-              className="spx-banner-demo-btn"
-              onClick={handleOpenContact}
-            >
-              Book a Free Demo
-            </button>
+            <div className="spx-banner-actions">
+              <button
+                type="button"
+                className="spx-banner-demo-btn"
+                onClick={handleOpenContact}
+              >
+                Book a Free Demo
+              </button>
+              <WhatsAppCtaButton variant="banner" label="WhatsApp" />
+            </div>
           </div>
         </section>
 

@@ -161,7 +161,6 @@ export default function MitraAiCaseStudyContent() {
           </div>
 
           <div className="ind-cinematic-content sdp-cinematic-content">
-            <span className="ind-cinematic-eyebrow">SPANYX AI CASE STUDY · MULTIMODAL INTELLIGENCE</span>
             <p className="ind-cinematic-title" id="mitra-banner-title">
               MitraAI — Turn Every Human Signal into Adaptive Emotional Intelligence
             </p>

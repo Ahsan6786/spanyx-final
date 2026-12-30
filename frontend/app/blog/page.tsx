@@ -44,6 +44,7 @@ export const metadata: Metadata = {
 
 export default async function BlogPage() {
   const { blogs } = await fetchPublishedBlogs(200);
+  const slimBlogs = blogs.map(({ content: _content, ...rest }) => rest);
 
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Home', url: '/' },
@@ -63,7 +64,7 @@ export default async function BlogPage() {
     },
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: blogs.map((article, idx) => ({
+      itemListElement: slimBlogs.map((article, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
         name: article.title,
@@ -75,7 +76,7 @@ export default async function BlogPage() {
   return (
     <>
       <JsonLd schema={[breadcrumbSchema, collectionSchema]} />
-      <BlogPageContent initialBlogs={blogs} />
+      <BlogPageContent initialBlogs={slimBlogs} />
     </>
   );
 }

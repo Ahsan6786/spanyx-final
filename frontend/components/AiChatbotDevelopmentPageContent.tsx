@@ -5,6 +5,7 @@ import Link from 'next/link';
 import DynamicIslandNav from '@/components/DynamicIslandNav';
 import SdpMobileMenuButton from '@/components/SdpMobileMenuButton';
 import Footer from '@/components/Footer';
+import WhatsAppCtaButton from '@/components/WhatsAppCtaButton';
 import RelatedBlogsSection from '@/components/RelatedBlogsSection';
 import ContactOverlay, { ContactOverlayHandle } from '@/components/ContactOverlay';
 import { INDUSTRIES_SUMMARY } from '@/data/industriesSummary';
@@ -596,13 +597,16 @@ export default function AiChatbotDevelopmentPageContent() {
             <h1 className="ind-cinematic-title" id="chatbot-hero-title">
               Production AI Chatbots Engineered Around Your Live Systems
             </h1>
-            <button
-              type="button"
-              className="spx-banner-demo-btn"
-              onClick={handleOpenContact}
-            >
-              Book a Free Demo
-            </button>
+            <div className="spx-banner-actions">
+              <button
+                type="button"
+                className="spx-banner-demo-btn"
+                onClick={handleOpenContact}
+              >
+                Book a Free Demo
+              </button>
+              <WhatsAppCtaButton variant="banner" label="WhatsApp" />
+            </div>
           </div>
         </section>
 

@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AboutAeoOverview from '@/components/AboutAeoOverview';
+import WhatsAppCtaButton from '@/components/WhatsAppCtaButton';
 import ContactOverlay, {
   ContactOverlayHandle,
 } from '@/components/ContactOverlay';
@@ -64,13 +65,16 @@ export default function AboutPageContent() {
             <h1 className="ind-cinematic-title" id="about-hero-title">
               Custom Software Engineering Company
             </h1>
-            <button
-              type="button"
-              className="spx-banner-demo-btn"
-              onClick={(e) => handleOpenContact(e.currentTarget)}
-            >
-              Book a Free Demo
-            </button>
+            <div className="spx-banner-actions">
+              <button
+                type="button"
+                className="spx-banner-demo-btn"
+                onClick={(e) => handleOpenContact(e.currentTarget)}
+              >
+                Book a Free Demo
+              </button>
+              <WhatsAppCtaButton variant="banner" label="WhatsApp" />
+            </div>
           </div>
         </section>
 

@@ -108,10 +108,12 @@ const SIDEBAR_NAV_ITEMS: SidebarNavItem[] = [
     href: '/careers',
   },
   {
-    key: 'portfolios',
-    label: 'Portfolios',
+    key: 'case-studies',
+    label: 'Case Studies',
     children: [
+      { label: 'Airborne', href: '/case-studies/airborne' },
       { label: 'MitraAI', href: '/case-studies/mitra-ai' },
+      { label: 'QuickLens', href: '/case-studies/quicklens' },
     ],
   },
   {

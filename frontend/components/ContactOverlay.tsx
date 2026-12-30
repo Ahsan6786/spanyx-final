@@ -456,6 +456,20 @@ const ContactOverlay = forwardRef<ContactOverlayHandle, ContactOverlayProps>(
             <a href="mailto:spanyx.ai@gmail.com" className="contact-email-link">
               spanyx.ai@gmail.com
             </a>
+
+            <div className="spx-goodfirms-badge-wrap spx-goodfirms-badge-wrap--overlay">
+              <div className="spx-goodfirms-badge">
+                <img
+                  src="/images/badges/goodfirm.png"
+                  alt="GoodFirms Verified Software Development Partner"
+                  width={1311}
+                  height={1200}
+                  loading="lazy"
+                  decoding="async"
+                  className="spx-goodfirms-badge-img"
+                />
+              </div>
+            </div>
           </div>
 
           {/* Right Column: Clean, Compact, Laptop-Responsive Form */}

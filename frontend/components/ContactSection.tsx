@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { COUNTRY_DIAL_CODES } from '@/data/countryDialCodes';
 import { trackLeadConversion } from '@/lib/analytics/gtm';
+import WhatsAppCtaButton from '@/components/WhatsAppCtaButton';
 
 const ROUTE_DEFAULT_COUNTRY: Record<string, string> = {
   '/newyork': 'US',
@@ -18,8 +19,6 @@ const ROUTE_DEFAULT_COUNTRY: Record<string, string> = {
 const WHAT_HAPPENS_NEXT = [
   'A focused conversation about your business goals, systems, and priorities',
   'A closer look at what’s slowing your product, operations, or growth down',
-  'An initial view of how SPANYX’s AI, SaaS, ERP, and full-stack teams can help',
-  'Clear next steps and senior engineers aligned for your follow-up',
 ];
 
 export default function ContactSection() {
@@ -150,6 +149,20 @@ export default function ContactSection() {
                   </li>
                 ))}
               </ul>
+            </div>
+
+            <div className="spx-goodfirms-badge-wrap">
+              <div className="spx-goodfirms-badge">
+                <img
+                  src="/images/badges/goodfirm.png"
+                  alt="GoodFirms Verified Software Development Partner"
+                  width={1311}
+                  height={1200}
+                  loading="lazy"
+                  decoding="async"
+                  className="spx-goodfirms-badge-img"
+                />
+              </div>
             </div>
           </div>
 
@@ -288,13 +301,16 @@ export default function ContactSection() {
                 </div>
               )}
 
-              <button
-                type="submit"
-                className="spx-contact-submit-btn"
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? 'BOOKING DEMO...' : 'BOOK A DEMO'}
-              </button>
+              <div className="spx-contact-submit-row">
+                <button
+                  type="submit"
+                  className="spx-contact-submit-btn"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? 'BOOKING DEMO...' : 'BOOK A DEMO'}
+                </button>
+                <WhatsAppCtaButton variant="contact" label="WhatsApp" />
+              </div>
             </form>
           </div>
         </div>

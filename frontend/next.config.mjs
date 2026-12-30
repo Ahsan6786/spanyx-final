@@ -11,6 +11,7 @@ const nextConfig = (phase) => ({
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
+  htmlLimitedBots: /.*/,
   outputFileTracingRoot: __dirname,
   images: {
     formats: ['image/avif', 'image/webp'],

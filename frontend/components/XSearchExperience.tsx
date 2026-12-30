@@ -11,6 +11,7 @@ import ContactOverlay, {
 } from '@/components/ContactOverlay';
 import { handleSmartBackNavigation } from '@/components/navigation/ScrollRestorationManager';
 import { trackLeadConversion } from '@/lib/analytics/gtm';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
 interface XSearchRecommendation {
   title: string;
@@ -95,6 +96,19 @@ function renderInlineSegments(
           </Link>
         );
       }
+      if (href.startsWith('https://wa.me/')) {
+        return (
+          <a
+            key={idx}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="xs-inline-link"
+          >
+            <strong>{label}</strong>
+          </a>
+        );
+      }
       return <strong key={idx}>{label}</strong>;
     }
 
@@ -118,6 +132,19 @@ function renderInlineSegments(
           <Link key={idx} href={href} className="xs-inline-link">
             {label}
           </Link>
+        );
+      }
+      if (href.startsWith('https://wa.me/')) {
+        return (
+          <a
+            key={idx}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="xs-inline-link"
+          >
+            {label}
+          </a>
         );
       }
       return <span key={idx}>{label}</span>;
@@ -1184,7 +1211,9 @@ export default function XSearchExperience() {
                           </>
                         )}
 
-                        {hasLinks && (
+                        {(hasLinks ||
+                          turn.content.toLowerCase().includes('whatsapp') ||
+                          turn.content.includes('wa.me')) && (
                           <div className="xs-links-row">
                             {pillRecs.map((rec) => (
                               <Link
@@ -1196,6 +1225,25 @@ export default function XSearchExperience() {
                                 <span aria-hidden="true">&rarr;</span>
                               </Link>
                             ))}
+
+                            {(turn.content.toLowerCase().includes('whatsapp') ||
+                              turn.content.includes('wa.me') ||
+                              turn.enquiryContext?.readyToEnquire) &&
+                              !hideInlineExtras && (
+                                <a
+                                  href={buildWhatsAppUrl(
+                                    turn.enquiryContext?.projectSummary
+                                      ? `Hi SPANYX Team, I would like to schedule a meeting on WhatsApp regarding: ${turn.enquiryContext.projectSummary}`
+                                      : undefined
+                                  )}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="xs-page-pill xs-whatsapp-pill"
+                                >
+                                  <span>Schedule Meeting on WhatsApp</span>
+                                  <span aria-hidden="true">&rarr;</span>
+                                </a>
+                              )}
 
                             {turn.enquiryContext?.readyToEnquire &&
                               !hideInlineExtras && (

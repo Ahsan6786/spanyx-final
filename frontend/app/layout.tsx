@@ -10,6 +10,7 @@ import DynamicThemeColor from '@/components/DynamicThemeColor';
 import ScrollRestorationManager from '@/components/navigation/ScrollRestorationManager';
 import ScrollRevealObserver from '@/components/navigation/ScrollRevealObserver';
 import ScrollToTopButton from '@/components/navigation/ScrollToTopButton';
+import WhatsAppFloatingButton from '@/components/WhatsAppFloatingButton';
 import JsonLd from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import { buildOrganizationSchema, buildWebSiteSchema } from '@/lib/seo/schema';
@@ -161,6 +162,7 @@ gtag('consent','default',Object.assign({},d,{wait_for_update:500}));})();`}
         <ScrollRestorationManager />
         <ScrollRevealObserver />
         <ScrollToTopButton />
+        <WhatsAppFloatingButton />
         <CookieManager />
         <VisitorTracker />
         <GoogleTagManagerTracker />

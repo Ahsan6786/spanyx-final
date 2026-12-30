@@ -13,9 +13,9 @@ interface HeroSectionProps {
 
 export default function HeroSection({
   onOpenContact,
-  headlineLine1 = 'CUSTOM SOFTWARE, WEB PLATFORMS',
-  headlineLine2 = '& ENTERPRISE AI SYSTEMS',
-  description = 'SPANYX is a global software development and AI engineering company delivering custom software solutions, scalable web applications, SaaS platforms, enterprise ERP systems, and intelligent AI solutions. We help businesses worldwide transform ideas into powerful digital products through innovative technology and engineering excellence.',
+  headlineLine1 = 'CUSTOM SOFTWARE DEVELOPMENT,',
+  headlineLine2 = 'WEB APPS & AI SYSTEMS',
+  description = 'SPANYX is a global custom software development company. We build websites, web and mobile apps, SaaS platforms, ERP software and AI agents that help businesses worldwide save time and grow.',
 }: HeroSectionProps) {
   const heroCardRef = useRef<HTMLDivElement>(null);
   const longMockupWrapRef = useRef<HTMLDivElement>(null);

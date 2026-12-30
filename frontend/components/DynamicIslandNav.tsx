@@ -10,12 +10,13 @@ import {
   isHistoryPopRestoring,
 } from '@/components/navigation/ScrollRestorationManager';
 import { AI_MEGA_MENU_ITEMS } from '@/data/aiServicesMenuData';
+import { SPANYX_WHATSAPP_NUMBER, SPANYX_WHATSAPP_URL } from '@/lib/whatsapp';
 
 interface DynamicIslandNavProps {
   onOpenContact?: (buttonEl: HTMLElement) => void;
 }
 
-type DropdownMenuKey = 'SpanyXAi' | 'About' | 'Services' | 'Industries' | 'Portfolios' | 'Global Presence' | 'AI Agents';
+type DropdownMenuKey = 'SpanyXAi' | 'About' | 'Services' | 'Industries' | 'Case Studies' | 'Global Presence' | 'AI Agents';
 
 const ABOUT_DROPDOWN_ITEMS = [
   { label: 'Events', href: '/events' },
@@ -27,8 +28,32 @@ const ABOUT_DROPDOWN_ITEMS = [
 ];
 
 const PORTFOLIOS_DROPDOWN_ITEMS = [
+  { label: 'Airborne', href: '/case-studies/airborne' },
   { label: 'MitraAI', href: '/case-studies/mitra-ai' },
+  { label: 'QuickLens', href: '/case-studies/quicklens' },
 ];
+
+const PORTFOLIO_INSIGHTS: Record<
+  string,
+  { image: string; title: string; href: string; contain?: boolean }
+> = {
+  '/case-studies/mitra-ai': {
+    image: '/images/case-studies/mitra-ai-human-ai.jpg',
+    title: 'MitraAI: Multimodal AI Mental Wellness & Real-Time Emotion Recognition',
+    href: '/case-studies/mitra-ai',
+  },
+  '/case-studies/airborne': {
+    image: '/images/case-studies/airborne.png',
+    title: 'Airborne: Affordable OpenAI Skydive Alternative for Mac & Windows',
+    href: '/case-studies/airborne',
+    contain: true,
+  },
+  '/case-studies/quicklens': {
+    image: '/images/case-studies/quicklens-mockup-1.jpg',
+    title: 'QuickLens: AI Form Analysis for 120,000+ Student Forms at MIT-WPU',
+    href: '/case-studies/quicklens',
+  },
+};
 
 const GLOBAL_PRESENCE_DROPDOWN_ITEMS = [
   { label: 'United States', href: '/newyork' },
@@ -136,7 +161,7 @@ const DEFAULT_NAV_ITEMS = [
   { label: 'Industries', href: '/industries' },
   { label: 'XSearch', href: '/xsearch' },
   { label: 'Career', href: '/careers' },
-  { label: 'Portfolios', href: '/case-studies/mitra-ai' },
+  { label: 'Case Studies', href: '/case-studies/airborne' },
   { label: 'Global Presence', href: '#global-presence' },
 ];
 
@@ -181,6 +206,7 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
   const [activeDropdown, setActiveDropdown] = useState<DropdownMenuKey | null>(null);
   const [renderedDropdown, setRenderedDropdown] = useState<DropdownMenuKey | null>(null);
   const [showAiBlogs, setShowAiBlogs] = useState(false);
+  const [hoveredPortfolioHref, setHoveredPortfolioHref] = useState<string | null>(null);
   const [isMounted, setIsMounted] = useState(false);
   const dropdownCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hasUserInteracted = useRef(false);
@@ -277,16 +303,16 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
         href: '/blog/healthcare-app-development-building-secure-connected-and-scalable-digital-health-solutions',
       },
     },
-    Portfolios: {
-      primaryLink: { label: 'MitraAI Case Study', href: '/case-studies/mitra-ai' },
+    'Case Studies': {
+      primaryLink: { label: 'Airborne Case Study', href: '/case-studies/airborne' },
       secondaryLink: { label: 'SpanyXAi', href: '/spanyx-ai' },
       ctaText: 'Explore proprietary AI platforms and custom digital systems engineered by SPANYX.',
       ctaButtonLabel: 'Talk to Our Team',
       items: PORTFOLIOS_DROPDOWN_ITEMS,
       insight: {
-        image: '/images/case-studies/mitra-ai-human-ai.jpg',
-        title: 'MitraAI: Multimodal AI Mental Wellness & Real-Time Emotion Recognition',
-        href: '/case-studies/mitra-ai',
+        image: '/images/case-studies/airborne.png',
+        title: 'Airborne: Affordable OpenAI Skydive Alternative for Mac & Windows',
+        href: '/case-studies/airborne',
       },
     },
     'Global Presence': {
@@ -308,6 +334,7 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
     dropdownCloseTimerRef.current = setTimeout(() => {
       setActiveDropdown(null);
       setShowAiBlogs(false);
+      setHoveredPortfolioHref(null);
     }, delayMs);
   };
 
@@ -836,7 +863,7 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
                       item.label === 'About' ||
                       item.label === 'Services' ||
                       item.label === 'Industries' ||
-                      item.label === 'Portfolios' ||
+                      item.label === 'Case Studies' ||
                       item.label === 'Global Presence')
                       ? item.label
                       : isWhatWeCreate && item.label === 'AI Agents'
@@ -912,6 +939,30 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
             >
               Blog
             </Link>
+
+            <a
+              href={SPANYX_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="island-whatsapp-btn"
+              aria-label={`Chat on WhatsApp (${SPANYX_WHATSAPP_NUMBER})`}
+              title={`Chat on WhatsApp (${SPANYX_WHATSAPP_NUMBER})`}
+              onClick={() => {
+                setIsUserOpen(false);
+                setIsIntroOpen(false);
+                setActiveDropdown(null);
+              }}
+            >
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.86 11.86 0 0 0 5.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44Zm-8.46 18.33h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.46-4.44 9.91-9.9 9.91Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+              </svg>
+            </a>
           </div>
 
           {/* Expanded Dynamic Island Drawer (Inside the same black island) */}
@@ -1058,9 +1109,15 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
                         className={`island-ai-service-link${
                           pathname === sub.href ? ' is-active' : ''
                         }`}
+                        onMouseEnter={() => {
+                          if (renderedDropdown === 'Case Studies') {
+                            setHoveredPortfolioHref(sub.href);
+                          }
+                        }}
                         onClick={() => {
                           setActiveDropdown(null);
                           setShowAiBlogs(false);
+                          setHoveredPortfolioHref(null);
                           setIsUserOpen(false);
                           setIsIntroOpen(false);
                         }}
@@ -1072,31 +1129,55 @@ export default function DynamicIslandNav({ onOpenContact }: DynamicIslandNavProp
                 )}
 
                 {/* Right Column: Featured Insight */}
-                <div className="island-ai-col-right">
-                  <p className="island-ai-insight-label">Featured Insight</p>
-                  <Link
-                    href={megaMenus[renderedDropdown].insight.href}
-                    className="island-ai-insight-card"
-                    onClick={() => setActiveDropdown(null)}
-                  >
-                    <div className="island-ai-insight-img-wrap">
-                      <img
-                        src={megaMenus[renderedDropdown].insight.image}
-                        alt={megaMenus[renderedDropdown].insight.title}
-                        width={400}
-                        height={225}
-                        loading="lazy"
-                        decoding="async"
-                      />
+                {(() => {
+                  const activeInsight =
+                    renderedDropdown === 'Case Studies'
+                      ? PORTFOLIO_INSIGHTS[
+                          hoveredPortfolioHref && PORTFOLIO_INSIGHTS[hoveredPortfolioHref]
+                            ? hoveredPortfolioHref
+                            : '/case-studies/airborne'
+                        ]
+                      : (megaMenus[renderedDropdown].insight as {
+                          image: string;
+                          title: string;
+                          href: string;
+                          contain?: boolean;
+                        });
+                  return (
+                    <div className="island-ai-col-right">
+                      <p className="island-ai-insight-label">Featured Insight</p>
+                      <Link
+                        href={activeInsight.href}
+                        className="island-ai-insight-card"
+                        onClick={() => {
+                          setActiveDropdown(null);
+                          setHoveredPortfolioHref(null);
+                        }}
+                      >
+                        <div
+                          className={`island-ai-insight-img-wrap${
+                            activeInsight.contain ? ' is-contain' : ''
+                          }`}
+                        >
+                          <img
+                            src={activeInsight.image}
+                            alt={activeInsight.title}
+                            width={400}
+                            height={225}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                        <p className="island-ai-insight-title">
+                          {activeInsight.title}
+                        </p>
+                        <span className="island-ai-insight-link">
+                          Read Full Article →
+                        </span>
+                      </Link>
                     </div>
-                    <p className="island-ai-insight-title">
-                      {megaMenus[renderedDropdown].insight.title}
-                    </p>
-                    <span className="island-ai-insight-link">
-                      Read Full Article →
-                    </span>
-                  </Link>
-                </div>
+                  );
+                })()}
               </div>
             )}
           </div>
