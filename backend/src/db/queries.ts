@@ -55,11 +55,12 @@ export function getDashboardOverview(filter?: DateFilter) {
     WHERE ${visitorDate.clause}
   `).get(...visitorDate.params) as any;
 
-  // Total Pageviews
+  // Total Pageviews (exclude /admin)
   const pageviewStats = db.prepare(`
     SELECT COUNT(*) as total_pageviews
     FROM analytics_pageviews
     WHERE ${pageviewDate.clause}
+      AND COALESCE(page_url, '') NOT LIKE '/admin%'
   `).get(...pageviewDate.params) as any;
 
   // Contact Form Submissions / Leads
@@ -100,6 +101,7 @@ export function getTimelineStats(filter?: DateFilter) {
       COUNT(*) as sessions
     FROM analytics_sessions
     WHERE ${sessionDate.clause}
+      AND COALESCE(entry_page, '') NOT LIKE '/admin%'
     GROUP BY substr(started_at, 1, 10)
     ORDER BY date ASC
   `).all(...sessionDate.params) as any[];
@@ -119,6 +121,7 @@ export function getTrafficSourcesStats(filter?: DateFilter) {
       COUNT(DISTINCT visitor_id) as visitors
     FROM analytics_sessions
     WHERE ${sessionDate.clause}
+      AND COALESCE(entry_page, '') NOT LIKE '/admin%'
     GROUP BY traffic_source
     ORDER BY sessions DESC
   `).all(...sessionDate.params) as any[];
@@ -181,6 +184,7 @@ export function getPopularPages(limit: number = 20, filter?: DateFilter) {
       ROUND(AVG(scroll_depth), 1) as avg_scroll
     FROM analytics_pageviews
     WHERE ${pageviewDate.clause}
+      AND COALESCE(page_url, '') NOT LIKE '/admin%'
     GROUP BY page_url
     ORDER BY views DESC
     LIMIT ?

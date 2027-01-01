@@ -95,22 +95,13 @@ export default function AdminPrivacyPage() {
       <div
         style={{
           display: 'flex',
-          justifyContent: 'space-between',
+          justifyContent: 'flex-end',
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: 12,
           marginBottom: 20,
         }}
       >
-        <div>
-          <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0, color: 'var(--text-primary, #0f172a)' }}>
-            DPDP Compliance &amp; Consent Governance
-          </h2>
-          <p style={{ fontSize: 13, color: 'var(--text-muted, #64748b)', margin: '2px 0 0' }}>
-            Consent verification, data deletion workflows, and Indian DPDP Act compliance controls
-          </p>
-        </div>
-
         <Link
           href="/admin/settings/retention"
           style={{

@@ -60,7 +60,7 @@ export const SERVICES_LIST: ServiceListingItem[] = [
   {
     id: 'business-websites',
     slug: 'business-websites',
-    title: 'Business Websites',
+    title: 'Custom Software Development',
     subtitle: 'Fast, SEO-engineered corporate websites built to earn trust and convert B2B enquiries.',
     image: '/images/services/we.webp',
     webpImage: '/images/services/we.webp',

@@ -66,10 +66,10 @@ const SERVICE_SEO_MAP: Record<
     ],
   },
   'business-websites': {
-    title: 'Business Website Development Company | SPANYX',
+    title: 'Custom Software Development Company | SPANYX',
     description:
-      'Fast, custom Next.js corporate websites with clean SEO structure, mobile-first design and lead forms linked to email, WhatsApp or CRM globally.',
-    serviceType: 'Business Website Development',
+      'Fast, custom Next.js software and web platforms with clean architecture, mobile-first design and lead forms linked to email, WhatsApp or CRM globally.',
+    serviceType: 'Custom Software Development',
     keywords: [
       'business website development company',
       'corporate web design agency',

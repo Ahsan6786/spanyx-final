@@ -1,20 +1,17 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
 
 export default function AdminAiInsightsPage() {
   const [insights, setInsights] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
 
-  const fetchInsights = async (force = false) => {
-    if (force) setIsRefreshing(true);
-    else setIsLoading(true);
-
+  const handleGenerateInsights = async () => {
+    setIsGenerating(true);
     try {
-      const res = await fetch(`/api/admin/ai/insights${force ? '?force=true' : ''}`, {
-        method: force ? 'POST' : 'GET',
+      const res = await fetch('/api/admin/ai/insights?force=true', {
+        method: 'POST',
       });
       if (res.ok) {
         const json = await res.json();
@@ -23,16 +20,11 @@ export default function AdminAiInsightsPage() {
         }
       }
     } catch (err) {
-      console.error('Failed to load AI insights:', err);
+      console.error('Failed to generate AI insights:', err);
     } finally {
-      setIsLoading(false);
-      setIsRefreshing(false);
+      setIsGenerating(false);
     }
   };
-
-  useEffect(() => {
-    fetchInsights(false);
-  }, []);
 
   const categories = [
     {
@@ -92,52 +84,77 @@ export default function AdminAiInsightsPage() {
       <div
         style={{
           display: 'flex',
-          justifyContent: 'space-between',
+          justifyContent: 'flex-end',
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: 12,
           marginBottom: 20,
         }}
       >
-        <div>
-          <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0, color: 'var(--text-primary, #0f172a)' }}>
-            Strategic Intelligence
-          </h2>
-          <p style={{ fontSize: 13, color: 'var(--text-muted, #64748b)', margin: '2px 0 0' }}>
-            Actionable recommendations synthesized from actual audience navigation and conversions
-          </p>
-        </div>
-
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <button
             type="button"
-            onClick={() => fetchInsights(true)}
-            disabled={isRefreshing}
+            onClick={handleGenerateInsights}
+            disabled={isGenerating}
             style={{
               background: 'var(--admin-text)',
               color: 'var(--admin-card-bg)',
               border: 'none',
               borderRadius: 9999,
-              padding: '8px 16px',
+              padding: '8px 18px',
               fontSize: 12.5,
               fontWeight: 600,
-              cursor: isRefreshing ? 'wait' : 'pointer',
+              cursor: isGenerating ? 'wait' : 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
             }}
           >
-            <span className="admin-mobile-hide">
-              {isRefreshing ? 'Synthesizing...' : 'Regenerate Insights'}
-            </span>
-            <span className="admin-mobile-only">
-              {isRefreshing ? 'Updating...' : 'Refresh'}
+            <span>
+              {isGenerating
+                ? 'Generating...'
+                : insights
+                  ? 'Regenerate Insights'
+                  : 'Generate AI Insights'}
             </span>
           </button>
         </div>
       </div>
 
-      {/* 4 Categorized Cards */}
+      {!insights ? (
+        <div
+          className="admin-card"
+          style={{
+            padding: '44px 24px',
+            textAlign: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 14,
+          }}
+        >
+          <p style={{ fontSize: 14, color: 'var(--text-secondary)', margin: 0, maxWidth: 460 }}>
+            Click below to generate strategic AI insights on traffic, leads, and conversion opportunities.
+          </p>
+          <button
+            type="button"
+            onClick={handleGenerateInsights}
+            disabled={isGenerating}
+            style={{
+              background: '#007ec6',
+              color: '#ffffff',
+              border: 'none',
+              borderRadius: 10,
+              padding: '10px 20px',
+              fontSize: 13.5,
+              fontWeight: 600,
+              cursor: isGenerating ? 'wait' : 'pointer',
+            }}
+          >
+            {isGenerating ? 'Generating Insights...' : 'Generate AI Insights'}
+          </button>
+        </div>
+      ) : (
       <div
         style={{
           display: 'grid',
@@ -167,20 +184,17 @@ export default function AdminAiInsightsPage() {
                     <h3 style={{ fontSize: 13.5, fontWeight: 700, margin: 0, color: 'var(--text-primary)' }}>
                       {cat.label}
                     </h3>
-                    <p style={{ fontSize: 11.5, color: 'var(--text-muted)', margin: '2px 0 0' }}>
-                      {cat.subtitle}
-                    </p>
                   </div>
                 </div>
 
                 {/* Insight Title */}
                 <h4 style={{ fontSize: 15.5, fontWeight: 700, lineHeight: 1.35, color: 'var(--text-primary)', margin: '0 0 8px' }}>
-                  {item?.title || 'Evaluating telemetry...'}
+                  {item?.title || 'No insight available'}
                 </h4>
 
                 {/* Description */}
                 <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', margin: '0 0 12px', lineHeight: 1.55 }}>
-                  {item?.description || 'Gathering historical user browsing sessions to detect performance patterns.'}
+                  {item?.description || ''}
                 </p>
 
                 {/* Supporting Metric Pill */}
@@ -226,6 +240,7 @@ export default function AdminAiInsightsPage() {
           );
         })}
       </div>
+      )}
     </AdminLayout>
   );
 }

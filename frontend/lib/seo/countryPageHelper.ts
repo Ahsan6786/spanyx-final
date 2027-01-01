@@ -3,7 +3,6 @@ import { CountryLandingData } from '@/data/globalPresenceData';
 import { HREFLANG_ALTERNATES, SITE_CONFIG } from '@/lib/seo/siteConfig';
 import {
   buildBreadcrumbSchema,
-  buildOrganizationSchema,
 } from '@/lib/seo/schema';
 
 const COUNTRY_OG_LOCALES: Record<string, string> = {
@@ -56,7 +55,6 @@ export function buildCountryMetadata(country: CountryLandingData): Metadata {
 
 export function buildCountryJsonLd(country: CountryLandingData) {
   const pageUrl = `${SITE_CONFIG.domain}/${country.slug}`;
-  const organizationSchema = buildOrganizationSchema();
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: country.countryName, url: `/${country.slug}` },
@@ -92,5 +90,5 @@ export function buildCountryJsonLd(country: CountryLandingData) {
     })),
   };
 
-  return [organizationSchema, breadcrumbSchema, serviceSchema, faqSchema];
+  return [breadcrumbSchema, serviceSchema, faqSchema];
 }

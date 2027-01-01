@@ -6,6 +6,7 @@ export function buildOrganizationSchema() {
     '@type': 'Organization',
     '@id': `${SITE_CONFIG.domain}/#organization`,
     name: SITE_CONFIG.name,
+    alternateName: SITE_CONFIG.alternateName,
     legalName: SITE_CONFIG.legalName,
     url: SITE_CONFIG.domain,
     logo: {

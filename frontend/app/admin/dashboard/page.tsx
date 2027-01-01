@@ -8,9 +8,7 @@ import { fetchAdminJsonWithCache, getCachedAdminJson } from '@/lib/adminSwrCache
 export default function AdminDashboardPage() {
   const [range, setRange] = useState('30d');
   const [data, setData] = useState<any>(() => getCachedAdminJson('/api/admin/dashboard?range=30d')?.data || null);
-  const [aiSummary, setAiSummary] = useState<any>(() => getCachedAdminJson('/api/admin/ai/summary')?.data || null);
   const [isLoading, setIsLoading] = useState(() => !getCachedAdminJson('/api/admin/dashboard?range=30d'));
-  const [isAiLoading, setIsAiLoading] = useState(false);
 
   const fetchDashboardData = async (selectedRange: string) => {
     const url = `/api/admin/dashboard?range=${selectedRange}`;
@@ -33,44 +31,9 @@ export default function AdminDashboardPage() {
     }
   };
 
-  const fetchAiSummary = async (force = false) => {
-    const url = `/api/admin/ai/summary${force ? '?force=true' : ''}`;
-    if (!force) {
-      const cached = getCachedAdminJson(url);
-      if (cached?.success) {
-        setAiSummary(cached.data);
-        return;
-      }
-    }
-    setIsAiLoading(true);
-    try {
-      const json = await fetchAdminJsonWithCache(url, {
-        force,
-        init: { method: force ? 'POST' : 'GET' },
-      });
-      if (json?.success) {
-        setAiSummary(json.data);
-      }
-    } catch (err) {
-      console.error('Failed to fetch AI summary:', err);
-    } finally {
-      setIsAiLoading(false);
-    }
-  };
-
   useEffect(() => {
     fetchDashboardData(range);
   }, [range]);
-
-  useEffect(() => {
-    fetchAiSummary(false);
-  }, []);
-
-  const cleanAiText = (text: string) =>
-    text
-      .replace(/`([^`]+)`/g, '$1')
-      .replace(/\*\*([^*]+)\*\*/g, '$1')
-      .trim();
 
   const overview = data?.overview || {};
   const popularPages = (data?.popularPages || []).slice(0, 5);
@@ -116,22 +79,13 @@ export default function AdminDashboardPage() {
       <div
         style={{
           display: 'flex',
-          justifyContent: 'space-between',
+          justifyContent: 'flex-start',
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: 12,
-          marginBottom: 20,
+          marginBottom: 14,
         }}
       >
-        <div>
-          <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0, color: 'var(--text-primary, #0f172a)' }}>
-            Business Performance
-          </h2>
-          <p style={{ fontSize: 13, color: 'var(--text-muted, #64748b)', margin: '2px 0 0' }}>
-            First-party audience telemetry, inbound leads, and AI synthesis
-          </p>
-        </div>
-
         <div className="admin-filter-pills" style={{ display: 'inline-flex', gap: 4 }}>
           {[
             { id: 'today', label: 'Today', shortLabel: 'Today' },
@@ -166,11 +120,8 @@ export default function AdminDashboardPage() {
           <span className="admin-kpi-label" style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Visitors
           </span>
-          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 2px' }}>
+          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 0' }}>
             {overview.unique_visitors || overview.total_visitors || 0}
-          </span>
-          <span className="admin-kpi-subtext" style={{ fontSize: 12, color: 'var(--text-muted, #64748b)' }}>
-            Unique audience
           </span>
         </div>
 
@@ -179,11 +130,8 @@ export default function AdminDashboardPage() {
           <span className="admin-kpi-label" style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Sessions
           </span>
-          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 2px' }}>
+          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 0' }}>
             {overview.total_sessions || 0}
-          </span>
-          <span className="admin-kpi-subtext" style={{ fontSize: 12, color: 'var(--text-muted, #64748b)' }}>
-            Total browsing visits
           </span>
         </div>
 
@@ -192,11 +140,8 @@ export default function AdminDashboardPage() {
           <span className="admin-kpi-label" style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Page Views
           </span>
-          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 2px' }}>
+          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 0' }}>
             {overview.total_pageviews || 0}
-          </span>
-          <span className="admin-kpi-subtext" style={{ fontSize: 12, color: 'var(--text-muted, #64748b)' }}>
-            Total page impressions
           </span>
         </div>
 
@@ -205,11 +150,8 @@ export default function AdminDashboardPage() {
           <span className="admin-kpi-label" style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Leads
           </span>
-          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 2px', color: '#007ec6' }}>
+          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 0', color: '#007ec6' }}>
             {overview.contact_submissions || 0}
-          </span>
-          <span className="admin-kpi-subtext" style={{ fontSize: 12, color: 'var(--text-muted, #64748b)' }}>
-            Inbound inquiries
           </span>
         </div>
 
@@ -218,197 +160,20 @@ export default function AdminDashboardPage() {
           <span className="admin-kpi-label" style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Conversion Rate
           </span>
-          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 2px', color: '#10b981' }}>
+          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 0', color: '#10b981' }}>
             {overview.conversion_rate || '0.00'}%
           </span>
-          <span className="admin-kpi-subtext" style={{ fontSize: 12, color: 'var(--text-muted, #64748b)' }}>
-            Session-to-inquiry
-          </span>
         </div>
 
-        {/* 6. Avg Engagement Time */}
+        {/* 6. Avg Time */}
         <div className="admin-kpi-card" style={{ padding: '16px 18px' }}>
           <span className="admin-kpi-label" style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-            Avg Engagement Time
+            Avg Time
           </span>
-          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 2px' }}>
+          <span className="admin-kpi-value" style={{ fontSize: 26, fontWeight: 700, margin: '6px 0 0' }}>
             {formatDuration(overview.avg_session_duration || 0)}
           </span>
-          <span className="admin-kpi-subtext" style={{ fontSize: 12, color: 'var(--text-muted, #64748b)' }}>
-            Average dwell time
-          </span>
         </div>
-      </div>
-
-      {/* AI Business Summary Card (Clean Solid Editorial Surface — Zero Glassmorphism) */}
-      <div
-        className="admin-card"
-        style={{
-          padding: '20px 22px',
-          marginBottom: 22,
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: 12,
-            marginBottom: 14,
-          }}
-        >
-          <span
-            style={{
-              fontSize: 11.5,
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.07em',
-              color: 'var(--text-muted)',
-            }}
-          >
-            AI Summary
-          </span>
-
-          <button
-            type="button"
-            onClick={() => fetchAiSummary(true)}
-            disabled={isAiLoading}
-            style={{
-              background: 'var(--admin-text)',
-              color: 'var(--admin-card-bg)',
-              border: 'none',
-              borderRadius: 9999,
-              padding: '6px 14px',
-              fontSize: 12,
-              fontWeight: 600,
-              cursor: isAiLoading ? 'wait' : 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              whiteSpace: 'nowrap',
-            }}
-          >
-            <span className="admin-mobile-hide">
-              {isAiLoading ? 'Analyzing...' : 'Refresh Insights'}
-            </span>
-            <span className="admin-mobile-only">
-              {isAiLoading ? 'Updating...' : 'Refresh'}
-            </span>
-          </button>
-        </div>
-
-        <p
-          style={{
-            fontSize: 15,
-            fontWeight: 700,
-            lineHeight: 1.4,
-            color: 'var(--text-primary)',
-            margin: '0 0 12px',
-          }}
-        >
-          {cleanAiText(
-            aiSummary?.headline ||
-              'Analyzing platform audience trajectory and conversion telemetry...'
-          )}
-        </p>
-
-        {aiSummary?.insights && (
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 6,
-              marginBottom: aiSummary?.recommended_action ? 12 : 0,
-            }}
-          >
-            {aiSummary.insights.slice(0, 3).map((pt: string, idx: number) => (
-              <div
-                key={idx}
-                style={{
-                  display: 'flex',
-                  alignItems: 'baseline',
-                  gap: 8,
-                  fontSize: 13,
-                  lineHeight: 1.45,
-                  color: 'var(--text-secondary)',
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 700,
-                    color: 'var(--text-muted)',
-                    flexShrink: 0,
-                  }}
-                >
-                  0{idx + 1}
-                </span>
-                <span>{cleanAiText(pt)}</span>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Dense Signal Strip */}
-        {(popularPages[0] || sources[0]) && (
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: 8,
-              marginBottom: aiSummary?.recommended_action ? 12 : 0,
-            }}
-          >
-            {popularPages[0] && (
-              <span
-                style={{
-                  fontSize: 11.5,
-                  fontWeight: 600,
-                  padding: '4px 10px',
-                  borderRadius: 9999,
-                  background: 'var(--surface-subtle)',
-                  border: '1px solid var(--border-color)',
-                  color: 'var(--text-primary)',
-                }}
-              >
-                Top Page: {popularPages[0].page_path} ({popularPages[0].views})
-              </span>
-            )}
-            {sources[0] && (
-              <span
-                style={{
-                  fontSize: 11.5,
-                  fontWeight: 600,
-                  padding: '4px 10px',
-                  borderRadius: 9999,
-                  background: 'var(--surface-subtle)',
-                  border: '1px solid var(--border-color)',
-                  color: 'var(--text-primary)',
-                }}
-              >
-                Top Source: {sources[0].source} ({sources[0].count})
-              </span>
-            )}
-          </div>
-        )}
-
-        {aiSummary?.recommended_action && (
-          <div
-            style={{
-              padding: '10px 13px',
-              background: 'var(--surface-subtle)',
-              border: '1px solid var(--border-color)',
-              borderRadius: 10,
-              fontSize: 12.5,
-              lineHeight: 1.45,
-              fontWeight: 500,
-              color: 'var(--text-primary)',
-            }}
-          >
-            <strong style={{ marginRight: 6 }}>Action:</strong>
-            {cleanAiText(aiSummary.recommended_action)}
-          </div>
-        )}
       </div>
 
       {/* 3-Column Intelisync-Style Charts Row */}

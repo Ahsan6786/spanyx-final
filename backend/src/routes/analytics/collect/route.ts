@@ -126,6 +126,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'visitor_id and session_id required' }, { status: 400 });
     }
 
+    // Never count admin portal views or logged-in admin sessions in public analytics
+    const cleanPageUrl = String(page_url || '').trim();
+    const isAdminSessionCookie = Boolean(req.cookies?.get('spanyx_admin_session')?.value);
+    if (cleanPageUrl.startsWith('/admin') || isAdminSessionCookie) {
+      return NextResponse.json({ ignored: true, reason: 'Admin session excluded' }, { status: 200 });
+    }
+
     let db: any;
     try {
       db = getDb();
@@ -216,6 +223,8 @@ export async function POST(req: NextRequest) {
       const ref = referrer || '';
       if (utm_params?.utm_source) {
         source = `Campaign: ${utm_params.utm_source}`;
+      } else if (ref.includes('/admin') || ref.includes('spanyx.in') || ref.includes('localhost')) {
+        source = 'Direct';
       } else if (ref.includes('google.') || ref.includes('bing.') || ref.includes('duckduckgo.')) {
         source = 'Organic Search';
       } else if (

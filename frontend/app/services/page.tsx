@@ -57,7 +57,7 @@ export default function ServicesPage() {
     url: `${SITE_CONFIG.domain}/services`,
     name: 'Services & Engineering Capabilities — SPANYX',
     description:
-      'Explore SPANYX software engineering capabilities: Autonomous AI Agents, SaaS Platforms, ERP Solutions, Business Websites, Scroll-Driven Animations, Brand Portfolios, Web Apps, and FinTech Platforms.',
+      'Explore SPANYX software engineering capabilities: Autonomous AI Agents, SaaS Platforms, ERP Solutions, Custom Software Development, Scroll-Driven Animations, Brand Portfolios, Web Apps, and FinTech Platforms.',
     isPartOf: {
       '@id': `${SITE_CONFIG.domain}/#website`,
     },

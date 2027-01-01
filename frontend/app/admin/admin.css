@@ -331,7 +331,7 @@ body:has(.admin-login-root) {
 }
 
 .admin-content {
-  padding: 28px 32px 48px;
+  padding: 16px 32px 48px;
   flex: 1;
   min-width: 0;
   max-width: 100%;
@@ -369,12 +369,7 @@ body:has(.admin-login-root) {
 }
 
 .admin-kpi-subtext {
-  font-size: 12px;
-  color: #10b981;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 4px;
+  display: none;
 }
 
 /* Filter Controls */

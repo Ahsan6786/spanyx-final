@@ -1011,7 +1011,7 @@ export default function ServiceDetailPage({
                       Brand &amp; Portfolio Websites
                     </Link>
                     <Link href="/what-we-create/business-websites" className="sdp-btn-secondary">
-                      Business Websites
+                      Custom Software Development
                     </Link>
                   </>
                 )}
@@ -1021,7 +1021,7 @@ export default function ServiceDetailPage({
                       Scroll-Driven Animations
                     </Link>
                     <Link href="/what-we-create/business-websites" className="sdp-btn-secondary">
-                      Business Websites
+                      Custom Software Development
                     </Link>
                   </>
                 )}

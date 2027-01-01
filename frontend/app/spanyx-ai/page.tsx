@@ -3,7 +3,6 @@ import SpanyxAiPageContent from '@/components/SpanyxAiPageContent';
 import { SITE_CONFIG } from '@/lib/seo/siteConfig';
 import {
   buildBreadcrumbSchema,
-  buildOrganizationSchema,
   buildServiceSchema,
 } from '@/lib/seo/schema';
 
@@ -45,7 +44,6 @@ export const metadata: Metadata = {
 };
 
 export default function SpanyxAiPage() {
-  const organizationSchema = buildOrganizationSchema();
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'SpanyXAi', url: '/spanyx-ai' },
@@ -63,7 +61,7 @@ export default function SpanyxAiPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([organizationSchema, breadcrumbSchema, serviceSchema]),
+          __html: JSON.stringify([breadcrumbSchema, serviceSchema]),
         }}
       />
       <SpanyxAiPageContent />

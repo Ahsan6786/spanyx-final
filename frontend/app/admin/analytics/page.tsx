@@ -137,7 +137,6 @@ export default function UnifiedAnalyticsPage() {
           <div key={card.label} className="admin-kpi-card spx-admin-overview-kpi-card">
             <span className="spx-admin-overview-kpi-label">{card.label}</span>
             <span className="spx-admin-overview-kpi-value">{card.value}</span>
-            <span className="spx-admin-overview-kpi-sub">{card.sub}</span>
           </div>
         ))}
       </div>

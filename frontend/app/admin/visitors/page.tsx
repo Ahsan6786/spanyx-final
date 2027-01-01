@@ -159,22 +159,13 @@ export default function AdminVisitorsPage() {
       <div
         style={{
           display: 'flex',
-          justifyContent: 'space-between',
+          justifyContent: 'flex-end',
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: 12,
           marginBottom: 18,
         }}
       >
-        <div>
-          <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0, color: 'var(--text-primary, #0f172a)' }}>
-            Audience Roster
-          </h2>
-          <p style={{ fontSize: 13, color: 'var(--text-muted, #64748b)', margin: '2px 0 0' }}>
-            First-party browsing history and engagement trails (No browser fingerprinting)
-          </p>
-        </div>
-
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <input
             type="search"

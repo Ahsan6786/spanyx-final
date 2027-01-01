@@ -2,7 +2,9 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import * as XLSX from 'xlsx';
 import AdminLayout from '@/components/admin/AdminLayout';
+import { fetchAdminJsonWithCache, getCachedAdminJson } from '@/lib/adminSwrCache';
 
 interface ContactItem {
   id: string;
@@ -94,14 +96,17 @@ export default function AdminCommunicationPage() {
   const [selectedTemplateId, setSelectedTemplateId] = useState('');
   const [htmlContent, setHtmlContent] = useState('');
   const [textContent, setTextContent] = useState('');
-  const [previewDevice, setPreviewDevice] = useState<'desktop' | 'mobile'>('desktop');
+  const [previewDevice, setPreviewDevice] = useState<'desktop' | 'mobile'>('mobile');
+  const [previewTheme, setPreviewTheme] = useState<'light' | 'dark'>('light');
+  const [isDraggingExcel, setIsDraggingExcel] = useState(false);
 
   // Recipient selection state
-  const [selectionMode, setSelectionMode] = useState<'all' | 'individual' | 'custom' | 'filtered'>('individual');
+  const [selectionMode, setSelectionMode] = useState<'all' | 'individual' | 'custom' | 'filtered'>('custom');
   const [selectedContactIds, setSelectedContactIds] = useState<string[]>([]);
   const [customEmailInput, setCustomEmailInput] = useState('');
   const [customEmails, setCustomEmails] = useState<string[]>([]);
   const [customEmailError, setCustomEmailError] = useState('');
+  const [bulkUploadNotice, setBulkUploadNotice] = useState('');
 
   // Template modal / editor
   const [templateCategoryFilter, setTemplateCategoryFilter] = useState('All');
@@ -122,37 +127,37 @@ export default function AdminCommunicationPage() {
     if (dateFrom) qs.set('dateFrom', dateFrom);
     if (dateTo) qs.set('dateTo', dateTo);
 
-    const res = await fetch(`/api/admin/communication/contacts?${qs.toString()}`);
-    const data = await res.json();
-    if (data.success) {
+    const url = `/api/admin/communication/contacts?${qs.toString()}`;
+    const cached = getCachedAdminJson(url);
+    if (cached?.success) {
+      setContacts(cached.contacts || []);
+      setContactSummary(cached.summary || { total: 0, eligible: 0, suppressed: 0 });
+      setFilterOptions(cached.filters || { sources: [], services: [] });
+    }
+
+    const data = await fetchAdminJsonWithCache(url);
+    if (data?.success) {
       setContacts(data.contacts || []);
       setContactSummary(data.summary || { total: 0, eligible: 0, suppressed: 0 });
       setFilterOptions(data.filters || { sources: [], services: [] });
     }
   };
 
-  const loadTemplatesAndCampaigns = async () => {
-    const [tplRes, cmpRes] = await Promise.all([
-      fetch('/api/admin/communication/templates'),
-      fetch('/api/admin/communication/campaigns'),
-    ]);
-    const tplData = await tplRes.json();
-    const cmpData = await cmpRes.json();
-
-    if (tplData.success) {
+  const applyTemplatesAndCampaigns = (tplData: any, cmpData: any) => {
+    if (tplData?.success) {
       const list: TemplateItem[] = tplData.templates || [];
       setTemplates(list);
       if (list.length > 0 && !htmlContent) {
-        const first = list[0];
-        setSelectedTemplateId(first.id);
-        setSubject(first.subject);
-        setPreviewText(first.preview_text || '');
-        setHtmlContent(first.html_content);
-        setTextContent(first.text_content || '');
+        const preferred = list.find((t) => t.id === 'tpl_dubai_erp_outreach') || list[0];
+        setSelectedTemplateId(preferred.id);
+        setSubject(preferred.subject);
+        setPreviewText(preferred.preview_text || '');
+        setHtmlContent(preferred.html_content);
+        setTextContent(preferred.text_content || '');
       }
     }
 
-    if (cmpData.success) {
+    if (cmpData?.success) {
       setCampaigns(cmpData.campaigns || []);
       const sc = cmpData.senderConfig;
       if (sc?.identities) {
@@ -167,6 +172,20 @@ export default function AdminCommunicationPage() {
         }
       }
     }
+  };
+
+  const loadTemplatesAndCampaigns = async () => {
+    const cachedTpl = getCachedAdminJson('/api/admin/communication/templates');
+    const cachedCmp = getCachedAdminJson('/api/admin/communication/campaigns');
+    if (cachedTpl || cachedCmp) {
+      applyTemplatesAndCampaigns(cachedTpl, cachedCmp);
+    }
+
+    const [tplData, cmpData] = await Promise.all([
+      fetchAdminJsonWithCache('/api/admin/communication/templates'),
+      fetchAdminJsonWithCache('/api/admin/communication/campaigns'),
+    ]);
+    applyTemplatesAndCampaigns(tplData, cmpData);
   };
 
   useEffect(() => {
@@ -231,6 +250,67 @@ export default function AdminCommunicationPage() {
 
     setCustomEmails((prev) => Array.from(new Set([...prev, ...parts])));
     setCustomEmailInput('');
+  };
+
+  const processExcelFile = async (file: File) => {
+    setCustomEmailError('');
+    setBulkUploadNotice('');
+
+    try {
+      const buffer = await file.arrayBuffer();
+      const workbook = XLSX.read(buffer, { type: 'array' });
+      const firstSheetName = workbook.SheetNames[0];
+      if (!firstSheetName) {
+        setCustomEmailError('No sheet found in the uploaded file.');
+        return;
+      }
+
+      const sheet = workbook.Sheets[firstSheetName];
+      const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, defval: '' });
+      if (!rows || rows.length === 0) {
+        setCustomEmailError('The uploaded file is empty.');
+        return;
+      }
+
+      const headerRow = rows[0].map((cell) => String(cell ?? '').trim().toLowerCase());
+      const emailColIdx = headerRow.findIndex((h) => h === 'email' || h === 'emails' || h === 'email address');
+      const colIdx = emailColIdx >= 0 ? emailColIdx : 0;
+      const startRow = emailColIdx >= 0 ? 1 : 0;
+
+      const validEmails: string[] = [];
+      let skipped = 0;
+
+      for (let i = startRow; i < rows.length; i++) {
+        const raw = String(rows[i]?.[colIdx] ?? '').trim().toLowerCase();
+        if (!raw) continue;
+        if (EMAIL_RE.test(raw)) {
+          validEmails.push(raw);
+        } else {
+          skipped++;
+        }
+      }
+
+      if (validEmails.length === 0) {
+        setCustomEmailError('No valid email addresses found in the Email column.');
+        return;
+      }
+
+      const uniqueIncoming = Array.from(new Set(validEmails));
+      setCustomEmails((prev) => Array.from(new Set([...prev, ...uniqueIncoming])));
+      setBulkUploadNotice(
+        `Loaded ${uniqueIncoming.length} email${uniqueIncoming.length === 1 ? '' : 's'} from ${file.name}${
+          skipped > 0 ? ` (${skipped} invalid skipped)` : ''
+        }.`
+      );
+    } catch {
+      setCustomEmailError('Could not read Excel/CSV file. Please upload a valid .xlsx, .xls, or .csv file.');
+    }
+  };
+
+  const handleBulkExcelUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (file) await processExcelFile(file);
   };
 
   const eligibleFilteredContacts = useMemo(() => {
@@ -412,82 +492,15 @@ export default function AdminCommunicationPage() {
           </button>
         </div>
 
-        {/* TAB 1: CAMPAIGN COMPOSER + RECIPIENT SELECTION + LIVE PREVIEW */}
+        {/* TAB 1: CAMPAIGN COMPOSER — 1. RECIPIENTS & LIVE VIEWER (LEFT) + 2. TEMPLATE & CONTENT (RIGHT) */}
         {activeTab === 'composer' && (
           <div className="comm-grid-2">
-            {/* Left Column: Details, Recipients & Editor */}
+            {/* Left Column: 1. Recipients + Live Email Viewer */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              <div className="comm-card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>Campaign Details</h2>
-
-                <div className="comm-form-grid-2">
-                  <div className="comm-field">
-                    <label className="comm-label">Campaign Name</label>
-                    <input className="comm-input" value={campaignName} onChange={(e) => setCampaignName(e.target.value)} />
-                  </div>
-                  <div className="comm-field">
-                    <label className="comm-label">Category</label>
-                    <select className="comm-select" value={emailCategory} onChange={(e) => setEmailCategory(e.target.value as any)}>
-                      <option value="marketing">Marketing</option>
-                      <option value="newsletter">Newsletter</option>
-                      <option value="transactional">Transactional</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="comm-form-grid-2">
-                  <div className="comm-field">
-                    <label className="comm-label">Sender Identity</label>
-                    <select
-                      className="comm-select"
-                      value={senderEmail}
-                      onChange={(e) => {
-                        const chosen = senders.find((s) => s.email === e.target.value);
-                        setSenderEmail(e.target.value);
-                        if (chosen) setSenderName(chosen.name);
-                      }}
-                    >
-                      {senders.map((s) => (
-                        <option key={s.email} value={s.email}>
-                          {s.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="comm-field">
-                    <label className="comm-label">Template</label>
-                    <select
-                      className="comm-select"
-                      value={selectedTemplateId}
-                      onChange={(e) => {
-                        const found = templates.find((t) => t.id === e.target.value);
-                        if (found) applyTemplateToComposer(found);
-                      }}
-                    >
-                      {templates.map((t) => (
-                        <option key={t.id} value={t.id}>
-                          {t.name} ({t.category})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="comm-field">
-                  <label className="comm-label">Email Subject</label>
-                  <input className="comm-input" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Enter subject line..." />
-                </div>
-
-                <div className="comm-field">
-                  <label className="comm-label">Preview Text</label>
-                  <input className="comm-input" value={previewText} onChange={(e) => setPreviewText(e.target.value)} placeholder="Optional inbox preheader text..." />
-                </div>
-              </div>
-
-              {/* Recipient Selection */}
+              {/* 1. Recipients */}
               <div className="comm-card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div className="comm-header-row">
-                  <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>Recipients</h2>
+                  <h2 style={{ margin: 0, fontSize: 15.5, fontWeight: 700 }}>1. Recipients</h2>
                   <span style={{ fontSize: 13, fontWeight: 700, color: '#1d5cff' }}>
                     {resolvedRecipientCount} Selected
                   </span>
@@ -495,9 +508,9 @@ export default function AdminCommunicationPage() {
 
                 <div className="comm-tabs comm-tabs--main">
                   {[
+                    { id: 'custom', label: 'Excel / Manual' },
+                    { id: 'individual', label: 'Contacts' },
                     { id: 'all', label: 'All Contacts' },
-                    { id: 'individual', label: 'Individual' },
-                    { id: 'custom', label: 'Custom Emails' },
                     { id: 'filtered', label: 'Filter' },
                   ].map((m) => (
                     <button
@@ -562,7 +575,7 @@ export default function AdminCommunicationPage() {
                       </button>
                     </div>
 
-                    <div className="comm-table-wrap" style={{ maxHeight: 240, overflowY: 'auto' }}>
+                    <div className="comm-table-wrap" style={{ maxHeight: 220, overflowY: 'auto' }}>
                       <table className="comm-table">
                         <thead>
                           <tr>
@@ -607,10 +620,56 @@ export default function AdminCommunicationPage() {
 
                 {selectionMode === 'custom' && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <label
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                        setIsDraggingExcel(true);
+                      }}
+                      onDragLeave={() => setIsDraggingExcel(false)}
+                      onDrop={async (e) => {
+                        e.preventDefault();
+                        setIsDraggingExcel(false);
+                        const file = e.dataTransfer.files?.[0];
+                        if (file) await processExcelFile(file);
+                      }}
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 6,
+                        padding: '22px 16px',
+                        border: `1.5px dashed ${isDraggingExcel ? '#007ec6' : 'var(--border-color, #cbd5e1)'}`,
+                        borderRadius: 10,
+                        background: isDraggingExcel ? 'rgba(0, 126, 198, 0.06)' : 'var(--surface-subtle, #f8fafc)',
+                        cursor: 'pointer',
+                        textAlign: 'center',
+                        transition: 'border-color 0.15s ease, background 0.15s ease',
+                      }}
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" style={{ color: '#64748b' }}>
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" strokeLinecap="round" strokeLinejoin="round" />
+                        <polyline points="17 8 12 3 7 8" strokeLinecap="round" strokeLinejoin="round" />
+                        <line x1="12" y1="3" x2="12" y2="15" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-primary, #0f172a)' }}>
+                        Drag &amp; drop .xlsx, .xls, or .csv here, or click to browse
+                      </span>
+                      <span style={{ fontSize: 11.5, color: 'var(--text-muted, #64748b)' }}>
+                        Expected column: Email
+                      </span>
+                      <input
+                        type="file"
+                        accept=".xlsx,.xls,.csv"
+                        onChange={handleBulkExcelUpload}
+                        style={{ display: 'none' }}
+                      />
+                    </label>
+
                     <div style={{ display: 'flex', gap: 8 }}>
                       <input
                         className="comm-input"
-                        placeholder="Enter comma or space separated email addresses..."
+                        placeholder="Or enter comma / space separated email addresses..."
                         value={customEmailInput}
                         onChange={(e) => setCustomEmailInput(e.target.value)}
                         onKeyDown={(e) => {
@@ -623,71 +682,216 @@ export default function AdminCommunicationPage() {
                       <button type="button" className="comm-btn-primary" onClick={handleAddCustomEmails}>
                         Add
                       </button>
+                      {customEmails.length > 0 && (
+                        <button
+                          type="button"
+                          className="comm-btn-secondary"
+                          onClick={() => {
+                            setCustomEmails([]);
+                            setBulkUploadNotice('');
+                          }}
+                        >
+                          Clear ({customEmails.length})
+                        </button>
+                      )}
                     </div>
+                    {bulkUploadNotice && <div style={{ color: '#059669', fontSize: 12.5, fontWeight: 600 }}>{bulkUploadNotice}</div>}
                     {customEmailError && <div style={{ color: '#dc2626', fontSize: 12.5 }}>{customEmailError}</div>}
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                      {customEmails.map((em) => (
-                        <span key={em} className="comm-badge is-opened" style={{ gap: 6 }}>
-                          {em}
-                          <button
-                            type="button"
-                            onClick={() => setCustomEmails((prev) => prev.filter((x) => x !== em))}
-                            style={{ border: 'none', background: 'none', cursor: 'pointer', fontWeight: 700, color: 'inherit' }}
-                          >
-                            &times;
-                          </button>
-                        </span>
-                      ))}
-                    </div>
+                    {customEmails.length > 0 && (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, maxHeight: 110, overflowY: 'auto' }}>
+                        {customEmails.map((em) => (
+                          <span key={em} className="comm-badge is-opened" style={{ gap: 6 }}>
+                            {em}
+                            <button
+                              type="button"
+                              onClick={() => setCustomEmails((prev) => prev.filter((x) => x !== em))}
+                              style={{ border: 'none', background: 'none', cursor: 'pointer', fontWeight: 700, color: 'inherit' }}
+                            >
+                              &times;
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
 
-              {/* Content Editor */}
-              <div className="comm-card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                <div className="comm-header-row">
-                  <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>Email Content</h2>
+              {/* Live Email Viewer */}
+              <div className="comm-card">
+                <div className="comm-header-row" style={{ marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
+                  <h2 style={{ margin: 0, fontSize: 15.5, fontWeight: 700 }}>Live Email Viewer</h2>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    <div className="comm-tabs comm-tabs--main" style={{ margin: 0 }}>
+                      <button
+                        type="button"
+                        className={`comm-tab-btn ${previewTheme === 'light' ? 'is-active' : ''}`}
+                        onClick={() => setPreviewTheme('light')}
+                      >
+                        Light
+                      </button>
+                      <button
+                        type="button"
+                        className={`comm-tab-btn ${previewTheme === 'dark' ? 'is-active' : ''}`}
+                        onClick={() => setPreviewTheme('dark')}
+                      >
+                        Dark
+                      </button>
+                    </div>
+                    <div className="comm-tabs comm-tabs--main" style={{ margin: 0 }}>
+                      <button
+                        type="button"
+                        className={`comm-tab-btn ${previewDevice === 'desktop' ? 'is-active' : ''}`}
+                        onClick={() => setPreviewDevice('desktop')}
+                      >
+                        Desktop
+                      </button>
+                      <button
+                        type="button"
+                        className={`comm-tab-btn ${previewDevice === 'mobile' ? 'is-active' : ''}`}
+                        onClick={() => setPreviewDevice('mobile')}
+                      >
+                        Mobile
+                      </button>
+                    </div>
+                  </div>
                 </div>
-                <textarea className="comm-textarea" value={htmlContent} onChange={(e) => setHtmlContent(e.target.value)} />
-                <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-                  <button type="button" className="comm-btn-secondary" disabled={isSubmitting} onClick={() => submitCampaign('draft')}>
-                    Save as Draft
-                  </button>
-                  <button
-                    type="button"
-                    className="comm-btn-primary"
-                    disabled={isSubmitting || resolvedRecipientCount === 0}
-                    onClick={() => setShowConfirmModal(true)}
-                  >
-                    Review &amp; Send ({resolvedRecipientCount})
-                  </button>
+                <div style={{ fontSize: 12, color: '#64748b', marginBottom: 10, lineHeight: 1.5 }}>
+                  <div>
+                    <strong>From:</strong> {senderName || 'SPANYX'} &lt;{senderEmail || 'contact@spanyx.in'}&gt; &nbsp;&nbsp;
+                    <strong>To:</strong> ahsan@example.com
+                  </div>
+                  <div>
+                    <strong>Subject:</strong> {subject || '(No subject)'}
+                  </div>
+                </div>
+                <div
+                  className="comm-preview-frame-wrap"
+                  style={{
+                    background: previewTheme === 'dark' ? '#0f172a' : '#f8fafc',
+                    padding: previewDevice === 'mobile' ? '16px 12px' : '8px',
+                    borderRadius: 10,
+                    display: 'flex',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <iframe
+                    title="Email Live Preview"
+                    className="comm-preview-iframe"
+                    style={{
+                      width: previewDevice === 'mobile' ? '360px' : '100%',
+                      borderRadius: previewDevice === 'mobile' ? 24 : 8,
+                      border: previewDevice === 'mobile' ? '8px solid #1e293b' : '1px solid #e2e8f0',
+                      background: '#ffffff',
+                      filter: previewTheme === 'dark' ? 'invert(0.92) hue-rotate(180deg)' : 'none',
+                    }}
+                    srcDoc={livePreviewHtml}
+                  />
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Live Desktop / Mobile Preview */}
-            <div className="comm-card" style={{ position: 'sticky', top: 20 }}>
-              <div className="comm-header-row" style={{ marginBottom: 12 }}>
-                <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>Live Email Preview</h2>
-                <div className="comm-tabs comm-tabs--main">
-                  <button type="button" className={`comm-tab-btn ${previewDevice === 'desktop' ? 'is-active' : ''}`} onClick={() => setPreviewDevice('desktop')}>
-                    Desktop
-                  </button>
-                  <button type="button" className={`comm-tab-btn ${previewDevice === 'mobile' ? 'is-active' : ''}`} onClick={() => setPreviewDevice('mobile')}>
-                    Mobile
-                  </button>
+            {/* Right Column: 2. Email Template & Content */}
+            <div className="comm-card" style={{ display: 'flex', flexDirection: 'column', gap: 14, position: 'sticky', top: 20 }}>
+              <div className="comm-header-row">
+                <h2 style={{ margin: 0, fontSize: 15.5, fontWeight: 700 }}>2. Email Template &amp; Content</h2>
+              </div>
+
+              <div className="comm-form-grid-2">
+                <div className="comm-field">
+                  <label className="comm-label">Campaign Name</label>
+                  <input className="comm-input" value={campaignName} onChange={(e) => setCampaignName(e.target.value)} />
+                </div>
+                <div className="comm-field">
+                  <label className="comm-label">Category</label>
+                  <select className="comm-select" value={emailCategory} onChange={(e) => setEmailCategory(e.target.value as any)}>
+                    <option value="marketing">Marketing</option>
+                    <option value="newsletter">Newsletter</option>
+                    <option value="transactional">Transactional</option>
+                  </select>
                 </div>
               </div>
-              <div style={{ fontSize: 12.5, color: '#64748b', marginBottom: 10 }}>
-                <strong>Subject:</strong> {subject || '(No subject)'}
+
+              <div className="comm-form-grid-2">
+                <div className="comm-field">
+                  <label className="comm-label">Sender Identity</label>
+                  <select
+                    className="comm-select"
+                    value={senderEmail}
+                    onChange={(e) => {
+                      const chosen = senders.find((s) => s.email === e.target.value);
+                      setSenderEmail(e.target.value);
+                      if (chosen) setSenderName(chosen.name);
+                    }}
+                  >
+                    {senders.map((s) => (
+                      <option key={s.email} value={s.email}>
+                        {s.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="comm-field">
+                  <label className="comm-label">Template</label>
+                  <select
+                    className="comm-select"
+                    value={selectedTemplateId}
+                    onChange={(e) => {
+                      const found = templates.find((t) => t.id === e.target.value);
+                      if (found) applyTemplateToComposer(found);
+                    }}
+                  >
+                    {templates.map((t) => (
+                      <option key={t.id} value={t.id}>
+                        {t.name} ({t.category})
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
-              <div className="comm-preview-frame-wrap">
-                <iframe
-                  title="Email Live Preview"
-                  className="comm-preview-iframe"
-                  style={{ width: previewDevice === 'mobile' ? '375px' : '100%' }}
-                  srcDoc={livePreviewHtml}
-                />
+
+              <div className="comm-field">
+                <label className="comm-label">Subject</label>
+                <input className="comm-input" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Enter subject line..." />
+              </div>
+
+              <div className="comm-field">
+                <label className="comm-label">Preview Text</label>
+                <input className="comm-input" value={previewText} onChange={(e) => setPreviewText(e.target.value)} placeholder="Optional inbox preheader text..." />
+              </div>
+
+              <div className="comm-field" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+                  <label className="comm-label" style={{ margin: 0 }}>Content</label>
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    {['{{name}}', '{{company}}', '{{email}}'].map((token) => (
+                      <button
+                        key={token}
+                        type="button"
+                        className="comm-btn-secondary"
+                        style={{ padding: '3px 8px', fontSize: 11.5 }}
+                        onClick={() => setHtmlContent((prev) => `${prev}${token}`)}
+                      >
+                        + {token}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <textarea className="comm-textarea" style={{ minHeight: 280 }} value={htmlContent} onChange={(e) => setHtmlContent(e.target.value)} />
+              </div>
+
+              <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+                <button type="button" className="comm-btn-secondary" disabled={isSubmitting} onClick={() => submitCampaign('draft')}>
+                  Save as Draft
+                </button>
+                <button
+                  type="button"
+                  className="comm-btn-primary"
+                  disabled={isSubmitting || resolvedRecipientCount === 0}
+                  onClick={() => setShowConfirmModal(true)}
+                >
+                  Review &amp; Send ({resolvedRecipientCount})
+                </button>
               </div>
             </div>
           </div>

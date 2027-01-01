@@ -1,12 +1,13 @@
 export const SITE_CONFIG = {
   name: 'SPANYX',
+  alternateName: 'Spanyx',
   legalName: 'SPANYX',
   domain: 'https://spanyx.in',
   tagline: 'Custom Software Development Company',
   description:
     'SPANYX builds custom software, enterprise ERP systems, SaaS platforms, and AI agents for businesses worldwide, engineered from Pune, India.',
   email: 'spanyx.ai@gmail.com',
-  logoUrl: 'https://spanyx.in/logos/small-logo.png',
+  logoUrl: 'https://spanyx.in/logos/spanyx-final-logo-done.png',
   defaultOgImage: 'https://spanyx.in/images/hero/long1.webp',
   themeColor: '#ffffff',
   locale: 'en_US',

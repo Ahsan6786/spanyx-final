@@ -8,6 +8,7 @@ import { prewarmIndustryImage } from '@/lib/performance/imagePrewarm';
 interface IndustriesPreviewProps {
   onOpenContact?: (buttonEl: HTMLElement) => void;
   title?: string;
+  subtitle?: string;
 }
 
 const PAGE_SIZE = 4;
@@ -18,6 +19,7 @@ function pad2(n: number): string {
 
 export default function IndustriesPreview({
   title = 'Custom Software Development for 16+ Global Industries',
+  subtitle = 'Sector-specific web platforms, custom ERP systems, and AI workflows built for compliance and scale.',
 }: IndustriesPreviewProps) {
   const [page, setPage] = useState(0);
   const total = INDUSTRIES_SUMMARY.length;
@@ -47,6 +49,9 @@ export default function IndustriesPreview({
           <h2 id="industries-preview-title" className="landing-section-title">
             {title}
           </h2>
+          <p className="landing-section-subtitle">
+            {subtitle}
+          </p>
         </div>
 
         {/* Top Bar: Prev/Next Controls on Right */}

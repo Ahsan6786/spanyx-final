@@ -117,7 +117,7 @@ const SERVICES_DROPDOWN_ITEMS = [
   { label: 'AI Agents', href: '/what-we-create/ai-agents' },
   { label: 'SaaS Platforms', href: '/what-we-create/saas-platforms' },
   { label: 'ERP Solutions', href: '/what-we-create/erp-solutions' },
-  { label: 'Business Websites', href: '/what-we-create/business-websites' },
+  { label: 'Custom Software Development', href: '/what-we-create/business-websites' },
   { label: 'Trading & FinTech', href: '/what-we-create/trading-fintech-platforms' },
   { label: 'Web Applications', href: '/what-we-create/web-applications' },
   { label: 'Scroll Animations', href: '/what-we-create/scroll-driven-animations' },

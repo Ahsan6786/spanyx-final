@@ -15,7 +15,7 @@ function getLogoUrl(): string {
   const explicit = (process.env.EMAIL_LOGO_URL || '').trim();
   if (explicit) return explicit;
   const base = (process.env.FRONTEND_URL || 'https://spanyx.in').replace(/\/+$/, '');
-  return `${base}/logos/logo.webp`;
+  return `${base}/logos/spanyx-final-logo-done.png`;
 }
 
 function wrapCleanEmail(options: {
@@ -24,6 +24,7 @@ function wrapCleanEmail(options: {
   heading: string;
   paragraphs: string[];
   highlights?: string[];
+  closingParagraphs?: string[];
   ctaLabel: string;
   ctaUrl: string;
   isMarketing?: boolean;
@@ -49,6 +50,16 @@ function wrapCleanEmail(options: {
             )
             .join('')}
         </table>`
+      : '';
+
+  const closingHtml =
+    options.closingParagraphs && options.closingParagraphs.length > 0
+      ? options.closingParagraphs
+          .map(
+            (p) =>
+              `<p class="spx-text-secondary" style="margin:0 0 14px 0; font-size:15px; line-height:1.68; color:#475569 !important;">${p}</p>`
+          )
+          .join('\n')
       : '';
 
   return `<!DOCTYPE html>
@@ -113,6 +124,7 @@ function wrapCleanEmail(options: {
               </h1>
               ${bodyHtml}
               ${highlightsHtml}
+              ${closingHtml}
               <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;">
                 <tr>
                   <td bgcolor="#1D5CFF" style="background-color:#1D5CFF !important; border-radius:6px;">
@@ -370,6 +382,58 @@ export const DEFAULT_MARKETING_TEMPLATES: EmailTemplateSeed[] = [
       isMarketing: true,
     }),
     textContent: 'Hi {{name}}, View SPANYX industry solutions at https://spanyx.in/industries',
+  },
+  {
+    id: 'tpl_dubai_erp_outreach',
+    slug: 'dubai-ai-erp-outreach',
+    name: 'Dubai AI ERP Outreach (Simple)',
+    category: 'marketing',
+    subject: 'AI-powered ERP for {{company}}',
+    previewText: 'Bring accounting, inventory, and orders into one AI-powered ERP system.',
+    htmlContent: wrapCleanEmail({
+      title: 'Spanyx — AI-Powered ERP Systems',
+      preheader: 'Bring accounting, inventory, and orders into one AI-powered ERP system.',
+      heading: 'One ERP system with AI built in.',
+      paragraphs: [
+        'Hi there,',
+        'I’m Ahsan from Spanyx in Dubai. We build ERP systems with AI built in.',
+        'As companies grow, teams often end up copying data between accounting, inventory and order tools. We bring these into one system, where AI can help to:',
+      ],
+      highlights: [
+        'Forecast demand from your sales history',
+        'Read invoices and cut manual typing',
+        'Flag unusual transactions for your team to check',
+      ],
+      closingParagraphs: [
+        'Is improving your current system something {{company}} is considering this year? If so, would a 15-minute call be useful?',
+        'Best regards,<br/><strong>Ahsan</strong><br/>Spanyx &middot; <a href="https://spanyx.in" style="color:#1D5CFF; text-decoration:none;">spanyx.in</a><br/>Sheikh Zayed Road, Dubai, UAE',
+        '<span style="font-size:13px; color:#64748b;">If you’d rather not hear from me, just reply &ldquo;no thanks&rdquo; and I won’t email again.</span>',
+      ],
+      ctaLabel: 'Visit SPANYX Website',
+      ctaUrl: 'https://spanyx.in',
+      isMarketing: true,
+    }),
+    textContent: [
+      'Hi there,',
+      '',
+      "I'm Ahsan from Spanyx in Dubai. We build ERP systems with AI built in.",
+      '',
+      'As companies grow, teams often end up copying data between accounting, inventory and order tools. We bring these into one system, where AI can help to:',
+      '',
+      '- forecast demand from your sales history',
+      '- read invoices and cut manual typing',
+      '- flag unusual transactions for your team to check',
+      '',
+      'Is improving your current system something {{company}} is considering this year? If so, would a 15-minute call be useful?',
+      '',
+      'Best regards,',
+      'Ahsan',
+      'Spanyx',
+      'https://spanyx.in',
+      'Sheikh Zayed Road, Dubai, UAE',
+      '',
+      'If you’d rather not hear from me, just reply "no thanks" and I won’t email again.',
+    ].join('\n'),
   },
 ];
 

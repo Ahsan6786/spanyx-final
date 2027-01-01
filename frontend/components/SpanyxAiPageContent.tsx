@@ -340,9 +340,6 @@ export default function SpanyxAiPageContent() {
         <section className="spxai-section spxai-sec-light">
           <div className="spxai-container">
             <div className="spxai-section-head spxai-section-head-wide">
-              <p className="spxai-eyebrow">
-                Enterprise AI Development Company | SPANYX AI
-              </p>
               <h2 className="spxai-h2">
                 Enterprise AI Development &amp; Custom Software Engineering
               </h2>
@@ -549,35 +546,6 @@ export default function SpanyxAiPageContent() {
                     <p>{card.desc}</p>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 8. THE SPANYXAI KNOWLEDGE CENTRE (Light-Alt Theme) */}
-        <section className="spxai-section spxai-sec-light-alt spxai-knowledge-sec">
-          <div className="spxai-container">
-            <div className="spxai-split-head">
-              <h2 className="spxai-h2">
-                SpanyXAi Engineering Guides &amp; AI Insights
-              </h2>
-              <Link href="/blog" className="spxai-outline-pill">
-                View All AI Blogs →
-              </Link>
-            </div>
-
-            <div className="spxai-knowledge-row">
-              {KNOWLEDGE_ARTICLES.map((art) => (
-                <Link
-                  key={art.href}
-                  href={art.href}
-                  className="spxai-knowledge-card"
-                >
-                  <div className="spxai-knowledge-img-wrap">
-                    <img src={art.img} alt={art.title} loading="lazy"  width={1200} height={800}/>
-                  </div>
-                  <h3>{art.title}</h3>
-                </Link>
               ))}
             </div>
           </div>

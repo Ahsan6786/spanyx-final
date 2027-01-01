@@ -1371,10 +1371,10 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
   {
     "id": "business-websites",
     "slug": "business-websites",
-    "shortLabel": "Websites",
-    "title": "Business Websites",
-    "subtitle": "Clean, fast websites that help customers trust your company",
-    "coverHeadline": "High-Speed Business Websites Built to Win Trust",
+    "shortLabel": "Custom Software",
+    "title": "Custom Software Development",
+    "subtitle": "Tailored web, mobile, and cloud software engineered for your exact workflows",
+    "coverHeadline": "Custom Software Development Built to Scale",
     "coverSummary": "We design and develop high-speed corporate websites engineered for Core Web Vitals, technical SEO clarity, and B2B lead conversion. Built with semantic Next.js architecture, structured schema markup, and direct CRM or WhatsApp routing, every site earns buyer trust across Asia, the GCC, Europe, and global markets.",
     "image": "/images/services/we.webp",
     "mobileImage": "/images/services/we-768.webp",
@@ -1708,12 +1708,12 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategoryDetail[] = [
         "answer": "Content works best as a joint effort: you supply facts and examples, and the structure and wording are refined together. Confirm scope in the estimate."
       }
     ],
-    "heroTitle": "Business Website Development Company",
-    "heroImageAlt": "Business Website Development Company by Spanyx",
-    "offerHeading": "Business Websites services we offer",
-    "processHeading": "How We Build Business Websites",
-    "faqHeading": "Business Websites FAQs",
-    "ctaButtonLabel": "Get a Website Quote"
+    "heroTitle": "Custom Software Development Company",
+    "heroImageAlt": "Custom Software Development Company by Spanyx",
+    "offerHeading": "Custom Software Development services we offer",
+    "processHeading": "How We Build Custom Software",
+    "faqHeading": "Custom Software Development FAQs",
+    "ctaButtonLabel": "Get a Software Quote"
   },
   {
     "id": "scroll-driven-animations",

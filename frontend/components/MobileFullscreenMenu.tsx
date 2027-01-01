@@ -67,7 +67,7 @@ const SIDEBAR_NAV_ITEMS: SidebarNavItem[] = [
       { label: 'AI Agents', href: '/what-we-create/ai-agents' },
       { label: 'SaaS Platforms', href: '/what-we-create/saas-platforms' },
       { label: 'ERP Solutions', href: '/what-we-create/erp-solutions' },
-      { label: 'Business Websites', href: '/what-we-create/business-websites' },
+      { label: 'Custom Software Development', href: '/what-we-create/business-websites' },
       { label: 'Trading & FinTech', href: '/what-we-create/trading-fintech-platforms' },
       { label: 'Web Applications', href: '/what-we-create/web-applications' },
       { label: 'Scroll Animations', href: '/what-we-create/scroll-driven-animations' },
@@ -250,7 +250,7 @@ export default function MobileFullscreenMenu({
             <img
               src="/logos/spanyx-final-logo-done.png"
               alt="SPANYX"
-              className="spx-mfm-logo-img"
+              className="spx-mfm-logo-img spx-mfm-logo-img--light"
               loading="eager"
              width={600} height={200}/>
           </Link>
@@ -261,19 +261,7 @@ export default function MobileFullscreenMenu({
             onClick={onClose}
             aria-label="Close navigation menu"
           >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
+            CLOSE
           </button>
         </div>
 
@@ -358,56 +346,15 @@ export default function MobileFullscreenMenu({
           })}
         </nav>
 
-        {/* Bottom Contact CTA & Instagram */}
+        {/* Bottom Contact CTA */}
         <div className="spx-mfm-bottom">
-          <div className="spx-mfm-bottom-row">
-            <a
-              href="https://www.instagram.com/spany_x?bqrl=MXVrZ3o3NThyN3lmdA%3D%3D"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="spx-mfm-ig-btn"
-              aria-label="Follow SPANYX on Instagram"
-              title="Instagram"
-              onClick={onClose}
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg>
-            </a>
-            <button
-              type="button"
-              className="spx-mfm-cta-btn"
-              onClick={handleCtaClick}
-            >
-              <span>Contact Us</span>
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </button>
-          </div>
+          <button
+            type="button"
+            className="spx-mfm-cta-btn"
+            onClick={handleCtaClick}
+          >
+            CONTACT US
+          </button>
         </div>
       </aside>
     </div>,
