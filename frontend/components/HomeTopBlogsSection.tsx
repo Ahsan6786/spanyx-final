@@ -63,7 +63,6 @@ export default function HomeTopBlogsSection() {
                   <span>{post.readTime} min read</span>
                 </div>
                 <h3 className="spx-home-blog-title">{post.title}</h3>
-                <p className="spx-home-blog-excerpt">{post.excerpt}</p>
                 <span className="spx-home-blog-cta">Read Article →</span>
               </div>
             </Link>

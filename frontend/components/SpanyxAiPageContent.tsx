@@ -232,8 +232,9 @@ export default function SpanyxAiPageContent() {
     // Prevent mobile address-bar resize from triggering ScrollTrigger layout jumps
     ScrollTrigger.config({ ignoreMobileResize: true });
 
-    // Scrub Cloud AI Infrastructure & Foundation Model Ecosystems while CSS sticky pins the viewport
-    const ctx = gsap.context(() => {
+    // Scrub Cloud AI Infrastructure & Foundation Model Ecosystems on desktop only (native 60fps scroll on mobile)
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1024px)', () => {
       const section = ecosystemsRef.current;
       if (section) {
         const total = TECH_PARTNERS.length;
@@ -254,11 +255,11 @@ export default function SpanyxAiPageContent() {
           },
         });
       }
-    }, rootRef);
+    });
 
     return () => {
       io.disconnect();
-      ctx.revert();
+      mm.revert();
     };
   }, []);
 

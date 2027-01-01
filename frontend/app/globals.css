@@ -2888,12 +2888,13 @@ main,
     padding: 0 !important;
   }
 
-  /* 1. Header: Left Logo, Right Compact Menu, Hide Contact Us, No Overlap */
+  /* 1. Header: Sticky Top Bar on Mobile across all pages */
   .site-header {
-    position: relative !important;
+    position: sticky !important;
+    top: 0 !important;
     width: 100% !important;
     margin-bottom: 0 !important;
-    z-index: 100 !important;
+    z-index: 120 !important;
     display: block !important;
     box-sizing: border-box !important;
     flex-shrink: 0 !important;
@@ -3538,9 +3539,9 @@ main,
   align-items: center;
   justify-content: space-between;
   padding: max(18px, env(safe-area-inset-top, 18px)) 24px 18px;
-  border-bottom: none;
+  border-bottom: 1px solid #e5e7eb;
   flex-shrink: 0;
-  background: #0b0d12;
+  background: #fafafa;
 }
 
 .spx-mfm-logo-link {
@@ -3559,17 +3560,13 @@ main,
   display: block;
 }
 
-.spx-mfm-logo-img--light {
-  filter: brightness(0) invert(1);
-}
-
 .spx-mfm-close-btn {
   padding: 8px 16px;
   flex-shrink: 0;
   border-radius: 0;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  color: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  color: #0f172a;
   font-family: var(--font);
   font-size: 11px;
   font-weight: 600;
@@ -3584,8 +3581,8 @@ main,
 
 .spx-mfm-close-btn:hover,
 .spx-mfm-close-btn:active {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.45);
 }
 
 .spx-mfm-nav {
@@ -6999,7 +6996,7 @@ body.contact-open {
   background-color: #ffffff;
   color: #060e24;
   font-family: var(--font);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .about-container {
@@ -11021,7 +11018,7 @@ body.contact-open {
   color: #060e24;
   font-family: var(--font-inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .legal-main {
@@ -11270,12 +11267,10 @@ body.contact-open {
 @keyframes applePageFadeIn {
   0% {
     opacity: 0;
-    transform: translateY(8px) scale(0.998);
   }
 
   100% {
     opacity: 1;
-    transform: none;
   }
 }
 
@@ -12092,7 +12087,7 @@ body.is-page-navigating .legal-page {
   color: #060e24;
   min-height: 100vh;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .services-main {
@@ -15276,11 +15271,11 @@ body.is-page-navigating .legal-page {
    ========================================================================== */
 .ind-has-top-banner .sdp-header,
 .ind-has-top-banner .about-header-wrapper {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 120;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 500 !important;
   background: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -21480,12 +21475,28 @@ html.spxai-hide-scrollbar body::-webkit-scrollbar {
   }
 
   .spxai-ecosystems-section {
-    height: 260vh;
-    height: 260svh;
+    height: auto;
+    padding: 56px 0;
   }
 
   .spxai-ecosystems-pin {
-    padding: 76px 0 24px;
+    position: static;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .spxai-ecosystems-h2-one-line {
+    font-size: clamp(21px, 5.2vw, 28px);
+    line-height: 1.24;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .spxai-ecosystems-lead-one-line {
+    font-size: 14.5px;
+    line-height: 1.55;
+    white-space: normal;
   }
 
   .spxai-partners-showcase {

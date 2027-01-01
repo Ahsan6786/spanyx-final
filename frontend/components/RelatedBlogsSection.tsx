@@ -54,7 +54,6 @@ export default function RelatedBlogsSection({
               <span className="sdp-reading-source">{blog.category}</span>
               <span className="sdp-reading-date">{blog.readTime} min read</span>
               <h3 className="sdp-reading-card-title">{blog.title}</h3>
-              <p className="sdp-reading-card-desc">{blog.excerpt}</p>
               <span className="sdp-reading-cta">Read Now</span>
             </Link>
           ))}

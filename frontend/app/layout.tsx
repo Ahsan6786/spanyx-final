@@ -24,7 +24,7 @@ const satoshi = localFont({
   ],
   variable: '--font-satoshi',
   display: 'swap',
-  preload: true,
+  preload: false,
 });
 
 const dmSans = localFont({
@@ -33,7 +33,7 @@ const dmSans = localFont({
   weight: '400 800',
   style: 'normal',
   display: 'swap',
-  preload: true,
+  preload: false,
 });
 
 const inter = localFont({

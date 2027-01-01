@@ -250,7 +250,7 @@ export default function MobileFullscreenMenu({
             <img
               src="/logos/spanyx-final-logo-done.png"
               alt="SPANYX"
-              className="spx-mfm-logo-img spx-mfm-logo-img--light"
+              className="spx-mfm-logo-img"
               loading="eager"
              width={600} height={200}/>
           </Link>
